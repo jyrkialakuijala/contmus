@@ -1,0 +1,28 @@
+
+===== n=3000 seed=0 K=64 =====
+Part 1: learned temperatures (effective = tau / mean s² on informative dims)
+single softmax        excess 0.1466  eff tau 0.157  scale [2.55 3.23 2.18 1.95 0.55 0.   0.75 0.25]
+two temps             excess 0.1188  eff tau sharp 0.434 blur 2.460 (ratio 5.67)  mix = -3.67 +1.19·log(1+ev)
+                      scale [1.75 1.8  1.19 1.22 0.   0.59 0.25 0.63]
+per-key temps+mix     excess 0.1000  eff tau sharp p10/50/90 0.36/0.68/1.55 blur 1.64/3.33/7.46  ratio 4.55/4.82/5.24  mix -3.73/-2.86/-2.04
+ladder shared ± λ=1   excess 0.1388  ladder eff tau range 0.036..6.46  main levels: 0.143:+0.51, 0.202:+0.07, 0.286:+0.36, 0.404:+0.11
+ladder per-key ± λ=1  excess 0.1695  ladder eff tau range 0.030..5.47  main levels: 0.171:+0.12, 0.242:+0.19, 0.342:+0.20, 0.483:+0.12
+Part 2: which ingredient of the two-temperature model matters
+  geometric + evidence (as run)  excess 0.1188  train 1.6820  tau_blur 5.67  mix -3.67 +1.19
+  geometric, constant mix        excess 0.1335  train 1.6862  tau_blur 17.62  mix +0.69 +0.00
+  linear + evidence              excess 0.1268  train 1.6904  tau_blur 6.04  mix -2.78 +0.77
+  linear, constant mix           excess 0.1365  train 1.6993  tau_blur 1.65  mix -2.05 +0.00
+
+===== n=3000 seed=1 K=64 =====
+Part 1: learned temperatures (effective = tau / mean s² on informative dims)
+single softmax        excess 0.1426  eff tau 0.166  scale [2.6  2.71 2.05 2.39 0.41 0.19 0.74 0.01]
+two temps             excess 0.1194  eff tau sharp 0.323 blur 3.021 (ratio 9.35)  mix = -3.89 +1.14·log(1+ev)
+                      scale [2.15 2.1  1.42 1.15 0.04 0.   0.1  0.11]
+per-key temps+mix     excess 0.1043  eff tau sharp p10/50/90 0.38/0.67/1.32 blur 2.10/3.62/7.25  ratio 5.34/5.50/5.68  mix -4.16/-3.34/-2.66
+ladder shared ± λ=1   excess 0.1247  ladder eff tau range 0.027..4.81  main levels: 0.106:+0.41, 0.213:+0.16, 0.301:+0.37, 0.425:+0.11
+ladder per-key ± λ=1  excess 0.2000  ladder eff tau range 0.034..6.20  main levels: 0.194:+0.11, 0.274:+0.19, 0.388:+0.19, 0.548:+0.16
+Part 2: which ingredient of the two-temperature model matters
+  geometric + evidence (as run)  excess 0.1194  train 1.6672  tau_blur 9.35  mix -3.89 +1.14
+  geometric, constant mix        excess 0.1167  train 1.6856  tau_blur 21.32  mix +0.73 +0.00
+  linear + evidence              excess 0.1225  train 1.6765  tau_blur 3.04  mix -4.98 +1.29
+  linear, constant mix           excess 0.1389  train 1.6971  tau_blur 3.71  mix -0.84 +0.00

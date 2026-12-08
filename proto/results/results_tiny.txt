@@ -1,0 +1,22 @@
+n=2 done
+n=5 done
+n=10 done
+n=20 done
+n=50 done
+n=100 done
+
+Test excess bits/label over the Bayes floor (1.577); mean ± standard error over 10 training sets
+                                                n=2          n=5         n=10         n=20         n=50        n=100
+class frequencies only                  0.756±0.026  0.805±0.027  0.760±0.026  0.748±0.019  0.682±0.013  0.651±0.004
+-- after 300 training steps
+nothing learned (τ=1)                   0.756±0.026  0.806±0.027  0.767±0.030  0.784±0.030  0.674±0.013  0.604±0.012
+one global temperature (2 params)       0.756±0.026  1.076±0.120  0.789±0.045  0.866±0.067  0.672±0.031  0.575±0.017
+metric + one temperature (9 params)     0.756±0.026  1.735±0.334  0.956±0.127  1.889±0.230  1.290±0.130  0.679±0.053
+per-sample temps, self λ=100            0.756±0.026  1.722±0.331  0.982±0.150  2.029±0.240  1.425±0.202  0.655±0.045
+per-sample temps, fixed→self 1000       0.756±0.026  1.722±0.331  0.981±0.150  2.014±0.238  1.452±0.203  0.680±0.047
+-- after 5000 training steps
+nothing learned (τ=1)                   0.756±0.026  0.806±0.027  0.767±0.030  0.784±0.030  0.674±0.013  0.604±0.012
+one global temperature (2 params)       2.596±1.198  1.105±0.228  0.840±0.089  0.792±0.040  0.676±0.037  0.584±0.021
+metric + one temperature (9 params)     2.624±1.205  3.712±0.792  1.217±0.272  3.488±0.468  2.281±0.456  0.802±0.144
+per-sample temps, self λ=100            2.627±1.206  3.713±0.792  1.219±0.274  3.793±0.530  2.927±0.508  1.004±0.069
+per-sample temps, fixed→self 1000       2.627±1.206  3.713±0.792  1.219±0.274  3.233±0.561  2.934±0.528  0.830±0.080

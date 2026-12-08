@@ -1,0 +1,513 @@
+# Contrastive softmax: sharp vs blurred context models
+
+*Part of contmus (Contrastive Multi-Scale Softmax).*
+
+A context model reads the current situation by soft attention over a set of
+keys, and each key holds a small probability model (counts). The
+*contrastive softmax* reads the **same model twice**, at a low and a high
+temperature, and predicts with what the sharp reading knows *beyond* the
+blurred one. The amount of contrast and both temperatures can depend on
+where in context space the query lands.
+
+Prototype: `proto/` (`models.py`, `run.py`, `data.py`). Broader design:
+`DESIGN.md` §2b–2c.
+
+---
+
+## 1. The model
+
+Inputs are named, causal properties `x` (D dims). K keys `kᵢ`, a learned
+diagonal metric `s`, and per-key class counts.
+
+```
+dᵢ(x)      = ‖ s ⊙ (x − kᵢ) ‖²
+
+reading at temperature τ:
+wᵢ(x; τ)   ∝ exp(−dᵢ/τ)                                 softmax over keys
+p(y | x; τ) = Σᵢ wᵢ(x; τ) · Pᵢ(y)
+
+values (counted, not learned by gradient):
+nᵢ(y)      = Σ_training points j   wᵢ(xⱼ; τ_low) · [yⱼ = y]
+Pᵢ(y)      = (nᵢ(y) + a·π(y)) / (Nᵢ + a)                Dirichlet backoff to the class prior π
+```
+
+**Contrastive combination** (on log-probability vectors, then renormalized):
+
+```
+log p(y|x) ∝ (1 + m(x)) · log p_low(y|x)  −  m(x) · log p_high(y|x)
+```
+
+- `m > 0`: amplify what is specific to this context compared with its
+  neighbourhood (sharpen).
+- `m < 0`: back off toward the neighbourhood (shrinkage).
+- `m = 0`: the plain single-temperature model.
+
+Doing this in probability space instead, `(1+m)·p_low − m·p_high`, can give
+negative probabilities. Log space with renormalization is always valid.
+
+### Variants
+
+| name | blurred reading | contrast amount m |
+|---|---|---|
+| single softmax (`kv-soft`) | none | 0 |
+| blur with own counts (`kv-contrast`) | separate counts accumulated with τ_high | global: `m = α₀ + α₁·log(1+evidence)` |
+| **blur = same model** (`kv-shared`) | same counts as the sharp reading; only the read-out temperature differs | global, as above |
+| **per-key lookup** (`kv-local`) | same counts; per-key τ_high,i | per key: `m(x) = Σᵢ wᵢ(x;τ_low,i)·mᵢ + α₁·log(1+evidence)` |
+
+`evidence(x) = Σᵢ wᵢ(x)·Nᵢ`, the soft count of training data behind the
+current prediction.
+
+### Per-key lookup
+
+Every key carries `(τ_low,i, τ_high,i, mᵢ)` **at the same key position** as
+its counts. One lookup reads values, temperatures and mix together:
+
+```
+w_low,i  ∝ exp(−dᵢ/τ_low,i  − D/2 · log τ_low,i)
+w_high,i ∝ exp(−dᵢ/τ_high,i − D/2 · log τ_high,i)
+```
+
+The `−D/2·log τ` term is the Gaussian kernel normalizer. Without it, a key
+with a large temperature gets a large weight *everywhere* and drowns out the
+sharp keys. With it, the weights are the responsibilities of a Gaussian
+mixture with per-component widths. Each per-key parameter is a deviation from
+a global value under a Gaussian prior (width σ), which acts as its
+description-length cost.
+
+## 2. Why it should help
+
+1. **Learned backoff.** The blurred reading is a continuous version of
+   "back off to the parent context". Mixing by evidence lets rare contexts
+   lean on their neighbourhood and frequent ones stand on their own. (The
+   prototype does not show this to be the main source of the gain: see the
+   ingredient analysis in §5c.)
+2. **Information map.** `log₂ p_low(y)/p_high(y)` per sample is the number of
+   bits the specific context contributes beyond its neighbourhood. Summed per
+   key, it shows which contexts carry information. Keys near 0 can be pruned
+   or merged.
+3. **Contrastive training without picking negatives.** The blurred reading is
+   a natural noise distribution for noise-contrastive estimation: it supplies
+   plausible alternatives rather than random ones, so the sharp model learns
+   exactly the distinctions the blur misses. In this prototype the outcome is
+   a small class alphabet, so training uses the exact code length
+   (leave-one-out bits). The NCE form matters for multidimensional outcomes.
+4. **Cheap.** The shared variant adds 3 global parameters (τ_high, α₀, α₁).
+5. **Hardening.** As τ_low → 0 the sharp reading becomes nearest-key: a
+   finite set of contexts that can be verified exhaustively. The
+   sharp/blurred pair then becomes a leaf/parent pair.
+
+## 3. Training
+
+- **Structure by gradient, statistics by counting.** Gradients train only the
+  metric `s`, the temperatures, `m`/`α`, and the Dirichlet strength `a`. Keys
+  are placed by k-means in the learned metric and re-placed every round (3
+  rounds × 200 Adam steps). Counts are never gradient parameters.
+- **Objective = leave-one-out code length.** Each training label is coded with
+  counts that exclude its own contribution. This is computed in closed form,
+  without materializing a (N, K, C) tensor:
+  `pₙ(c) = Σₖ Aₙₖ (nₖ(c) + a·π_c) − [c=yₙ]·Σₖ Aₙₖ·wₙₖ`, with
+  `Aₙₖ = w^q_nk / (Nₖ − wₙₖ + a)`.
+- **Large n.** Above 20 000 samples, each step uses a random 20 000-point
+  subset, with counts (and the removed self-count) scaled up to n.
+- **Learning the keys by gradient fails.** With K·D free key coordinates, the
+  LOO objective is gamed: keys carve out cells containing only same-class
+  points. An earlier version scored *worse than the class prior* on test data
+  that way.
+
+## 4. Test problem
+
+Five classes, 4 informative + 4 pure-noise dimensions. Each class is a
+mixture of Gaussian (full covariance), Student-t (df=3) and rotated Laplace
+components, mostly drawn from a **shared** bank, so classes overlap heavily.
+Priors are unequal and 5 % of labels are random. The generator is known, so
+the **Bayes floor** H(Y|X) is computed exactly, and results are given as
+bits/label above it. Test set: 20 000 samples.
+
+## 5. Results
+
+Excess bits/label above the Bayes floor (1.577), mean of 3 runs, keys capped
+at 64:
+
+| model | n=100 | 300 | 1 000 | 3 000 | 10 000 |
+|---|---|---|---|---|---|
+| class prior only | 0.660 | 0.647 | 0.631 | 0.629 | 0.628 |
+| hard k-means contexts | 0.864 | 0.704 | 0.560 | 0.442 | 0.395 |
+| neural net (2×64 ReLU, early stopping) | 0.599 | 0.531 | 0.334 | 0.194 | 0.105 |
+| single softmax | **0.581** | 0.326 | 0.210 | 0.141 | 0.117 |
+| blur with own counts | 0.781 | 0.357 | 0.180 | 0.118 | 0.097 |
+| blur = same model | 0.817 | **0.326** | **0.172** | **0.117** | 0.111 |
+| per-key lookup (σ=1, no kernel normalizer)¹ | 3.222 | 0.632 | 0.234 | 0.118 | **0.081** |
+
+¹ This row predates the Gaussian kernel normalizer. With it, a single run at
+n=1 000 improves from 0.379 to 0.219.
+
+Hardened forms (nearest key for the sharp reading), same table:
+
+| model | 100 | 300 | 1 000 | 3 000 | 10 000 |
+|---|---|---|---|---|---|
+| single softmax, hard | 1.068 | 0.459 | 0.340 | 0.210 | 0.156 |
+| blur = same model, hard | 0.964 | 0.454 | 0.572 | 0.424 | 0.112 |
+| per-key lookup, hard | 7.44 | 9.48 | 0.730 | 0.530 | 0.393 |
+
+What the models learned:
+
+- **Global contrast fits an evidence gate.** For example
+  `m ≈ −3.0 + 0.9·log(1+evidence)`: back off below about 20 counts, sharpen
+  above. The functional form `α₀ + α₁·log(1+evidence)` was given to the model;
+  only the two coefficients were learned, and at n=100 they came out with the
+  opposite sign.
+- **Per-key values spread widely.** At n=10 000, across keys (10th–90th
+  percentile): τ_low 0.45–2.97, τ_high 1.9–12.5, m from −1.27 to +0.43. Most
+  keys back off and a minority sharpen, so the amount of contrast really is
+  local.
+- **The metric is readable.** At n=10 000 the per-dimension scale is 1.7–3.2
+  on informative dimensions and 0.02–0.5 on noise dimensions.
+
+### Scaling to more samples
+
+Excess bits/label, mean of 2 runs, keys capped at 64
+(`proto/results/results_scale_k64.txt`). All kv models here include the Gaussian
+kernel normalizer.
+
+| model | n=3 000 | 10 000 | 30 000 | 100 000 |
+|---|---|---|---|---|
+| neural net (2×64) | 0.185 | 0.101 | **0.047** | **0.029** |
+| single softmax | 0.145 | 0.118 | 0.101 | 0.100 |
+| blur = same model | 0.119 | 0.107 | 0.101 | 0.092 |
+| per-key lookup | **0.109** | **0.083** | 0.059 | 0.062 |
+| single softmax, hard | 0.218 | 0.157 | 0.131 | 0.131 |
+| blur = same model, hard | 0.438 | 0.108 | 0.101 | 0.092 |
+| per-key lookup, hard | 0.619 | 0.307 | 0.656 | 0.126 |
+
+- **With 64 keys the kv models plateau** at about 0.06–0.10 bits above the
+  floor, and **the neural net overtakes them from 30 000 samples**: at 100 000
+  it is twice as close to the floor as the best kv model. The data-efficiency
+  advantage holds for roughly 300–10 000 samples, not at scale.
+- Per-key contrast stays the best kv variant at every size from 3 000 up, but
+  it does not improve from 30 000 to 100 000: the limit is capacity (keys),
+  not data.
+- The gain of the same-model blur over the single softmax shrinks to
+  ≤ 0.01 bits from 10 000 on.
+
+**With up to 256 keys** (`results/results_scale_k256.txt`; K = 82, 150, 256, 256;
+mean of 2 runs):
+
+| model | n=3 000 | 10 000 | 30 000 | 100 000 |
+|---|---|---|---|---|
+| neural net (2×64), from above | 0.185 | 0.101 | 0.047 | 0.029 |
+| blur = same model | **0.108** | 0.083 | 0.057 | 0.060 |
+| per-key lookup | 0.128 | **0.064** | **0.038** | **0.028** |
+| blur = same model, hard | 0.446 | 0.247 | 0.290 | 0.060 |
+| per-key lookup, hard | 0.640 | 0.435 | 0.516 | 0.514 |
+
+- **More keys lift the plateau.** The 64-key limit, not the method, caused it.
+  With 256 keys the per-key model is ahead of the neural net at 10 000 and
+  30 000 samples and level with it at 100 000 (0.028 vs 0.029).
+- The same-model blur with global temperatures still plateaus near 0.06:
+  at this scale the per-key temperatures and mix are what use the extra data.
+- At 3 000 samples more keys make the per-key model worse (0.128 vs 0.109
+  with 64 keys): fewer points per key, more over-fitting.
+- The number of keys should grow with the data, and be chosen by bits.
+- The hardened per-key model remains unusable (≈ 0.5).
+- Hardening the same-model blur is not reliably free either: 0.247 hard vs
+  0.083 soft at 10 000 samples with 150 keys, although it was free with 64.
+
+Known flaw in the per-key rows above: when keys are re-placed by k-means
+between rounds, the per-key temperatures and mix stayed attached to the old
+key index (`reset_local=False`, the default in `fit_kv`). With the reset, single
+runs changed by −0.010 to +0.003 bits at 3 000 and by −0.006 at 10 000, so the
+per-key numbers are at most slightly pessimistic.
+
+## 5b. One key–value pair per training sample
+
+`proto/pointwise.py`: all training samples are copied in as keys, their labels
+are the values, and a training sample never reads its own key. The only
+trained parameters are the per-dimension metric (8), one backoff strength and
+the temperature parameters. Excess bits/label, mean of 2 runs
+(`results/results_pointwise.txt`):
+
+| model | n=300 | 1 000 | 3 000 | 10 000 |
+|---|---|---|---|---|
+| neural net (from §5) | 0.531 | 0.334 | 0.19 | 0.10 |
+| 64 clustered keys, blur = same model (from §5) | 0.326 | 0.172 | 0.117 | 0.111 |
+| **stored samples, metric + one temperature** | **0.263** | 0.173 | 0.118 | **0.079** |
+| stored samples, 16-level ladder, positive weights | 0.263 | 0.173 | 0.119 | 0.080 |
+| stored samples, 16-level ladder, signed weights | 0.459 | 0.207 | 0.124 | 0.085 |
+| stored samples, ladder, signed, penalty λ=1 on negative weights | 0.278 | 0.176 | 0.122 | 0.096 |
+
+- Storing the samples with ten trained parameters is the best or equal-best
+  model up to 10 000 samples, except for the 150-key per-key model at 10 000
+  (0.064). The cost is at prediction time: every query reads all samples.
+- **The 16-level temperature ladder (levels √2 apart, linear mix) adds
+  nothing** in any form, with stored samples or with clustered keys
+  (`results/results_ladder.txt` was stopped early; single runs at n=1 000 gave 0.19–0.24
+  for shared weights and 0.21–1.59 for per-key weights, against 0.18 for the
+  two-temperature model). Positive weights collapse to one level; signed
+  weights oscillate between neighbouring levels unless penalized.
+- **Metric matters more than temperature.** With the metric fixed, learning
+  the 16 weights gains 0.02 bits at n=1 000 (0.343 vs 0.362); learning the
+  metric with one temperature gives 0.172.
+
+## 5c. What the further experiments showed
+
+All on the stored-sample model unless noted. Files are in `proto/`.
+
+- **Which ingredient of the two-temperature model matters** (64 clustered keys,
+  n=3 000, 2 runs, `results/results_analyze3000.txt`): geometric + evidence 0.119 / 0.119;
+  geometric, constant mix 0.134 / 0.117; linear + evidence 0.127 / 0.123;
+  linear, constant mix 0.137 / 0.139; single softmax 0.143–0.147. Only the
+  linear constant mix is clearly worse; the others cannot be separated.
+- **Per-sample temperatures** (one per stored sample) over-fit without
+  regularization (0.41 vs 0.17 at n=1 000). A penalty pulling each temperature
+  towards the softmax-weighted average of the others removes that, and at 600
+  training steps gives 0.003–0.007 bits over one shared temperature in four of
+  four runs (`results/results_smooth.txt`). Using the model's own temperatures for the
+  regularizer's weights works equally well (`results/results_selftemp.txt`).
+- **That gain is an early-stopping effect.** Trained for 10 000 steps with
+  300–400 samples, every per-sample variant ends worse than one shared
+  temperature, at every regularization strength tried; training bits keep
+  falling while test bits rise (`results/results_long300.txt`, `results/results_long400.txt`).
+- **Very small data** (2–100 samples, 10 training sets each,
+  `results/results_tiny.txt`, `results/results_nn_tiny.txt`): below about 50 samples nothing
+  beats class frequencies. Neural nets are far worse there (8–46 bits above
+  the floor at 2 samples). The 9-parameter metric over-fits below 100 samples.
+- **Best single temperature vs number of samples** (`results/results_trace_temp.txt`,
+  `results/results_temp_grid_*.txt`): with the metric trained at each fixed
+  temperature (and normalized so it cannot absorb it), the best temperature on
+  the test set falls from 22.6 at 30 samples to 4 at 100, 1.4 at 300, 0.7 at
+  1 000 and 0.5 at 3 000. Lowest training loss picks the same temperature only
+  from about 1 000 samples; below 100 it picks far too narrow a one. Cosine
+  annealing of the learning rate changes results by ≤ 0.006 bits.
+- **Fixed contrast +1.25 / −0.25** (two readings, weights not trained,
+  `results/results_contrast_*.txt`), best setting on the test set against the best
+  single temperature: +0.001 bits at 100 samples (5 sets), +0.005 at 300
+  (5 sets), +0.002 at 1 000 (2 sets), −0.001 at 3 000 (1 set). The high
+  temperature must be close to the low one (2× is best; 4× and 16× are
+  clearly worse). −0.5 is worse at every size.
+
+Caution for 5b–5c: several of these numbers are the best setting *chosen on
+the test set*, and prior width, penalty strength and step count were also
+picked after looking at test results. Differences of a few thousandths of a
+bit are within that selection effect and within run-to-run variation.
+
+## 5d. Selection on validation data, and a problem with varying density
+
+`proto/varscale.py`, results in `proto/results/results_varscale_*.txt`. Two
+changes against 5b–5c:
+
+- **The temperature is chosen on held-out training data.** A quarter of each
+  training set is held out; the model stores and trains on the rest, and the
+  temperature with the fewest validation bits is used. The test set only
+  reports.
+- **A second problem, "varscale".** Every mixture component's width is
+  multiplied by its own factor, log-uniform in 0.15–2.5, so tight dense
+  clusters sit next to broad sparse ones (Bayes floor 1.274 bits/label).
+
+Stored-sample model, normalized metric, 300 steps with cosine annealing, 12
+temperatures from 0.25 to 11.3. Excess bits/label, temperature chosen on
+validation; 6, 4 and 2 training sets at n = 300, 1 000 and 3 000:
+
+| problem | model | n=300 | 1 000 | 3 000 |
+|---|---|---|---|---|
+| standard | one temperature | 0.365 | 0.185 | 0.122 |
+| standard | fixed contrast +1.25 / −0.25, ratio 2 | 0.391 | 0.186 | 0.120 |
+| standard | per-sample temperature, smoothness λ=100 | 0.357 | 0.180 | 0.119 |
+| varscale | one temperature | 0.403 | 0.251 | 0.177 |
+| varscale | fixed contrast +1.25 / −0.25, ratio 2 | 0.436 | 0.258 | 0.186 |
+| varscale | per-sample temperature, smoothness λ=100 | 0.403 | 0.252 | 0.177 |
+
+Paired difference to one temperature on the same training sets (mean ±
+standard error; negative is better):
+
+| problem | model | n=300 | 1 000 | 3 000 |
+|---|---|---|---|---|
+| standard | fixed contrast | +0.026 ± 0.015 | +0.001 ± 0.002 | −0.002 ± 0.000 |
+| standard | per-sample temperature | −0.008 ± 0.003 | −0.005 ± 0.001 | −0.003 ± 0.001 |
+| varscale | fixed contrast | +0.033 ± 0.015 | +0.007 ± 0.002 | +0.009 ± 0.000 |
+| varscale | per-sample temperature | +0.001 ± 0.006 | +0.002 ± 0.003 | +0.000 ± 0.002 |
+
+- **Varying density does not make the fixed contrast useful.** It is worse
+  than one temperature at every size on varscale, and on the standard problem
+  it is worse at 300 and level from 1 000. At 300 samples most of the loss
+  comes from two or three training sets (+0.04 to +0.09 bits each); whether
+  that is the clamping of negative probabilities was not checked.
+- **Per-sample temperatures gain 0.003–0.008 bits on the standard problem**
+  (better on 11 of 12 training sets) **and nothing on varscale**, the problem
+  built to need them. These are 300-step runs, so the early-stopping caveat
+  of 5c applies.
+- **Choosing the temperature on validation data costs about 0.04 bits at 300
+  samples** on the standard problem (0.365 against 0.328 for the best
+  temperature on the test set) and nothing measurable from 1 000. With 75
+  validation points the chosen temperature ranges from 0.25 to 4.
+- The absolute numbers are not comparable with 5b: a quarter of the samples
+  is not stored, and the training sets are different draws.
+- The n=3 000 column has two training sets; its standard errors are not
+  reliable.
+
+## 6. Why per-key contrast is worse at small n
+
+1. **Too many parameters per label.** Per-key lookup adds 3 parameters per
+   key. At n=1 000 there are 47 keys, so 141 extra parameters, each fitted
+   from the ~20 labels near its key. At n=100: 45 parameters from 100 labels.
+   A key's temperature or mix estimated from 20 noisy labels is mostly
+   noise.
+2. **Leave-one-out is honest for counts, not for fitted structure.** LOO
+   removes a label from the counts, but that label still steers the per-key
+   τ and m it is then scored with. With few parameters (the shared variant:
+   3) the leak is negligible. With hundreds, the optimizer fits the noise.
+   Observed at n=300: training LOO **1.48** bits vs 1.84 for the shared model,
+   while test excess was **0.93** vs 0.36. Training bits go down, test bits go up.
+3. **The description length is under-charged.** A Gaussian prior with σ=1 per
+   parameter costs almost nothing. A two-part MDL code would charge on the
+   order of ½·log₂ n bits per parameter: at n=1 000, 141 × 5 ≈ 700 bits ≈
+   0.7 bits/label, more than the per-key model could ever gain. That cost per
+   label falls like (log n)/n, while the benefit of local contrast is a fixed
+   amount per label, so above some n the per-key model must win. That is
+   what the data shows: worse until ~3 000, best from 10 000 on.
+4. **Amplification makes mistakes expensive.** With m > 0, a wrong sharp
+   prediction is raised to the power (1+m). Log loss is unbounded, so a few
+   overconfident errors dominate: 3.2 bits/label excess at n=100. The hardened
+   per-key form (nearest key, then amplified) is worst of all.
+
+**Fix (not yet implemented):** let the bits decide how local the contrast is.
+Charge per-key deviations a real description length (learned or held-out-chosen σ,
+or ~½·log₂ n bits each), or grow per-key parameters out of the global ones as
+a key's evidence grows. The model then behaves like the shared variant at
+small n and like the per-key variant at large n.
+
+## 6b. Interpolable output embeddings, with many more keys than classes
+
+Target setting: the output lives in a space where **convex combinations mean
+something**, and there are **few classes but many keys** (K ≫ C, e.g.
+thousands of keys for a handful of outcomes). The keys then do not stand for
+classes. They tile the input space finely, and each carries a *continuous*
+output. The table becomes a learned, sparse, scattered-node version of a 3-D
+colour LUT: a general interpolating function.
+
+### Where interpolation is valid
+
+| output space | interpolates well? |
+|---|---|
+| physical quantities, calibrated sensor values | yes |
+| perceptual colour spaces (Oklab, CIELAB), log-spectra, log-gains | yes, by design |
+| positions, displacements, velocities | yes |
+| rotations / orientations | not linearly: use a tangent-space (log-map) or 6-D representation |
+| expectation parameters of distributions (means, second moments) | yes: interpolating moments is moment matching |
+| latent spaces trained to be smooth (VAE, flows, some diffusion latents) | roughly. **Test it** |
+| generic text/image embeddings decoded by a generator | often not: midpoints may decode to nonsense |
+
+The condition can be **checked and put in the certificate**: for nearby
+observed pairs (x₁,y₁), (x₂,y₂), compare the observed outcome near the midpoint
+of x₁ and x₂ with the decoded interpolation of y₁ and y₂. Report the error in
+the output units, or in bits at the declared precision. A space that fails
+the test gets nearest-value decoding instead of interpolation.
+
+### Values become counted Gaussian statistics
+
+The counting principle carries over from class counts to continuous outputs.
+Each key keeps soft sufficient statistics rather than trained weights:
+
+```
+Nᵢ = Σⱼ wᵢ(xⱼ)      Sᵢ = Σⱼ wᵢ(xⱼ)·yⱼ      Qᵢ = Σⱼ wᵢ(xⱼ)·yⱼyⱼᵀ
+μᵢ, Σᵢ  from (Nᵢ, Sᵢ, Qᵢ) with a conjugate (Normal–Inverse-Wishart) prior that
+        backs off to the blurred / parent statistics
+```
+
+These are closed-form, adaptive, auditable, and leave-one-out is still closed
+form. Gradients still train only the addressing (metric, temperatures,
+contrast).
+
+Two read-outs from the same table, chosen by bits:
+
+- **Interpolated:** `ŷ(x) = Σᵢ wᵢ μᵢ`, with a variance that combines the
+  within-key spreads Σᵢ and the spread between keys. Right when the output varies
+  smoothly with x.
+- **Mixture:** `p(y|x) = Σᵢ wᵢ · N(y; μᵢ, Σᵢ)`. Right when there are
+  genuine alternatives (multimodal outcomes). Interpolating between two
+  modes would predict a value that never happens.
+
+The gap in bits between the two read-outs is itself diagnostic: it tells,
+region by region, whether the domain is "smooth function" or "choice between
+alternatives". For continuous outputs, bits are counted at a declared
+measurement precision δ: −log₂(p(y)·δᵐ).
+
+### Contrast in a linear output space
+
+In vector form the contrastive read is
+
+```
+ŷ = ŷ_high + (1 + m)·(ŷ_low − ŷ_high)
+```
+
+which is unsharp masking of the function. It is valid because the space is
+linear, and it is *bounded*: ŷ stays within (1+|m|)·diam of the stored values
+read at the blurred temperature. So m > 0 can extrapolate past the
+convex hull, by a stated, checkable amount. For the mixture read-out, the
+contrast applies to the log-density as before.
+
+### Using K ≫ C
+
+- **Keys for structure, not classes.** Many keys per class model each
+  class's manifold piece by piece. The same table can also carry class counts,
+  so one lookup returns "which outcome" and "its continuous parameters"
+  (e.g. material type and its reflectance; fault class and its severity).
+- **Place keys where the output changes.** Run k-means on the joint
+  `[x, λ·y]` during training, but address with x only. Keys concentrate where
+  y varies fast and thin out where it is flat. This is adaptive LUT
+  resolution.
+- **Cost.** Use top-k or product keys so each query touches O(k) of thousands
+  of keys. Leave-one-out training costs O(N·K) without a 3-D tensor (closed
+  form, §3).
+- **Overfitting.** Many keys means few points per key. The prototype's lesson
+  applies (§6): per-key parameters need a description-length charge, and
+  backing off to the blurred statistics (shrinkage) does most of the work.
+
+### Example domains
+
+Colour correction and tone mapping (literally 3-D LUTs, here learned and
+sparse); sensor calibration; pixel and residual prediction in codecs
+(the continuous distribution of the next value given its context);
+surrogate models of physical simulations; state → action maps in control;
+audio timbre / spectral mapping; image or text embedding → named numeric
+attributes.
+
+### Prototype extension
+
+A continuous-output version of `proto/`: inputs as now; outputs y ∈ ℝᵐ that
+are a smooth nonlinear function of x, with class-dependent manifolds,
+heteroscedastic noise and some deliberately multimodal regions. Compare,
+in bits at precision δ:
+
+- interpolated vs mixture read-out, with and without contrast;
+- an MLP with Gaussian output and a mixture density network.
+
+Also report the interpolation-validity test, and the region map of
+"smooth vs alternatives".
+
+## 7. Open questions and next steps
+
+- Choose the prior width σ (and the number of keys K) by bits, not by hand.
+- A combination rule that survives hardening. The geometric amplification is
+  fragile when the sharp reading is nearest-key.
+- Why the multi-scale part gives so little on this problem, and a test problem
+  where density and boundary sharpness vary strongly across the input space.
+- Choosing temperature, step count and penalties on held-out training data
+  instead of the test set.
+- Multidimensional outcomes (patches, sensor vectors), where the NCE form
+  with the blurred reading as noise distribution replaces exact likelihood.
+- Compare against gradient-boosted trees as the stronger tabular baseline.
+
+## 8. Reproduce
+
+```
+cd proto
+python3 run.py                                             # n = 100 … 10 000, 3 seeds (~10 min)
+python3 run.py --sizes 30000 100000 --seeds 2 \
+               --methods mlp soft shared local --max-keys 64   # scaling
+python3 run.py --sizes 1000 --seeds 1 --methods shared local   # quick check
+python3 pointwise.py                                       # one key per sample, ladders
+python3 temp_grid.py 100 300 --seeds 5 --cosine            # best fixed temperature
+python3 contrast_grid.py 100 300 --seeds 5                 # fixed +1.25 / −0.25 contrast
+python3 varscale.py varscale 300 --seeds 6                 # validation-chosen τ, varying density
+python3 varscale.py standard 1000 --seeds 4 --device cuda  # on a GPU
+```

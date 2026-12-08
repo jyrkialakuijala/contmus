@@ -1,0 +1,71 @@
+# Prototype: soft key–value context models, with and without contrast
+
+Synthetic task (`data.py`): 5 classes, 4 informative + 4 pure-noise dims,
+each class a mixture of Gaussian / Student-t / rotated-Laplace components
+drawn largely from a *shared* bank (heavy overlap), unequal priors, 5 % label
+noise. The exact Bayes posterior is known, so results are reported as
+bits/label and as excess over the Bayes floor H(Y|X).
+
+Models (`models.py`):
+
+| name | what |
+|---|---|
+| prior | class frequencies only |
+| hard-kmeans | classical hard context model: k-means cells + Dirichlet counts |
+| mlp | 2×64 ReLU net, early stopping on 20 % validation |
+| kv-soft | soft key–value context: softmax over keys in a learned diagonal metric, values = soft counts with Dirichlet backoff to the prior |
+| kv-contrast | same keys, plus a blurred copy (temperature τ_b > 1); combined as `p ∝ p_sharp^(1+α) / p_blur^α`, with `α = α₀ + α₁·log(1+evidence)` |
+| kv-shared | the blur is *the same model*: values counted once with the sharp weights; only the read-out temperature differs |
+| kv-local | per-key lookup at the same key positions: each key i stores (τ_low,i, τ_high,i, mix_i); weights use a Gaussian normalizer (−D/2·log τ_i) so wide keys do not dominate; `log p ∝ (1+mix(x))·log p_low − mix(x)·log p_high`, `mix(x) = Σ w_low,i·mix_i + α₁·log(1+evidence)`; per-key deviations from the global values carry a Gaussian prior (σ) as their description-length cost |
+| *-hard | the sharp softmax replaced by nearest key (τ → 0): the verifiable, finite-leaf form |
+
+Only structure is learned by gradient (metric, τ_b, α, Dirichlet strength;
+≈ D+4 parameters), on leave-one-out bits. Keys are placed by k-means in the
+learned metric and re-placed each round. Letting the keys learn by gradient too
+(`learn_keys=True`) over-fits the LOO objective badly: keys carve cells that
+contain only same-class points.
+
+Run: `python3 run.py` (≈ 4–5 min on 8 cores) or
+`python3 run.py --sizes 300 3000 --seeds 1`. Last full results: `results/results.txt`.
+
+## Other scripts
+
+| script | what it runs | results |
+|---|---|---|
+| `pointwise.py` | one key–value pair per training sample; one temperature or a 16-level ladder | `results/results_pointwise.txt` |
+| `ladder.py`, `run_ladder.py` | 16-level temperature ladder on clustered keys | (stopped early) |
+| `analyze3000.py` | learned temperatures and which ingredient of the two-temperature model matters | `results/results_analyze3000.txt` |
+| `strict.py` | only temperatures learned (metric fixed); per-sample temperatures | `results/results_strict.txt` |
+| `smooth.py` | per-sample temperatures with softmax-weighted smoothness penalty, fixed or self-temperature | `results/results_smooth.txt`, `results/results_selftemp.txt` |
+| `longtrain.py` | 10 000-step training with 300–400 samples | `results/results_long300.txt`, `results/results_long400.txt` |
+| `tiny.py`, `nn_tiny.py` | 2–100 samples, stored-sample models and neural nets | `results/results_tiny.txt`, `results/results_nn_tiny.txt` |
+| `trace_temp.py` | best single temperature per sample count, no metric | `results/results_trace_temp.txt` |
+| `temp_grid.py` | metric trained at each of 16 fixed temperatures | `results/results_temp_grid_*.txt` |
+| `contrast_grid.py` | fixed mixes such as +1.25 / −0.25 over two temperatures | `results/results_contrast_*.txt` |
+| `varscale.py` | temperature chosen on a validation split; standard problem and one with strongly varying component widths; one temperature, fixed contrast, per-sample temperatures | `results/results_varscale_*.txt` |
+
+## Known issues
+
+- `fit_kv(..., local=True)` keeps per-key temperatures and mix attached to the
+  old key index when keys are re-placed (`reset_local=False` by default). The
+  recorded per-key results were produced that way.
+- Except in `varscale.py`, there is no validation set: temperature grids report the best setting on the
+  test set, and prior width, penalty strength and step counts were chosen
+  after looking at test results.
+- The class prior used for backoff includes the query's own label during
+  leave-one-out training (negligible above ~100 samples, not below).
+- The training set for n=10, seed 0 uses the same random seed (10000) as the
+  test set. The samples differ, but the seeds should be separated.
+- The neural-net baseline is small and lightly tuned; there is no
+  gradient-boosting or nearest-neighbour baseline.
+
+## GPU
+
+Everything runs on the CPU as written. `pointwise.py` and `varscale.py` also
+run on a GPU (`varscale.py --device cuda`), about 6× faster at 1 000 samples,
+with identical results in a spot check. This needs a CUDA build of PyTorch,
+e.g. in a virtual environment:
+
+    uv venv --python 3.13 .venv
+    uv pip install --python .venv/bin/python torch --index-url https://download.pytorch.org/whl/cu128
+    uv pip install --python .venv/bin/python numpy scipy scikit-learn

@@ -1,0 +1,63 @@
+problem: 5 classes, 4 informative + 4 noise dims, label noise 5%
+  class 0 (prior 0.14): gauss:0.17, laplace:0.51, student:0.17, student:0.14
+  class 1 (prior 0.26): laplace:0.20, gauss:0.14, gauss:0.36, gauss:0.22, gauss:0.09
+  class 2 (prior 0.31): gauss:0.27, laplace:0.39, gauss:0.34
+  class 3 (prior 0.09): laplace:0.20, student:0.24, gauss:0.31, gauss:0.25
+  class 4 (prior 0.20): gauss:0.07, student:0.10, gauss:0.30, laplace:0.12, gauss:0.41
+Bayes floor H(Y|X) = 1.5773 bits/label   prior entropy = 2.2000
+
+  n=3000    seed=0 K=64   done in   14.7s
+  n=3000    seed=1 K=64   done in   13.9s
+  n=10000   seed=0 K=64   done in   46.8s
+  n=10000   seed=1 K=64   done in   48.0s
+  n=30000   seed=0 K=64   done in  118.9s
+  n=30000   seed=1 K=64   done in  120.6s
+  n=100000  seed=0 K=64   done in  155.3s
+  n=100000  seed=1 K=64   done in  151.9s
+
+Test bits/label (mean±std over seeds); lower is better. Bayes floor = 1.5773
+
+method                    n=3000       n=10000       n=30000      n=100000
+--------------------------------------------------------------------------
+prior               2.2055±0.000  2.2053±0.000  2.2053±0.000  2.2053±0.000
+mlp                 1.7627±0.004  1.6781±0.000  1.6243±0.004  1.6064±0.000
+kv-soft             1.7219±0.002  1.6954±0.001  1.6780±0.001  1.6774±0.001
+kv-soft-hard        1.7954±0.008  1.7346±0.003  1.7082±0.003  1.7083±0.003
+kv-shared           1.6963±0.000  1.6845±0.003  1.6784±0.007  1.6691±0.002
+kv-shared-hard      2.0157±0.030  1.6851±0.004  1.6785±0.007  1.6688±0.002
+kv-local            1.6858±0.008  1.6605±0.010  1.6362±0.002  1.6389±0.000
+kv-local-hard       2.1966±0.079  1.8847±0.176  2.2333±0.010  1.7037±0.005
+
+Excess over Bayes floor (bits/label):
+
+method                    n=3000       n=10000       n=30000      n=100000
+--------------------------------------------------------------------------
+prior                     0.6283        0.6281        0.6281        0.6281
+mlp                       0.1854        0.1009        0.0470        0.0292
+kv-soft                   0.1446        0.1181        0.1007        0.1002
+kv-soft-hard              0.2182        0.1573        0.1310        0.1310
+kv-shared                 0.1191        0.1073        0.1012        0.0918
+kv-shared-hard            0.4384        0.1078        0.1012        0.0915
+kv-local                  0.1085        0.0832        0.0590        0.0617
+kv-local-hard             0.6193        0.3074        0.6561        0.1264
+
+Contrast, blur = same model (shared counts):
+       n  tau_blur   alpha0   alpha1  info bits
+    3000      7.51   -3.783    1.162     0.2247
+   10000      6.42   -3.295    0.460    -0.0292
+   30000      4.27   -1.529    0.070    -0.0213
+  100000      4.85   -1.416    0.060    -0.0220
+
+Per-key local temperatures and mix (10th/50th/90th pct over keys):
+       n              tau_low              tau_high                  mix  alpha1    info
+    3000       0.50/0.94/2.12      5.62/10.73/23.43    -2.29/-1.69/-1.01   0.539   0.277
+   10000       0.39/0.95/3.18       1.67/3.62/13.07     -1.41/-0.56/0.31   0.148   0.102
+   30000       0.68/1.08/2.40        2.10/3.62/8.05     -1.38/-0.20/1.48   0.266   0.156
+  100000       0.25/1.19/5.63       0.93/3.87/22.74     -0.83/-0.22/0.77  -0.036  -0.014
+  info bits = mean log2 p_sharp(y)/p_blur(y) on test: what the sharp
+  context knows beyond its blurred neighbourhood.
+
+Learned per-dimension metric scale at n=100000 (dims 0..3 informative, rest noise):
+  soft      2.88  3.19  2.05  1.80  0.19  0.53  0.31  1.28
+  shared    5.70  6.38  3.91  3.37  0.35  0.04  0.04  0.37
+  local     4.00  4.48  2.85  2.25  0.43  0.30  0.28  0.30

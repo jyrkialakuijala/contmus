@@ -1,0 +1,7 @@
+
+n=3000 (1 training sets): best setting on the test set per contrast amount
+  no contrast  (+1.00)           τ=0.50              excess 0.1178
+  +1.125 / −0.125             τ_low=0.71   ratio    4  excess 0.1174   (-0.0004 vs no contrast)
+  +1.250 / −0.250             τ_low=0.71   ratio    2  excess 0.1168   (-0.0010 vs no contrast)
+  +1.500 / −0.500             τ_low=0.71   ratio    2  excess 0.1198   (+0.0020 vs no contrast)
+  +1.25 / −0.25 by ratio: ×2: 0.1168  ×4: 0.1234  ×16: 0.1469

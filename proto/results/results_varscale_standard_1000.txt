@@ -1,0 +1,16 @@
+problem=standard  Bayes floor 1.5773 bits/label
+  n=1000 seed=0 done in 55s
+  n=1000 seed=1 done in 42s
+  n=1000 seed=2 done in 30s
+  n=1000 seed=3 done in 27s
+
+standard, n=1000 (750 stored + 250 validation), 4 training sets: excess bits/label over the Bayes floor
+  single                     chosen on validation 0.1848 ± 0.0057 (τ: 1.00 1.00 1.00 0.71)   best on test 0.1839 at τ=1.00
+      test excess by τ: 0.25:0.337  0.35:0.236  0.50:0.205  0.71:0.187  1.00:0.184  1.41:0.200  2.00:0.233  2.83:0.277  4.00:0.326  5.66:0.377  8.00:0.426  11.31:0.471
+  contrast +1.25/-0.25 x2    chosen on validation 0.1859 ± 0.0047 (τ: 1.00 1.41 1.00 1.00)   best on test 0.1839 at τ=1.00
+      test excess by τ: 0.25:0.378  0.35:0.279  0.50:0.216  0.71:0.197  1.00:0.184  1.41:0.191  2.00:0.224  2.83:0.263  4.00:0.313  5.66:0.360  8.00:0.410  11.31:0.457
+  per-sample temp            chosen on validation 0.1795 ± 0.0053 (τ: 1.00 1.00 1.00 1.00)   best on test 0.1795 at τ=1.00
+      test excess by τ: 0.25:0.332  0.50:0.199  1.00:0.180  2.00:0.220  4.00:0.303  8.00:0.392
+  contrast +1.25/-0.25 x2 − single, per training set: -0.0000 +0.0080 -0.0029 -0.0003   mean +0.0012 ± 0.0020
+  per-sample temp − single, per training set: -0.0044 -0.0052 -0.0043 -0.0071   mean -0.0052 ± 0.0006
+

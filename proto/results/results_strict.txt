@@ -1,0 +1,11 @@
+n=1000 seed=0 nothing learned (τ=1)            excess 0.3620  (2s)
+n=1000 seed=0 16 temp weights only             excess 0.3432  (88s)  levels τ1.00:+0.13 τ1.41:+0.56 τ2.00:+0.45
+n=1000 seed=0 per-sample temperature only      excess 0.5977  (206s)  t_i p10/50/90 0.57/1.13/1.42  γ=7.12
+n=1000 seed=0 per-sample temp + 16 weights     excess 1.5097  (242s)  t_i p10/50/90 0.53/1.13/1.38  γ=6.82  levels τ0.50:-0.04 τ1.41:+1.41 τ4.00:-0.03
+n=1000 seed=0 metric + one temperature         excess 0.1717  (146s)
+n=1000 seed=0 metric + per-sample temperature  excess 0.4077  (208s)  t_i p10/50/90 0.62/1.13/1.35  γ=7.06
+n=1000 seed=1 nothing learned (τ=1)            excess 0.3727  (2s)
+n=1000 seed=1 16 temp weights only             excess 0.3521  (83s)  levels τ1.00:+0.19 τ1.41:+0.40 τ2.00:+0.57
+n=1000 seed=1 per-sample temperature only      excess 0.5619  (186s)  t_i p10/50/90 0.60/1.12/1.42  γ=7.21
+n=1000 seed=1 per-sample temp + 16 weights     excess 1.3075  (183s)  t_i p10/50/90 0.57/1.13/1.39  γ=6.97  levels τ0.50:-0.04 τ0.71:-0.04 τ1.41:+1.35
+n=1000 seed=1 metric + one temperature         excess 0.1747  (127s)

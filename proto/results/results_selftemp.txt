@@ -1,0 +1,8 @@
+n=1000 seed=0 metric + one temperature                 excess 0.1717  t_i p10/50/90 1.00/1.00/1.00  (27s)
+n=1000 seed=0 fixed reg λ=100                          excess 0.1654  t_i p10/50/90 0.96/1.00/1.07  (44s)
+n=1000 seed=0 self-temp reg λ=100 from start           excess 0.1660  t_i p10/50/90 0.94/1.00/1.06  (56s)
+n=1000 seed=0 fixed 100 → self 100                     excess 0.1660  t_i p10/50/90 0.95/1.00/1.06  (44s)
+n=1000 seed=0 fixed 100 → self 10                      excess 0.1694  t_i p10/50/90 0.88/1.02/1.10  (28s)
+n=1000 seed=0 fixed 100 → self 1                       excess 0.2725  t_i p10/50/90 0.77/1.05/1.21  (26s)
+n=1000 seed=0 fixed 100 → self 10, 1800 steps          excess 0.2330  t_i p10/50/90 0.89/1.02/1.09  (72s)
+n=1000 seed=0 fixed 100 → self 1, 1800 steps           excess 0.4684  t_i p10/50/90 0.82/1.04/1.18  (80s)

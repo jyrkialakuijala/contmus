@@ -1,0 +1,3 @@
+  n=300    seed=0 K=26 done in   68.1s
+  n=300    seed=1 K=26 done in   70.3s
+  n=1000   seed=0 K=47 done in  415.6s

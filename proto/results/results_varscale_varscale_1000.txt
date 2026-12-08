@@ -1,0 +1,16 @@
+problem=varscale  Bayes floor 1.2744 bits/label
+  n=1000 seed=0 done in 60s
+  n=1000 seed=1 done in 27s
+  n=1000 seed=2 done in 54s
+  n=1000 seed=3 done in 42s
+
+varscale, n=1000 (750 stored + 250 validation), 4 training sets: excess bits/label over the Bayes floor
+  single                     chosen on validation 0.2505 ± 0.0072 (τ: 0.71 0.71 0.35 0.25)   best on test 0.2506 at τ=0.50
+      test excess by τ: 0.25:0.267  0.35:0.263  0.50:0.251  0.71:0.252  1.00:0.274  1.41:0.323  2.00:0.392  2.83:0.467  4.00:0.541  5.66:0.611  8.00:0.676  11.31:0.734
+  contrast +1.25/-0.25 x2    chosen on validation 0.2577 ± 0.0057 (τ: 0.71 0.71 0.35 0.35)   best on test 0.2583 at τ=0.71
+      test excess by τ: 0.25:0.303  0.35:0.279  0.50:0.266  0.71:0.258  1.00:0.267  1.41:0.305  2.00:0.375  2.83:0.451  4.00:0.524  5.66:0.591  8.00:0.656  11.31:0.716
+  per-sample temp            chosen on validation 0.2522 ± 0.0056 (τ: 0.50 1.00 0.25 0.25)   best on test 0.2474 at τ=0.50
+      test excess by τ: 0.25:0.263  0.50:0.247  1.00:0.260  2.00:0.352  4.00:0.503  8.00:0.637
+  contrast +1.25/-0.25 x2 − single, per training set: +0.0076 +0.0112 +0.0078 +0.0020   mean +0.0071 ± 0.0016
+  per-sample temp − single, per training set: -0.0040 +0.0072 +0.0075 -0.0038   mean +0.0017 ± 0.0028
+

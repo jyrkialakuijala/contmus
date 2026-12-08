@@ -2,8 +2,8 @@
 
 Jyrki Alakuijala
 
-*Draft. Sections 1–3 describe the method; Section 5 reports a first synthetic
-experiment. The results are preliminary and partly negative, and are stated
+*Draft. Sections 1–3 describe the method; Section 5 reports a synthetic
+experiment and a first text benchmark. The results are preliminary and partly negative, and are stated
 as such.*
 
 ## Abstract
@@ -23,12 +23,17 @@ values are counted rather than trained, the few structural parameters are
 trained on leave-one-out code length, and every model is scored in bits
 against the exact Bayes floor of a synthetic problem. On that problem the
 key–value models need fewer samples than a small neural network between 300
-and 10 000 samples. The contrastive part contributes little so far: an
-evidence-gated two-temperature reading gains 0.02–0.04 bits per label over a
-single temperature at 1 000–3 000 samples, a 16-level temperature ladder adds
-nothing, and a fixed contrast is not better than one well-chosen
-temperature. We describe the method, the evidence, and what would have to be
-true for the multi-scale reading to pay off.
+and 10 000 samples. The evidence for the contrastive part is mixed. On the
+synthetic problem it contributes little: an evidence-gated two-temperature
+reading gains 0.02–0.04 bits per label over a single temperature at
+1 000–3 000 samples, a 16-level temperature ladder adds nothing, and a fixed
+contrast is not better than one well-chosen temperature. On Banking77 intent
+classification over frozen sentence embeddings, a learned log-space contrast
+between two temperatures improves on a single temperature by 0.06–0.14 bits
+with one encoder and by 0.01 bits or not at all with another, and remains
+behind logistic regression on the same embeddings. We describe the method
+and the evidence, and what would have to be true for the multi-scale
+reading to pay off.
 
 ## 1. Introduction
 
@@ -291,17 +296,52 @@ disappears.
 metric with one temperature gives 0.172 at 1 000 samples; learning 16
 temperature weights with a fixed metric gives 0.343.
 
+### 5.1 Banking77
+
+Banking77 has 77 intents, 10 003 training and 3 080 test queries. Queries are
+embedded by a frozen sentence encoder and the stored-sample model reads
+squared distances between unit-length embeddings. A quarter of the training
+data is held out to choose the temperature. Test bits per label and
+accuracy, with 10 queries per intent (5 draws) and with the full training
+set (2 splits):
+
+| model | MiniLM, 10 per class | MiniLM, full | BGE, 10 per class | BGE, full |
+|---|---|---|---|---|
+| logistic regression | 0.950, 82.1 % | 0.417, 92.0 % | 0.749, 85.8 % | 0.347, 93.4 % |
+| one temperature, backoff trained | 1.213, 80.6 % | 0.529, 91.8 % | 0.939, 85.5 % | 0.447, 93.5 % |
+| one temperature, metric trained | 1.110, 79.9 % | 0.474, 91.5 % | 1.007, 84.0 % | 0.434, 93.2 % |
+| log-space contrast +1.25 / −0.25 | 1.129, 79.7 % | 0.460, 91.8 % | 0.933, 84.3 % | 0.400, 93.2 % |
+| log-space contrast, learned weights | 1.135, 79.5 % | 0.464, 91.9 % | 0.871, 84.3 % | 0.372, 93.4 % |
+
+(MiniLM: all-MiniLM-L6-v2, 384 dimensions; BGE: bge-base-en-v1.5, 768
+dimensions.)
+
+On BGE embeddings the learned contrast between $\tau$ and $2\tau$ is better
+than a single temperature on every draw, by 0.136 ± 0.005 bits with 10
+queries per intent and by 0.062 ± 0.001 on the full set. The learned weights
+are about $(+1.6, -0.6)$ and $(+1.5, -0.5)$: the model sharpens, with more
+contrast than the fixed setting, while a back-off mix with positive weights
+is worse than one temperature in every setting. On MiniLM embeddings the
+gain is 0.014 bits on the full set and absent with 10 per class; there the
+trained metric absorbs the temperature. The linear form of the contrast
+fails at low temperatures, where clamped negative probabilities cost more
+than 6 bits. Logistic regression on the same embeddings remains ahead in
+bits in all four settings, by 0.025 bits against the learned contrast on the
+full BGE set, with equal accuracy.
+
 Caveats. Several of the earlier comparisons selected temperatures and
 penalties on the test set; the validation-based comparison uses two to six
 training sets per size. Differences of a few thousandths of a bit are within
-run-to-run variation. There is one synthetic problem family, and no
-gradient-boosting or nearest-neighbour baseline.
+run-to-run variation. There is one synthetic problem family and one text
+benchmark with two encoders, and no gradient-boosting baseline. The full
+Banking77 results use two validation splits of a single training set.
 
 ## 6. Discussion and open questions
 
-On this problem the benefit comes from the soft, counted, metric-learned
-context model, and little from reading it at several scales. Three
-explanations are open.
+On the synthetic problem the benefit comes from the soft, counted,
+metric-learned context model, and little from reading it at several scales;
+on Banking77 the contrast helps with one encoder and hardly with the other.
+Three explanations for the weak cases are open.
 
 1. *The problem does not need it.* A single well-chosen temperature may be
    near-optimal when the label noise and class overlap, rather than the

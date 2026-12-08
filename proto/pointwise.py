@@ -33,12 +33,18 @@ LOG2 = np.log(2.0)
 class Pointwise(torch.nn.Module):
     def __init__(self, x, y, n_classes, levels=16, tau0=0.25, signed=True, ladder=True,
                  learn_metric=True, per_point=False, iso=False, norm_metric=False,
-                 fixed_taus=None, fixed_weights=None):
+                 fixed_taus=None, fixed_weights=None, mix_space="prob"):
         super().__init__()
+        # mix_space: "prob" mixes the levels linearly in probability (clamped and
+        # renormalized); "log" mixes log-probabilities and renormalizes, which is
+        # always a valid distribution: p ∝ Π_j p_j^c_j
+        self.mix_space = mix_space
         # fixed_taus / fixed_weights: a hand-set temperature mix (not trained),
         # e.g. taus (τ, 4τ) with weights (+1.25, −0.25)
+        # fixed_taus without fixed_weights: the temperatures are fixed and the
+        # signed weights are learned, starting from the first temperature alone
         if fixed_taus is not None:
-            levels, ladder, signed = len(fixed_taus), False, True
+            levels, ladder, signed = len(fixed_taus), fixed_weights is None, True
         self.c_fixed = None if fixed_weights is None else torch.tensor(fixed_weights).double()
         # norm_metric=True: scales are normalized to mean(s²)=1, so the metric
         # only says which dimensions matter and the temperature keeps its meaning
@@ -66,6 +72,9 @@ class Pointwise(torch.nn.Module):
         self.signed, self.L = signed, levels
         if fixed_taus is not None:
             self.taus = torch.tensor(fixed_taus).double()
+            with torch.no_grad():
+                self.u.zero_()
+                self.u[0] = 1.0
 
     def scale(self):
         s = torch.exp(self.log_scale)
@@ -130,7 +139,9 @@ class Pointwise(torch.nn.Module):
             if mask is not None:
                 k = k * mask
             pj = (k @ self.Y + a * self.prior) / (k.sum(1, keepdim=True) + a)
-            p = p + c[j] * pj
+            p = p + c[j] * (torch.log(pj) if self.mix_space == "log" else pj)
+        if self.mix_space == "log":
+            return torch.softmax(p, dim=1)
         p = p.clamp_min(1e-6 if self.signed else 1e-12)
         return p / p.sum(1, keepdim=True)
 
@@ -140,7 +151,8 @@ def fit(x, y, n_classes, signed=True, ladder=True, steps=600, lr=0.05,
         learn_metric=True, per_point=False, sigma=1.0, smooth=0.0, tau_reg=1.0,
         smooth_mode="fixed", switch_at=0.5, smooth_self=None,
         checkpoints=(), on_checkpoint=None, iso=False, norm_metric=False,
-        levels=16, tau0=0.25, cosine=False, fixed_taus=None, fixed_weights=None):
+        levels=16, tau0=0.25, cosine=False, fixed_taus=None, fixed_weights=None,
+        mix_space="prob"):
     """smooth_mode: "fixed" (regularization temperature tau_reg), "self" (the
     model's own temperatures), or "fixed_then_self" (fixed for the first
     switch_at fraction of the steps, then self, with strength smooth_self)."""
@@ -148,13 +160,13 @@ def fit(x, y, n_classes, signed=True, ladder=True, steps=600, lr=0.05,
     m = Pointwise(x, y, n_classes, levels=levels, tau0=tau0, signed=signed, ladder=ladder,
                   learn_metric=learn_metric, per_point=per_point, iso=iso,
                   norm_metric=norm_metric, fixed_taus=fixed_taus,
-                  fixed_weights=fixed_weights)
+                  fixed_weights=fixed_weights, mix_space=mix_space)
     n = len(y)
     batch = batch or min(n, max(128, 2_500_000 // n))   # keep batch × n bounded
     groups = []
     if learn_metric:
         groups.append({"params": [m.log_scale, m.log_a], "lr": lr})
-    temps = ([m.u] if ladder else []) + ([m.log_t, m.gamma] if per_point else [])
+    temps = ([m.u] if m.u.requires_grad else []) + ([m.log_t, m.gamma] if per_point else [])
     if temps:
         groups.append({"params": temps, "lr": lr * temp_lr_scale})
     if not groups:          # nothing to learn: the model is just the stored data

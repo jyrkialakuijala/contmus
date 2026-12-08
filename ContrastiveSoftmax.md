@@ -344,6 +344,78 @@ standard error; negative is better):
 - The n=3 000 column has two training sets; its standard errors are not
   reliable.
 
+## 5e. Banking77: text intents on frozen sentence embeddings
+
+`proto/banking77.py` (embeddings from `proto/banking77_embed.py`), results in
+`proto/results/results_banking77_*.txt`. Banking77 has 77 intents, 10 003
+training and 3 080 test queries. Queries are embedded by a frozen sentence
+encoder (all-MiniLM-L6-v2, 384 dims; bge-base-en-v1.5, 768 dims); the
+stored-sample model reads squared distances between unit-length embeddings.
+A quarter of the training data is held out to choose the temperature (and
+the regularization of the baseline); models store and train on the rest.
+Two regimes: 10 queries per intent (578 stored, 5 draws) and the full
+training set (7 503 stored, 2 splits). There is no Bayes floor here, so the
+table gives test bits/label and accuracy.
+
+| model | MiniLM, 10 per class | MiniLM, full | BGE, 10 per class | BGE, full |
+|---|---|---|---|---|
+| logistic regression on the embeddings | 0.950, 82.1 % | 0.417, 92.0 % | 0.749, 85.8 % | 0.347, 93.4 % |
+| soft nearest neighbours, nothing trained | 2.050, 80.4 % | 0.961, 91.2 % | 1.902, 85.1 % | 0.891, 93.0 % |
+| one temperature, backoff strength trained | 1.213, 80.6 % | 0.529, 91.8 % | 0.939, 85.5 % | 0.447, 93.5 % |
+| one temperature, metric trained | 1.110, 79.9 % | 0.474, 91.5 % ¹ | 1.007, 84.0 % | 0.434, 93.2 % |
+| linear contrast +1.25 / −0.25 (ratio 2) | 1.224, 79.9 % | 0.528, 91.4 % | 0.924, 84.2 % | 0.411, 93.1 % |
+| log-space contrast +1.25 / −0.25 | 1.129, 79.7 % | 0.460, 91.8 % ¹ | 0.933, 84.3 % | 0.400, 93.2 % |
+| log-space mix +0.75 / +0.25 (back off) | 1.146, 79.6 % | 0.520, 91.6 % | 1.045, 83.4 % | 0.461, 93.1 % |
+| log-space, weights over (τ, 2τ) learned | 1.135, 79.5 % | 0.464, 91.9 % | **0.871**, 84.3 % | **0.372**, 93.4 % |
+| per-sample temperature, smoothness λ=100 | 1.285, 75.9 % | 0.470, 91.1 % | 1.013, 81.0 % | 0.473, 91.4 % |
+
+¹ From a second grid extended down to τ = 0.0006
+(`results_banking77_minilm_full_lowtau.txt`). On the first grid (from 0.005)
+the single temperature sat at the lower edge and scored 0.487, which made
+the contrast look better than it is (−0.027 instead of −0.014).
+
+Paired difference to "one temperature, metric trained" (bits; negative is
+better; mean ± standard error over draws):
+
+| model | MiniLM, 10 per class | MiniLM, full | BGE, 10 per class | BGE, full |
+|---|---|---|---|---|
+| log-space contrast +1.25 / −0.25 | +0.019 ± 0.009 | −0.014 ± 0.001 | −0.074 ± 0.006 | −0.034 ± 0.000 |
+| log-space, learned weights | +0.025 ± 0.005 | −0.010 ² | −0.136 ± 0.005 | −0.062 ± 0.001 |
+| linear contrast +1.25 / −0.25 | +0.114 ± 0.002 | +0.054 ² | −0.083 ± 0.009 | −0.023 ± 0.003 |
+
+² Difference of means taken from two different grids.
+
+- **This is the first setting where the contrast clearly helps.** On BGE
+  embeddings the learned log-space contrast is better than one temperature
+  on every draw, by 0.14 bits with 10 queries per intent and by 0.06 bits on
+  the full set. It is also better than the best model without a trained
+  metric (0.871 against 0.939, and 0.372 against 0.447).
+- **The learned weights are a sharpening contrast.** They come out at about
+  (+1.6, −0.6) with 10 per class and (+1.5, −0.5) on the full set, on both
+  encoders: more contrast than the fixed +1.25 / −0.25. A back-off mix with
+  positive weights is worse than one temperature everywhere.
+- **On MiniLM the gain is small or absent**: −0.014 bits on the full set and
+  +0.02 with 10 per class. There the trained metric absorbs the temperature
+  (the best single temperature is at or below 0.001), which it does not do
+  on BGE.
+- **Log space is the safer form.** The linear contrast fails outright (above
+  6 bits) at low temperatures on both encoders, from clamped negative
+  probabilities; where it does work (BGE) it is close to the log-space form.
+  The log-space contrast also fails below a temperature of about 0.0013 on
+  MiniLM, where training does not get started.
+- **Logistic regression is still ahead in bits** in all four settings: by
+  0.12 and 0.025 bits against the learned contrast on BGE. Accuracy on the
+  full set is level (93.4 % both).
+- **The trained metric over-fits with few samples in 768 dimensions.** With
+  10 per class on BGE, training only the backoff strength (0.939) beats
+  training the 768-parameter metric (1.007).
+- **Per-sample temperatures do not help** here in any setting.
+
+Not done: contrast without a trained metric, more than two temperatures,
+contrast amounts beyond the learned (τ, 2τ) pair, and other ratios. The full
+set has two validation splits of one training set, so its standard errors
+describe the split and the optimizer, not a new sample.
+
 ## 6. Why per-key contrast is worse at small n
 
 1. **Too many parameters per label.** Per-key lookup adds 3 parameters per
@@ -510,4 +582,6 @@ python3 temp_grid.py 100 300 --seeds 5 --cosine            # best fixed temperat
 python3 contrast_grid.py 100 300 --seeds 5                 # fixed +1.25 / −0.25 contrast
 python3 varscale.py varscale 300 --seeds 6                 # validation-chosen τ, varying density
 python3 varscale.py standard 1000 --seeds 4 --device cuda  # on a GPU
+python3 banking77_embed.py BAAI/bge-base-en-v1.5           # needs cache/banking77/{train,test}.csv
+python3 banking77.py bge-base-en-v1.5 --shots 10 --seeds 5 --levels 14
 ```

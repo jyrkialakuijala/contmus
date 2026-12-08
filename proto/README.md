@@ -43,6 +43,7 @@ Run: `python3 run.py` (≈ 4–5 min on 8 cores) or
 | `temp_grid.py` | metric trained at each of 16 fixed temperatures | `results/results_temp_grid_*.txt` |
 | `contrast_grid.py` | fixed mixes such as +1.25 / −0.25 over two temperatures | `results/results_contrast_*.txt` |
 | `varscale.py` | temperature chosen on a validation split; standard problem and one with strongly varying component widths; one temperature, fixed contrast, per-sample temperatures | `results/results_varscale_*.txt` |
+| `banking77_embed.py`, `banking77.py` | Banking77 intents on frozen sentence embeddings: stored-sample model with one temperature, linear and log-space contrast, learned weights, per-sample temperatures; logistic-regression baseline | `results/results_banking77_*.txt` |
 
 ## Known issues
 
@@ -69,3 +70,9 @@ e.g. in a virtual environment:
     uv venv --python 3.13 .venv
     uv pip install --python .venv/bin/python torch --index-url https://download.pytorch.org/whl/cu128
     uv pip install --python .venv/bin/python numpy scipy scikit-learn
+
+## Banking77 data
+
+`banking77_embed.py` expects `cache/banking77/train.csv` and `test.csv` from
+<https://github.com/PolyAI-LDN/task-specific-datasets> (`banking_data/`), and
+needs `sentence-transformers`. `cache/` is not checked in.

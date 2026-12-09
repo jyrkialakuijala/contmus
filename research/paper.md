@@ -32,7 +32,10 @@ classification over frozen sentence embeddings, a learned log-space contrast
 between two temperatures improves on a single temperature by 0.06–0.14 bits
 with one encoder and by 0.01 bits or not at all with another; with that
 encoder and the full training set, a signed 16-level ladder in log space
-gains 0.085 bits and matches logistic regression on the same embeddings. We describe the method
+gains 0.085 bits and matches logistic regression on the same embeddings,
+and with the other it gains 0.05 bits and comes within 0.005. With 10
+queries per intent the ladder over-fits unless its negative weights are
+penalized. We describe the method
 and the evidence, and what would have to be true for the multi-scale
 reading to pay off.
 
@@ -339,6 +342,12 @@ Positive weights collapse onto a single level and gain at most 0.016 bits;
 the same signed ladder mixed linearly gains 0.017. With 10 queries per
 intent the signed ladder over-fits unless negative weights are penalized,
 and with the penalty it equals the two-temperature contrast (0.871).
+On MiniLM embeddings the same ladder reaches 0.422 bits on the full set,
+within 0.005 of logistic regression and 0.05 better than the best single
+temperature; with 10 queries per intent every ladder is worse than a single
+temperature. The learned weights remain peaked at the level they start on,
+so the start temperature acts as a hyperparameter (0.014 bits between the
+two starts tried).
 
 Caveats. Several of the earlier comparisons selected temperatures and
 penalties on the test set; the validation-based comparison uses two to six

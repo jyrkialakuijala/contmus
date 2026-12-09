@@ -462,6 +462,37 @@ temperature with a trained metric in brackets:
 Caution: the start temperature 0.057 was taken from the earlier Banking77
 runs, including their test-set tables, and the ladder was not tuned further.
 
+**The same ladders on MiniLM** (`results_banking77_minilm_*_ladder_b*.txt`),
+started on τ = 0.057 or on τ = 0.01. Test bits/label; difference to one
+temperature with a trained metric from the same runs in brackets (that
+reference is 1.110 and 0.487; on the extended grid it is 0.474 on the full
+set):
+
+| model | 10 per class, start 0.057 | 10 per class, start 0.01 | full, start 0.057 | full, start 0.01 |
+|---|---|---|---|---|
+| logistic regression | 0.950 | 0.950 | 0.417 | 0.417 |
+| two temperatures, log-space, learned | 1.135 (+0.025) | 1.135 (+0.025) | 0.464 (−0.023) | 0.464 (−0.023) |
+| 16 levels, signed, linear | 1.317 (+0.208) | 1.275 (+0.165) | 0.502 (+0.015) | 0.500 (+0.013) |
+| 16 levels, signed, log-space | 1.174 (+0.064) | 1.216 (+0.106) | **0.422** (−0.065) | 0.436 (−0.051) |
+| 16 levels, signed, log-space, λ=1 | 1.142 (+0.032) | 1.119 (+0.009) | 0.436 (−0.051) | 0.464 (−0.024) |
+| 16 levels, positive, log-space | 1.149 (+0.039) | 1.142 (+0.033) | 0.482 (−0.005) | 0.476 (−0.011) |
+
+- **On the full set the signed log-space ladder comes within 0.005 bits of
+  logistic regression** (0.422 against 0.417), 0.05 bits better than the
+  best single temperature on the extended grid and 0.04 better than the
+  two-temperature contrast. Same pattern as BGE.
+- **With 10 queries per intent every ladder is worse than one temperature**
+  on MiniLM; the penalty on negative weights reduces the loss to +0.01–0.03.
+- **The learned weights stay peaked at the start level.** Started at 0.01,
+  the largest weight is at 0.01 (+0.76); started at 0.057, it is at 0.057
+  (+1.33). The weights train at a tenth of the metric's learning rate, so
+  the start temperature is effectively a hyperparameter, and the two starts
+  differ by 0.014 bits on the full set. It should be chosen on validation
+  data or the weights given a faster learning rate.
+- The shape is again centre–surround in log space: positive from the peak
+  up to about 0.2, negative on the widest levels (about −0.3 to −0.6).
+
+
 ## 6. Why per-key contrast is worse at small n
 
 1. **Too many parameters per label.** Per-key lookup adds 3 parameters per

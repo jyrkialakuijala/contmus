@@ -44,6 +44,7 @@ Run: `python3 run.py` (≈ 4–5 min on 8 cores) or
 | `contrast_grid.py` | fixed mixes such as +1.25 / −0.25 over two temperatures | `results/results_contrast_*.txt` |
 | `varscale.py` | temperature chosen on a validation split; standard problem and one with strongly varying component widths; one temperature, fixed contrast, per-sample temperatures | `results/results_varscale_*.txt` |
 | `banking77_embed.py`, `banking77.py` | Banking77 intents on frozen sentence embeddings: stored-sample model with one temperature, linear and log-space contrast, learned weights, per-sample temperatures; logistic-regression baseline | `results/results_banking77_*.txt` |
+| `nlupp.py` | NLU++ multi-label intents (banking, hotels; same PolyAI collection as Banking77): each intent a yes/no outcome from the stored samples; one temperature, two-temperature contrast, 16-level ladders, with and without a trained metric; one-vs-rest logistic regression | `results/results_nlupp_*.txt` (in progress) |
 
 ## Known issues
 
@@ -76,3 +77,9 @@ e.g. in a virtual environment:
 `banking77_embed.py` expects `cache/banking77/train.csv` and `test.csv` from
 <https://github.com/PolyAI-LDN/task-specific-datasets> (`banking_data/`), and
 needs `sentence-transformers`. `cache/` is not checked in.
+
+## NLU++ data
+
+`nlupp.py` expects `cache/nlupp/{banking,hotels}/fold{0..19}.json` from
+<https://github.com/PolyAI-LDN/task-specific-datasets> (`nlupp/data/`) and
+embeds them on first use (cached next to the data).

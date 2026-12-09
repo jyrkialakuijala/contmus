@@ -3,7 +3,7 @@
 Jyrki Alakuijala
 
 *Draft. Sections 1–3 describe the method; Section 5 reports a synthetic
-experiment and a first text benchmark. The results are preliminary and partly negative, and are stated
+experiment and two text benchmarks. The results are preliminary and partly negative, and are stated
 as such.*
 
 ## Abstract
@@ -35,7 +35,9 @@ encoder and the full training set, a signed 16-level ladder in log space
 gains 0.085 bits and matches logistic regression on the same embeddings,
 and with the other it gains 0.05 bits and comes within 0.005. With 10
 queries per intent the ladder over-fits unless its negative weights are
-penalized. We describe the method
+penalized. On the multi-label NLU++ intents the signed ladder improves on a
+single temperature by 0.3–0.7 bits per utterance, but logistic regression
+stays ahead by 0.8–2 bits. We describe the method
 and the evidence, and what would have to be true for the multi-scale
 reading to pay off.
 
@@ -349,11 +351,41 @@ temperature. The learned weights remain peaked at the level they start on,
 so the start temperature acts as a hyperparameter (0.014 bits between the
 two starts tried).
 
+### 5.2 NLU++
+
+NLU++ (banking: 2071 utterances, 48 intents; hotels: 1009 utterances, 40
+intents) comes from the same collection as Banking77 and is multi-label. We
+predict each intent as a yes/no outcome from the stored samples' labels, and
+in log space we mix log-odds rather than log-probabilities. We use BGE
+embeddings and the dataset's 20 folds. *mid* trains on 2 folds (95–210
+utterances) and tests on the other 18. *large* trains on 18 and tests on 2.
+A quarter of each training set chooses the hyperparameters, including the
+ladder's start level. Test bits per utterance, summed over intents:
+
+| model | banking mid | banking large | hotels mid | hotels large |
+|---|---|---|---|---|
+| logistic regression | **5.59** | **2.51** | **5.30** | **2.54** |
+| one temperature, metric | 7.57 | 4.74 | 6.34 | 3.68 |
+| two temperatures, log, learned | 7.42 | 4.49 | 5.96 | 3.58 |
+| 16 levels, signed, log | 7.48 | 4.28 | 7.55 | 3.39 |
+| 16 levels, signed, log, $\lambda=1$, no metric | 7.01 | 4.38 | 5.65 | 3.53 |
+
+Logistic regression is far ahead on this task: 1.4–2.0 bits per utterance
+on mid and 0.8–1.8 on large, with 5–8 points higher micro-F1. Among the
+stored-sample models, the signed log-space ladder gives the largest gains.
+On large it improves on one temperature by 0.46 bits (banking) and 0.31
+bits with the penalty (hotels), and on the two-temperature contrast by
+about 0.2 bits. On mid the trained metric over-fits, and the ladder without
+a metric is best, 0.56–0.69 bits better than one temperature. Linear mixing
+of the signed ladder again fails, costing 2.5–6.5 bits on mid. On large,
+validation often chose the highest start level offered, so the ladder
+numbers there may improve with a wider grid.
+
 Caveats. Several of the earlier comparisons selected temperatures and
 penalties on the test set; the validation-based comparison uses two to six
 training sets per size. Differences of a few thousandths of a bit are within
-run-to-run variation. There is one synthetic problem family and one text
-benchmark with two encoders, and no gradient-boosting baseline. The full
+run-to-run variation. There is one synthetic problem family and two text
+benchmarks (NLU++ with one encoder only), and no gradient-boosting baseline. The full
 Banking77 results use two validation splits of a single training set.
 
 ## 6. Discussion and open questions

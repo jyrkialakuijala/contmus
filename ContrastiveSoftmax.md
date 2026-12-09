@@ -493,6 +493,69 @@ set):
   up to about 0.2, negative on the widest levels (about −0.3 to −0.6).
 
 
+## 5f. NLU++: multi-label intents, banking and hotels
+
+`nlupp.py`, results in `results_nlupp_{banking,hotels}_{mid,large}.txt`.
+NLU++ comes from the same PolyAI collection as Banking77. Each utterance has
+zero or more of 48 (banking, 2071 utterances) or 40 (hotels, 1009
+utterances) intents. Each intent is treated as its own yes/no outcome,
+predicted from the stored samples' labels with a Dirichlet backoff to the
+intent's frequency. Signed mixing in log space adds the log-odds. The
+encoder is BGE, embeddings are frozen, and the data is in 20 folds:
+
+- **mid** trains on 2 folds (about 210 utterances in banking, 95 in hotels,
+  of which a quarter is held out) and tests on the other 18, over 10 runs.
+- **large** trains on 18 folds and tests on 2, over 5 runs.
+
+A quarter of each training set is held out to choose the temperature, the
+ladder start level (0.007–0.226) and the LR C. Scores are test bits per
+utterance, summed over intents, with micro-F1 at a threshold of 0.5. The
+difference to one temperature with a trained metric is in brackets.
+
+| model | banking mid | banking large | hotels mid | hotels large |
+|---|---|---|---|---|
+| logistic regression | **5.59** (59.0 %) | **2.51** (85.8 %) | **5.30** (44.8 %) | **2.54** (78.4 %) |
+| one temperature, backoff only | 7.28 (−0.29) | 4.82 (+0.07) | 6.04 (−0.30) | 3.96 (+0.28) |
+| one temperature, metric | 7.57 (41.9 %) | 4.74 (69.8 %) | 6.34 (38.8 %) | 3.68 (67.2 %) |
+| two temperatures, log, learned | 7.42 (−0.16) | 4.49 (−0.25) | 5.96 (−0.37) | 3.58 (−0.10) |
+| two temperatures, log, no metric | 7.20 (−0.37) | 4.68 (−0.07) | 5.80 (−0.54) | 3.66 (−0.02) |
+| 16 levels, signed, linear | 10.08 (+2.50) | 4.72 (−0.02) | 12.85 (+6.52) | 4.12 (+0.45) |
+| 16 levels, signed, log | 7.48 (−0.09) | **4.28** (−0.46) | 7.55 (+1.22) | 3.39 (−0.28) |
+| 16 levels, signed, log, λ=1 | 7.42 (−0.15) | 4.31 (−0.44) | 7.12 (+0.78) | **3.37** (−0.31) |
+| 16 levels, positive, log | 7.63 (+0.06) | 4.54 (−0.21) | 6.28 (−0.06) | 3.61 (−0.07) |
+| 16 levels, signed, log, no metric | 7.03 (−0.54) | 4.37 (−0.37) | 5.67 (−0.67) | 3.61 (−0.06) |
+| 16 levels, signed, log, λ=1, no metric | **7.01** (−0.56) | 4.38 (−0.36) | **5.65** (−0.69) | 3.53 (−0.15) |
+
+Standard errors are 0.04–0.10 bits for the banking settings and 0.05–0.25
+for hotels mid. The micro-F1 of the best stored-sample model is 53–56 %
+(banking mid), 77.5 % (banking large), 46–49 % (hotels mid) and 73–74 %
+(hotels large).
+
+- **Logistic regression wins clearly here**, by 1.4–2.0 bits per utterance
+  on mid and by 0.8–1.8 on large, and by 5–8 points of micro-F1. On
+  Banking77 the gap was a few thousandths of a bit. Multi-label prediction
+  from the neighbours' labels loses to a separate linear boundary per intent.
+- **The multi-scale reading is the largest gain among the stored-sample
+  models.**
+  - On large, the signed log ladder beats one temperature by 0.46 bits
+    (banking) and 0.31 bits with the penalty (hotels), and beats the
+    two-temperature contrast by 0.21 bits.
+  - On mid, the ladder without a metric is best, by 0.56 and 0.69 bits.
+- **With 70–160 stored utterances the trained metric hurts.**
+  - Backoff only is 0.3 bits better than the metric with one temperature.
+  - The signed ladder with a metric over-fits on hotels mid (+0.8 to
+    +1.2 bits).
+  - Without a metric, the same ladder is the best stored-sample model.
+  - This matches the over-fitting seen with 10 queries per intent on
+    Banking77.
+- **Log space is necessary again.** Linear mixing of 16 signed levels costs
+  2.5–6.5 bits on mid.
+- **Positive weights give little** (−0.21 to +0.06 bits).
+- **Caution about the grid edge.** On large, validation often chooses the
+  highest ladder start (0.226), so a wider grid of start levels could change
+  those numbers.
+
+
 ## 6. Why per-key contrast is worse at small n
 
 1. **Too many parameters per label.** Per-key lookup adds 3 parameters per
@@ -661,4 +724,6 @@ python3 varscale.py varscale 300 --seeds 6                 # validation-chosen �
 python3 varscale.py standard 1000 --seeds 4 --device cuda  # on a GPU
 python3 banking77_embed.py BAAI/bge-base-en-v1.5           # needs cache/banking77/{train,test}.csv
 python3 banking77.py bge-base-en-v1.5 --shots 10 --seeds 5 --levels 14
+python3 nlupp.py banking mid --runs 10                     # needs cache/nlupp/ (proto/README.md)
+python3 nlupp.py hotels large --runs 5
 ```

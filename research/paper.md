@@ -30,8 +30,9 @@ reading gains 0.02–0.04 bits per label over a single temperature at
 contrast is not better than one well-chosen temperature. On Banking77 intent
 classification over frozen sentence embeddings, a learned log-space contrast
 between two temperatures improves on a single temperature by 0.06–0.14 bits
-with one encoder and by 0.01 bits or not at all with another, and remains
-behind logistic regression on the same embeddings. We describe the method
+with one encoder and by 0.01 bits or not at all with another; with that
+encoder and the full training set, a signed 16-level ladder in log space
+gains 0.085 bits and matches logistic regression on the same embeddings. We describe the method
 and the evidence, and what would have to be true for the multi-scale
 reading to pay off.
 
@@ -274,7 +275,7 @@ above. An ablation at 3 000 samples cannot separate the log-space form from
 the linear one, or the evidence gate from a constant; only the linear form
 with a constant mix is clearly worse.
 
-**More scales do not help.** A 16-level ladder with learned weights adds
+**More scales do not help on the synthetic problem.** A 16-level ladder with learned weights adds
 nothing with stored samples or clustered keys. Positive weights collapse
 onto one level; signed weights oscillate between neighbouring levels unless
 penalized.
@@ -328,6 +329,16 @@ fails at low temperatures, where clamped negative probabilities cost more
 than 6 bits. Logistic regression on the same embeddings remains ahead in
 bits in all four settings, by 0.025 bits against the learned contrast on the
 full BGE set, with equal accuracy.
+
+A ladder of 16 temperatures from 0.005 to 0.905, mixed in log space with a
+signed weight vector that sums to one, closes that gap on the full BGE set:
+0.350 bits against 0.347 for logistic regression and 0.372 for the
+two-temperature contrast. The learned weights have a centre–surround shape,
+positive around $\tau = 0.03$–$0.11$ and negative on the wide levels.
+Positive weights collapse onto a single level and gain at most 0.016 bits;
+the same signed ladder mixed linearly gains 0.017. With 10 queries per
+intent the signed ladder over-fits unless negative weights are penalized,
+and with the penalty it equals the two-temperature contrast (0.871).
 
 Caveats. Several of the earlier comparisons selected temperatures and
 penalties on the test set; the validation-based comparison uses two to six

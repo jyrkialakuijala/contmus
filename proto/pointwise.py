@@ -33,8 +33,10 @@ LOG2 = np.log(2.0)
 class Pointwise(torch.nn.Module):
     def __init__(self, x, y, n_classes, levels=16, tau0=0.25, signed=True, ladder=True,
                  learn_metric=True, per_point=False, iso=False, norm_metric=False,
-                 fixed_taus=None, fixed_weights=None, mix_space="prob"):
+                 fixed_taus=None, fixed_weights=None, mix_space="prob",
+                 base_tau=1.0):
         super().__init__()
+        # base_tau: the ladder starts with all weight on the level nearest to it
         # mix_space: "prob" mixes the levels linearly in probability (clamped and
         # renormalized); "log" mixes log-probabilities and renormalizes, which is
         # always a valid distribution: p ∝ Π_j p_j^c_j
@@ -65,7 +67,7 @@ class Pointwise(torch.nn.Module):
         self.per_point = per_point
         self.log_t = torch.nn.Parameter(torch.zeros(len(y)), requires_grad=per_point)
         self.gamma = torch.nn.Parameter(torch.tensor(x.shape[1] / 2.0), requires_grad=per_point)
-        base = int(torch.argmin((self.taus - 1.0).abs()))
+        base = int(torch.argmin((self.taus - base_tau).abs()))
         u = torch.zeros(levels)
         u[base] = 1.0 if signed else 4.0
         self.u = torch.nn.Parameter(u, requires_grad=ladder)   # ladder=False: one temperature
@@ -152,7 +154,7 @@ def fit(x, y, n_classes, signed=True, ladder=True, steps=600, lr=0.05,
         smooth_mode="fixed", switch_at=0.5, smooth_self=None,
         checkpoints=(), on_checkpoint=None, iso=False, norm_metric=False,
         levels=16, tau0=0.25, cosine=False, fixed_taus=None, fixed_weights=None,
-        mix_space="prob"):
+        mix_space="prob", base_tau=1.0):
     """smooth_mode: "fixed" (regularization temperature tau_reg), "self" (the
     model's own temperatures), or "fixed_then_self" (fixed for the first
     switch_at fraction of the steps, then self, with strength smooth_self)."""
@@ -160,7 +162,8 @@ def fit(x, y, n_classes, signed=True, ladder=True, steps=600, lr=0.05,
     m = Pointwise(x, y, n_classes, levels=levels, tau0=tau0, signed=signed, ladder=ladder,
                   learn_metric=learn_metric, per_point=per_point, iso=iso,
                   norm_metric=norm_metric, fixed_taus=fixed_taus,
-                  fixed_weights=fixed_weights, mix_space=mix_space)
+                  fixed_weights=fixed_weights, mix_space=mix_space,
+                  base_tau=base_tau)
     n = len(y)
     batch = batch or min(n, max(128, 2_500_000 // n))   # keep batch × n bounded
     groups = []

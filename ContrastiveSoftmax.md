@@ -416,6 +416,52 @@ contrast amounts beyond the learned (τ, 2τ) pair, and other ratios. The full
 set has two validation splits of one training set, so its standard errors
 describe the split and the optimizer, not a new sample.
 
+### 16-level ladder on Banking77 (BGE)
+
+`banking77.py --ladder 0.0566`, results in
+`results_banking77_bge_*_ladder.txt`. Sixteen temperatures from 0.005 to
+0.905 (√2 apart) are read at once and mixed with a 16-valued weight vector
+whose entries sum to 1; the weights start with everything on τ = 0.057 and
+are trained with the metric (600 steps). Test bits/label; difference to one
+temperature with a trained metric in brackets:
+
+| model | 10 per class (5 draws) | full (2 splits) |
+|---|---|---|
+| logistic regression | 0.749 | 0.347 |
+| one temperature, metric trained | 1.007 | 0.434 |
+| two temperatures (τ, 2τ), log-space, learned | 0.871 (−0.136 ± 0.005) | 0.372 (−0.062 ± 0.001) |
+| 16 levels, signed, linear | 1.053 (+0.046 ± 0.030) | 0.417 (−0.017 ± 0.004) |
+| 16 levels, signed, log-space | 1.036 (+0.029 ± 0.042) | **0.350** (−0.084 ± 0.001) |
+| 16 levels, signed, log-space, penalty λ=1 on negative weights | **0.871** (−0.136 ± 0.016) | **0.349** (−0.085 ± 0.001) |
+| 16 levels, positive, linear | 0.940 (−0.067 ± 0.005) | 0.438 (+0.004 ± 0.000) |
+| 16 levels, positive, log-space | 0.929 (−0.078 ± 0.007) | 0.418 (−0.016 ± 0.000) |
+
+- **On the full set the signed log-space ladder reaches logistic regression**
+  (0.350 against 0.347 bits, 93.3 % against 93.4 %), and is 0.022 bits better
+  than the two-temperature contrast. This is the first result here in which
+  more than two scales help.
+- **Signed weights are what matter.** Positive weights collapse onto one
+  level (0.89–0.96 of the weight) and gain at most 0.016 bits on the full
+  set. That also bounds what the longer training (600 against 300 steps)
+  explains.
+- **The learned shape is centre–surround.** Without a penalty: positive
+  weights around τ = 0.03–0.11 (peak about +1.3 at 0.057) and negative
+  weights on the wide levels from 0.23 up (−0.2 to −0.5). With the penalty
+  the surround is flattened to about −0.04 per level and the result is the
+  same on the full set.
+- **Log space is needed.** The same signed ladder mixed linearly gains only
+  0.017 bits on the full set.
+- **With 10 queries per intent the unpenalized signed ladder over-fits**
+  (worse than one temperature on 3 of 5 draws, with a large spread). With the
+  penalty it equals the two-temperature contrast.
+- With few samples the positive ladders are better than the single
+  temperature by 0.07–0.08 bits although they collapse onto one level; the
+  cause was not separated (longer training, a fixed start temperature
+  instead of one chosen on validation, or the small remaining mix).
+
+Caution: the start temperature 0.057 was taken from the earlier Banking77
+runs, including their test-set tables, and the ladder was not tuned further.
+
 ## 6. Why per-key contrast is worse at small n
 
 1. **Too many parameters per label.** Per-key lookup adds 3 parameters per

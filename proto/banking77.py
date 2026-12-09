@@ -70,8 +70,25 @@ def variants(t):
     ]
 
 
+def ladder_variants(tau0, base):
+    """16 temperatures tau0·√2^j read at once and mixed with a 16-valued weight
+    vector whose entries sum to 1; the weights start with everything on the
+    level nearest to `base` and are trained with the metric."""
+    L = dict(norm_metric=True, steps=600, cosine=True, levels=16, tau0=tau0, base_tau=base)
+    return [
+        ("ladder16 signed, lin", dict(L, signed=True)),
+        ("ladder16 signed, log", dict(L, signed=True, mix_space="log")),
+        ("ladder16 signed, log, λ=1", dict(L, signed=True, mix_space="log", neg_penalty=1.0)),
+        ("ladder16 positive, lin", dict(L, signed=False)),
+        ("ladder16 positive, log", dict(L, signed=False, mix_space="log")),
+    ]
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--ladder", type=float, default=0.0,
+                    help="also fit the 16-level ladders, starting at this temperature")
+    ap.add_argument("--only", nargs="+", default=None, help="restrict the per-τ variants")
     ap.add_argument("encoder")
     ap.add_argument("--shots", type=int, default=0)   # per class; 0 = full training set
     ap.add_argument("--seeds", type=int, default=2)
@@ -90,7 +107,7 @@ def main():
     what = f"{args.shots} per class" if args.shots else "full training set"
     print(f"Banking77, encoder {args.encoder} ({xall.shape[1]} dims), {what}", flush=True)
 
-    val, test, acc, extra = {}, {}, {}, {}
+    val, test, acc, extra, ladder_w = {}, {}, {}, {}, {}
     for s in range(args.seeds):
         t0 = time.time()
         rng = np.random.default_rng(700_000 + s)
@@ -112,6 +129,8 @@ def main():
             acc.setdefault("logistic regression", {}).setdefault(s, {})[cc] = a
         for t in taus:
             for name, kw in variants(t):
+                if args.only and name not in args.only:
+                    continue
                 m = pw.fit(x, y, C, seed=s, **kw)
                 val.setdefault(name, {}).setdefault(s, {})[t] = evaluate(m, xv, yv)[0]
                 b, a = evaluate(m, xte, yte)
@@ -119,6 +138,14 @@ def main():
                 acc.setdefault(name, {}).setdefault(s, {})[t] = a
                 if name == "log learned":
                     extra.setdefault(s, {})[t] = m.level_weights().detach().cpu().numpy()
+        if args.ladder:
+            for name, kw in ladder_variants(args.tau0, args.ladder):
+                m = pw.fit(x, y, C, seed=s, **kw)
+                val.setdefault(name, {}).setdefault(s, {})[args.ladder] = evaluate(m, xv, yv)[0]
+                b, a = evaluate(m, xte, yte)
+                test.setdefault(name, {}).setdefault(s, {})[args.ladder] = b
+                acc.setdefault(name, {}).setdefault(s, {})[args.ladder] = a
+                ladder_w.setdefault(name, []).append(m.level_weights().detach().cpu().numpy())
         print(f"  seed {s}: {len(y)} stored + {len(yv)} validation, done in "
               f"{time.time() - t0:.0f}s", flush=True)
 
@@ -140,14 +167,21 @@ def main():
             dd = chosen[name] - chosen["metric"]
             print(f"  {name:<22}" + " ".join(f"{v:+.4f}" for v in dd)
                   + f"   mean {dd.mean():+.4f} ± {dd.std() / np.sqrt(len(dd)):.4f}")
-    print("\n'log learned' weights (τ, 2τ) at the chosen τ, per seed: " + "  ".join(
+    if ladder_w:
+        lt = args.tau0 * 2.0 ** (np.arange(16) / 2.0)
+        print("\nLearned ladder weights (mean over seeds):")
+        print(f"{'τ':<24}" + "".join(f"{t:>7.3f}" for t in lt))
+        for name, w in ladder_w.items():
+            print(f"{name:<24}" + "".join(f"{v:>7.3f}" for v in np.mean(w, 0)))
+    if "log learned" in val:
+      print("\n'log learned' weights (τ, 2τ) at the chosen τ, per seed: " + "  ".join(
         "(" + ", ".join(f"{w:+.2f}" for w in
                         extra[s][min(val["log learned"][s], key=val["log learned"][s].get)]) + ")"
         for s in range(args.seeds)))
     print("\nTest bits by temperature (mean over seeds):")
     print(f"{'τ':<22}" + "".join(f"{t:>8.4f}" for t in taus))
     for name in val:
-        if name != "logistic regression":
+        if name != "logistic regression" and taus[0] in test[name][0]:
             print(f"{name:<22}" + "".join(
                 f"{np.mean([test[name][s][t] for s in range(args.seeds)]):>8.3f}" for t in taus))
 

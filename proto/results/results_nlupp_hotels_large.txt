@@ -1,0 +1,22 @@
+NLU++ hotels, large: 1009 utterances, 40 intents, encoder BAAI/bge-base-en-v1.5
+  run 0: 686 stored + 228 validation, 95 test, 1631s
+  run 1: 681 stored + 226 validation, 102 test, 1527s
+  run 2: 681 stored + 226 validation, 102 test, 1386s
+  run 3: 682 stored + 227 validation, 100 test, 1315s
+  run 4: 679 stored + 226 validation, 104 test, 1309s
+
+hotels large, 5 runs; chosen on validation
+
+model                                     bits/utterance  micro-F1        vs one temp.   chosen
+logistic regression                        2.539 ± 0.096     78.4%     -1.136 ± 0.114   100 100 100 100 100
+prior only                                 8.311 ± 0.065      2.1%     +4.635 ± 0.076   0.005 0.005 0.005 0.005 0.005
+one temperature, backoff only              3.958 ± 0.086     65.1%     +0.282 ± 0.069   0.0565685 0.08 0.08 0.0565685 0.0565685
+one temperature, metric                    3.676 ± 0.047     67.2%     +0.000 ± 0.000   0.08 0.08 0.08 0.08 0.08
+two temperatures, log, learned             3.581 ± 0.050     71.0%     -0.095 ± 0.018   0.08 0.08 0.08 0.08 0.113137
+two temps, log, no metric                  3.660 ± 0.111     70.6%     -0.016 ± 0.093   0.08 0.08 0.08 0.08 0.08
+ladder16 signed, lin                       4.122 ± 0.181     73.1%     +0.446 ± 0.169   0.0282843 0.00707107 0.00707107 0.00707107 0.226274
+ladder16 signed, log                       3.393 ± 0.092     74.0%     -0.283 ± 0.073   0.0141421 0.226274 0.0282843 0.0282843 0.226274
+ladder16 signed, log, λ=1                  3.365 ± 0.073     73.0%     -0.311 ± 0.069   0.0141421 0.113137 0.113137 0.0282843 0.226274
+ladder16 positive, log                     3.605 ± 0.072     69.6%     -0.071 ± 0.043   0.0565685 0.0565685 0.0565685 0.0565685 0.0565685
+ladder16 signed, log, no metric            3.612 ± 0.160     72.0%     -0.063 ± 0.146   0.226274 0.226274 0.226274 0.226274 0.226274
+ladder16 signed, log, λ=1, no metric       3.527 ± 0.128     72.5%     -0.148 ± 0.115   0.226274 0.226274 0.226274 0.226274 0.226274

@@ -4,3 +4,6 @@ __pycache__/
 ._*
 .DS_Store
 cache/
+proto/results/sslr/**/log_*.txt
+proto/results/sslr/log_*.txt
+proto/results/sslr/xargs*.log

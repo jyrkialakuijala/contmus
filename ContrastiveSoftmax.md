@@ -556,6 +556,131 @@ for hotels mid. The micro-F1 of the best stored-sample model is 53–56 %
   those numbers.
 
 
+## 5g. Scale-space logistic regression
+
+`sslr.py`, results in `results_sslr_*.txt`, per-split JSON dumps in
+`results/sslr/`. This variant is logistic regression whose logits also
+read the stored samples through softmax-like attention at several
+temperatures:
+
+    z_k(x) = b_k + w_k·x + Σ_j c_kj · f_kj(x)
+
+- **Readings.** f_kj is the key–value reading at τ_j: the backed-off soft
+  count from e^{−d/τ_j} over the stored samples, in log space. For
+  multi-label tasks it is the logit, for single-label tasks the log.
+- **Mixing weights.** The weights c are free. They are pulled firmly
+  towards Σ_j c_kj = 1 (weight R = 100), and more mildly towards a total
+  size Σ_j |c_kj| = T, with T = 1.25 or 1.5. The size target leaves room
+  for negative weights. The weights start uniform.
+- **Nesting.** Without readings the model is plain LR. With b = w = 0 and
+  Σc = 1 it is the signed log-space ladder with a fixed cosine metric.
+- **Fitting.** The readings are computed once, with leave-one-out for the
+  training queries. Each fit is then convex apart from the size term:
+  full-batch L-BFGS on the GPU, with the whole hyperparameter grid fitted
+  together.
+- **Selection.** C (for b and w), C_c (for c), T and the backoff a are
+  chosen on the held-out quarter.
+
+Two details mattered:
+
+- **Labels never seen in training** get the smoothed frequency, as in
+  sklearn. Otherwise their free bias runs off to −∞.
+- **The pull towards Σc = 1 is needed.** With unconstrained c, the
+  16-level fit over-fits: training bits fall to 0.4 and the coefficients
+  reach ±40 on nearly collinear wide levels.
+
+**NLU++ and Banking77 (BGE).** Test bits: per utterance for NLU++, per
+label for Banking77. The difference to LR is in brackets.
+
+| model | banking mid | banking large | hotels mid | hotels large | B77 10/class | B77 full |
+|---|---|---|---|---|---|---|
+| logistic regression | 5.541 | 2.449 | 5.296 | 2.472 | 0.757 | 0.342 |
+| LR + one temperature, c = 1 fixed | 5.056 (−0.485) | **2.319** | 4.784 (−0.511) | 2.454 | 0.723 | 0.319 |
+| LR + one temperature, c free | **5.054** (−0.486) | 2.317 | 4.779 | 2.431 | 0.722 | 0.316 |
+| LR + τ, 2τ fixed +1.01/−0.01 | 5.055 | **2.319** | 4.784 | 2.455 | 0.723 | 0.318 |
+| LR + τ, 2τ fixed +1.1/−0.1 | 5.050 | 2.325 | 4.782 | 2.461 | 0.722 | 0.318 |
+| LR + τ, 2τ fixed +1.25/−0.25 | 5.063 | 2.335 | **4.774** | **2.401** | 0.721 | 0.316 |
+| LR + τ, 2τ, c free | 5.103 | 2.353 | 4.792 | 2.443 | **0.714** | 0.318 |
+| LR + 16 levels, c per class | 5.413 | 2.322 | 5.041 | 2.627 | 0.734 | 0.318 |
+| LR + 16 levels, c shared | 5.282 | 2.334 | 5.154 | 2.527 | 0.716 | **0.309** |
+| 16 levels only, c per class | 6.862 | 3.862 | 5.580 | 3.210 | 0.790 | 0.338 |
+
+The "c free" one-temperature row is from the first run and the "fixed"
+rows from the second. Each run fits its own models and chooses its own
+hyperparameters on validation, so the rows can differ by a few
+thousandths. The micro-F1 on NLU++ mid rises from 59.0 % to 66.3 %
+(banking) and from 44.9 % to 54.1 % (hotels).
+
+- **One reading added to LR gives most of the gain.** It removes 0.5 bits
+  per utterance on NLU++ mid. Logistic regression had beaten every
+  stored-sample model on NLU++ by 0.8–2 bits, and now it is beaten.
+- **Minimal contrast is the same as no contrast.** +1.01/−0.01 matches
+  c = 1 to within 0.001 bits everywhere.
+- **Larger contrast gives a few thousandths up to a few hundredths.**
+  +1.25/−0.25 gains 0.002–0.003 bits on Banking77 and 0.053 on hotels
+  large. The hotels-large gain is within the spread across its 5 splits.
+- **Free weights are chosen with contrast.** Validation always picks
+  T = 1.25 or 1.5, and the learned Σ|c| is 1.25–5.7. Per-class weights
+  over 16 levels over-fit on NLU++. Shared weights are best on Banking77
+  full: 0.309 bits against 0.342 for LR and 0.349 for the earlier ladder.
+- **The reading alone is not enough.** Without the linear part the model
+  is 0.3–1.4 bits worse on NLU++.
+
+**100 MTEB tasks** (`mteb_sweep.py`, `mteb_summary.py`,
+`results_sslr_mteb.txt`).
+
+- **Tasks.** English single-label classification tasks from MTEB, the
+  benchmark that also carries Banking77: all 36 non-LegalBench tasks
+  except language identification, plus 64 LegalBench tasks drawn at
+  random (seeded) from 112.
+- **Split.** All labeled splits are pooled, shuffled and capped at 2000,
+  then halved. That gives at most 750 stored samples, 250 for validation
+  and 1000 for test, with one split per task.
+- **Encoder.** BGE base.
+- **Models.** A lighter grid, with τ ∈ {0.08, 0.16, 0.32} and
+  a ∈ {0.001, 0.003}.
+
+The table gives the mean test bits/label over the 100 tasks, and the
+paired difference to LR.
+
+| model | mean bits | acc. | Δ vs LR (± se) | median Δ | relative | better than LR | sign test p |
+|---|---|---|---|---|---|---|---|
+| logistic regression | 0.5242 | 85.7 % | | | | | |
+| LR + one temperature, c free | 0.5220 | 85.9 % | −0.0022 ± 0.0067 | −0.0039 | −2.6 % | 64/100 | 0.005 |
+| LR + one temperature, c = 1 | 0.5240 | 85.9 % | −0.0002 ± 0.0071 | −0.0034 | −2.3 % | 63/100 | 0.009 |
+| LR + τ, 2τ fixed +1.01/−0.01 | 0.5240 | 85.9 % | −0.0002 ± 0.0071 | −0.0034 | −2.4 % | 63/100 | 0.009 |
+| LR + τ, 2τ, c free | 0.5208 | 85.9 % | −0.0034 ± 0.0051 | −0.0045 | −1.5 % | 62/100 | 0.015 |
+| **LR + 16 levels, c shared** | **0.5111** | **86.0 %** | **−0.0131 ± 0.0054** | **−0.0101** | **−4.2 %** | **73/100** | **2.5·10⁻⁶** |
+
+The relative column is the mean over tasks of Δ divided by LR's bits.
+
+- **The 16-level mixture with shared weights is the clear winner.** It is
+  better than LR on 73 of 100 tasks (Wilcoxon p = 1.4·10⁻⁴) and better
+  than one temperature on 72.
+  - On the 36 non-legal tasks it is better on 31, by 0.026 bits on
+    average (median 0.020).
+  - On the 64 LegalBench tasks it is better on 42, by 0.006 bits on
+    average (median 0.008).
+  - Its largest gains are 0.19 bits (LearnedHandsCourts), 0.14
+    (ContractNLI), 0.13 (WikipediaChemFields) and 0.11 (arXiv).
+  - Its largest losses are 0.27, 0.12 and 0.10 bits, on three LegalBench
+    Diversity tasks with only 100–300 samples.
+- **A single reading wins more often than it loses, but its mean is about
+  zero.** It is better on about 63 of 100 tasks (sign test p ≈ 0.01). A few
+  large losses cancel the mean: the worst is 0.57 bits on
+  InsurancePolicyInterpretation, a LegalBench task with few samples. On
+  the non-legal tasks a single reading is reliably better (26–27 of 36,
+  −0.014 to −0.016 bits).
+- **+1.01/−0.01 against c = 1:** mean +0.00002 ± 0.00002 bits, better on
+  61 tasks and worse on 38. The difference is negligible.
+
+So on a broad set the multi-scale part pays when it is mixed over many
+levels with one shared signed weight vector. It does not pay as a
+single-temperature correction, and it does not pay with per-class weights,
+which over-fit. In the shared mixture the scale-space ladder acts as a
+prior that LR corrects.
+
+
 ## 6. Why per-key contrast is worse at small n
 
 1. **Too many parameters per label.** Per-key lookup adds 3 parameters per
@@ -726,4 +851,10 @@ python3 banking77_embed.py BAAI/bge-base-en-v1.5           # needs cache/banking
 python3 banking77.py bge-base-en-v1.5 --shots 10 --seeds 5 --levels 14
 python3 nlupp.py banking mid --runs 10                     # needs cache/nlupp/ (proto/README.md)
 python3 nlupp.py hotels large --runs 5
+python3 sslr.py nlupp banking mid --runs 10                # scale-space LR (--fixed: fixed contrasts)
+python3 sslr.py banking77 bge-base-en-v1.5 --runs 2
+python3 mteb_sweep.py select && python3 mteb_sweep.py embed   # 100 MTEB tasks
+python3 sslr.py mteb EmotionClassification.v2 --sweep --runs 1 --backoff 0.001 0.003 \
+                --dump results/sslr/mteb/EmotionClassification.v2.json   # one task of the sweep
+python3 mteb_summary.py
 ```

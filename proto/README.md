@@ -45,6 +45,8 @@ Run: `python3 run.py` (≈ 4–5 min on 8 cores) or
 | `varscale.py` | temperature chosen on a validation split; standard problem and one with strongly varying component widths; one temperature, fixed contrast, per-sample temperatures | `results/results_varscale_*.txt` |
 | `banking77_embed.py`, `banking77.py` | Banking77 intents on frozen sentence embeddings: stored-sample model with one temperature, linear and log-space contrast, learned weights, per-sample temperatures; logistic-regression baseline | `results/results_banking77_*.txt` |
 | `nlupp.py` | NLU++ multi-label intents (banking, hotels; same PolyAI collection as Banking77): each intent a yes/no outcome from the stored samples; one temperature, two-temperature contrast, 16-level ladders, with and without a trained metric; one-vs-rest logistic regression | `results/results_nlupp_*.txt` |
+| `sslr.py` | scale-space logistic regression: LR logits plus the log-space readings at one, two or 16 temperatures, with level weights pulled towards Σc = 1 and Σ\|c\| = 1.25–1.5; NLU++, Banking77 and MTEB tasks; `--fixed` for fixed contrasts, `--sweep` for the MTEB setting list | `results/results_sslr_*.txt`, `results/sslr/` |
+| `mteb_sweep.py`, `mteb_summary.py` | 100 English single-label classification tasks from MTEB: selection, pooling and splitting, BGE embeddings; paired summary over tasks | `results/results_sslr_mteb.txt` |
 
 ## Known issues
 

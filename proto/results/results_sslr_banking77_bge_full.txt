@@ -1,0 +1,10 @@
+
+Banking77 bge-base-en-v1.5, full, 2 runs; C, C_c, T, backoff a and τ chosen on validation
+
+model                                     bits/label  accuracy             vs LR   chosen
+logistic regression                    0.342 ± 0.002     93.6%     +0.000 ± 0.000   C=100; C=100
+LR + one temperature                   0.316 ± 0.002     94.0%     -0.026 ± 0.000   C=100 Cc=10 a=0.003 τ=0.08; C=100 Cc=10 a=0.03 τ=0.08
+LR + two temperatures (τ, 2τ)          0.318 ± 0.004     94.1%     -0.024 ± 0.002   C=10 Cc=1 T=1.5 Σ|c|=3.23 a=0.01 τ=0.08; C=100 Cc=1 T=1.5 Σ|c|=2.04 a=0.003 τ=0.08
+LR + 16 levels, per-class c            0.318 ± 0.000     93.9%     -0.024 ± 0.001   C=10 Cc=1 T=1.25 Σ|c|=2.60 a=0.03; C=10 Cc=1 T=1.5 Σ|c|=2.73 a=0.03
+LR + 16 levels, shared c               0.309 ± 0.001     94.0%     -0.033 ± 0.001   C=10 Cc=1 T=1.5 Σ|c|=5.68 a=0.01; C=10 Cc=0.1 T=1.5 Σ|c|=3.12 a=0.003
+16 levels only, per-class c            0.338 ± 0.002     93.4%     -0.004 ± 0.004   C=0.1 Cc=1 T=1.5 Σ|c|=2.93 a=0.01; C=0.1 Cc=1 T=1.25 Σ|c|=2.81 a=0.01

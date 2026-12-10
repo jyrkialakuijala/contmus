@@ -1,0 +1,37 @@
+nlupp banking large --fixed --runs 5 --run-ids 0 --dump results/sslr/fixed_nlupp_banking_large_0.json
+nlupp hotels large --fixed --runs 5 --run-ids 0 --dump results/sslr/fixed_nlupp_hotels_large_0.json
+nlupp banking large --fixed --runs 5 --run-ids 1 --dump results/sslr/fixed_nlupp_banking_large_1.json
+nlupp hotels large --fixed --runs 5 --run-ids 1 --dump results/sslr/fixed_nlupp_hotels_large_1.json
+nlupp banking large --fixed --runs 5 --run-ids 2 --dump results/sslr/fixed_nlupp_banking_large_2.json
+nlupp hotels large --fixed --runs 5 --run-ids 2 --dump results/sslr/fixed_nlupp_hotels_large_2.json
+nlupp banking large --fixed --runs 5 --run-ids 3 --dump results/sslr/fixed_nlupp_banking_large_3.json
+nlupp hotels large --fixed --runs 5 --run-ids 3 --dump results/sslr/fixed_nlupp_hotels_large_3.json
+nlupp banking large --fixed --runs 5 --run-ids 4 --dump results/sslr/fixed_nlupp_banking_large_4.json
+nlupp hotels large --fixed --runs 5 --run-ids 4 --dump results/sslr/fixed_nlupp_hotels_large_4.json
+banking77 bge-base-en-v1.5 --fixed --runs 2 --run-ids 0 --dump results/sslr/fixed_banking77_bge_full_0.json
+banking77 bge-base-en-v1.5 --fixed --runs 2 --run-ids 1 --dump results/sslr/fixed_banking77_bge_full_1.json
+banking77 bge-base-en-v1.5 --fixed --shots 10 --runs 5 --run-ids 0 --dump results/sslr/fixed_banking77_bge_10shot_0.json
+banking77 bge-base-en-v1.5 --fixed --shots 10 --runs 5 --run-ids 1 --dump results/sslr/fixed_banking77_bge_10shot_1.json
+banking77 bge-base-en-v1.5 --fixed --shots 10 --runs 5 --run-ids 2 --dump results/sslr/fixed_banking77_bge_10shot_2.json
+banking77 bge-base-en-v1.5 --fixed --shots 10 --runs 5 --run-ids 3 --dump results/sslr/fixed_banking77_bge_10shot_3.json
+banking77 bge-base-en-v1.5 --fixed --shots 10 --runs 5 --run-ids 4 --dump results/sslr/fixed_banking77_bge_10shot_4.json
+nlupp banking mid --fixed --runs 10 --run-ids 0 --dump results/sslr/fixed_nlupp_banking_mid_0.json
+nlupp hotels mid --fixed --runs 10 --run-ids 0 --dump results/sslr/fixed_nlupp_hotels_mid_0.json
+nlupp banking mid --fixed --runs 10 --run-ids 1 --dump results/sslr/fixed_nlupp_banking_mid_1.json
+nlupp hotels mid --fixed --runs 10 --run-ids 1 --dump results/sslr/fixed_nlupp_hotels_mid_1.json
+nlupp banking mid --fixed --runs 10 --run-ids 2 --dump results/sslr/fixed_nlupp_banking_mid_2.json
+nlupp hotels mid --fixed --runs 10 --run-ids 2 --dump results/sslr/fixed_nlupp_hotels_mid_2.json
+nlupp banking mid --fixed --runs 10 --run-ids 3 --dump results/sslr/fixed_nlupp_banking_mid_3.json
+nlupp hotels mid --fixed --runs 10 --run-ids 3 --dump results/sslr/fixed_nlupp_hotels_mid_3.json
+nlupp banking mid --fixed --runs 10 --run-ids 4 --dump results/sslr/fixed_nlupp_banking_mid_4.json
+nlupp hotels mid --fixed --runs 10 --run-ids 4 --dump results/sslr/fixed_nlupp_hotels_mid_4.json
+nlupp banking mid --fixed --runs 10 --run-ids 5 --dump results/sslr/fixed_nlupp_banking_mid_5.json
+nlupp hotels mid --fixed --runs 10 --run-ids 5 --dump results/sslr/fixed_nlupp_hotels_mid_5.json
+nlupp banking mid --fixed --runs 10 --run-ids 6 --dump results/sslr/fixed_nlupp_banking_mid_6.json
+nlupp hotels mid --fixed --runs 10 --run-ids 6 --dump results/sslr/fixed_nlupp_hotels_mid_6.json
+nlupp banking mid --fixed --runs 10 --run-ids 7 --dump results/sslr/fixed_nlupp_banking_mid_7.json
+nlupp hotels mid --fixed --runs 10 --run-ids 7 --dump results/sslr/fixed_nlupp_hotels_mid_7.json
+nlupp banking mid --fixed --runs 10 --run-ids 8 --dump results/sslr/fixed_nlupp_banking_mid_8.json
+nlupp hotels mid --fixed --runs 10 --run-ids 8 --dump results/sslr/fixed_nlupp_hotels_mid_8.json
+nlupp banking mid --fixed --runs 10 --run-ids 9 --dump results/sslr/fixed_nlupp_banking_mid_9.json
+nlupp hotels mid --fixed --runs 10 --run-ids 9 --dump results/sslr/fixed_nlupp_hotels_mid_9.json

@@ -3,7 +3,8 @@
 Jyrki Alakuijala
 
 *Draft. Sections 1–3 describe the method; Section 5 reports a synthetic
-experiment and two text benchmarks. The results are preliminary and partly negative, and are stated
+experiment, two text benchmarks and a sweep over 100 MTEB classification tasks. The results are
+preliminary and partly negative, and are stated
 as such.*
 
 ## Abstract
@@ -37,7 +38,14 @@ and with the other it gains 0.05 bits and comes within 0.005. With 10
 queries per intent the ladder over-fits unless its negative weights are
 penalized. On the multi-label NLU++ intents the signed ladder improves on a
 single temperature by 0.3–0.7 bits per utterance, but logistic regression
-stays ahead by 0.8–2 bits. We describe the method
+stays ahead by 0.8–2 bits. Used instead as an offset inside logistic
+regression, the scale-space reading reverses that. On NLU++ it gains up to
+0.5 bits per utterance over logistic regression. Over 100 MTEB
+classification tasks, a 16-level mixture with one signed weight vector
+shared by all classes lowers the code length on 73 of 100 tasks, by 4.2 %
+on average ($p = 2.5 \cdot 10^{-6}$, sign test). A minimal two-temperature
+contrast ($+1.01/-0.01$) is indistinguishable from a single temperature.
+We describe the method
 and the evidence, and what would have to be true for the multi-scale
 reading to pay off.
 
@@ -232,6 +240,33 @@ carve cells that contain only same-class points, and test performance falls
 below that of the class prior. Per-key parameters leak in the same way, more
 mildly (Section 5).
 
+### 3.6 Scale-space logistic regression
+
+The read-outs above can also enter a discriminative model as an offset. For
+class $k$ and query $x$,
+
+$$z_k(x) = b_k + w_k^\top x + \sum_{j=1}^{L} c_{kj}\, f_{kj}(x),$$
+
+where $f_{kj}$ is the reading at temperature $\tau_j$ in log space: $\log
+p_{\tau_j}(k \mid x)$ for a single label, followed by a softmax over $k$,
+and the log-odds $\operatorname{logit} p_{\tau_j}(k \mid x)$ for a
+multi-label task. Here every stored sample is a key, and the metric is the
+fixed cosine distance. Training queries read with leave-one-out.
+
+The level weights are free but regularized, firmly towards $\sum_j c_{kj} = 1$
+and more mildly towards a total size $\sum_j |c_{kj}| = T$ with $T \in
+\{1.25, 1.5\}$. The size target leaves room for a contrast with negative
+weights. The objective is
+
+$$\frac{1}{n}\sum_i -\log p(y_i \mid x_i)
+ + \frac{\lVert w\rVert^2 + \lVert b\rVert^2}{2Cn}
+ + \frac{R\sum_k (\sum_j c_{kj} - 1)^2 + \sum_k (\sum_j |c_{kj}| - T)^2}{2C_c n},$$
+
+with $R = 100$. The weights $c$ are either per class or shared by all
+classes. With $c = 0$ the model is logistic regression. With $w = b = 0$
+and $\sum_j c_j = 1$ it is the signed log-space ladder of Section 3.3. The
+readings are computed once, so the fit is convex apart from the size term.
+
 ## 4. Experimental setup
 
 **Problem.** Five classes in eight dimensions, four informative and four
@@ -381,11 +416,62 @@ of the signed ladder again fails, costing 2.5–6.5 bits on mid. On large,
 validation often chose the highest start level offered, so the ladder
 numbers there may improve with a wider grid.
 
+### 5.3 Scale-space logistic regression, and 100 MTEB tasks
+
+On NLU++, adding one reading (one temperature, weight near 1) to logistic
+regression removes about 0.5 bits per utterance with two training folds:
+
+- banking: 5.54 → 5.06 bits, micro-F1 59 % → 66 %;
+- hotels: 5.30 → 4.78 bits, micro-F1 45 % → 54 %.
+
+With 18 training folds it removes 0.13 bits (banking) and 0.02 bits
+(hotels). On Banking77 with BGE embeddings it removes 0.034 bits per label
+with 10 samples per class and 0.023 with the full set.
+
+The contrast adds little on top of that reading:
+
+- A fixed $+1.01/-0.01$ mix of $\tau$ and $2\tau$ is indistinguishable
+  from the single reading, within 0.001 bits in every setting.
+- $+1.25/-0.25$ changes the result by a few thousandths in most settings.
+  In one setting it is 0.05 bits better, which is within the spread across
+  its splits.
+- With 16 levels, weights shared by all classes give the best Banking77
+  result of this study: 0.309 bits per label against 0.342 for logistic
+  regression. Per-class weights over-fit on NLU++.
+
+To test on a broader set, we took 100 English single-label classification
+tasks from MTEB, which also carries Banking77: the 36 non-legal tasks and
+64 LegalBench tasks drawn at random. All labeled splits of each task are
+pooled, capped at 2000 samples and halved, giving at most 750 stored, 250
+validation and 1000 test samples. The encoder is BGE base. Test bits per
+label, averaged over tasks:
+
+| model | mean bits | Δ vs LR | median Δ | better than LR | sign test $p$ |
+|---|---|---|---|---|---|
+| logistic regression | 0.5242 | | | | |
+| + one temperature, $c = 1$ | 0.5240 | $-0.0002 \pm 0.0071$ | $-0.0034$ | 63/100 | 0.009 |
+| + $\tau, 2\tau$ at $+1.01/-0.01$ | 0.5240 | $-0.0002 \pm 0.0071$ | $-0.0034$ | 63/100 | 0.009 |
+| + $\tau, 2\tau$, $c$ free | 0.5208 | $-0.0034 \pm 0.0051$ | $-0.0045$ | 62/100 | 0.015 |
+| + 16 levels, $c$ shared | **0.5111** | $\mathbf{-0.0131 \pm 0.0054}$ | $\mathbf{-0.0101}$ | **73/100** | $2.5 \cdot 10^{-6}$ |
+
+- **The shared 16-level mixture is the clear winner.** It is better than
+  logistic regression on 73 of 100 tasks (Wilcoxon $p = 1.4 \cdot
+  10^{-4}$), by 4.2 % of the code length on average.
+  - On the non-legal tasks it is better on 31 of 36, by 0.026 bits.
+  - On LegalBench it is better on 42 of 64, by 0.006 bits.
+  - Its losses are concentrated on small LegalBench tasks.
+- **A single reading wins more often than it loses, but its mean gain is
+  about zero.** It wins on 63 tasks, but a few large losses on small
+  LegalBench tasks cancel the mean.
+- **The minimal contrast is negligible.** Against $c = 1$ it differs by
+  $+0.00002 \pm 0.00002$ bits.
+
 Caveats. Several of the earlier comparisons selected temperatures and
 penalties on the test set; the validation-based comparison uses two to six
 training sets per size. Differences of a few thousandths of a bit are within
 run-to-run variation. There is one synthetic problem family and two text
-benchmarks (NLU++ with one encoder only), and no gradient-boosting baseline. The full
+benchmarks (NLU++ with one encoder only) plus the 100-task MTEB sweep with
+one split per task, and no gradient-boosting baseline. The full
 Banking77 results use two validation splits of a single training set.
 
 ## 6. Discussion and open questions
@@ -393,7 +479,12 @@ Banking77 results use two validation splits of a single training set.
 On the synthetic problem the benefit comes from the soft, counted,
 metric-learned context model, and little from reading it at several scales;
 on Banking77 the contrast helps with one encoder and hardly with the other.
-Three explanations for the weak cases are open.
+The clearest positive result is the hybrid of Section 3.6. It mixes the
+whole ladder with a single signed weight vector and lets logistic
+regression correct the mixture, and it is better than logistic regression
+on most of 100 tasks. The per-class and per-key forms have more freedom and
+over-fit, and the single contrast pair adds almost nothing. Three
+explanations for the weak cases are open.
 
 1. *The problem does not need it.* A single well-chosen temperature may be
    near-optimal when the label noise and class overlap, rather than the

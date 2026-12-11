@@ -1,0 +1,65 @@
+/home/jyrki/contmus/.venv/lib/python3.13/site-packages/sklearn/decomposition/_nmf.py:1723: ConvergenceWarning: Maximum number of iterations 2000 reached. Increase it to improve convergence.
+  warnings.warn(
+/home/jyrki/contmus/.venv/lib/python3.13/site-packages/sklearn/decomposition/_nmf.py:1723: ConvergenceWarning: Maximum number of iterations 2000 reached. Increase it to improve convergence.
+  warnings.warn(
+Shared level weights c of LR + 16 levels (--low-c sweep), refitted at the chosen setting
+
+bge, split 0, 100 tasks (refit Σ|c| within 0.1 of the sweep's on 65; the size term is not convex)
+  peak level:   0:4 1:2 2:1 3:4 4:1 5:1 6:3 7:5 8:55 9:22 11:1 15:1
+  peak τ:       median 0.08
+  positive levels (> 0.02): 1:61 2:29 3:6 5:1 6:1 7:1 16:1
+  positive mass median 1.30, negative mass median 0.30; negative mass > 0.05 on 99 tasks
+  where the negative mass sits: centroid level median 5.0; colder than the positive centroid on 58/99
+  mean c per level: -0.06 -0.02 -0.04 +0.01 -0.02 -0.03 -0.06 +0.06 +0.92 +0.37 +0.02 +0.01 +0.00 -0.00 -0.00 -0.16
+
+  NMF dictionary of [c⁺, c⁻], bge: share of ‖c‖² reconstructed
+    k = 1: 0.574
+    k = 2: 0.809
+    k = 3: 0.853
+    k = 4: 0.885
+    k = 6: 0.925
+    k = 8: 0.947
+  the 4 atoms (c⁺ − c⁻ per level, scaled to max |·| = 1; usage = share of tasks with weight > 10 % of their max)
+    atom (usage  36 %): +0.01 +0.01 +0.01 +0.08 +0.01 +0.01 +0.04 -0.04 +0.05 +0.02 +0.01 +0.00 +0.00 -0.00 +0.00 -1.00
+    atom (usage  29 %): +0.00 +0.00 +0.00 +0.00 +0.01 +0.01 -0.21 +1.00 -0.00 -0.00 -0.00 +0.00 -0.00 -0.00 -0.00 -0.01
+    atom (usage  68 %): -0.08 -0.05 -0.05 -0.04 -0.03 -0.03 -0.05 -0.02 +1.00 +0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00
+    atom (usage  36 %): -0.05 -0.03 -0.03 -0.04 -0.02 -0.02 -0.12 -0.06 -0.00 +1.00 +0.02 +0.00 -0.00 -0.00 -0.00 +0.00
+minilm, split 0, 100 tasks (refit Σ|c| within 0.1 of the sweep's on 83; the size term is not convex)
+  peak level:   0:4 3:1 5:2 6:4 7:4 8:5 9:13 10:54 11:7 12:3 15:3
+  peak τ:       median 0.16
+  positive levels (> 0.02): 1:45 2:37 3:11 4:2 5:1 7:2 8:1 16:1
+  positive mass median 1.28, negative mass median 0.28; negative mass > 0.05 on 99 tasks
+  where the negative mass sits: centroid level median 7.0; colder than the positive centroid on 68/99
+  mean c per level: -0.06 -0.01 -0.03 -0.01 -0.01 +0.01 +0.03 -0.02 -0.01 +0.17 +0.86 +0.14 +0.03 +0.00 -0.02 -0.06
+
+  NMF dictionary of [c⁺, c⁻], minilm: share of ‖c‖² reconstructed
+    k = 1: 0.580
+    k = 2: 0.705
+    k = 3: 0.798
+    k = 4: 0.824
+    k = 6: 0.858
+    k = 8: 0.895
+  the 4 atoms (c⁺ − c⁻ per level, scaled to max |·| = 1; usage = share of tasks with weight > 10 % of their max)
+    atom (usage  37 %): +0.01 +0.01 +0.00 +0.00 +0.01 +0.03 +0.02 +0.12 +1.00 -0.01 -0.00 -0.05 +0.05 -0.00 +0.03 -0.32
+    atom (usage  34 %): -0.10 -0.03 -0.03 -0.02 -0.01 -0.01 -0.00 -0.15 +0.00 +1.00 +0.00 +0.00 -0.00 -0.00 +0.00 -0.01
+    atom (usage  67 %): -0.08 -0.04 -0.03 -0.03 -0.03 -0.02 -0.01 -0.03 -0.09 -0.01 +1.00 +0.00 -0.00 -0.00 -0.05 -0.06
+    atom (usage  22 %): -0.07 -0.00 -0.00 -0.00 +0.00 -0.00 +0.00 +0.00 -0.06 -0.38 -0.00 +1.00 +0.00 +0.00 +0.00 -0.13
+
+Does the temperature follow the distance scale? (split 0; Spearman ρ of the positive centroid, in levels, i.e. log₂ τ × 2)
+  bge    d₁ (nearest)         median 0.462   ρ = +0.61 (p = 1.1e-11)
+  bge    d₁₀ (10th nearest)   median 0.639   ρ = +0.66 (p = 7.9e-14)
+  bge    d₁₀ − d₁             median 0.149   ρ = +0.42 (p = 1.5e-05)
+  bge    median pair d        median 0.892   ρ = +0.56 (p = 9.6e-10)
+  bge    τ_centroid / d₁         median 0.169, IQR 0.148 – 0.189
+  bge    τ_centroid / d₁₀ − d₁   median 0.524, IQR 0.419 – 0.689
+  minilm d₁ (nearest)         median 0.752   ρ = +0.41 (p = 2.2e-05)
+  minilm d₁₀ (10th nearest)   median 1.097   ρ = +0.47 (p = 9.2e-07)
+  minilm d₁₀ − d₁             median 0.267   ρ = +0.36 (p = 0.0002)
+  minilm median pair d        median 1.489   ρ = +0.48 (p = 3.5e-07)
+  minilm τ_centroid / d₁         median 0.183, IQR 0.140 – 0.219
+  minilm τ_centroid / d₁₀ − d₁   median 0.461, IQR 0.360 – 0.634
+
+  BGE against MiniLM, same task: centroid ρ = +0.63; MiniLM sits +1.7 levels from BGE (median); d₁ ratio MiniLM/BGE median 1.54
+
+Stability across the 4 BGE splits
+  centroid level: std across splits median 0.23 levels (between tasks: 1.82)

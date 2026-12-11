@@ -1,0 +1,1 @@
+{"what": "MTEB HUMETweetSentimentExtractionClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[1.0178778532944597, 0.683, "C=3.16228"]], "LR + 16 levels, shared c": [[1.0031196515780558, 0.675, "C=1 Cc=1 T=1.5 Σ|c|=5.18 a=0.003"]], "gate: LR or 16 levels": [[1.0031196515780558, 0.675, "16 levels"]]}}

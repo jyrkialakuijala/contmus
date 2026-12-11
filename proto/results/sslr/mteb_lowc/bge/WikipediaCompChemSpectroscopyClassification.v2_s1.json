@@ -1,0 +1,1 @@
+{"what": "MTEB WikipediaCompChemSpectroscopyClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.4109438562812436, 0.8745454545454545, "C=56.2341"]], "LR + 16 levels, shared c": [[0.36328046837125066, 0.889090909090909, "C=100 Cc=1 T=1.5 Σ|c|=2.51 a=0.003"]], "gate: LR or 16 levels": [[0.36328046837125066, 0.889090909090909, "16 levels"]]}}

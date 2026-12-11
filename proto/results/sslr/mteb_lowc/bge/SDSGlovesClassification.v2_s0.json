@@ -1,0 +1,1 @@
+{"what": "MTEB SDSGlovesClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.045731486917052956, 0.995, "C=0.0316228"]], "LR + 16 levels, shared c": [[0.04154238364528129, 0.994, "C=0.1 Cc=0.1 T=1.25 Σ|c|=1.39 a=0.001"]], "gate: LR or 16 levels": [[0.045731486917052956, 0.995, "LR"]]}}

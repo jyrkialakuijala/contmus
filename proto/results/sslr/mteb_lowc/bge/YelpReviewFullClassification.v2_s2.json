@@ -1,0 +1,1 @@
+{"what": "MTEB YelpReviewFullClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[1.4251674637542175, 0.551, "C=5.62341"]], "LR + 16 levels, shared c": [[1.4024423307961373, 0.562, "C=3 Cc=0.03 T=1.25 Σ|c|=1.39 a=0.003"]], "gate: LR or 16 levels": [[1.4024423307961373, 0.562, "16 levels"]]}}

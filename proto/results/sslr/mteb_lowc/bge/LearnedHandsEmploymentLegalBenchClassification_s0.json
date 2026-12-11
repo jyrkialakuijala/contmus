@@ -1,0 +1,1 @@
+{"what": "MTEB LearnedHandsEmploymentLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.11682706259164521, 0.9748603351955307, "C=177.828"]], "LR + 16 levels, shared c": [[0.11592352129171223, 0.9692737430167598, "C=100 Cc=1 T=1.5 Σ|c|=2.10 a=0.001"]], "gate: LR or 16 levels": [[0.11592352129171223, 0.9692737430167598, "16 levels"]]}}

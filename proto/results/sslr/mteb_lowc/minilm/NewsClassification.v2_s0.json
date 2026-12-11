@@ -1,0 +1,1 @@
+{"what": "MTEB minilm/NewsClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.5885417282594316, 0.865, "C=5.62341"]], "LR + 16 levels, shared c": [[0.4856597776632862, 0.889, "C=1 Cc=1 T=1.5 Σ|c|=5.49 a=0.001"]], "gate: LR or 16 levels": [[0.4856597776632862, 0.889, "16 levels"]]}}

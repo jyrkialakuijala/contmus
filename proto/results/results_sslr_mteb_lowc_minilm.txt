@@ -1,0 +1,118 @@
+MTEB controls: 100 tasks, splits [0], 100 task × split pairs
+
+1. against logistic regression (C on a fine grid, 0.03 … 3000)
+
+model                           bits    acc   Δ pairs    ± se   median     better   sign p   Δ tasks   better   sign p
+logistic regression           0.6178  82.7%   +0.0000  0.0000  +0.0000     0/100         1   +0.0000    0/100        1
+LR + 16 levels, shared c      0.5837  83.5%   -0.0341  0.0064  -0.0198    72/100   6.9e-06   -0.0341   72/100  6.9e-06
+gate: LR or 16 levels         0.5961  83.5%   -0.0216  0.0052  +0.0000    49/100    0.0001   -0.0216   49/100   0.0001
+
+2. LR + 16 levels against the controls (task × split pairs)
+
+  16 levels − gate: LR or 16 levels       -0.0125 ± 0.0044, median +0.0000, 16 levels better on 23/100, sign p 0.035
+
+  the gate chose the 16 levels on 66/100 pairs
+
+per task, split-averaged Δ to LR (bits/label)
+
+task                                                      LR 16 levels, sha gate: LR or 16
+ContractNLIPermissiblePostAgreementPossessionLegalB   0.8783        -0.2226        +0.0000
+ContractNLISurvivalOfObligationsLegalBenchClassific   0.9016        -0.1955        +0.0000
+WikipediaChemFieldsClassification.v2                  1.5366        -0.1944        -0.1944
+WikipediaChemEngSpecialtiesClassification             0.5488        -0.1728        -0.1728
+YahooAnswersTopicsClassification.v2                   1.9342        -0.1716        -0.1716
+WikipediaSolidStateColloidalClassification            0.3359        -0.1675        -0.1675
+TextualismToolDictionariesLegalBenchClassification    0.5549        -0.1467        +0.0000
+CUADNoticePeriodToTerminateRenewalLegalBenchClassif   0.4691        -0.1414        +0.0000
+WikipediaChemistryTopicsClassification                0.2986        -0.1367        -0.1367
+ArxivClassification.v2                                0.9916        -0.1125        -0.1125
+LearnedHandsEstatesLegalBenchClassification           0.3623        -0.1081        +0.0000
+WikipediaTheoreticalAppliedClassification.v2          0.7099        -0.1068        -0.1068
+TextualismToolPlainLegalBenchClassification           1.2084        -0.1041        -0.1041
+NewsClassification.v2                                 0.5885        -0.1029        -0.1029
+WikipediaOrganicInorganicClassification               0.2658        -0.1017        -0.1017
+InsurancePolicyInterpretationLegalBenchClassificati   2.0130        -0.0989        -0.0989
+CUADRenewalTermLegalBenchClassification               0.3645        -0.0937        +0.0000
+WikipediaLuminescenceClassification                   0.2708        -0.0937        +0.0000
+Diversity3LegalBenchClassification                    1.0565        -0.0882        +0.0000
+TweetTopicSingleClassification.v2                     0.7348        -0.0810        -0.0810
+MAUDLegalBenchClassification.v2                       1.3805        -0.0810        -0.0810
+CUADEffectiveDateLegalBenchClassification             0.3303        -0.0771        +0.0000
+CUADAntiAssignmentLegalBenchClassification            0.3667        -0.0717        +0.0000
+WikipediaCompChemSpectroscopyClassification.v2        0.3660        -0.0688        -0.0688
+HUMEEmotionClassification                             1.5491        -0.0653        -0.0653
+PatentClassification.v2                               2.0035        -0.0649        -0.0649
+CUADTerminationForConvenienceLegalBenchClassificati   0.3462        -0.0605        +0.0000
+WikipediaCryobiologySeparationClassification          0.1668        -0.0597        -0.0597
+CUADChangeOfControlLegalBenchClassification           0.4328        -0.0565        +0.0000
+CUADExclusivityLegalBenchClassification               0.6938        -0.0524        -0.0524
+CUADCompetitiveRestrictionExceptionLegalBenchClassi   0.6788        -0.0524        +0.0000
+CUADCovenantNotToSueLegalBenchClassification          0.3592        -0.0517        -0.0517
+WikipediaIsotopesFissionClassification                0.2126        -0.0513        -0.0513
+WikipediaSaltsSemiconductorsClassification            0.2121        -0.0495        +0.0000
+LearnedHandsConsumerLegalBenchClassification          0.5607        -0.0495        -0.0495
+OPP115InternationalAndSpecificAudiencesLegalBenchCl   0.3421        -0.0477        -0.0477
+OPP115PolicyChangeLegalBenchClassification            0.4181        -0.0457        +0.0000
+CUADMinimumCommitmentLegalBenchClassification         0.3417        -0.0421        -0.0421
+EmotionClassification.v2                              1.5664        -0.0420        -0.0420
+WikipediaCrystallographyAnalyticalClassification.v2   0.1189        -0.0407        -0.0407
+OPP115ThirdPartySharingCollectionLegalBenchClassifi   0.5349        -0.0404        -0.0404
+WikipediaBiolumNeurochemClassification                0.1105        -0.0351        -0.0351
+CUADRofrRofoRofnLegalBenchClassification              0.3617        -0.0306        -0.0306
+PoemSentimentClassification.v2                        0.9194        -0.0288        -0.0288
+OPP115FirstPartyCollectionUseLegalBenchClassificati   0.5575        -0.0272        -0.0272
+LearnedHandsHousingLegalBenchClassification           0.3338        -0.0252        -0.0252
+LearnedHandsHealthLegalBenchClassification            0.4586        -0.0229        -0.0229
+NYSJudicialEthicsLegalBenchClassification             1.0130        -0.0226        -0.0226
+LearnedHandsCrimeLegalBenchClassification             0.5221        -0.0220        -0.0220
+CUADJointIPOwnershipLegalBenchClassification          0.2035        -0.0208        +0.0000
+SCDDTrainingLegalBenchClassification                  0.5143        -0.0189        -0.0189
+SCDBPAccountabilityLegalBenchClassification           0.5281        -0.0187        +0.0000
+CUADWarrantyDurationLegalBenchClassification          0.2136        -0.0182        +0.0000
+CUADSourceCodeEscrowLegalBenchClassification          0.2930        -0.0178        -0.0178
+TweetSentimentExtractionClassification.v2             1.2400        -0.0165        -0.0165
+ToxicChatClassification.v2                            0.3003        -0.0152        +0.0000
+OralArgumentQuestionPurposeLegalBenchClassification   2.3637        -0.0143        -0.0143
+WikipediaGreenhouseEnantiopureClassification          0.0336        -0.0129        -0.0129
+FinancialPhrasebankClassification.v2                  0.4403        -0.0120        -0.0120
+CUADExpirationDateLegalBenchClassification            0.2781        -0.0117        -0.0117
+UCCVCommonLawLegalBenchClassification                 0.8055        -0.0105        -0.0105
+HUMETweetSentimentExtractionClassification            1.1686        -0.0076        -0.0076
+CUADRevenueProfitSharingLegalBenchClassification      0.1704        -0.0073        -0.0073
+ContractNLIPermissibleAcquirementOfSimilarInformati   0.4400        -0.0060        +0.0000
+YelpReviewFullClassification.v2                       1.8206        -0.0055        -0.0055
+LearnedHandsTrafficLegalBenchClassification           0.2679        -0.0037        -0.0037
+SDSGlovesClassification.v2                            0.0458        -0.0033        +0.0000
+LearnedHandsFamilyLegalBenchClassification            0.2557        -0.0025        -0.0025
+WikipediaBioMetChemClassification.v2                  0.0152        -0.0013        -0.0013
+OPP115DataSecurityLegalBenchClassification.v2         0.3911        -0.0012        +0.0000
+AmazonPolarityClassification.v2                       0.5993        -0.0010        -0.0010
+Diversity6LegalBenchClassification                    1.0016        -0.0009        +0.0000
+SDSEyeProtectionClassification.v2                     0.0000        +0.0000        +0.0000
+FrenkEnClassification.v2                              0.8170        +0.0004        +0.0000
+CUADAuditRightsLegalBenchClassification               0.0599        +0.0012        +0.0012
+FunctionOfDecisionSectionLegalBenchClassification     2.4921        +0.0020        +0.0020
+DBpediaClassification.v2                              0.2515        +0.0023        +0.0023
+ToxicConversationsClassification.v2                   0.3734        +0.0030        +0.0030
+LearnedHandsEmploymentLegalBenchClassification        0.1723        +0.0038        +0.0038
+ImdbClassification.v2                                 0.6821        +0.0045        +0.0045
+CUADGoverningLawLegalBenchClassification              0.0236        +0.0069        +0.0000
+ContractNLIInclusionOfVerballyConveyedInformationLe   0.5788        +0.0082        +0.0000
+Diversity1LegalBenchClassification                    0.7866        +0.0094        +0.0094
+CUADLicenseGrantLegalBenchClassification              0.3058        +0.0110        +0.0110
+CUADLiquidatedDamagesLegalBenchClassification         0.2888        +0.0114        +0.0114
+ContractNLIPermissibleDevelopmentOfSimilarInformati   0.4321        +0.0202        +0.0202
+ContractNLINoLicensingLegalBenchClassification        0.2490        +0.0211        +0.0211
+LearnedHandsDivorceLegalBenchClassification           0.5321        +0.0227        +0.0227
+CUADIPOwnershipAssignmentLegalBenchClassification     0.3446        +0.0230        +0.0230
+Diversity4LegalBenchClassification                    0.9964        +0.0284        +0.0000
+ContractNLINoticeOnCompelledDisclosureLegalBenchCla   0.1090        +0.0297        +0.0000
+SCDBPCertificationLegalBenchClassification            0.7675        +0.0305        +0.0000
+CUADNonCompeteLegalBenchClassification                0.3971        +0.0441        +0.0000
+LearnedHandsCourtsLegalBenchClassification            0.9663        +0.0518        +0.0518
+HUMEToxicConversationsClassification                  0.3518        +0.0545        +0.0000
+CUADIrrevocableOrPerpetualLicenseLegalBenchClassifi   0.4011        +0.0628        +0.0000
+SCDBPTrainingLegalBenchClassification                 0.8426        +0.0656        +0.0656
+ContractNLISharingWithThirdPartiesLegalBenchClassif   0.4477        +0.0699        +0.0699
+Diversity5LegalBenchClassification                    0.9536        +0.0753        +0.0000
+CanadaTaxCourtOutcomesLegalBenchClassification        0.4806        +0.1803        +0.1803

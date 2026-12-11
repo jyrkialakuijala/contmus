@@ -1,0 +1,1 @@
+{"what": "MTEB LearnedHandsTrafficLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.16829235856951175, 0.9644128113879004, "C=31.6228"]], "LR + 16 levels, shared c": [[0.1807134212737548, 0.9644128113879004, "C=3 Cc=1 T=1.5 Σ|c|=3.56 a=0.001"]], "gate: LR or 16 levels": [[0.1807134212737548, 0.9644128113879004, "16 levels"]]}}

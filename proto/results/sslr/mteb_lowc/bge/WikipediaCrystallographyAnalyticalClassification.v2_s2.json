@@ -1,0 +1,1 @@
+{"what": "MTEB WikipediaCrystallographyAnalyticalClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.04996377151364222, 0.9889655172413793, "C=316.228"]], "LR + 16 levels, shared c": [[0.039824957830548124, 0.993103448275862, "C=1000 Cc=1 T=1.5 Σ|c|=2.60 a=0.001"]], "gate: LR or 16 levels": [[0.039824957830548124, 0.993103448275862, "16 levels"]]}}

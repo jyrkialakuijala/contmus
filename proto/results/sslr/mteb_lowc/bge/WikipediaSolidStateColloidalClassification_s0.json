@@ -1,0 +1,1 @@
+{"what": "MTEB WikipediaSolidStateColloidalClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.20432455947918618, 0.9440000000000001, "C=17.7828"]], "LR + 16 levels, shared c": [[0.1342745293356733, 0.968, "C=3 Cc=1 T=1.5 Σ|c|=5.30 a=0.001"]], "gate: LR or 16 levels": [[0.1342745293356733, 0.968, "16 levels"]]}}

@@ -1,0 +1,1 @@
+{"what": "MTEB minilm/WikipediaOrganicInorganicClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.26575533385239597, 0.9237804878048781, "C=10"]], "LR + 16 levels, shared c": [[0.16409697127295705, 0.951219512195122, "C=1 Cc=1 T=1.5 Σ|c|=4.22 a=0.001"]], "gate: LR or 16 levels": [[0.16409697127295705, 0.951219512195122, "16 levels"]]}}

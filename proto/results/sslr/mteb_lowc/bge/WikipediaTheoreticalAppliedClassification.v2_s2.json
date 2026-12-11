@@ -1,0 +1,1 @@
+{"what": "MTEB WikipediaTheoreticalAppliedClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.6849925165007321, 0.761, "C=3.16228"]], "LR + 16 levels, shared c": [[0.5904575978831692, 0.795, "C=0.3 Cc=1 T=1.5 Σ|c|=4.69 a=0.001"]], "gate: LR or 16 levels": [[0.5904575978831692, 0.795, "16 levels"]]}}

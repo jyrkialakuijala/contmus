@@ -1,0 +1,1 @@
+{"what": "MTEB CanadaTaxCourtOutcomesLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.34144255451371147, 0.904, "C=100"]], "LR + 16 levels, shared c": [[0.3002485412759605, 0.904, "C=100 Cc=1 T=1.5 Σ|c|=1.87 a=0.003"]], "gate: LR or 16 levels": [[0.3002485412759605, 0.904, "16 levels"]]}}

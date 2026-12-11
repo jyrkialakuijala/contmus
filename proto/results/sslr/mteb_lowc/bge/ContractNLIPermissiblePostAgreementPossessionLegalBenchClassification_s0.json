@@ -1,0 +1,1 @@
+{"what": "MTEB ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.6895228245656284, 0.85, "C=1000"]], "LR + 16 levels, shared c": [[0.5466844721884929, 0.85, "C=100 Cc=1 T=1.25 Σ|c|=1.51 a=0.003"]], "gate: LR or 16 levels": [[0.6895228245656284, 0.85, "LR"]]}}

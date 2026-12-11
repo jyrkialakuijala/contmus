@@ -1,0 +1,1 @@
+{"what": "MTEB minilm/TweetTopicSingleClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.7348006203862087, 0.818, "C=10"]], "LR + 16 levels, shared c": [[0.6538188932059676, 0.845, "C=3 Cc=1 T=1.25 Σ|c|=4.58 a=0.001"]], "gate: LR or 16 levels": [[0.6538188932059676, 0.845, "16 levels"]]}}

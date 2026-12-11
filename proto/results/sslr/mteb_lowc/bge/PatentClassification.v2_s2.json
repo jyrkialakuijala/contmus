@@ -1,0 +1,1 @@
+{"what": "MTEB PatentClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[1.7298655960064544, 0.592, "C=5.62341"]], "LR + 16 levels, shared c": [[1.632799126942512, 0.618, "C=3 Cc=1 T=1.5 Σ|c|=5.15 a=0.003"]], "gate: LR or 16 levels": [[1.632799126942512, 0.618, "16 levels"]]}}

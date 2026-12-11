@@ -1,0 +1,1 @@
+{"what": "MTEB minilm/ContractNLINoLicensingLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.2489616147230877, 0.9647058823529412, "C=17.7828"]], "LR + 16 levels, shared c": [[0.2700409258289375, 0.9647058823529412, "C=10 Cc=0.1 T=1.25 Σ|c|=1.35 a=0.001"]], "gate: LR or 16 levels": [[0.2700409258289375, 0.9647058823529412, "16 levels"]]}}

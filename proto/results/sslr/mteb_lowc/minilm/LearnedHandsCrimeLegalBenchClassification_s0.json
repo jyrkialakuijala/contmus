@@ -1,0 +1,1 @@
+{"what": "MTEB minilm/LearnedHandsCrimeLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.5221266619292724, 0.8357348703170029, "C=3.16228"]], "LR + 16 levels, shared c": [[0.5000975033005286, 0.8357348703170029, "C=0.3 Cc=1 T=1.5 Σ|c|=3.36 a=0.001"]], "gate: LR or 16 levels": [[0.5000975033005286, 0.8357348703170029, "16 levels"]]}}

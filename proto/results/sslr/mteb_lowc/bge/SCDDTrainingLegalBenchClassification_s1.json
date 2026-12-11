@@ -1,0 +1,1 @@
+{"what": "MTEB SCDDTrainingLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.567894300694024, 0.845360824742268, "C=3.16228"]], "LR + 16 levels, shared c": [[0.5791182412713324, 0.845360824742268, "C=0.3 Cc=0.03 T=1.25 Σ|c|=1.28 a=0.003"]], "gate: LR or 16 levels": [[0.567894300694024, 0.845360824742268, "LR"]]}}

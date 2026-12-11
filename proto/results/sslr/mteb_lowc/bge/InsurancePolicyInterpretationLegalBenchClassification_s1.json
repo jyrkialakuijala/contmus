@@ -1,0 +1,1 @@
+{"what": "MTEB InsurancePolicyInterpretationLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[1.5589240893415308, 0.4492753623188406, "C=0.0316228"]], "LR + 16 levels, shared c": [[1.569375630140287, 0.391304347826087, "C=0.03 Cc=0.03 T=1.25 Σ|c|=1.28 a=0.003"]], "gate: LR or 16 levels": [[1.5589240893415308, 0.4492753623188406, "LR"]]}}

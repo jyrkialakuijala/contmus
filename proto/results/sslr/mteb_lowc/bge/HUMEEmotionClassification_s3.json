@@ -1,0 +1,1 @@
+{"what": "MTEB HUMEEmotionClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[1.2961955856232314, 0.667, "C=10"]], "LR + 16 levels, shared c": [[1.2423427786221282, 0.686, "C=3 Cc=0.1 T=1.25 Σ|c|=2.62 a=0.003"]], "gate: LR or 16 levels": [[1.2423427786221282, 0.686, "16 levels"]]}}

@@ -1,0 +1,1 @@
+{"what": "MTEB FrenkEnClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.7996666629909274, 0.716, "C=1"]], "LR + 16 levels, shared c": [[0.7848549842899363, 0.723, "C=1 Cc=0.03 T=1.5 Σ|c|=1.63 a=0.003"]], "gate: LR or 16 levels": [[0.7848549842899363, 0.723, "16 levels"]]}}

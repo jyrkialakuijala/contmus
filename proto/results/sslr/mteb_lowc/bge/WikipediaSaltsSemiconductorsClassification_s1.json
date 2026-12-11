@@ -1,0 +1,1 @@
+{"what": "MTEB WikipediaSaltsSemiconductorsClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.2234081604843136, 0.9308943089430896, "C=316.228"]], "LR + 16 levels, shared c": [[0.16486381140432854, 0.9715447154471546, "C=1 Cc=1 T=1.5 Σ|c|=3.74 a=0.001"]], "gate: LR or 16 levels": [[0.16486381140432854, 0.9715447154471546, "16 levels"]]}}

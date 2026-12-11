@@ -1,0 +1,1 @@
+{"what": "MTEB CUADIrrevocableOrPerpetualLicenseLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.13474068305327008, 0.951048951048951, "C=1778.28"]], "LR + 16 levels, shared c": [[0.12948779430808757, 0.951048951048951, "C=1000 Cc=0.03 T=1.25 Σ|c|=1.26 a=0.003"]], "gate: LR or 16 levels": [[0.13474068305327008, 0.951048951048951, "LR"]]}}

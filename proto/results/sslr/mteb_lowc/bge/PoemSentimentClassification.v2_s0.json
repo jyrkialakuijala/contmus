@@ -1,0 +1,1 @@
+{"what": "MTEB PoemSentimentClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.7535471919978766, 0.8135283363802559, "C=10"]], "LR + 16 levels, shared c": [[0.7327572241920377, 0.8025594149908593, "C=10 Cc=0.1 T=1.25 Σ|c|=1.47 a=0.001"]], "gate: LR or 16 levels": [[0.7327572241920377, 0.8025594149908593, "16 levels"]]}}

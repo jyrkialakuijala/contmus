@@ -1,0 +1,1 @@
+{"what": "MTEB minilm/YahooAnswersTopicsClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[1.9342494076724956, 0.593, "C=3.16228"]], "LR + 16 levels, shared c": [[1.7626789767245632, 0.628, "C=0.1 Cc=1 T=1.25 Σ|c|=7.82 a=0.003"]], "gate: LR or 16 levels": [[1.7626789767245632, 0.628, "16 levels"]]}}

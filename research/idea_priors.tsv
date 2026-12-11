@@ -1,0 +1,401 @@
+id	kind	p_win	d_pred	group	why
+1	E	0.40	-0.0010	ladder	the absolute ladder already spans every task's peak; relative levels mostly save parameters
+2	E	0.50	-0.0020	bandwidth	adaptive bandwidth usually beats a fixed one when density varies; d1(x) is noisy
+3	E	0.50	-0.0020	bandwidth	same as 2 but steadier than one neighbour
+4	E	0.35	-0.0010	bandwidth	sample-point bandwidths help density estimation more than classification
+5	E	0.30	-0.0005	select	only changes how a single τ is picked; the ladder already learns it
+6	E	0.25	+0.0020	learned_tau	3 learned levels trail 16 on MiniLM; a prior fixes overfitting, not the missing flexibility
+7	A			check	checked in code: fit_tau masks the diagonal (loo=True), so no self-match leakage
+8	E	0.30	+0.0010	ladder	4-parameter shape is rigid; loses where tasks need two peaks
+9	E	0.35	-0.0005	ladder	finer steps near the peak; half-octave is already fine
+10	E	0.40	0.0000	ladder	fewer free weights, but shared c is only 16 numbers
+11	E	0.30	0.0000	ladder	anchors are nearly what the end levels already are
+12	A			analysis	analysis
+13	E	0.30	+0.0010	bandwidth	per-class τ adds noise on small classes
+14	A			analysis	analysis
+15	N			infra	infrastructure
+16	E	0.20	+0.0010	bandwidth	intrinsic dimension estimates are noisy at n=750
+17	A			analysis	analysis
+18	E	0.20	+0.0010	bandwidth	asymmetric kernels rarely pay off
+19	E	0.20	+0.0020	learned_tau	hypergradients on ~250 validation points overfit
+20	E	0.25	+0.0020	learned_tau	start point matters little if the 3-level form is the limit
+21	E	0.40	-0.0010	cparam	fewer effective parameters help the small tasks a little
+22	E	0.35	-0.0005	cparam	softer version of 21
+23	E	0.35	-0.0005	cparam	like 21 with a cleaner shape
+24	E	0.30	0.0000	cparam	zero-shot c roughly matches fitted c but cannot beat it on average
+25	E	0.35	-0.0005	cparam	shrinkage of c across tasks; c is not where the variance is
+26	E	0.30	0.0000	cparam	R=100 already nearly exact
+27	E	0.40	-0.0010	cparam	convex L1 is better behaved than a size target
+28	E	0.40	-0.0010	cparam	per-class c helps topic tasks with uneven classes, overfits small ones
+29	E	0.45	-0.0030	gate	query-dependent temperature mixing is the most flexible idea that stays cheap
+30	E	0.35	-0.0010	gate	agreement is partly visible to the linear combination already
+31	E	0.30	-0.0010	gate	LR margin and reading strength interact weakly
+32	E	0.30	0.0000	cparam	c is a spike; smoothing it fights the data
+33	E	0.30	0.0000	cparam	reparametrization of the same fit
+34	A			analysis	analysis
+35	E	0.30	0.0000	cparam	same optimum up to the penalty; mostly reproducibility
+36	E	0.30	0.0000	cparam	greedy selection overfits validation as much as it saves
+37	A			analysis	analysis
+38	A			analysis	uses other splits that overlap this split's test data; analysis only
+39	E	0.15	0.0000	prior	β log π is constant per class: the free bias b absorbs it
+40	E	0.20	+0.0020	cparam	too few degrees of freedom
+41	A	0.20	0.0000	surround	analysis; dedupe test predicted to change little
+42	E	0.35	-0.0010	surround	explicitly removing the copy neighbour is cleaner than a negative cold weight
+43	E	0.20	0.0000	surround	already in the span of the ladder
+44	E	0.20	0.0000	surround	already approximated by the signed mixture
+45	A			analysis	analysis
+46	E	0.15	+0.0020	surround	ablation: the negative weights should be worth something
+47	E	0.20	0.0000	surround	in the span of the ladder
+48	E	0.20	0.0000	surround	in the span of the ladder
+49	E	0.15	+0.0010	surround	jackknife adds variance
+50	E	0.30	-0.0010	kernel	a learned distance profile is more flexible than exponentials
+51	E	0.10	0.0000	prior	logit adjustment is a per-class constant; b absorbs it
+52	A			analysis	analysis
+53	A			analysis	analysis
+54	E	0.45	-0.0020	cparam	tempering the readings (Σc below 1) should help the templated tasks
+55	E	0.10	0.0000	surround	subtracting the mean over other classes only rescales log p under softmax
+56	E	0.05	0.0000	surround	identical to the current reading: log p_k is already that ratio
+57	E	0.25	0.0000	surround	rank bands roughly match temperature bands
+58	A			analysis	analysis
+59	A			analysis	analysis
+60	E	0.30	-0.0005	cparam	special case of 28
+61	E	0.50	-0.0010	nest	nesting LR removes harm on Diversity; the low-C gate showed little to gain
+62	E	0.45	-0.0010	nest	same as 61 on a validation grid
+63	E	0.30	-0.0005	nest	the gap is noisy on 38-point validation sets
+64	E	0.30	0.0000	nest	shrinkage trades a little gain for a little safety
+65	E	0.40	-0.0020	gate	per-query strength, like 29
+66	E	0.25	0.0000	nest	a crude detector; the fit already turns readings down
+67	E	0.35	-0.0005	cparam	cold-peak tasks lose; forbidding them should help a few tasks
+68	E	0.20	+0.0020	combine	log-linear combination should be better than a mixture
+69	E	0.35	-0.0010	combine	stacking is robust but needs out-of-fold fits
+70	A			analysis	analysis
+71	E	0.25	+0.0005	select	conservative selection gives up average gain
+72	E	0.45	-0.0010	combine	averaging two good models nearly always lowers log loss
+73	E	0.20	0.0000	select	family labels are coarse
+74	A			analysis	analysis
+75	A			check	check
+76	A			analysis	analysis
+77	E	0.10	0.0000	nest	nothing per encoder to gain
+78	E	0.45	-0.0010	combine	a 50/50 average is a cheap ensemble
+79	A			analysis	analysis
+80	E	0.20	+0.0005	select	risk-averse selection loses mean gain
+81	E	0.35	-0.0020	metric	NCA on 750 points can overfit, but a low rank helps
+82	E	0.45	-0.0020	metric	removing dominant directions usually improves neighbour quality
+83	E	0.45	-0.0015	metric	centring is the simplest anisotropy fix
+84	E	0.20	0.0000	metric	random projections lose information
+85	E	0.20	0.0000	kernel	a monotone transform; the ladder adapts
+86	E	0.30	-0.0005	kernel	heavy tails matter only at the broad end
+87	E	0.30	0.0000	kernel	ranks discard useful distance information
+88	E	0.35	-0.0010	metric	hubness is moderate in 384-768 dims
+89	E	0.40	-0.0010	bandwidth	local scaling is a symmetric version of 2
+90	E	0.30	0.0000	kernel	mostly speed
+91	E	0.20	0.0000	metric	readings in LR space overfit the stored set
+92	E	0.25	0.0000	metric	a joint adapter overfits 750 points
+93	E	0.50	-0.0040	encoders	a second encoder adds real information
+94	X	0.40	-0.0030	lexical	exact words matter on templated legal tasks
+95	X	0.30	-0.0020	lexical	similar to 94, weaker
+96	E	0.30	-0.0005	metric	like 83 but local
+97	E	0.15	+0.0010	metric	class covariances are unreliable at these sizes
+98	A			analysis	analysis
+99	X	0.30	-0.0020	lexical	combination of 94 with the dense kernel
+100	E	0.25	0.0000	metric	graph distances are noisy at n=750
+101	E	0.30	-0.0005	backoff	backoff is a minor knob
+102	E	0.30	-0.0005	backoff	backoff is a minor knob
+103	E	0.35	-0.0010	backoff	backing off to the model is principled; needs out-of-fold LR
+104	E	0.40	-0.0010	gate	as an interaction; a class-independent feature has no effect under softmax
+105	E	0.35	-0.0010	gate	as an interaction, like 104
+106	E	0.20	0.0000	backoff	minor knob
+107	E	0.30	-0.0005	backoff	soft labels smooth the cold levels
+108	E	0.30	-0.0010	combine	residual readings avoid double counting
+109	E	0.10	0.0000	prior	dividing by π is a per-class constant: b absorbs it
+110	E	0.20	0.0000	backoff	minor knob
+111	E	0.15	+0.0010	backoff	exclusion helps sequences more than kernels
+112	E	0.30	-0.0005	backoff	backing off to the hotter reading is sensible
+113	E	0.02	0.0000	prior	for two classes, Σc log p under softmax equals Σc logit p: identical
+114	E	0.25	0.0000	calib	small validation sets make a table overfit
+115	E	0.20	0.0000	backoff	minor knob
+116	E	0.15	0.0000	backoff	prior already smoothed
+117	E	0.35	-0.0010	prior	the original MTEB splits may have prior shift; resplits do not
+118	A			analysis	analysis
+119	E	0.15	0.0000	backoff	minor knob
+120	E	0.20	0.0000	backoff	minor knob
+121	E	0.20	+0.0020	combine	joint fitting should beat stage-wise
+122	E	0.35	-0.0005	select	finer grid, small gain, more selection noise
+123	E	0.30	-0.0005	select	better search, more selection noise
+124	E	0.35	-0.0020	base	an MLP base gains on some tasks, overfits small ones
+125	E	0.25	0.0000	base	RFF approximates what readings already do
+126	E	0.30	-0.0005	combine	weak interaction
+127	E	0.20	+0.0050	base	boosted trees are poorly calibrated on 750 points
+128	E	0.30	0.0000	cparam	unshared weights overfit large K
+129	E	0.30	-0.0005	cparam	rank 2 helps few tasks
+130	E	0.35	-0.0005	cparam	per-class gain is a mild extension
+131	E	0.05	+0.0300	ablation	ablation: dropping W loses a lot
+132	E	0.85	-0.0080	data	a third more data for both the fit and the memory
+133	E	0.75	-0.0040	data	a third more memory without refitting
+134	E	0.30	-0.0020	base	shared projection across LegalBench tasks; complex
+135	E	0.15	0.0000	optim	L2 already tuned
+136	E	0.20	0.0000	optim	optimizer already converges
+137	E	0.15	0.0000	cparam	minor
+138	E	0.25	0.0000	gate	weak signal
+139	E	0.20	+0.0010	combine	hard switching loses
+140	A			analysis	analysis
+141	E	0.55	-0.0020	select	steadier selection on small tasks
+142	E	0.50	-0.0020	select	same as 141
+143	E	0.55	-0.0020	select	averaging grid settings lowers log loss
+144	E	0.20	0.0000	select	family labels are coarse
+145	E	0.20	+0.0010	select	evidence approximations are poor for this penalty
+146	E	0.15	0.0000	select	minor
+147	E	0.10	0.0000	select	the penalty already scales with 1/n
+148	E	0.15	0.0000	reg	adds noise to a convex fit
+149	E	0.20	0.0000	reg	L2 already covers it
+150	E	0.20	0.0000	reg	mixup gains are small for linear models
+151	E	0.20	+0.0020	select	less data for each part
+152	A			analysis	analysis
+153	E	0.20	0.0000	select	minor
+154	E	0.30	-0.0005	select	like 5
+155	A			analysis	analysis
+156	A			analysis	analysis
+157	E	0.30	0.0000	select	safer, not better on average
+158	A			analysis	analysis
+159	E	0.30	0.0000	select	minor
+160	E	0.25	+0.0010	learned_tau	learned-τ variants trail 16 levels
+161	E	0.30	0.0000	cparam	same as 27
+162	A			check	check
+163	E	0.10	0.0000	optim	L-BFGS already converges
+164	N			done	already float64
+165	N			infra	infrastructure
+166	N			infra	infrastructure
+167	A	0.15	0.0000	check	may find unconverged fits
+168	A			check	check
+169	E	0.20	+0.0020	learned_tau	learned-τ variants trail 16 levels
+170	E	0.20	+0.0020	learned_tau	learned-τ variants trail 16 levels
+171	E	0.25	+0.0020	learned_tau	learned-τ variants trail 16 levels
+172	E	0.20	+0.0020	learned_tau	same as 19
+173	E	0.20	0.0000	optim	selection metric change only
+174	E	0.25	0.0000	optim	more iterations change little
+175	N			infra	infrastructure
+176	N			infra	infrastructure
+177	N			infra	infrastructure
+178	N			infra	infrastructure
+179	N			infra	infrastructure
+180	N			infra	infrastructure
+181	A			analysis	analysis
+182	E	0.35	-0.0010	metric	removes template directions; similar to 83
+183	X	0.25	-0.0010	text	needs text diffing
+184	X	0.35	-0.0030	text	pairwise reasoning suits ContractNLI; affects 16 tasks
+185	X	0.30	-0.0020	text	needs splitting premise and hypothesis
+186	E	0.30	-0.0005	gate	local signal, weak
+187	E	0.35	-0.0010	gate	variant of 29
+188	E	0.20	0.0000	backoff	minor
+189	X	0.15	0.0000	text	augmentation risky
+190	X	0.30	-0.0020	text	needs an LLM
+191	X	0.20	0.0000	text	needs rules
+192	X	0.30	-0.0020	encoders	needs new embeddings
+193	A			analysis	analysis
+194	X	0.25	-0.0010	encoders	needs new embeddings
+195	A			analysis	analysis
+196	A			analysis	analysis
+197	A			analysis	analysis
+198	X	0.20	0.0000	text	needs entity extraction
+199	X	0.35	-0.0020	encoders	needs new embeddings
+200	A			analysis	analysis
+201	A			analysis	analysis
+202	X			protocol	changes the benchmark
+203	E	0.30	+0.0010	bandwidth	same as 13
+204	X	0.20	0.0000	labels	needs label hierarchies
+205	A			analysis	analysis
+206	X			newtask	new tasks
+207	X			newtask	new tasks
+208	X			newtask	new tasks
+209	X			newtask	new tasks
+210	X			newtask	new tasks
+211	X			newtask	new tasks
+212	X			newtask	new tasks
+213	X			newtask	new tasks
+214	X			newtask	new tasks
+215	X			newtask	new tasks
+216	X			newtask	new tasks
+217	X			newtask	new tasks
+218	X			newtask	new tasks
+219	A			analysis	analysis
+220	X			newtask	new tasks
+221	E	0.30	-0.0005	memory	class-mean bank as an extra level
+222	E	0.10	+0.0030	memory	condensing loses information
+223	E	0.30	-0.0005	memory	editing removes a few noisy points
+224	E	0.35	-0.0010	memory	per-example weights help noisy tasks, overfit small ones
+225	E	0.25	0.0000	memory	like 224, weaker
+226	E	0.30	0.0000	memory	duplicates are rare
+227	A			analysis	analysis
+228	E	0.10	+0.0001	memory	compression only
+229	E	0.05	+0.0010	memory	compression only
+230	E	0.35	-0.0005	metric	PCA denoising
+231	E	0.35	-0.0010	memory	class means add a stable level
+232	E	0.40	-0.0020	transductive	unlabelled test points sharpen density estimates
+233	E	0.30	-0.0010	transductive	self-training is fragile
+234	E	0.35	-0.0010	transductive	label propagation helps topic tasks
+235	A			check	checked: training readings use self_loo=True
+236	E	0.10	+0.0020	memory	subsampling discards data
+237	E	0.10	+0.0010	memory	compression only
+238	X			protocol	changes the protocol
+239	E	0.15	0.0000	memory	other tasks' labels do not transfer
+240	X			protocol	not applicable
+241	X	0.35	-0.0020	labels	needs label names
+242	X	0.30	-0.0010	labels	needs label names
+243	E	0.20	0.0000	labels	few ordinal tasks
+244	E	0.25	0.0000	labels	minor
+245	X			protocol	not applicable
+246	A			analysis	analysis
+247	A			analysis	analysis
+248	E	0.10	+0.0010	labels	no hierarchy to use
+249	A			analysis	analysis
+250	E	0.20	0.0000	base	like 134
+251	A			analysis	analysis
+252	E	0.10	+0.0020	labels	coupling is worse than softmax for log loss
+253	A			analysis	analysis
+254	A			analysis	analysis
+255	X			protocol	no annotator data
+256	A			analysis	analysis
+257	E	0.15	0.0000	labels	same model up to how the penalty counts the weights
+258	E	0.20	0.0000	labels	minor
+259	A			analysis	analysis
+260	X	0.30	-0.0010	labels	needs label names
+261	X			encoders	new embeddings; analysis
+262	A			analysis	analysis
+263	X	0.30	-0.0010	encoders	needs new embeddings
+264	X	0.20	0.0000	encoders	needs new embeddings
+265	B			baseline	baseline
+266	E	0.15	0.0000	metric	embeddings are already unit length
+267	X	0.20	0.0000	encoders	needs new embeddings
+268	X	0.30	-0.0010	encoders	needs new embeddings
+269	E	0.50	-0.0040	encoders	same experiment as 93
+270	X	0.30	-0.0020	encoders	needs token embeddings
+271	X	0.20	0.0000	encoders	few long texts
+272	X	0.20	0.0000	encoders	needs paraphrases
+273	A			analysis	analysis
+274	A			analysis	analysis
+275	X	0.20	0.0000	encoders	needs training
+276	X	0.30	-0.0020	lexical	like 94
+277	A			analysis	analysis
+278	E	0.45	-0.0020	metric	same as 82
+279	X			newtask	new tasks
+280	A			analysis	analysis
+281	A			analysis	accounting
+282	A			analysis	accounting
+283	A			analysis	accounting
+284	A			analysis	accounting
+285	A			analysis	analysis
+286	A			analysis	analysis
+287	A			analysis	analysis
+288	A			analysis	analysis
+289	A			analysis	analysis
+290	A			analysis	analysis
+291	A			analysis	analysis
+292	A			analysis	analysis
+293	E	0.30	-0.0005	calib	a CV-fitted temperature on top of the 16-level model; mostly calibrated already
+294	E	0.20	0.0000	calib	isotonic overfits small validation sets
+295	A			analysis	analysis
+296	A			analysis	analysis
+297	A			analysis	accounting
+298	A			analysis	accounting
+299	B			baseline	baseline
+300	N			infra	infrastructure
+301	A			analysis	running
+302	A			analysis	analysis
+303	A			analysis	analysis
+304	A			analysis	analysis
+305	A			analysis	analysis
+306	A			analysis	analysis
+307	A			analysis	analysis
+308	A			analysis	analysis
+309	A			analysis	analysis
+310	A			analysis	analysis
+311	A			analysis	analysis
+312	A			analysis	analysis
+313	A			analysis	control
+314	A			analysis	control
+315	A			analysis	analysis
+316	A			analysis	analysis
+317	A			analysis	analysis
+318	A			analysis	analysis
+319	N			infra	infrastructure
+320	N			infra	infrastructure
+321	B			baseline	baseline
+322	B			baseline	baseline
+323	B			baseline	baseline
+324	B			baseline	baseline
+325	B			baseline	baseline
+326	B			baseline	baseline
+327	B			baseline	baseline
+328	B			baseline	baseline
+329	B			baseline	baseline
+330	B			baseline	baseline
+331	B			baseline	baseline
+332	B			baseline	baseline
+333	B			baseline	baseline
+334	B			baseline	baseline
+335	B			baseline	baseline
+336	B			baseline	baseline
+337	B			baseline	baseline
+338	B			baseline	baseline
+339	B			baseline	baseline
+340	B			baseline	baseline
+341	N			speed	speed only
+342	N			speed	speed only
+343	N			speed	speed only
+344	N			speed	speed only
+345	N			speed	speed only
+346	N			speed	speed only
+347	N			speed	speed only
+348	N			speed	speed only
+349	N			speed	speed only
+350	N			speed	speed only
+351	N			speed	speed only
+352	N			speed	speed only
+353	N			speed	speed only
+354	N			speed	speed only
+355	N			speed	speed only
+356	N			speed	speed only
+357	N			speed	speed only
+358	N			speed	speed only
+359	N			speed	speed only
+360	N			speed	speed only
+361	L			lm	language-model track
+362	L			lm	language-model track
+363	L			lm	language-model track
+364	L			lm	language-model track
+365	L			lm	language-model track
+366	L			lm	language-model track
+367	L			lm	language-model track
+368	L			lm	language-model track
+369	L			lm	language-model track
+370	L			lm	language-model track
+371	L			lm	language-model track
+372	L			lm	language-model track
+373	L			lm	language-model track
+374	L			lm	language-model track
+375	L			lm	language-model track
+376	L			lm	language-model track
+377	L			lm	language-model track
+378	L			lm	language-model track
+379	L			lm	language-model track
+380	L			lm	language-model track
+381	N			writing	theory/writing
+382	N			writing	theory/writing
+383	N			writing	theory/writing
+384	N			writing	theory/writing
+385	N			writing	theory/writing
+386	A			analysis	analysis
+387	N			writing	theory/writing
+388	N			writing	writing
+389	N			writing	writing
+390	N			writing	writing
+391	N			writing	writing
+392	N			infra	infrastructure
+393	N			infra	infrastructure
+394	N			infra	infrastructure
+395	N			infra	infrastructure
+396	N			writing	writing
+397	N			writing	writing
+398	N			writing	writing
+399	N			writing	writing
+400	N			writing	writing

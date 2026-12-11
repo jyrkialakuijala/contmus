@@ -1,0 +1,1 @@
+{"idea": 0, "task": "minilm/WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.5972200383888114, "acc": 0.802, "tag": "C=0.1 Cc=1 T=1.25 a=0.001", "val_bits": 0.6595229787575552, "seconds": 52.27292203903198, "device": "cuda"}

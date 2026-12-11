@@ -1,0 +1,1 @@
+{"idea": 133, "task": "minilm/SDSEyeProtectionClassification.v2", "split": 0, "bits": 0.0, "acc": 1.0, "tag": "a=0.001 C=0.03 Cc=0.03 T=1.25 +val memory", "val_bits": 0.0, "seconds": 1.8221681118011475, "device": "cuda"}

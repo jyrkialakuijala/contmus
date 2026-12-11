@@ -1,0 +1,1 @@
+{"idea": 9999, "task": "minilm/OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.3538617846694567, "acc": 0.3924050632911392, "tag": "a=0.003 C=3 Cc=0.03 T=1.25 dump 2.3493", "val_bits": 0.0, "seconds": 15.224746465682983, "device": "cuda"}

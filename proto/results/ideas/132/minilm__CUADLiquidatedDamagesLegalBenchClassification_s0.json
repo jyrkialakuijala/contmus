@@ -1,0 +1,1 @@
+{"idea": 132, "task": "minilm/CUADLiquidatedDamagesLegalBenchClassification", "split": 0, "bits": 0.2663182574415018, "acc": 0.9292035398230089, "tag": "a=0.003 C=1 Cc=1 T=1.25 refit on stored+val", "val_bits": 0.0, "seconds": 18.62094497680664, "device": "cuda"}

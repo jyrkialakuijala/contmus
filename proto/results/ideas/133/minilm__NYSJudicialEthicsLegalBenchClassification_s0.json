@@ -1,0 +1,1 @@
+{"idea": 133, "task": "minilm/NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.028492871145357, "acc": 0.4733333333333334, "tag": "a=0.003 C=0.3 Cc=1 T=1.5 +val memory", "val_bits": 0.0, "seconds": 3.8108346462249756, "device": "cuda"}

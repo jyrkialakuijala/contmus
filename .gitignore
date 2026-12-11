@@ -7,3 +7,6 @@ cache/
 proto/results/sslr/**/log_*.txt
 proto/results/sslr/log_*.txt
 proto/results/sslr/**/*.log
+proto/results/ideas/**/*.npz
+proto/results/ideas/**/log.txt
+proto/results/ideas/**/*.lock

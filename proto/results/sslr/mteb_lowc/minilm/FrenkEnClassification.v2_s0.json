@@ -1,0 +1,1 @@
+{"what": "MTEB minilm/FrenkEnClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.8170490791119646, 0.699, "C=0.562341"]], "LR + 16 levels, shared c": [[0.8174463570320778, 0.708, "C=0.3 Cc=0.03 T=1.25 Σ|c|=1.43 a=0.003"]], "gate: LR or 16 levels": [[0.8170490791119646, 0.699, "LR"]]}}

@@ -1,0 +1,1 @@
+{"what": "MTEB minilm/SDSEyeProtectionClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.0, 1.0, "C=0.0316228"]], "LR + 16 levels, shared c": [[0.0, 1.0, "C=0.03 Cc=0.03 T=1.25 Σ|c|=1.00 a=0.001"]], "gate: LR or 16 levels": [[0.0, 1.0, "LR"]]}}

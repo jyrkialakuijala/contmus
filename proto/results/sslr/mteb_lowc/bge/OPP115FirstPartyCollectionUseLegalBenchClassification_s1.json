@@ -1,0 +1,1 @@
+{"what": "MTEB OPP115FirstPartyCollectionUseLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.5054632703863948, 0.865, "C=5.62341"]], "LR + 16 levels, shared c": [[0.4797702108654184, 0.866, "C=3 Cc=1 T=1.25 Σ|c|=2.59 a=0.001"]], "gate: LR or 16 levels": [[0.4797702108654184, 0.866, "16 levels"]]}}

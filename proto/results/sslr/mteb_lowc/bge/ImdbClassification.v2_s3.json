@@ -1,0 +1,1 @@
+{"what": "MTEB ImdbClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.310736664002597, 0.913, "C=1.77828"]], "LR + 16 levels, shared c": [[0.30510211326526654, 0.914, "C=0.1 Cc=0.03 T=1.5 Σ|c|=1.90 a=0.001"]], "gate: LR or 16 levels": [[0.30510211326526654, 0.914, "16 levels"]]}}

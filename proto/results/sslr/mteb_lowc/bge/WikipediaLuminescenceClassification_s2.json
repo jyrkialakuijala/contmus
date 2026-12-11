@@ -1,0 +1,1 @@
+{"what": "MTEB WikipediaLuminescenceClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.1420370410953825, 0.9609756097560975, "C=3162.28"]], "LR + 16 levels, shared c": [[0.10015170491371149, 0.9707317073170731, "C=1000 Cc=0.03 T=1.25 Σ|c|=1.26 a=0.003"]], "gate: LR or 16 levels": [[0.1420370410953825, 0.9609756097560975, "LR"]]}}

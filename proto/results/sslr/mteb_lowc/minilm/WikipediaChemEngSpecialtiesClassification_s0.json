@@ -1,0 +1,1 @@
+{"what": "MTEB minilm/WikipediaChemEngSpecialtiesClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.5488427025114214, 0.86084142394822, "C=316.228"]], "LR + 16 levels, shared c": [[0.37603014945111984, 0.8996763754045307, "C=10 Cc=1 T=1.5 Σ|c|=4.11 a=0.001"]], "gate: LR or 16 levels": [[0.37603014945111984, 0.8996763754045307, "16 levels"]]}}

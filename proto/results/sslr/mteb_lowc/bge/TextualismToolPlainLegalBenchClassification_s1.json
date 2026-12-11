@@ -1,0 +1,1 @@
+{"what": "MTEB TextualismToolPlainLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.7415351607139609, 0.7529411764705882, "C=5.62341"]], "LR + 16 levels, shared c": [[0.7195480088363705, 0.7764705882352941, "C=3 Cc=1 T=1.25 Σ|c|=1.77 a=0.001"]], "gate: LR or 16 levels": [[0.7415351607139609, 0.7529411764705882, "LR"]]}}

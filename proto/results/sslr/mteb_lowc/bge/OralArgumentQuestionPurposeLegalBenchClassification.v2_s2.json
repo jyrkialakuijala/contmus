@@ -1,0 +1,1 @@
+{"what": "MTEB OralArgumentQuestionPurposeLegalBenchClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[2.1630992232369435, 0.4177215189873418, "C=5.62341"]], "LR + 16 levels, shared c": [[2.266304985812293, 0.4177215189873418, "C=0.03 Cc=0.1 T=1.5 Σ|c|=1.78 a=0.003"]], "gate: LR or 16 levels": [[2.266304985812293, 0.4177215189873418, "16 levels"]]}}

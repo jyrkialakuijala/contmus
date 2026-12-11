@@ -1,0 +1,1 @@
+{"what": "MTEB ToxicConversationsClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.3189975570315132, 0.917, "C=3.16228"]], "LR + 16 levels, shared c": [[0.32096676679551117, 0.915, "C=3 Cc=1 T=1.5 Σ|c|=1.87 a=0.001"]], "gate: LR or 16 levels": [[0.32096676679551117, 0.915, "16 levels"]]}}

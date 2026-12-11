@@ -1,0 +1,1 @@
+{"what": "MTEB minilm/CUADChangeOfControlLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.4328376877092287, 0.8672985781990521, "C=100"]], "LR + 16 levels, shared c": [[0.37636557756605016, 0.8957345971563981, "C=10 Cc=1 T=1.5 Σ|c|=1.93 a=0.003"]], "gate: LR or 16 levels": [[0.4328376877092287, 0.8672985781990521, "LR"]]}}

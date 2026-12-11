@@ -1,0 +1,1 @@
+{"what": "MTEB minilm/CUADIPOwnershipAssignmentLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.34457677185866475, 0.9175257731958762, "C=17.7828"]], "LR + 16 levels, shared c": [[0.367608123158683, 0.9175257731958762, "C=10 Cc=1 T=1.25 Σ|c|=1.91 a=0.001"]], "gate: LR or 16 levels": [[0.367608123158683, 0.9175257731958762, "16 levels"]]}}

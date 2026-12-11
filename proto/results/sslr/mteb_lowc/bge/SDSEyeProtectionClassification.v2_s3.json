@@ -1,0 +1,1 @@
+{"what": "MTEB SDSEyeProtectionClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.032798430086767125, 0.997, "C=31.6228"]], "LR + 16 levels, shared c": [[0.034094522400410686, 0.997, "C=100 Cc=0.03 T=1.25 Σ|c|=1.33 a=0.001"]], "gate: LR or 16 levels": [[0.032798430086767125, 0.997, "LR"]]}}

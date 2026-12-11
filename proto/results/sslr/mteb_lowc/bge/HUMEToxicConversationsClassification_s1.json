@@ -1,0 +1,1 @@
+{"what": "MTEB HUMEToxicConversationsClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.3370764309205902, 0.92, "C=5.62341"]], "LR + 16 levels, shared c": [[0.3490193734818149, 0.919, "C=10 Cc=0.03 T=1.5 Σ|c|=1.50 a=0.003"]], "gate: LR or 16 levels": [[0.3490193734818149, 0.919, "16 levels"]]}}

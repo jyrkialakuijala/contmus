@@ -1,0 +1,1 @@
+{"what": "MTEB ArxivClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.9153526083412028, 0.794, "C=31.6228"]], "LR + 16 levels, shared c": [[0.8553694572622844, 0.805, "C=3 Cc=1 T=1.25 Σ|c|=4.95 a=0.001"]], "gate: LR or 16 levels": [[0.8553694572622844, 0.805, "16 levels"]]}}

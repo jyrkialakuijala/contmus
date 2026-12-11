@@ -1,0 +1,1 @@
+{"what": "MTEB WikipediaIsotopesFissionClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.11393845921578659, 0.9665071770334928, "C=177.828"]], "LR + 16 levels, shared c": [[0.11125388452819823, 0.9760765550239234, "C=0.03 Cc=1 T=1.25 Σ|c|=3.41 a=0.001"]], "gate: LR or 16 levels": [[0.11125388452819823, 0.9760765550239234, "16 levels"]]}}

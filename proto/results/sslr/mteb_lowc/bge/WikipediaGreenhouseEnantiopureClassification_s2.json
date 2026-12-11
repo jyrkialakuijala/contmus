@@ -1,0 +1,1 @@
+{"what": "MTEB WikipediaGreenhouseEnantiopureClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.012192842860327364, 0.9982394366197183, "C=316.228"]], "LR + 16 levels, shared c": [[0.009109184061259178, 1.0, "C=1000 Cc=1 T=1.5 Σ|c|=2.50 a=0.001"]], "gate: LR or 16 levels": [[0.009109184061259178, 1.0, "16 levels"]]}}

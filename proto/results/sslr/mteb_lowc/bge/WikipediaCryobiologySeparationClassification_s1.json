@@ -1,0 +1,1 @@
+{"what": "MTEB WikipediaCryobiologySeparationClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.13895481635783916, 0.9759450171821306, "C=177.828"]], "LR + 16 levels, shared c": [[0.09624525763932086, 0.9810996563573883, "C=1000 Cc=1 T=1.25 Σ|c|=3.48 a=0.001"]], "gate: LR or 16 levels": [[0.09624525763932086, 0.9810996563573883, "16 levels"]]}}

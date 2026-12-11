@@ -1,0 +1,1 @@
+{"what": "MTEB WikipediaBiolumNeurochemClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.07988590780897535, 0.9794238683127573, "C=316.228"]], "LR + 16 levels, shared c": [[0.06419694595836566, 0.9835390946502058, "C=1000 Cc=1 T=1.5 Σ|c|=2.13 a=0.001"]], "gate: LR or 16 levels": [[0.06419694595836566, 0.9835390946502058, "16 levels"]]}}

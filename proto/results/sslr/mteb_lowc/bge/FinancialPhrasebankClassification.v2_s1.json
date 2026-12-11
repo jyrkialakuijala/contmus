@@ -1,0 +1,1 @@
+{"what": "MTEB FinancialPhrasebankClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.3197385761590198, 0.919, "C=31.6228"]], "LR + 16 levels, shared c": [[0.3230261938446788, 0.912, "C=10 Cc=0.03 T=1.25 Σ|c|=1.42 a=0.001"]], "gate: LR or 16 levels": [[0.3197385761590198, 0.919, "LR"]]}}

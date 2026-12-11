@@ -1,0 +1,1 @@
+{"what": "MTEB Diversity1LegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.6457321328716948, 0.8169934640522876, "C=56.2341"]], "LR + 16 levels, shared c": [[0.6926172048608662, 0.7516339869281046, "C=10 Cc=0.03 T=1.25 Σ|c|=1.31 a=0.003"]], "gate: LR or 16 levels": [[0.6457321328716948, 0.8169934640522876, "LR"]]}}

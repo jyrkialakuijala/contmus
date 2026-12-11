@@ -1,0 +1,1 @@
+{"what": "MTEB DBpediaClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.27763906885149986, 0.932, "C=3162.28"]], "LR + 16 levels, shared c": [[0.2901517286037494, 0.936, "C=1000 Cc=0.03 T=1.25 Σ|c|=1.37 a=0.001"]], "gate: LR or 16 levels": [[0.27763906885149986, 0.932, "LR"]]}}

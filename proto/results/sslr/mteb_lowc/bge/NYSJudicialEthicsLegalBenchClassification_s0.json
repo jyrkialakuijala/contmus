@@ -1,0 +1,1 @@
+{"what": "MTEB NYSJudicialEthicsLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[1.098451964787539, 0.48000000000000004, "C=5.62341"]], "LR + 16 levels, shared c": [[1.123964354900516, 0.49333333333333335, "C=10 Cc=0.03 T=1.25 Σ|c|=1.48 a=0.001"]], "gate: LR or 16 levels": [[1.098451964787539, 0.48000000000000004, "LR"]]}}

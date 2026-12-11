@@ -1,0 +1,1 @@
+{"what": "MTEB LearnedHandsDivorceLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.5292481164938245, 0.7948717948717948, "C=56.2341"]], "LR + 16 levels, shared c": [[0.47173725003038997, 0.8589743589743589, "C=3 Cc=1 T=1.5 Σ|c|=2.18 a=0.001"]], "gate: LR or 16 levels": [[0.47173725003038997, 0.8589743589743589, "16 levels"]]}}

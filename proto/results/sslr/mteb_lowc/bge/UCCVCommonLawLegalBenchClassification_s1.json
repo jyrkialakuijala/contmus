@@ -1,0 +1,1 @@
+{"what": "MTEB UCCVCommonLawLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.7183933475478461, 0.76, "C=56.2341"]], "LR + 16 levels, shared c": [[0.7096613852599628, 0.76, "C=1000 Cc=0.03 T=1.5 Σ|c|=1.50 a=0.001"]], "gate: LR or 16 levels": [[0.7096613852599628, 0.76, "16 levels"]]}}

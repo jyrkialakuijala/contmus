@@ -1,0 +1,1 @@
+{"what": "MTEB WikipediaBioMetChemClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.022570391696455867, 0.993, "C=316.228"]], "LR + 16 levels, shared c": [[0.020661943100292318, 0.996, "C=100 Cc=1 T=1.5 Σ|c|=2.57 a=0.001"]], "gate: LR or 16 levels": [[0.020661943100292318, 0.996, "16 levels"]]}}

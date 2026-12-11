@@ -1,0 +1,1 @@
+{"what": "MTEB minilm/EmotionClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[1.5663949373694785, 0.608, "C=3.16228"]], "LR + 16 levels, shared c": [[1.5243709295757244, 0.618, "C=3 Cc=0.1 T=1.25 Σ|c|=1.67 a=0.003"]], "gate: LR or 16 levels": [[1.5243709295757244, 0.618, "16 levels"]]}}

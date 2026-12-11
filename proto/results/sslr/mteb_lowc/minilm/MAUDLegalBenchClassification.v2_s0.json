@@ -1,0 +1,1 @@
+{"what": "MTEB minilm/MAUDLegalBenchClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[1.3804681206453613, 0.6356356356356356, "C=5.62341"]], "LR + 16 levels, shared c": [[1.2995116989051698, 0.6426426426426426, "C=1 Cc=0.03 T=1.25 Σ|c|=1.30 a=0.003"]], "gate: LR or 16 levels": [[1.2995116989051698, 0.6426426426426426, "16 levels"]]}}

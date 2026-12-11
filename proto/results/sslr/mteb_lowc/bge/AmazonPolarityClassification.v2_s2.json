@@ -1,0 +1,1 @@
+{"what": "MTEB AmazonPolarityClassification.v2", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.2017252862766838, 0.949, "C=5.62341"]], "LR + 16 levels, shared c": [[0.17826670494687719, 0.954, "C=0.3 Cc=1 T=1.5 Σ|c|=4.87 a=0.001"]], "gate: LR or 16 levels": [[0.17826670494687719, 0.954, "16 levels"]]}}

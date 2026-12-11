@@ -1,0 +1,1 @@
+{"what": "MTEB CUADCovenantNotToSueLegalBenchClassification", "unit": "mteb", "runs": [0], "res": {"logistic regression": [[0.3369184080741656, 0.8980891719745223, "C=177.828"]], "LR + 16 levels, shared c": [[0.32793269815767523, 0.9171974522292994, "C=1000 Cc=0.03 T=1.25 Σ|c|=1.25 a=0.003"]], "gate: LR or 16 levels": [[0.32793269815767523, 0.9171974522292994, "16 levels"]]}}

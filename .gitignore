@@ -6,4 +6,4 @@ __pycache__/
 cache/
 proto/results/sslr/**/log_*.txt
 proto/results/sslr/log_*.txt
-proto/results/sslr/xargs*.log
+proto/results/sslr/**/*.log

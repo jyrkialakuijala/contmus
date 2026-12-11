@@ -10,7 +10,11 @@ cache/mteb/<task>.npz with xtr, ytr, xte, yte.
 
     python3 mteb_sweep.py select        # writes cache/mteb/candidates.txt (in order)
     python3 mteb_sweep.py embed         # embeds the first 100 that load; cache/mteb/tasks.txt
+    python3 mteb_sweep.py embed sentence-transformers/all-MiniLM-L6-v2 minilm
+                                        # the same tasks and texts, another encoder:
+                                        # cache/mteb/minilm/<task>.npz (sslr.py mteb minilm/<task>)
 """
+import os
 import pathlib
 import sys
 
@@ -41,16 +45,19 @@ def select():
     print(f"{len(other)} non-legal and {len(legal)} LegalBench candidates")
 
 
-def embed():
+def embed(model="BAAI/bge-base-en-v1.5", sub=""):
     import mteb
     from sentence_transformers import SentenceTransformer
-    enc = SentenceTransformer("BAAI/bge-base-en-v1.5", device="cuda")
-    enc.max_seq_length = 512
+    dev = os.environ.get("EMBED_DEVICE", "cuda")
+    enc = SentenceTransformer(model, device=dev)
+    enc.max_seq_length = min(512, enc.max_seq_length or 512)
+    names = ((DIR / "tasks.txt").read_text() if sub else (DIR / "candidates.txt").read_text()).split()
+    (DIR / sub).mkdir(parents=True, exist_ok=True)
     done = []
-    for name in (DIR / "candidates.txt").read_text().split():
+    for name in names:
         if len(done) == N_TASKS:
             break
-        out = DIR / f"{name}.npz"
+        out = DIR / sub / f"{name}.npz"
         if out.exists():
             done.append(name)
             continue
@@ -71,7 +78,8 @@ def embed():
             if len(texts) < 100 or y.max() < 1:
                 print(f"{name}: skipped ({len(texts)} samples, {y.max() + 1} classes)", flush=True)
                 continue
-            x = enc.encode(texts, batch_size=32, normalize_embeddings=True,
+            x = enc.encode(texts, batch_size=8 if sub else 32,   # small: the GPU is shared
+                           normalize_embeddings=True,
                            convert_to_numpy=True).astype(np.float64)
             h = len(x) // 2
             np.savez_compressed(out, xtr=x[:h], ytr=y[:h], xte=x[h:], yte=y[h:])
@@ -79,9 +87,10 @@ def embed():
             print(f"{name}: {len(x)} samples, {y.max() + 1} classes", flush=True)
         except Exception as e:            # a task that will not load is reported and skipped
             print(f"{name}: failed ({type(e).__name__}: {e})", flush=True)
-    (DIR / "tasks.txt").write_text("\n".join(sorted(done)) + "\n")
+    if not sub:
+        (DIR / "tasks.txt").write_text("\n".join(sorted(done)) + "\n")
     print(f"{len(done)} tasks in tasks.txt")
 
 
 if __name__ == "__main__":
-    {"select": select, "embed": embed}[sys.argv[1]]()
+    {"select": select, "embed": embed}[sys.argv[1]](*sys.argv[2:])

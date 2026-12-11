@@ -48,7 +48,9 @@ import nlupp
 
 LADDER = 0.005 * 2.0 ** (np.arange(16) / 2.0)          # 0.005 … 0.905
 CS = (0.1, 1.0, 10.0, 100.0, 1000.0)          # for b and w in plain LR
+CS_FINE = tuple(10.0 ** np.arange(-1.5, 3.75, 0.25))   # plain LR in the --extra controls
 CS_READ = (10.0, 100.0, 1000.0)               # for b and w with readings (0.1 for "only")
+CS_READ_LOW = (0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 100.0, 1000.0)   # --low-c: down to the LR range
 CU1 = (0.1, 10.0)                             # C_c for one level
 CU = (0.03, 0.1, 1.0)                         # C_c for several levels
 SUM_RATIO = 100.0                             # pull towards Σc = 1 relative to pull towards 0
@@ -209,6 +211,27 @@ def settings_sweep(n_levels):
     return out
 
 
+def settings_extra(n_levels):
+    """Controls (--extra): LR on a fine C grid, and the shared ladder with 16, 8 or 4 levels.
+    main() adds LR + temperature scaling, LR + kNN mixture and the validation gate."""
+    every = list(range(n_levels))
+    return [("logistic regression", [], dict()),
+            ("LR + 16 levels, shared c", every, dict(coef="shared")),
+            ("LR + 8 levels, shared c", every[::2], dict(coef="shared")),
+            ("LR + 4 levels, shared c", every[::4], dict(coef="shared"))]
+
+
+def settings_lowc(n_levels):
+    """--low-c: LR (fine C grid) and the 16-level shared ladder with C down to 0.03."""
+    return [("logistic regression", [], dict()),
+            ("LR + 16 levels, shared c", list(range(n_levels)), dict(coef="shared"))]
+
+
+def mean_bits(logp, y):
+    """Mean code length in bits of log-probabilities (n, K) or (G, n, K)."""
+    return (-logp.gather(-1, y.expand(logp.shape[:-1]).unsqueeze(-1)).squeeze(-1)).mean(-1) / LN2
+
+
 def settings(n_levels):
     """(name, which τ indices, model kwargs). One-τ settings are expanded per τ."""
     every = list(range(n_levels))
@@ -233,8 +256,12 @@ def splits(args):
             iv, it = perm[:nv], perm[nv:]
             yield x[it], y[it], x[iv], y[iv], x[te], y[te], True
     elif args.data == "mteb":                  # one split, made by mteb_sweep.py
-        d = np.load(pathlib.Path(__file__).parent / "cache" / "mteb" / f"{args.name}.npz")
-        perm = np.random.default_rng(31_000).permutation(len(d["ytr"]))
+        d = dict(np.load(pathlib.Path(__file__).parent / "cache" / "mteb" / f"{args.name}.npz"))
+        if args.split:                         # a fresh halving of the pooled samples
+            x = np.concatenate([d["xtr"], d["xte"]]); y = np.concatenate([d["ytr"], d["yte"]])
+            q = np.random.default_rng(90_000 + args.split).permutation(len(y)); h = len(d["ytr"])
+            d = dict(xtr=x[q[:h]], ytr=y[q[:h]], xte=x[q[h:]], yte=y[q[h:]])
+        perm = np.random.default_rng(31_000 + args.split).permutation(len(d["ytr"]))
         nv = len(perm) // 4
         iv, it = perm[:nv], perm[nv:]
         seen, ys = np.unique(d["ytr"][it], return_inverse=True)   # classes seen in training only
@@ -273,6 +300,11 @@ def main():
     ap.add_argument("--fixed", action="store_true",
                     help="only fixed level weights (c = 1; τ, 2τ at +1.01/−0.01, +1.1/−0.1, +1.25/−0.25)")
     ap.add_argument("--sweep", action="store_true", help="the lighter setting list of the MTEB sweep")
+    ap.add_argument("--extra", action="store_true",
+                    help="controls: fine-C LR, temperature scaling, kNN mixture, 16/8/4 levels, gate")
+    ap.add_argument("--low-c", action="store_true",
+                    help="LR and 16 levels shared only, the readings model with C down to 0.03; gate")
+    ap.add_argument("--split", type=int, default=0, help="mteb: 0 the original halving, else a reshuffle")
     ap.add_argument("--run-ids", type=int, nargs="+", default=None, help="only these runs")
     ap.add_argument("--dump", default=None, help="write the per-run results as JSON")
     ap.add_argument("--merge", nargs="+", default=None, help="print the table of these dumps")
@@ -310,18 +342,29 @@ def main():
             Fs = readings(xs, xs, Ys, LADDER, a, ml, self_loo=True)
             Fv = readings(xv, xs, Ys, LADDER, a, ml)
             Ft = readings(xt, xs, Ys, LADDER, a, ml)
-            for name, js, kw in (settings_sweep if args.sweep else settings_fixed if args.fixed
-                                  else settings)(len(LADDER)):
+            for name, js, kw in (settings_lowc if args.low_c else settings_extra if args.extra else settings_sweep if args.sweep
+                                  else settings_fixed if args.fixed else settings)(len(LADDER)):
                 if not js and a != args.backoff[0]:
                     continue                   # plain LR does not use the readings
                 f = (lambda F: F[:, :, js]) if js else (lambda F: None)
-                Cs = CS if not js else CS_READ if kw.get("use_x", True) else (0.1,)
+                Cs = (CS_FINE if args.extra or args.low_c else CS) if not js else \
+                    CS_READ_LOW if args.low_c else CS_READ if kw.get("use_x", True) else (0.1,)
                 grid = [(C, Cu, T) for C in Cs
                         for Cu, T in ([(None, 0.0)] if not js or "fixed" in kw else
                                       [(cu, t) for cu in CU for t in args.size_target]
                                       if len(js) > 1 else [(cu, 0.0) for cu in CU1])]
                 m = fit(xs, ys_, f(Fs), grid, ml, K, **kw)
                 vs, ts = score(m, xv, f(Fv), yv_, ml), score(m, xt, f(Ft), yt_, ml)
+                if args.extra and not js:      # keep the validation-best LR for the controls
+                    with torch.no_grad():
+                        g = int(np.argmin([v[0] for v in vs]))
+                        lv = torch.log_softmax(m(xv, None)[g], -1)
+                        lt = torch.log_softmax(m(xt, None)[g], -1)
+                        for s in np.exp(np.linspace(np.log(0.25), np.log(4.0), 81)):
+                            cand.setdefault("LR + temperature scaling", []).append(
+                                (mean_bits(torch.log_softmax(lv * s, -1), yv_).item(),
+                                 mean_bits(torch.log_softmax(lt * s, -1), yt_).item(),
+                                 ts[g][1], f"C={grid[g][0]:.3g} s={s:.3g}"))
                 size = m.mean_abs().tolist() if len(js) > 1 else [0.0] * len(grid)
                 for (C, Cu, T), (vb, _), (tb, acc), sz in zip(grid, vs, ts, size):
                         tag = f"C={C:g}" + (f" Cc={Cu:g}" if Cu else "") + (f" T={T:g}" if T else "") + \
@@ -329,9 +372,25 @@ def main():
                               (f" a={a:g}" if js else "") + \
                               (f" τ={LADDER[js[0]]:.3g}" if len(js) in (1, 2) else "")
                         cand.setdefault(name, []).append((vb, tb, acc, tag))
+            if args.extra:                     # p = (1 − α) p_LR + α p_read(τ), α and τ on validation
+                with torch.no_grad():
+                    for j in (6, 8, 10, 12):
+                        for al in (0.03, 0.1, 0.2, 0.3, 0.5):
+                            mix = lambda l, F: torch.logaddexp(l + np.log(1 - al),
+                                                               F[:, :, j] + np.log(al))
+                            pv, pt = mix(lv, Fv), mix(lt, Ft)
+                            cand.setdefault("LR + kNN mixture (prob.)", []).append(
+                                (mean_bits(pv, yv_).item(), mean_bits(pt, yt_).item(),
+                                 (pt.argmax(-1) == yt_).double().mean().item(),
+                                 f"α={al:g} a={a:g} τ={LADDER[j]:.3g}"))
+        best = {}
         for name, c in cand.items():
-            vb, tb, acc, tag = min(c, key=lambda t: t[0])
+            vb, tb, acc, tag = best[name] = min(c, key=lambda t: t[0])
             res.setdefault(name, []).append((tb, acc, tag))
+        if args.extra or args.low_c:           # LR or the 16-level ladder, whichever wins validation
+            gn = min(("logistic regression", "LR + 16 levels, shared c"), key=lambda k: best[k][0])
+            res.setdefault("gate: LR or 16 levels", []).append(
+                (best[gn][1], best[gn][2], "LR" if gn == "logistic regression" else "16 levels"))
         print(f"  run {r}: {len(xs)} stored + {len(xv)} validation, {len(xt)} test, "
               f"{time.time() - t0:.0f}s", flush=True)
         if args.dump:

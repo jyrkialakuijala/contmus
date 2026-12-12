@@ -51,6 +51,8 @@ def load(i):
         d = json.load(open(f))
         enc, task = f.stem.split("__")
         task, split = task.rsplit("_s", 1)
+        if not (LOWC / enc / f"{task}_s{split}.json").exists():
+            continue                     # other encoders and domains: summarized by analyses.py
         ref = json.load(open(LOWC / enc / f"{task}_s{split}.json"))["res"]
         r16 = ref["LR + 16 levels, shared c"][0][0]
         lr = ref["logistic regression"][0][0]

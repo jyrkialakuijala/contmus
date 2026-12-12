@@ -517,3 +517,32 @@
 398. **Related work survey.** kNN-LM, adaptive kernel estimators, deep kernel learning, Differential Transformer, logit adjustment.
 399. **Rules-to-code bridge.** Show how a spike-level reading becomes a precedent table entry (RulesToCode.md).
 400. **LUT network bridge.** Express readings as soft lookup tables (LUTNetworks.md) and test stacking two layers.
+
+## 21. Multilingual (added 2026-12-12)
+
+A much stronger multilingual check than §15's MASSIVE runs with multilingual MiniLM. Benchmark
+(`proto/prep_multiling.py`): MASSIVE intent and scenario and SIB200 topics in 8 languages
+(en, de, fi, zh, ja, sw, ar, ru), parallel so that translations always fall in the same half;
+native German, Finnish and Chinese tasks; Amazon reviews, MTOP and multilingual sentiment in the
+languages they share with the 8. Encoders: BGE-M3, multilingual E5 large and base, LaBSE,
+multilingual MPNet and MiniLM, and English BGE base as a mismatched control. Ideas in
+`proto/ideas_ml.py`; reference and LR are 2610 / 2611 on each encoder's cache.
+
+401. **The method on a strong multilingual encoder.** Reference against LR on BGE-M3 over every task and language.
+402. **Encoder ladder, multilingual.** The same on all 7 encoders: does the gain shrink as the encoder gets stronger, as MiniLM against BGE suggested in English?
+403. **Gain against language resources.** Per-language Δ on the parallel tasks, where the content is identical and only the language changes: high-resource (en, de, ru, zh, ja, ar) against lower-resource (fi, sw).
+404. **Is 0.17·d₁ universal?** The τ-peak / d₁ ratio of the fitted c per language and encoder.
+405. **Pooled multilingual memory.** A query reads over the stored sets of all 8 languages (8× the neighbours, all translations of the stored set); LR stays in-language.
+406. **Own- and other-language banks.** Two reading banks with separate level weights, so the fit can discount cross-language neighbours.
+407. **Zero-shot cross-lingual transfer.** English memory and LR, queries in another language: do readings transfer better or worse than LR weights?
+408. **Language-mean centring.** Remove each language's mean embedding (from unlabelled in-language text) before reading, in the pooled (405) and zero-shot (407) settings.
+409. **BGE-M3 sparse lexical bank.** A second bank on BGE-M3's learned term weights.
+410. **BGE-M3 multi-vector bank.** A second bank on ColBERT MaxSim over BGE-M3's token vectors.
+411. **Character n-grams across scripts.** The TF-IDF word (94) and character n-gram (95) banks on Finnish (rich morphology), Chinese and Japanese (no spaces) and the rest.
+412. **Few-shot per language.** 8 and 32 examples per class (2070–2073) on the multilingual tasks.
+413. **Translate-test.** Translate stored and query texts to English with the local LLM and use English BGE, against the native multilingual encoder.
+414. **Native against translated data.** Do the gains on translated MASSIVE / SIB200 hold on tasks written in the language (10kGNAD, FinToxicity, TNews, Waimai, …)?
+415. **Tokenizer fragmentation.** Subword tokens per character per language against Δ.
+416. **Mismatched encoder.** English BGE on the non-English tasks: do the readings rescue an encoder that does not know the language more than LR does?
+417. **Language-gated pooled memory.** 405 with other-language kernel weights × e^−γ, γ chosen on validation (∞ = in-language only).
+418. **Two multilingual encoders.** A second bank from another multilingual encoder (93, the best English idea, in the multilingual setting).

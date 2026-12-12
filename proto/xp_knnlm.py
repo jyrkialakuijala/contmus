@@ -95,6 +95,11 @@ def knn(Q, K, k, chunk=512):
     return torch.cat(D), torch.cat(I)
 
 
+def nll(LP, y):
+    """Mean bits of the true token under log-probabilities LP (n, V)."""
+    return float(-LP.double().gather(1, y[:, None]).mean() / LN2)
+
+
 class Sparse:
     """Multi-level readings with the LM as backoff, kept sparse: per query row the distinct
     neighbour values ("groups", ≤ k) carry kernel mass; every other word w has

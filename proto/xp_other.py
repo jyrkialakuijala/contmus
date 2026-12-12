@@ -45,8 +45,8 @@ def sts():
     P = {}
     for sp in ("train", "validation", "test"):
         d = ds[sp]
-        u = enc.encode(list(d["sentence1"]), normalize_embeddings=True, batch_size=64)
-        v = enc.encode(list(d["sentence2"]), normalize_embeddings=True, batch_size=64)
+        u = enc.encode(list(d["sentence1"]), normalize_embeddings=True, batch_size=64).astype(np.float64)
+        v = enc.encode(list(d["sentence2"]), normalize_embeddings=True, batch_size=64).astype(np.float64)
         f = np.concatenate([u * v, np.abs(u - v)], 1)
         f /= np.linalg.norm(f, axis=1, keepdims=True)
         P[sp] = (torch.as_tensor(f), torch.as_tensor((u * v).sum(1)), torch.as_tensor(np.array(d["score"], float)))
@@ -113,7 +113,7 @@ def stream():
     rows.sort(key=lambda r: r[0])
     texts = [r[1] for r in rows]
     _, y = np.unique([str(r[2]) for r in rows], return_inverse=True)
-    x = torch.as_tensor(mini().encode(texts, normalize_embeddings=True, batch_size=64))
+    x = torch.as_tensor(mini().encode(texts, normalize_embeddings=True, batch_size=64)).double()
     y = torch.as_tensor(y)
     K = int(y.max()) + 1
     B, start = 200, 600

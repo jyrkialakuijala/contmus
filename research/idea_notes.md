@@ -98,7 +98,7 @@ Fixes made while running: idea 81 (non-contiguous tensor under L-BFGS on CUDA) a
 124 (CPU random generator on the CUDA default device) failed on every MiniLM task; both
 fixed and re-queued.
 
-### Idea 65: level weights gated by local scale and local label entropy, first run (prior rank 22, predicted −0.0005)
+### Idea 65: level weights gated by local scale and local label entropy, first run (prior rank 16, predicted −0.0020, p_win 0.40)
 
 - BGE: +0.0397 ± 0.0084 bits (worse), better on 31/99. MiniLM: **+0.76 bits**, with
   YahooAnswers at 58.5 bits and CUAD Source Code Escrow at 12.4 (reference 1.76 and 0.28).

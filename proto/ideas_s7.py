@@ -307,7 +307,7 @@ def hierarchical_output(t):
     mu = (t.Ys.T @ t.xs) / t.Ys.sum(0)[:, None].clamp_min(1)
     ng = int(round(np.sqrt(t.K)))
     grp = KMeans(ng, n_init=4, random_state=0).fit_predict(mu.cpu().numpy())
-    Gm = torch.nn.functional.one_hot(torch.tensor(grp), ng).double()      # (K, ng)
+    Gm = torch.nn.functional.one_hot(torch.tensor(grp, dtype=torch.long), ng).double()      # (K, ng)
     Yg = t.Ys @ Gm
     D3 = (dist(t.xs, t.xs), dist(t.xv, t.xs), dist(t.xt, t.xs))
     pg = (Yg.sum(0) + 0.5) / (len(Yg) + 0.5 * ng)

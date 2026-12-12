@@ -1,0 +1,1 @@
+{"idea": 65, "task": "CUADNonCompeteLegalBenchClassification", "split": 0, "bits": 0.39581505359202523, "acc": 0.8973214285714286, "tag": "C=1000 Cc=1 T=1.25 a=0.001", "val_bits": 0.15205651158567113, "seconds": 37.893394231796265, "device": "cpu"}

@@ -396,7 +396,7 @@ def gated_grid(t, feats):
     cand = []
     for a in BACKOFF:
         F3 = t.F(a)
-        gs, gv, gt = feats(t, F3)
+        gs, gv, gt = (g.clamp(-3, 3) for g in feats(t, F3))   # unclipped 65 hit 58 bits
         c, _ = fit_score_x(t, gated(F3[0], gs), gated(F3[1], gv), gated(F3[2], gt), len(LADDER),
                            GRID16, f" a={a:g}")
         cand += c

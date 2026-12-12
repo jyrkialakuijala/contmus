@@ -1,0 +1,1 @@
+{"idea": 82, "task": "OPP115ThirdPartySharingCollectionLegalBenchClassification", "split": 0, "bits": 0.48323101199090157, "acc": 0.8560700876095119, "tag": "C=10 Cc=1 T=1.25 a=0.001", "val_bits": 0.39457040408798777, "seconds": 62.83651828765869, "device": "cpu"}

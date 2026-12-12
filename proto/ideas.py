@@ -438,7 +438,7 @@ def nca_metric(t):
     τ = 0.17·d₁) fitted on the stored set, rank 64, started from the top-64 principal
     directions, with an L2 pull towards that start; LR unchanged."""
     mu = t.xs.mean(0)
-    V = torch.linalg.svd(t.xs - mu, full_matrices=False).Vh[:64].T.clone()
+    V = torch.linalg.svd(t.xs - mu, full_matrices=False).Vh[:64].T.contiguous().clone()
     d1 = float(knn_dist(t.xs, t.xs, (1,), loo=True)[:, 0].median())
     A0 = V.clone()
     A = torch.nn.Parameter(V)
@@ -506,7 +506,8 @@ def mlp_base(t):
         def __init__(self, G, dim, K, L):
             super().__init__(G, 64, K, L, coef="shared")
             self.U = torch.nn.Parameter(0.05 * torch.randn(G, dim, 64,
-                                                           generator=torch.Generator().manual_seed(1)))
+                                                           generator=torch.Generator().manual_seed(1),
+                                                           device="cpu").to(torch.get_default_device()))
             self.dim = dim
 
         def forward(self, x, F):

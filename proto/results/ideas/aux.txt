@@ -53,3 +53,10 @@
 2611 bge 8 LegalBench
 2610 bge 9 LegalBench
 2611 bge 9 LegalBench
+2610 new 0
+2611 new 0
+2610 new_minilm 0
+2611 new_minilm 0
+2610 minilm_setfit_mt 0
+2611 minilm_setfit_mt 0
+2610 minilm_raw 0

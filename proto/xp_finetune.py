@@ -7,6 +7,10 @@ ideas 2610 (reference) and 2611 (LR) run on them:
   full     322/370  full fine-tuning with a linear head (cross-entropy), up to 4 epochs, early
                     stopping on validation bits; its own test bits saved in results/xp/322/;
                     cache minilm_ft → 2610 there = 370 (readings over the fine-tuned states)
+  setfit_mt 367     setfit with MiniLM's attention converted to multi-temperature heads:
+                    Σ_j c_hj softmax(s_j q·k/√d), s = (2, 1, 0.5), c initialized (0, 1, 0) (exactly the
+                    pretrained model), learned with the rest; cache minilm_setfit_mt (compare with
+                    minilm_setfit through 2610 / 2611)
   simcse   275      unsupervised SimCSE (dropout positives) on the stored texts of all
                     LegalBench tasks, 1 epoch, one model; cache minilm_simcse for every task
 
@@ -41,9 +45,30 @@ class Split:
         self.ref = d
 
 
-def encoder(device):
+def encoder(device, multi_temp=False):
     from transformers import AutoModel, AutoTokenizer
-    return AutoTokenizer.from_pretrained(MINILM), AutoModel.from_pretrained(MINILM).to(device)
+    if not multi_temp:
+        return AutoTokenizer.from_pretrained(MINILM), AutoModel.from_pretrained(MINILM).to(device)
+    import transformers.models.bert.modeling_bert as mb
+    m = AutoModel.from_pretrained(MINILM, attn_implementation="eager")
+    for layer in m.encoder.layer:
+        sa = layer.attention.self
+        sa.mt_c = torch.nn.Parameter(torch.tensor([0.0, 1.0, 0.0]).repeat(sa.config.num_attention_heads, 1))
+
+    def mt_attention(module, query, key, value, attention_mask, scaling=None, dropout=0.0, **kw):
+        scaling = scaling if scaling is not None else query.size(-1) ** -0.5
+        L = torch.matmul(query, key.transpose(2, 3)) * scaling
+        if attention_mask is not None:
+            L = L + attention_mask
+        c = getattr(module, "mt_c", None)
+        if c is None:
+            A = torch.softmax(L, -1)
+        else:
+            A = sum(c[:, j][None, :, None, None] * torch.softmax(L * s, -1) for j, s in enumerate((2.0, 1.0, 0.5)))
+        A = torch.nn.functional.dropout(A, p=dropout, training=module.training)
+        return torch.matmul(A, value).transpose(1, 2).contiguous(), A
+    mb.eager_attention_forward = mt_attention
+    return AutoTokenizer.from_pretrained(MINILM), m.to(device)
 
 
 def embed(tok, m, texts, device, train=False, bs=64):
@@ -64,9 +89,9 @@ def save(key, name, X, sp):
     np.savez_compressed(CACHE / key / f"{name}.npz", xtr=X[:sp.ntr], ytr=sp.ref["ytr"], xte=X[sp.ntr:], yte=sp.ref["yte"])
 
 
-def setfit(name, args):
+def setfit(name, args, multi_temp=False):
     sp = Split(name)
-    tok, m = encoder(args.device)
+    tok, m = encoder(args.device, multi_temp)
     opt = torch.optim.AdamW(m.parameters(), lr=2e-5)
     tr = [sp.texts[i] for i in sp.it]
     y = torch.as_tensor(sp.y[sp.it], device=args.device)
@@ -86,7 +111,11 @@ def setfit(name, args):
             loss = -((logp * pos).sum(1)[has] / pos.sum(1)[has]).mean()        # supervised contrastive
             opt.zero_grad(); loss.backward(); opt.step()
     m.eval()
-    save("minilm_setfit", name, embed(tok, m, sp.texts, args.device), sp)
+    save("minilm_setfit_mt" if multi_temp else "minilm_setfit", name, embed(tok, m, sp.texts, args.device), sp)
+
+
+def setfit_mt(name, args):
+    setfit(name, args, multi_temp=True)
 
 
 def full(name, args):
@@ -155,7 +184,7 @@ def simcse(names, args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["setfit", "full", "simcse"])
+    ap.add_argument("what", choices=["setfit", "setfit_mt", "full", "simcse"])
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
     torch.manual_seed(0)
@@ -164,7 +193,7 @@ def main():
     if args.what == "simcse":
         simcse(names, args)
         return
-    key = {"setfit": "minilm_setfit", "full": "minilm_ft"}[args.what]
+    key = {"setfit": "minilm_setfit", "setfit_mt": "minilm_setfit_mt", "full": "minilm_ft"}[args.what]
     for n in names:
         if (CACHE / key / f"{n}.npz").exists():
             continue

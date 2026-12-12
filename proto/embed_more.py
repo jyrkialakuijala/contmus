@@ -66,7 +66,9 @@ def hf_pool(texts, device, how, layer=None, quant=None, normalize=True):
 def st_encode(key, texts, device, task):
     from sentence_transformers import SentenceTransformer
     m = SentenceTransformer(ST[key], device=device)
-    kw = dict(batch_size=32, normalize_embeddings=True, show_progress_bar=False)
+    if device == "cuda":
+        m = m.half()                                   # the GPU is shared with llama-server: fp16, small batches
+    kw = dict(batch_size=8 if device == "cuda" else 32, normalize_embeddings=True, show_progress_bar=False)
     if key == "e5":
         return m.encode(["query: " + s for s in texts], **kw)
     if key == "bge_instr":

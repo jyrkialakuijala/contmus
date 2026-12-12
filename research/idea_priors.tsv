@@ -399,3 +399,21 @@ id	kind	p_win	d_pred	group	why
 398	N			writing	writing
 399	N			writing	writing
 400	N			writing	writing
+401	X	0.75	-0.0150	multilingual	the English gain over LR (−0.024 for BGE) should carry over; MASSIVE's short utterances with 60 intents suit neighbours
+402	X	0.70	-0.0100	multilingual	weaker encoders gain more, as MiniLM did against BGE in English
+403	A			multilingual	analysis
+404	A			multilingual	analysis
+405	X	0.80	-0.0300	multilingual	translations are paraphrases with the same label; 8× the neighbours per class should sharpen every reading, most for weak languages
+406	E	0.60	-0.0050	multilingual	over 405: separate weights let the fit discount noisier cross-language neighbours
+407	X	0.55	-0.0050	multilingual	English readings over aligned embeddings transfer about as well as LR weights; both lose much against in-language
+408	E	0.65	-0.0080	multilingual	removing the per-language offset is known to help cross-lingual retrieval
+409	E	0.45	-0.0020	multilingual	lexical matches help on names and entities, little else (as SPLADE)
+410	E	0.40	-0.0020	multilingual	multi-vector MaxSim adds little over a strong dense vector (as 270)
+411	E	0.45	-0.0010	multilingual	character n-grams suit Finnish morphology and unsegmented Chinese / Japanese better than English
+412	X			multilingual	learning curve
+413	X	0.45	-0.0030	multilingual	LLM translation then English BGE is strong for high-resource languages, weak for Swahili
+414	X	0.65	-0.0100	multilingual	native tasks behave like the translated ones
+415	A			multilingual	analysis
+416	X	0.70	-0.0300	multilingual	a weak (mismatched) encoder leaves more for the readings, as MiniLM did
+417	E	0.55	-0.0030	multilingual	over 405: validation picks how much to trust other languages
+418	E	0.60	-0.0080	multilingual	a second encoder's bank was the best English idea (93)

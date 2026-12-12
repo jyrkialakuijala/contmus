@@ -10,8 +10,9 @@ O=results/ideas/$I; mkdir -p $O
 # CPU and GPU arithmetic, so an idea and its reference must run on the same device.
 if [ -z "$ENCS" ]; then ENCS=bge; [ "$DEV" = cuda ] && ENCS=minilm; fi   # ENCS=… overrides
 for enc in $ENCS; do
-  for f in results/sslr/mteb_lowc/bge/*_s0.json; do     # the 100 tasks (same for every encoder)
-    t=$(basename $f _s0.json)
+  if [ -e cache/mteb/$enc/tasks.txt ]; then L=$(cat cache/mteb/$enc/tasks.txt)   # a domain's own tasks
+  else L=$(ls results/sslr/mteb_lowc/bge/ | sed -n 's/_s0.json$//p'); fi           # the 100 MTEB tasks
+  for t in $L; do
     out=$O/${enc}__${t}_s0.json; lock=$O/${enc}__${t}.lock
     [ -e $out ] && continue
     mkdir $lock 2>/dev/null || continue

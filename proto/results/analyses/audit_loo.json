@@ -1,0 +1,40 @@
+{
+ "sslr.readings(self_loo=True)": {
+  "own_reading_moves": 0.0625203569813344,
+  "duplicate_reading_moves": 7.188144695509446,
+  "ok": false
+ },
+ "ideas.readings_d(loo=True)": {
+  "own_reading_moves": 0.0625203569813344,
+  "duplicate_reading_moves": 7.188144695509446,
+  "ok": false
+ },
+ "ideas_s5.kernel_readings": {
+  "own_reading_moves": 0.0625203569813344,
+  "duplicate_reading_moves": 7.188144695509446,
+  "ok": false
+ },
+ "ideas_x.bank": {
+  "own_reading_moves": 0.0625203569813344,
+  "duplicate_reading_moves": 7.188144695509446,
+  "ok": false
+ },
+ "sslr_tau.TauSSLR.read(loo=True)": {
+  "own_reading_moves": 0.06453852113757197,
+  "duplicate_reading_moves": 7.196237031604483,
+  "ok": false
+ },
+ "168": {
+  "autograd": [
+   -0.00043008941270298673,
+   -0.04399235202381108,
+   0.009845791352498757
+  ],
+  "finite_difference": [
+   -0.0004300892975095394,
+   -0.04399235209451291,
+   0.00984579151541709
+  ],
+  "max_rel_err": 2.6783604447627095e-07
+ }
+}

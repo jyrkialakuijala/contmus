@@ -171,3 +171,13 @@ Not runnable here, with the reason:
 - **Result:** no gain. BGE +0.0008 ± 0.0029 (better on 52/99, p = 0.69); MiniLM +0.0021 ± 0.0028 (54/99, p = 0.42).
 - **Per family:** it helps the topic tasks (Wikipedia chemistry −0.009, 25/30 better) and LearnedHands, and hurts CUAD (+0.013) and the other small legal tasks.
 - **Lesson:** soft labels propagated from the stored set add density where classes are already well separated (topics), but in legal tasks with near-duplicate clauses they reinforce the model's own mistakes. A gate per family would split the difference, but nothing in validation picks it reliably. Prior roughly right on size and sign odds; the sign is the losing one.
+
+### Idea 2: per-query bandwidth, τ scaled by the query's own d₁(x) (prior rank 10, predicted −0.0020, p_win 0.50)
+- **Result:** worse. BGE +0.0014 ± 0.0037, MiniLM +0.0079 ± 0.0031; better on only 37/99 for each (sign p = 0.015).
+- **Per family:** it helps ContractNLI (−0.015, 12/16) and LearnedHands, the tasks with templated near-duplicates where a query's own scale differs most from the task median. It hurts everywhere else, most in topics, Diversity and the small legal tasks.
+- **Lesson:** d₁(x) of a single query is too noisy to set the scale, and the 16-level ladder already covers the range of scales; making the ladder move with the query removes the cross-query consistency that lets one c vector fit all queries. Consistent with idea 3 (10th-neighbour scale, also worse).
+
+### Idea 81: learned low-rank metric (NCA) for the reading distances (prior rank 18, predicted −0.0020, p_win 0.35)
+- **Result:** much worse. BGE +0.110 ± 0.051 (36/99), MiniLM +0.153 ± 0.047 (24/99, p = 3e-7). The worst of all tested ideas.
+- **Per family:** small losses on the large topic and CUAD tasks; catastrophic on small legal tasks (+0.90 bits in "legal: other"), Diversity (+0.23) and sentiment (+0.13).
+- **Lesson:** NCA fitted on the stored set pulls same-label points together *on the stored set*, which makes the leave-one-out readings look far more certain than they will be on new queries; the c weights then trust the readings too much. A learned metric needs its own held-out fit (or cross-fitting) before the readings are computed. My prior flagged the overfitting but badly underestimated its size.

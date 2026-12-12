@@ -196,11 +196,11 @@ for _id, _kw, _doc in [
 
 @idea(3120)
 def sensitivity(t):
-    """312: the reference grid over a ∈ {0.0003, 0.001, 0.003, 0.01, 0.03} and ladder shifts
+    """312: the reference grid over a ∈ {0.0003, 0.003, 0.03} and ladder shifts
     ×{0.5, 1, 2}; every candidate's test bits stored for the sensitivity curves."""
     cand = []
     for shift in (0.5, 1.0, 2.0):
-        for a in (0.0003, 0.001, 0.003, 0.01, 0.03):
+        for a in (0.0003, 0.003, 0.03):
             c, _ = fit_score(t, *t.F(a, np.asarray(LADDER) * shift), GRID16,
                              f" a={a:g} shift={shift:g}", coef="shared")
             cand += c

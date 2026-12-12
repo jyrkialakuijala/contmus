@@ -59,4 +59,3 @@
 2611 new_minilm 0
 2610 minilm_setfit_mt 0
 2611 minilm_setfit_mt 0
-2610 minilm_raw 0

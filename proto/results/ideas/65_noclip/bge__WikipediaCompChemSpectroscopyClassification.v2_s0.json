@@ -1,0 +1,1 @@
+{"idea": 65, "task": "WikipediaCompChemSpectroscopyClassification.v2", "split": 0, "bits": 0.2995127481506716, "acc": 0.9145454545454546, "tag": "C=10 Cc=1 T=1.25 a=0.003", "val_bits": 0.29017838620356623, "seconds": 6501.523890018463, "device": "cpu"}

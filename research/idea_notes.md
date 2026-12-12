@@ -97,3 +97,17 @@ Lesson for intuition: borrowed tricks need the same data regime to transfer.
 Fixes made while running: idea 81 (non-contiguous tensor under L-BFGS on CUDA) and idea
 124 (CPU random generator on the CUDA default device) failed on every MiniLM task; both
 fixed and re-queued.
+
+### Idea 65: level weights gated by local scale and local label entropy, first run (prior rank 22, predicted −0.0005)
+
+- BGE: +0.0397 ± 0.0084 bits (worse), better on 31/99. MiniLM: **+0.76 bits**, with
+  YahooAnswers at 58.5 bits and CUAD Source Code Escrow at 12.4 (reference 1.76 and 0.28).
+- Cause: the gate features were not clipped. The entropy features are standardized on
+  leave-one-out readings of the stored set, but test readings are not leave-one-out, so
+  test queries land far outside the training range and the gated level weights
+  extrapolate without bound. Same failure as the first run of 104.
+- Fix: clip all gate features to ±3 in `gated_grid` (also covers 187, not yet run). The
+  unclipped results are kept in results/ideas/65_noclip; 65 is re-queued.
+- Lesson: any feature that multiplies the readings needs a bounded range at test time;
+  winner 29 got away without the clip only because log k-NN distances shift little
+  between stored and query points.

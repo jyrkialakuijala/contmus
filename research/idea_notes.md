@@ -80,3 +80,20 @@ spans every scale; adaptive bandwidth adds nothing to choose from, and rescaling
 noisy local density only distorts the distances that the shared c was tuned on. The
 k-NN folklore ("adaptive bandwidth beats fixed") assumes one bandwidth; with a learned
 mixture over scales it does not carry over.
+
+### Idea 82: all-but-the-top (remove mean and top principal directions before reading) (prior rank 9, predicted −0.002, p_win 0.45)
+
+- BGE: **+0.0108 ± 0.0033 bits** (worse), better on 31/99, sign p = 0.0003.
+- MiniLM: **+0.0086 ± 0.0034**, better on 34/99, p = 0.002.
+- Losses largest on "topic: other" (+0.030) and CUAD (+0.021); only ContractNLI and
+  LearnedHands gain slightly.
+
+Verdict: **clearly loses**, the worst metric change so far. The dominant directions of
+these task-specific embedding sets are not "common noise" but carry label information
+(the topic and clause-type axes). The post-processing trick was designed for word vectors
+over a whole vocabulary; on a narrow task corpus the top directions are the task.
+Lesson for intuition: borrowed tricks need the same data regime to transfer.
+
+Fixes made while running: idea 81 (non-contiguous tensor under L-BFGS on CUDA) and idea
+124 (CPU random generator on the CUDA default device) failed on every MiniLM task; both
+fixed and re-queued.

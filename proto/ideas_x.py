@@ -297,6 +297,9 @@ def lr_any_encoder(t):
 def readings_from(t, enc, dims=None):
     """The reference grid with the readings computed on another embedding of the same rows
     (LR stays on the task's own)."""
+    if enc.startswith("minilm") and not t.name.startswith("minilm/"):
+        from ideas import ref_cands
+        return [(v, b, a, tag + " (MiniLM variant: MiniLM tasks only)") for v, b, a, tag in ref_cands(t)]
     rs, rv, rt = other_encoder(t, enc)
     if dims:
         rs, rv, rt = (unit(x[:, :dims]) for x in (rs, rv, rt))
@@ -336,3 +339,50 @@ def matryoshka_readings(t):
     for k in (64, 128, 256):
         cand += readings_from(t, "mrl", dims=k)
     return cand
+
+
+# ---------------------------------------------------------------- smaller stored sets
+
+def subsample(t, per_class=None, total=None, seed=0):
+    """Keep per_class examples of each class (or total examples, stratified at random) in the
+    stored set; validation and test unchanged. Clears the readings cache."""
+    rng = np.random.default_rng(seed)
+    y = t.ys.cpu().numpy()
+    if per_class:
+        keep = np.concatenate([rng.permutation(np.flatnonzero(y == k))[:per_class] for k in range(t.K)])
+    else:
+        keep = rng.permutation(len(y))[:total]
+    keep = torch.as_tensor(np.sort(keep))
+    t.xs, t.ys = t.xs[keep], t.ys[keep]
+    t.Ys = torch.nn.functional.one_hot(t.ys, t.K).double()
+    t._F = {}
+    return t
+
+
+def ref_and_lr(t, which):
+    if which == "lr":
+        return IDEAS_X_LR(t)
+    from ideas import reference
+    return reference(t)[0]
+
+
+def IDEAS_X_LR(t):
+    return lr_any_encoder(t)
+
+
+for _id, _kw, _which in [(2070, dict(per_class=8), "ref"), (2071, dict(per_class=8), "lr"),
+                         (2072, dict(per_class=32), "ref"), (2073, dict(per_class=32), "lr"),
+                         (2010, dict(total=100), "ref"), (2011, dict(total=100), "lr"),
+                         (2012, dict(total=300), "ref"), (2013, dict(total=300), "lr")]:
+    def _f(t, kw=_kw, which=_which):
+        return ref_and_lr(subsample(t, **kw), which)
+    _f.__doc__ = f"{'Reference' if _which == 'ref' else 'LR'} with the stored set cut to {_kw} (207 / 201)."
+    idea(_id)(_f)
+
+
+@idea(2600)
+def zero_shot_start(t):
+    """260: 8 examples per class plus the label names as stored examples (242's bank, w = 5);
+    compare with 2070 (8 per class without names)."""
+    subsample(t, per_class=8)
+    return label_bank(t)

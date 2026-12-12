@@ -34,7 +34,7 @@ def unit(x):
     return x / np.linalg.norm(x, axis=1, keepdims=True).clip(1e-12)
 
 
-def hf_pool(texts, device, how, layer=None, quant=None):
+def hf_pool(texts, device, how, layer=None, quant=None, normalize=True):
     """MiniLM through transformers with a chosen pooling / layer / precision."""
     from transformers import AutoModel, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(MINILM)
@@ -59,7 +59,8 @@ def hf_pool(texts, device, how, layer=None, quant=None):
             else:
                 e = (h * mask).sum(1) / mask.sum(1)
             out.append(e.cpu().numpy())
-    return unit(np.concatenate(out))
+    x = np.concatenate(out)
+    return unit(x) if normalize else x
 
 
 def st_encode(key, texts, device, task):
@@ -111,6 +112,8 @@ def main():
             x = hf_pool(texts, args.device, "max")
         elif k == "minilm_l3":
             x = hf_pool(texts, args.device, "mean", layer=3)
+        elif k == "minilm_raw":
+            x = hf_pool(texts, args.device, "mean", normalize=False)
         elif k == "minilm_int8":
             x = hf_pool(texts, args.device, "mean", quant="int8")
         elif k == "minilm_fp16":

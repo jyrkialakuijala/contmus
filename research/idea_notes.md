@@ -55,3 +55,28 @@ The first version against 9999: BGE −0.010 (73/99), MiniLM −0.010 (70/99). N
 
 - **Selection rules:** rules that fall back to LR cost bits, which confirms that the readings model is the right default (71, 80).
 - **Averaging:** spreading over settings (143) or models (72) helps a little on BGE. Validation-chosen mixtures do not.
+
+### Smoke test of the third batch (SCDDTrainingLegalBench, BGE, reference 0.4945 bits)
+
+- 117 (EM test-prior adaptation) first gave **1.53 bits**: plain Saerens EM run for 100
+  iterations drives the prior of some classes to near zero on a 194-example test set, and
+  every test example of such a class then costs many bits. Changed to a MAP update that
+  keeps the training prior as n_test pseudo-counts (0.4896 bits). Lesson: unregularized
+  prior adaptation is dangerous for log loss even when it helps accuracy.
+- 141 (4-fold CV selection) did not finish within 40 minutes on one task under load; it is
+  four reference sweeps plus refits. Deferred.
+- The rest ran: 27, 46, 39, 135, 42, 88, 103, 108, 231, 230, 28, 1320, 1330.
+
+### Idea 3: bandwidth scaled by the 10th-neighbour distance (prior rank 7, predicted −0.002, p_win 0.50)
+
+Distances divided by s(x) = d₁₀(x)/median d₁₀, so dense regions read at finer scale.
+
+- BGE: **+0.0044 ± 0.0024 bits** (worse), better on 33/99, sign p = 0.001.
+- MiniLM: +0.0022 ± 0.0023, better on 49/99.
+- Only ContractNLI and OPP115 gain a little; SCDBP/SCDD, Diversity and "topic: other" lose most.
+
+Verdict: **loses**. Intuition wrong in sign. The 16-level ladder with a learned c already
+spans every scale; adaptive bandwidth adds nothing to choose from, and rescaling by a
+noisy local density only distorts the distances that the shared c was tuned on. The
+k-NN folklore ("adaptive bandwidth beats fixed") assumes one bandwidth; with a learned
+mixture over scales it does not carry over.

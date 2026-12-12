@@ -1,0 +1,1 @@
+{"idea": 3, "task": "minilm/LearnedHandsFamilyLegalBenchClassification", "split": 0, "bits": 0.24774152978824898, "acc": 0.927, "tag": "C=0.1 Cc=1 T=1.5 a=0.001", "val_bits": 0.2849899991472935, "seconds": 35.65565490722656, "device": "cuda"}

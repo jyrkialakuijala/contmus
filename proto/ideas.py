@@ -182,8 +182,10 @@ def scaled_grid(t, scale):
 def knn_scale(t, k):
     """s(x) = d_k(x) / median over stored points of d_k (leave-one-out)."""
     ss = knn_dist(t.xs, t.xs, (k,), loo=True)[:, 0]
-    med = ss.median()
-    return (ss / med, knn_dist(t.xv, t.xs, (k,))[:, 0] / med, knn_dist(t.xt, t.xs, (k,))[:, 0] / med)
+    med = ss.median().clamp_min(1e-3)
+    # floor at 1/10 of the median: exact duplicates (d_k = 0) would otherwise divide by zero
+    f = lambda s: (s / med).clamp_min(0.1)
+    return (f(ss), f(knn_dist(t.xv, t.xs, (k,))[:, 0]), f(knn_dist(t.xt, t.xs, (k,))[:, 0]))
 
 
 def transformed(t, f):
@@ -573,6 +575,282 @@ def val_in_memory_batched(t):
     Ft = sslr.readings(t.xt, xa, Ya, LADDER, a, False)
     tb, acc = sslr.score(m, t.xt, Ft, t.yt, False)[gi]
     return [(0.0, tb, acc, f"a={a:g} grid {gi} +val memory")]
+
+
+def with_penalty(t, pen, tag="", grid=GRID16, F=None):
+    """The reference grid with SSLR.level_penalty replaced by pen(self, target)."""
+    old = sslr.SSLR.level_penalty
+    sslr.SSLR.level_penalty = pen
+    try:
+        cand = []
+        for a in BACKOFF:
+            c, _ = fit_score(t, *(F(a) if F else t.F(a)), grid, f" a={a:g}" + tag, coef="shared")
+            cand += c
+    finally:
+        sslr.SSLR.level_penalty = old
+    return cand
+
+
+@idea(27)
+def l1_levels(t):
+    """Level penalty R(Σc − 1)² + κΣ|c| (convex) instead of the size target; κ ∈ {0.03, 0.3}
+    takes the place of T ∈ {1.25, 1.5}."""
+    kappa = {1.25: 0.03, 1.5: 0.3}
+
+    def pen(self, target):
+        c = self.c
+        k = torch.tensor([kappa[float(x)] for x in target])
+        return sslr.SUM_RATIO * (c.sum(-1) - 1) ** 2 + k * torch.sqrt(c * c + 1e-6).sum(-1)
+    return with_penalty(t, pen, " L1")
+
+
+@idea(46)
+def no_surround(t):
+    """Ablation: the reference with negative level weights forbidden (a stiff pull on c < 0)."""
+    old = sslr.SSLR.level_penalty
+
+    def pen(self, target):
+        return old(self, target) + 1e4 * (torch.relu(-self.c) ** 2).sum(-1)
+    return with_penalty(t, pen, " c≥0")
+
+
+@idea(39)
+def prior_term(t):
+    """β log π as one more reading column under the shared c (predicted: no effect, the
+    class bias absorbs it). β is the 17th weight of c."""
+    logpi = torch.log((t.Ys.sum(0) + 0.5) / (len(t.Ys) + 0.5 * t.K))
+
+    def F(a):
+        return tuple(torch.cat([X, logpi.expand(len(X), -1)[:, :, None]], 2) for X in t.F(a))
+    return with_penalty(t, sslr.SSLR.level_penalty, " +logπ", F=F)
+
+
+@idea(135)
+def early_stopping(t):
+    """The reference's candidates plus the same grid fitted with L-BFGS stopped early
+    (at most 30 or 100 iterations instead of 1500); validation picks."""
+    out = ref_cands(t)
+    orig = torch.optim.LBFGS
+    for it in (30, 100):
+        class Short(orig):
+            def __init__(self, params, **kw):
+                kw["max_iter"] = it
+                super().__init__(params, **kw)
+        torch.optim.LBFGS = Short
+        try:
+            for a in BACKOFF:
+                c, _ = fit_score(t, *t.F(a), GRID16, f" a={a:g} iter≤{it}", coef="shared")
+                out += c
+        finally:
+            torch.optim.LBFGS = orig
+    return out
+
+
+@idea(42)
+def leave_nearest_out(t):
+    """16 more readings with each query's nearest stored neighbour left out (32 levels,
+    one shared c): lets the fit discount the single closest copy explicitly."""
+    def lno(D, loo):
+        D = D.clone()
+        if loo:
+            D.fill_diagonal_(float("inf"))
+        D[torch.arange(len(D)), D.argmin(1)] = float("inf")
+        return D
+
+    def F(a):
+        base = t.F(a)
+        Ds, Dv, Dt = lno(dist(t.xs, t.xs), True), lno(dist(t.xv, t.xs), False), lno(dist(t.xt, t.xs), False)
+        extra = (readings_d(Ds, t.Ys, LADDER, a), readings_d(Dv, t.Ys, LADDER, a),
+                 readings_d(Dt, t.Ys, LADDER, a))
+        return tuple(torch.cat([b, e], 2) for b, e in zip(base, extra))
+    return with_penalty(t, sslr.SSLR.level_penalty, " +LNO", F=F)
+
+
+@idea(88)
+def hubness(t):
+    """CSLS-style hubness correction: d'(x, x_i) = d(x, x_i) + r_i − mean r, where r_i is
+    stored point i's mean distance to its 10 nearest stored neighbours, sign-flipped so
+    that hubs (small r) are pushed away: d' = d + (mean r − r_i)."""
+    r = torch.sort(dist(t.xs, t.xs) + torch.diag(torch.full((len(t.xs),), float("inf"))),
+                   1).values[:, :10].mean(1)
+    adj = (r.mean() - r)[None]
+    return scaled_grid(t, lambda t: ((dist(t.xs, t.xs) + adj).clamp_min(0),
+                                     (dist(t.xv, t.xs) + adj).clamp_min(0),
+                                     (dist(t.xt, t.xs) + adj).clamp_min(0)))
+
+
+def lr_probs(t, folds=5):
+    """Validation-chosen LR: out-of-fold probabilities for the stored points, and the
+    all-stored fit's probabilities for validation and test."""
+    grid = [(C, None, 0.0) for C in sslr.CS_FINE]
+    m = sslr.fit(t.xs, t.ys, None, grid, False, t.K)
+    g = int(np.argmin([v[0] for v in sslr.score(m, t.xv, None, t.yv, False)]))
+    with torch.no_grad():
+        pv, pt = torch.softmax(m(t.xv, None)[g], -1), torch.softmax(m(t.xt, None)[g], -1)
+    ps = torch.zeros(len(t.xs), t.K)
+    idx = np.random.default_rng(5).permutation(len(t.xs))
+    for f in range(folds):
+        te = torch.tensor(np.sort(idx[f::folds])); tr = torch.tensor(np.setdiff1d(idx, idx[f::folds]))
+        mf = sslr.fit(t.xs[tr], t.ys[tr], None, [grid[g]], False, t.K)
+        with torch.no_grad():
+            ps[te] = torch.softmax(mf(t.xs[te], None)[0], -1)
+    return ps, pv, pt
+
+
+@idea(103)
+def backoff_to_lr(t):
+    """Readings back off to the query's own (out-of-fold for stored points) LR prediction
+    instead of the class prior: p = (Σ w y + a p_LR(x)) / (Σ w + a), a ∈ {0.001, 0.003, 0.03}."""
+    ps, pv, pt = lr_probs(t)
+
+    def R(D, P, a, loo=False):
+        out = []
+        for tau in LADDER:
+            w = torch.exp(-D / tau)
+            if loo:
+                w.fill_diagonal_(0.0)
+            out.append(torch.log(((w @ t.Ys + a * P) / (w.sum(1, keepdim=True) + a)).clamp_min(1e-12)))
+        return torch.stack(out, 2)
+    cand = []
+    for a in BACKOFF + (0.03,):
+        F = (R(dist(t.xs, t.xs), ps, a, True), R(dist(t.xv, t.xs), pv, a), R(dist(t.xt, t.xs), pt, a))
+        c, _ = fit_score(t, *F, GRID16, f" a={a:g} backoff→LR", coef="shared")
+        cand += c
+    return cand
+
+
+@idea(108)
+def residual_readings(t):
+    """16 extra columns reading the stored points' out-of-fold LR residuals y − p_LR (kernel
+    averages, linear not log), with their own L2-pulled weights."""
+    ps, _, _ = lr_probs(t)
+    Rs = t.Ys - ps
+
+    def res(D, loo=False):
+        out = []
+        for tau in LADDER:
+            w = torch.exp(-D / tau)
+            if loo:
+                w.fill_diagonal_(0.0)
+            out.append((w @ Rs) / (w.sum(1, keepdim=True) + 1e-3))
+        return torch.stack(out, 2)
+    E = (res(dist(t.xs, t.xs), True), res(dist(t.xv, t.xs)), res(dist(t.xt, t.xs)))
+    cand = []
+    for a in BACKOFF:
+        F = t.F(a)
+        c, _ = fit_score_x(t, *(torch.cat([f, e], 2) for f, e in zip(F, E)), len(LADDER), GRID16,
+                           f" a={a:g} +residuals")
+        cand += c
+    return cand
+
+
+@idea(117)
+def test_prior_em(t):
+    """The reference, with the test predictions adapted to the test label prior by EM
+    (Saerens et al. 2002); selection on validation as before."""
+    cand, where = reference(t)
+    g = int(np.argmin([c[0] for c in cand]))
+    a, gi, m = where[g]
+    with torch.no_grad():
+        P = torch.softmax(m(t.xt, t.F(a)[2])[gi], -1)
+    pi0 = (t.Ys.sum(0) + 0.5) / (len(t.Ys) + 0.5 * t.K)
+    pi = pi0.clone()
+    for _ in range(100):
+        Q = P * (pi / pi0)
+        Q = Q / Q.sum(1, keepdim=True)
+        pi = (Q.sum(0) + len(Q) * pi0) / (2 * len(Q))    # MAP: train prior as n_test pseudo-counts
+    tb = float(-torch.log2(Q.gather(1, t.yt[:, None]).clamp_min(1e-12)).mean())
+    acc = float((Q.argmax(1) == t.yt).double().mean())
+    return [(cand[g][0], tb, acc, cand[g][3] + " +EM prior")]
+
+
+@idea(231)
+def class_mean_bank(t):
+    """16 more readings over class centroids (leave-one-out centroids for stored points):
+    p_k ∝ exp(−d(x, μ_k)/τ), mixed with backoff to π; one shared c over 32 levels."""
+    S = t.Ys.T @ t.xs                                      # (K, dim) class sums
+    cnt = t.Ys.sum(0)
+
+    def cent_d(x, loo):
+        if loo:                                            # remove the point from its own class mean
+            mu = (S[None] - t.Ys[:, :, None] * x[:, None, :]) / (cnt[None, :, None] - t.Ys[:, :, None]).clamp_min(1)
+        else:
+            mu = (S / cnt[:, None].clamp_min(1))[None].expand(len(x), -1, -1)
+        mu = mu / mu.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+        return (2 - 2 * torch.einsum("nd,nkd->nk", x, mu)).clamp_min(0)
+
+    pri = (t.Ys.sum(0) + 0.5) / (len(t.Ys) + 0.5 * t.K)
+
+    def R(dc, a):
+        return torch.stack([torch.log_softmax(-dc / tau, 1).exp().mul(1 - a).add(a * pri).log()
+                            for tau in LADDER], 2)
+
+    def F(a):
+        base = t.F(a)
+        ex = (R(cent_d(t.xs, True), a), R(cent_d(t.xv, False), a), R(cent_d(t.xt, False), a))
+        return tuple(torch.cat([b, e], 2) for b, e in zip(base, ex))
+    return with_penalty(t, sslr.SSLR.level_penalty, " +centroids", F=F)
+
+
+@idea(230)
+def pca_readings(t):
+    """Readings on the stored-mean-centred embeddings projected on their top 64 principal
+    directions (renormalized); LR unchanged."""
+    def f(x, t):
+        mu = t.xs.mean(0)
+        if not hasattr(t, "_pc64"):
+            t._pc64 = torch.linalg.svd(t.xs - mu, full_matrices=False).Vh[:64]
+        return (x - mu) @ t._pc64.T
+    return transformed(t, f)
+
+
+@idea(28)
+def per_class_shrunk(t):
+    """Per-class level weights c_k = c + δ_k, the shared c under the reference penalty and
+    δ pulled to 0 with ‖δ‖²/(2 C_c n)."""
+    K, L = t.K, len(LADDER)
+
+    def F(F3):          # columns: the 16 levels, then 16·K class-masked copies
+        def ex(X):
+            n = len(X)
+            eye = torch.eye(K)
+            return (X[:, :, None, :] * eye[None, :, :, None]).reshape(n, K, K * L)
+        return tuple(torch.cat([X, ex(X)], 2) for X in F3)
+    cand = []
+    for a in BACKOFF:
+        c, _ = fit_score_x(t, *F(t.F(a)), L, GRID16, f" a={a:g} per-class δ")
+        cand += c
+    return cand
+
+
+@idea(141)
+def cv_selection(t):
+    """Setting chosen by 4-fold cross-validation on the 1000 labelled examples (fold 0 is
+    the original stored/validation split) instead of the single validation quarter; the
+    chosen setting's fold-0 model (the reference fit) is tested."""
+    xa = torch.cat([t.xs, t.xv]); ya = torch.cat([t.ys, t.yv])
+    n, ns = len(xa), len(t.xs)
+    rest = np.random.default_rng(77).permutation(ns)       # folds 1-3 cut the stored part
+    folds = [np.arange(ns, n)] + [np.sort(rest[f::3]) for f in range(3)]
+    vb = None
+    tests = None
+    for f, held in enumerate(folds):
+        keep = np.setdiff1d(np.arange(n), held)
+        xs, ys, xh, yh = xa[keep], ya[keep], xa[held], ya[held]
+        Ys = torch.nn.functional.one_hot(ys, t.K).double()
+        out_v, out_t = [], []
+        for a in BACKOFF:
+            Fs = sslr.readings(xs, xs, Ys, LADDER, a, False, self_loo=True)
+            Fh = sslr.readings(xh, xs, Ys, LADDER, a, False)
+            m = sslr.fit(xs, ys, Fs, GRID16, False, t.K, coef="shared")
+            out_v += [b * len(held) for b, _ in sslr.score(m, xh, Fh, yh, False)]
+            if f == 0:
+                out_t += sslr.score(m, t.xt, sslr.readings(t.xt, xs, Ys, LADDER, a, False), t.yt, False)
+        vb = np.array(out_v) if vb is None else vb + np.array(out_v)
+        if f == 0:
+            tests = out_t
+    tags = [f"a={a:g} grid {g}" for a in BACKOFF for g in range(len(GRID16))]
+    return [(v / n, tb, acc, tag + " 4-fold CV") for v, (tb, acc), tag in zip(vb, tests, tags)]
 
 
 @idea(9999)

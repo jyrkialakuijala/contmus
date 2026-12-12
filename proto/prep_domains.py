@@ -130,7 +130,7 @@ def audio(args):
     with torch.no_grad():
         for i in range(0, len(ds), 16):
             a = [r["array"] for r in ds[i:i + 16]["audio"]]
-            b = proc(audios=a, sampling_rate=48_000, return_tensors="pt").to(args.device)
+            b = proc(audio=a, sampling_rate=48_000, return_tensors="pt").to(args.device)
             out.append(m.get_audio_features(**b).float().cpu().numpy())
     save("audio", "esc50", np.concatenate(out), np.asarray(ds["target"]))
 

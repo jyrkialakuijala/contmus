@@ -912,7 +912,8 @@ def main():
     if args.dump:
         json.dump({"idea": args.idea, "task": args.name, "split": args.split,
                    "bits": tb, "acc": acc, "tag": tag, "val_bits": vb,
-                   "seconds": time.time() - t0, "device": args.device}, open(args.dump, "w"), ensure_ascii=False)
+                   "seconds": time.time() - t0, "device": args.device}, open(args.dump, "w"), ensure_ascii=False,
+                  default=float)
 
 
 if __name__ == "__main__":

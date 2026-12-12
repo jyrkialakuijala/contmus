@@ -8,14 +8,15 @@ export OMP_NUM_THREADS=$TH MKL_NUM_THREADS=$TH
 O=results/ideas/$I; mkdir -p $O
 # One device per encoder, the same for every idea: a validation near-tie can flip between
 # CPU and GPU arithmetic, so an idea and its reference must run on the same device.
-ENCS=bge; [ "$DEV" = cuda ] && ENCS=minilm
+if [ -z "$ENCS" ]; then ENCS=bge; [ "$DEV" = cuda ] && ENCS=minilm; fi   # ENCS=… overrides
 for enc in $ENCS; do
-  for f in results/sslr/mteb_lowc/$enc/*_s0.json; do
+  for f in results/sslr/mteb_lowc/bge/*_s0.json; do     # the 100 tasks (same for every encoder)
     t=$(basename $f _s0.json)
     out=$O/${enc}__${t}_s0.json; lock=$O/${enc}__${t}.lock
     [ -e $out ] && continue
     mkdir $lock 2>/dev/null || continue
-    name=$t; [ $enc = minilm ] && name=minilm/$t
+    name=$t; [ $enc != bge ] && name=$enc/$t
+    [ $enc != bge ] && [ ! -e cache/mteb/$enc/$t.npz ] && { rmdir $lock; continue; }
     ../.venv/bin/python ideas.py $I $name --split 0 --threads $TH --device $DEV --dump $out \
       >> $O/log.txt 2>&1 || echo "$enc $t" >> $O/failed.txt
     rmdir $lock

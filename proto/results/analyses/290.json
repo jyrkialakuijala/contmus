@@ -1,0 +1,1002 @@
+{
+ "bge/AmazonPolarityClassification.v2": [
+  -0.016391487792134285,
+  -0.024040831299498678,
+  -0.008502100594341757
+ ],
+ "bge/ArxivClassification.v2": [
+  -0.07058963179588318,
+  -0.09939363822340964,
+  -0.041664938721805815
+ ],
+ "bge/CUADAntiAssignmentLegalBenchClassification": [
+  -0.04769144579768181,
+  -0.07890532445162535,
+  -0.019022607663646343
+ ],
+ "bge/CUADAuditRightsLegalBenchClassification": [
+  -0.0035253188107162714,
+  -0.015753358555957674,
+  0.00502073134994134
+ ],
+ "bge/CUADChangeOfControlLegalBenchClassification": [
+  0.004580283537507057,
+  -0.03707874482497572,
+  0.04636641899123785
+ ],
+ "bge/CUADCompetitiveRestrictionExceptionLegalBenchClassification": [
+  -0.03524167835712433,
+  -0.055441579502075906,
+  -0.014602828491479161
+ ],
+ "bge/CUADCovenantNotToSueLegalBenchClassification": [
+  -0.008985709398984909,
+  -0.042876784969121215,
+  0.03169579757377504
+ ],
+ "bge/CUADEffectiveDateLegalBenchClassification": [
+  -0.04531484842300415,
+  -0.12949390485882759,
+  0.01544372679200021
+ ],
+ "bge/CUADExclusivityLegalBenchClassification": [
+  0.002631373703479767,
+  -0.02531252596527338,
+  0.02972856289707124
+ ],
+ "bge/CUADExpirationDateLegalBenchClassification": [
+  0.003868954489007592,
+  -0.015255590341985226,
+  0.022151051461696616
+ ],
+ "bge/CUADGoverningLawLegalBenchClassification": [
+  0.004350467585027218,
+  0.0027728931629098954,
+  0.006089564738795161
+ ],
+ "bge/CUADIPOwnershipAssignmentLegalBenchClassification": [
+  -0.006245805416256189,
+  -0.05667226361110806,
+  0.03357327356934547
+ ],
+ "bge/CUADIrrevocableOrPerpetualLicenseLegalBenchClassification": [
+  0.04974226653575897,
+  -0.002821711177239193,
+  0.12512647006660696
+ ],
+ "bge/CUADJointIPOwnershipLegalBenchClassification": [
+  -0.01122312992811203,
+  -0.038208578061312434,
+  0.011522656097076823
+ ],
+ "bge/CUADLicenseGrantLegalBenchClassification": [
+  0.007860704325139523,
+  -0.019758116640150546,
+  0.03299662666395305
+ ],
+ "bge/CUADLiquidatedDamagesLegalBenchClassification": [
+  -0.002592787379398942,
+  -0.03129887906834483,
+  0.028088985849171855
+ ],
+ "bge/CUADMinimumCommitmentLegalBenchClassification": [
+  -0.023623956367373466,
+  -0.04343430595472455,
+  -0.007919510046485818
+ ],
+ "bge/CUADNonCompeteLegalBenchClassification": [
+  -0.06720428913831711,
+  -0.12903955206274986,
+  -0.013657743111252807
+ ],
+ "bge/CUADNoticePeriodToTerminateRenewalLegalBenchClassification": [
+  -0.001610303414054215,
+  -0.017301053833216427,
+  0.012164127104915677
+ ],
+ "bge/CUADRenewalTermLegalBenchClassification": [
+  -0.013830654323101044,
+  -0.06327823493629695,
+  0.0371238566003739
+ ],
+ "bge/CUADRevenueProfitSharingLegalBenchClassification": [
+  -0.017721334472298622,
+  -0.03500592214986682,
+  -0.0017249666008865492
+ ],
+ "bge/CUADRofrRofoRofnLegalBenchClassification": [
+  -0.011674878187477589,
+  -0.04061057735234499,
+  0.020974131207913155
+ ],
+ "bge/CUADSourceCodeEscrowLegalBenchClassification": [
+  0.028528086841106415,
+  -0.023122605914250017,
+  0.08073615282773967
+ ],
+ "bge/CUADTerminationForConvenienceLegalBenchClassification": [
+  -0.03616553172469139,
+  -0.07172777336090803,
+  -0.007472225674428054
+ ],
+ "bge/CUADWarrantyDurationLegalBenchClassification": [
+  0.0131000941619277,
+  -0.011123144440352915,
+  0.04479453293606637
+ ],
+ "bge/CanadaTaxCourtOutcomesLegalBenchClassification": [
+  -0.0068521397188305855,
+  -0.06232917699962855,
+  0.034932610020041464
+ ],
+ "bge/ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification": [
+  0.02645150199532509,
+  -0.03353692181408405,
+  0.10507035125046968
+ ],
+ "bge/ContractNLINoLicensingLegalBenchClassification": [
+  0.06947031617164612,
+  0.011163591989316046,
+  0.1470489304512738
+ ],
+ "bge/ContractNLINoticeOnCompelledDisclosureLegalBenchClassification": [
+  0.11818178743124008,
+  0.04598872400820256,
+  0.17255851961672306
+ ],
+ "bge/ContractNLIPermissibleAcquirementOfSimilarInformationLegalBenchClassification": [
+  -0.01984061300754547,
+  -0.04655223004519939,
+  0.014832072332501401
+ ],
+ "bge/ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification": [
+  0.015464759431779385,
+  -0.023440214386209846,
+  0.06644864026457066
+ ],
+ "bge/ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification": [
+  -0.14283834397792816,
+  -0.31158350855112077,
+  -0.007146543345879778
+ ],
+ "bge/ContractNLISharingWithThirdPartiesLegalBenchClassification": [
+  -0.00622028112411499,
+  -0.060618914663791656,
+  0.047756048385053845
+ ],
+ "bge/ContractNLISurvivalOfObligationsLegalBenchClassification": [
+  -0.04210693761706352,
+  -0.10803941767662764,
+  0.00888030910864471
+ ],
+ "bge/DBpediaClassification.v2": [
+  -0.024753468111157417,
+  -0.052896132599562405,
+  0.0008663862507091603
+ ],
+ "bge/Diversity1LegalBenchClassification": [
+  0.09271577000617981,
+  0.04168876046314836,
+  0.1379564497619867
+ ],
+ "bge/Diversity3LegalBenchClassification": [
+  0.08323831856250763,
+  -0.07967119179666042,
+  0.2327868394553661
+ ],
+ "bge/Diversity4LegalBenchClassification": [
+  0.2521413564682007,
+  0.18675090819597245,
+  0.31344998776912686
+ ],
+ "bge/Diversity5LegalBenchClassification": [
+  0.1755637377500534,
+  0.10350252110511066,
+  0.2434863369911909
+ ],
+ "bge/Diversity6LegalBenchClassification": [
+  -0.0001553647598484531,
+  -0.02137836143374443,
+  0.016571397474035618
+ ],
+ "bge/EmotionClassification.v2": [
+  -0.03918793424963951,
+  -0.06635629180818796,
+  -0.010261402651667598
+ ],
+ "bge/FinancialPhrasebankClassification.v2": [
+  0.010702448897063732,
+  -0.004692100884858518,
+  0.029270630562677973
+ ],
+ "bge/FrenkEnClassification.v2": [
+  -0.0163111612200737,
+  -0.027399949729442596,
+  -0.0042382075334899145
+ ],
+ "bge/FunctionOfDecisionSectionLegalBenchClassification": [
+  -0.026836862787604332,
+  -0.058152086474001406,
+  0.0023922622378449885
+ ],
+ "bge/HUMEEmotionClassification": [
+  -0.05715198814868927,
+  -0.094875717908144,
+  -0.02015089583583177
+ ],
+ "bge/HUMEToxicConversationsClassification": [
+  -0.0008898878004401922,
+  -0.002569629851495847,
+  0.0008219814480980835
+ ],
+ "bge/HUMETweetSentimentExtractionClassification": [
+  -0.003996466752141714,
+  -0.02364408276043832,
+  0.0151911144843325
+ ],
+ "bge/ImdbClassification.v2": [
+  -0.011131898500025272,
+  -0.016945524234324695,
+  -0.005425721767824146
+ ],
+ "bge/InsurancePolicyInterpretationLegalBenchClassification": [
+  -0.07971462607383728,
+  -0.17457689344882965,
+  0.020557429408654567
+ ],
+ "bge/LearnedHandsConsumerLegalBenchClassification": [
+  -0.05456487461924553,
+  -0.09402625523507595,
+  -0.01643480109050871
+ ],
+ "bge/LearnedHandsCourtsLegalBenchClassification": [
+  0.0858355164527893,
+  0.018757001729682088,
+  0.1655242901295423
+ ],
+ "bge/LearnedHandsCrimeLegalBenchClassification": [
+  -0.016052212566137314,
+  -0.05694853831082582,
+  0.017020807787775982
+ ],
+ "bge/LearnedHandsDivorceLegalBenchClassification": [
+  -0.02753165364265442,
+  -0.06975793130695819,
+  0.0037090307625475766
+ ],
+ "bge/LearnedHandsEmploymentLegalBenchClassification": [
+  -0.0012757902732118964,
+  -0.010834762779995798,
+  0.008819271787069738
+ ],
+ "bge/LearnedHandsEstatesLegalBenchClassification": [
+  -0.02286588028073311,
+  -0.047589545045048,
+  0.007356971839908501
+ ],
+ "bge/LearnedHandsFamilyLegalBenchClassification": [
+  -0.019989032298326492,
+  -0.03720437716692686,
+  -0.004658571293111895
+ ],
+ "bge/LearnedHandsHealthLegalBenchClassification": [
+  0.021898893639445305,
+  -0.0623832487501204,
+  0.10778760276734828
+ ],
+ "bge/LearnedHandsHousingLegalBenchClassification": [
+  -0.020367909222841263,
+  -0.03074616682715714,
+  -0.00985678900033236
+ ],
+ "bge/LearnedHandsTrafficLegalBenchClassification": [
+  0.01242106594145298,
+  -0.012496097316034138,
+  0.03659523939713835
+ ],
+ "bge/MAUDLegalBenchClassification.v2": [
+  -0.06712161004543304,
+  -0.09775865636765957,
+  -0.03478634422644976
+ ],
+ "bge/NYSJudicialEthicsLegalBenchClassification": [
+  0.0462624616920948,
+  0.0017962410493055376,
+  0.09315091501921413
+ ],
+ "bge/NewsClassification.v2": [
+  -0.04013889282941818,
+  -0.06124552357941866,
+  -0.01842026351951065
+ ],
+ "bge/OPP115DataSecurityLegalBenchClassification.v2": [
+  -0.004565821494907141,
+  -0.02157844095490873,
+  0.014715510676614927
+ ],
+ "bge/OPP115FirstPartyCollectionUseLegalBenchClassification": [
+  -0.01621498353779316,
+  -0.041127323545515536,
+  0.01182150354143232
+ ],
+ "bge/OPP115InternationalAndSpecificAudiencesLegalBenchClassification": [
+  -0.015019578859210014,
+  -0.041981701366603376,
+  0.011454288498498498
+ ],
+ "bge/OPP115PolicyChangeLegalBenchClassification": [
+  -0.019715959206223488,
+  -0.03650516346096992,
+  -0.0011588802299229558
+ ],
+ "bge/OPP115ThirdPartySharingCollectionLegalBenchClassification": [
+  -0.05934814363718033,
+  -0.08142088986933231,
+  -0.03933197567239404
+ ],
+ "bge/OralArgumentQuestionPurposeLegalBenchClassification.v2": [
+  -0.0009522102191112936,
+  -0.0736924134194851,
+  0.0626568084582686
+ ],
+ "bge/PatentClassification.v2": [
+  -0.08271687477827072,
+  -0.12483062464743852,
+  -0.04033220661804081
+ ],
+ "bge/PoemSentimentClassification.v2": [
+  -0.020789967849850655,
+  -0.041277078446000814,
+  -0.0005033933790400673
+ ],
+ "bge/SCDBPAccountabilityLegalBenchClassification": [
+  0.005578920245170593,
+  -0.008034678758122027,
+  0.018289441242814064
+ ],
+ "bge/SCDBPCertificationLegalBenchClassification": [
+  0.014830539934337139,
+  -0.010400472418405115,
+  0.04050651444122195
+ ],
+ "bge/SCDBPTrainingLegalBenchClassification": [
+  0.047566626220941544,
+  -0.052662861347198484,
+  0.20491767376661302
+ ],
+ "bge/SCDDTrainingLegalBenchClassification": [
+  0.007599961943924427,
+  -0.012849925109185279,
+  0.030425001075491277
+ ],
+ "bge/SDSEyeProtectionClassification.v2": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "bge/SDSGlovesClassification.v2": [
+  -0.00418910151347518,
+  -0.007583758886903524,
+  -0.00079712474398548
+ ],
+ "bge/TextualismToolDictionariesLegalBenchClassification": [
+  -0.1199224665760994,
+  -0.29647303000092506,
+  0.011076991003937992
+ ],
+ "bge/TextualismToolPlainLegalBenchClassification": [
+  -0.19505539536476135,
+  -0.35442998111248014,
+  -0.06592378318309787
+ ],
+ "bge/ToxicChatClassification.v2": [
+  -0.01990048959851265,
+  -0.03542852383106947,
+  -0.005348997586406778
+ ],
+ "bge/ToxicConversationsClassification.v2": [
+  -0.008176669478416443,
+  -0.014381920103915036,
+  -0.0010917004721704884
+ ],
+ "bge/TweetSentimentExtractionClassification.v2": [
+  -0.02143794298171997,
+  -0.040246425475925204,
+  0.00018616421148178255
+ ],
+ "bge/TweetTopicSingleClassification.v2": [
+  -0.061881814152002335,
+  -0.08490775544196368,
+  -0.03988026035949588
+ ],
+ "bge/UCCVCommonLawLegalBenchClassification": [
+  0.016299420967698097,
+  -0.03577540023252368,
+  0.07047482021152968
+ ],
+ "bge/WikipediaBioMetChemClassification.v2": [
+  -0.0014161232393234968,
+  -0.004873448400758207,
+  0.001467913851956835
+ ],
+ "bge/WikipediaBiolumNeurochemClassification": [
+  -0.02692282199859619,
+  -0.07929308526217937,
+  0.008614878822118041
+ ],
+ "bge/WikipediaChemEngSpecialtiesClassification": [
+  -0.09108162671327591,
+  -0.14222061522305013,
+  -0.04302332010120158
+ ],
+ "bge/WikipediaChemFieldsClassification.v2": [
+  -0.19013641774654388,
+  -0.2395484045147896,
+  -0.13639859817922115
+ ],
+ "bge/WikipediaChemistryTopicsClassification": [
+  -0.06003160402178764,
+  -0.08962064236402512,
+  -0.03138202228583397
+ ],
+ "bge/WikipediaCompChemSpectroscopyClassification.v2": [
+  -0.0571979284286499,
+  -0.08845194149762392,
+  -0.02979776319116354
+ ],
+ "bge/WikipediaCryobiologySeparationClassification": [
+  -0.030542071908712387,
+  -0.04516725046560168,
+  -0.015964915044605735
+ ],
+ "bge/WikipediaCrystallographyAnalyticalClassification.v2": [
+  -0.002697688527405262,
+  -0.01349508969578892,
+  0.006017456855624907
+ ],
+ "bge/WikipediaGreenhouseEnantiopureClassification": [
+  -0.008285759016871452,
+  -0.024003169639036058,
+  0.0014403150533325952
+ ],
+ "bge/WikipediaIsotopesFissionClassification": [
+  0.01565740443766117,
+  -0.0028619558899663383,
+  0.0398374064825475
+ ],
+ "bge/WikipediaLuminescenceClassification": [
+  -0.09363328665494919,
+  -0.19661347419023514,
+  -0.018141567707061768
+ ],
+ "bge/WikipediaOrganicInorganicClassification": [
+  -0.027736255899071693,
+  -0.04894414972513914,
+  -0.006585634115617737
+ ],
+ "bge/WikipediaSaltsSemiconductorsClassification": [
+  -0.061140935868024826,
+  -0.10810226071625947,
+  -0.028314810758456602
+ ],
+ "bge/WikipediaSolidStateColloidalClassification": [
+  -0.06948599964380264,
+  -0.09034080188721419,
+  -0.04738882575184107
+ ],
+ "bge/WikipediaTheoreticalAppliedClassification.v2": [
+  -0.07514898478984833,
+  -0.09206941109150649,
+  -0.059106596279889345
+ ],
+ "bge/YahooAnswersTopicsClassification.v2": [
+  -0.07549729943275452,
+  -0.1110162077471614,
+  -0.03505495917052036
+ ],
+ "bge/YelpReviewFullClassification.v2": [
+  -0.02784779667854309,
+  -0.04128751242533326,
+  -0.014355356129817665
+ ],
+ "minilm/AmazonPolarityClassification.v2": [
+  -0.0010490813292562962,
+  -0.012560656061396003,
+  0.009045305103063573
+ ],
+ "minilm/ArxivClassification.v2": [
+  -0.11247618496417999,
+  -0.1369855098426342,
+  -0.08614247515797616
+ ],
+ "minilm/CUADAntiAssignmentLegalBenchClassification": [
+  -0.09352368861436844,
+  -0.15765746049582957,
+  -0.04040260734036567
+ ],
+ "minilm/CUADAuditRightsLegalBenchClassification": [
+  0.000868240196723491,
+  -0.009529084037058055,
+  0.010614562965929502
+ ],
+ "minilm/CUADChangeOfControlLegalBenchClassification": [
+  -0.05655604973435402,
+  -0.11055736634880305,
+  -0.005913400743156688
+ ],
+ "minilm/CUADCompetitiveRestrictionExceptionLegalBenchClassification": [
+  -0.052789051085710526,
+  -0.08078083321452141,
+  -0.02153022759594024
+ ],
+ "minilm/CUADCovenantNotToSueLegalBenchClassification": [
+  -0.050950538367033005,
+  -0.08754956722259521,
+  -0.01457976296078414
+ ],
+ "minilm/CUADEffectiveDateLegalBenchClassification": [
+  -0.07607053220272064,
+  -0.1779381640255451,
+  0.002680969680659459
+ ],
+ "minilm/CUADExclusivityLegalBenchClassification": [
+  -0.055805280804634094,
+  -0.09191595930606127,
+  -0.023738405480980884
+ ],
+ "minilm/CUADExpirationDateLegalBenchClassification": [
+  -0.008047763258218765,
+  -0.03967237491160631,
+  0.025425906153395766
+ ],
+ "minilm/CUADGoverningLawLegalBenchClassification": [
+  0.006778212264180183,
+  -0.013310956466011702,
+  0.02214131453074513
+ ],
+ "minilm/CUADIPOwnershipAssignmentLegalBenchClassification": [
+  0.018668990582227707,
+  -0.031248447299003602,
+  0.07299609016627064
+ ],
+ "minilm/CUADIrrevocableOrPerpetualLicenseLegalBenchClassification": [
+  0.06276427954435349,
+  -0.008488513063639402,
+  0.14360217638313766
+ ],
+ "minilm/CUADJointIPOwnershipLegalBenchClassification": [
+  -0.016870982944965363,
+  -0.05487084416672587,
+  0.02075354033149779
+ ],
+ "minilm/CUADLicenseGrantLegalBenchClassification": [
+  -0.004606438335031271,
+  -0.028292015474289656,
+  0.02096195775084197
+ ],
+ "minilm/CUADLiquidatedDamagesLegalBenchClassification": [
+  0.011370890773832798,
+  -0.043533609993755815,
+  0.07951755449175833
+ ],
+ "minilm/CUADMinimumCommitmentLegalBenchClassification": [
+  -0.04352596029639244,
+  -0.06521697491407394,
+  -0.022482621343806394
+ ],
+ "minilm/CUADNonCompeteLegalBenchClassification": [
+  0.04577327147126198,
+  -0.004735010163858533,
+  0.09665114190429444
+ ],
+ "minilm/CUADNoticePeriodToTerminateRenewalLegalBenchClassification": [
+  -0.15311092138290405,
+  -0.2999200999736786,
+  -0.038931870367378045
+ ],
+ "minilm/CUADRenewalTermLegalBenchClassification": [
+  -0.09086178988218307,
+  -0.19153679683804511,
+  -0.0162828645668924
+ ],
+ "minilm/CUADRevenueProfitSharingLegalBenchClassification": [
+  -0.007253643125295639,
+  -0.020893642818555234,
+  0.0048735035350546225
+ ],
+ "minilm/CUADRofrRofoRofnLegalBenchClassification": [
+  -0.030794380232691765,
+  -0.08419760558754205,
+  0.02202346613630651
+ ],
+ "minilm/CUADSourceCodeEscrowLegalBenchClassification": [
+  -0.01782209612429142,
+  -0.07165693119168282,
+  0.041468192450702185
+ ],
+ "minilm/CUADTerminationForConvenienceLegalBenchClassification": [
+  -0.06423647701740265,
+  -0.12196628805249929,
+  -0.01801724317483604
+ ],
+ "minilm/CUADWarrantyDurationLegalBenchClassification": [
+  -0.01819571480154991,
+  -0.0647202830761671,
+  0.02230782760307191
+ ],
+ "minilm/CanadaTaxCourtOutcomesLegalBenchClassification": [
+  0.1803070306777954,
+  0.04843817809596658,
+  0.35906903892755493
+ ],
+ "minilm/ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification": [
+  0.008240273222327232,
+  -0.04564791601151228,
+  0.07644708715379236
+ ],
+ "minilm/ContractNLINoLicensingLegalBenchClassification": [
+  0.025252485647797585,
+  -0.030090965377166864,
+  0.10578184630721799
+ ],
+ "minilm/ContractNLINoticeOnCompelledDisclosureLegalBenchClassification": [
+  0.029684333130717278,
+  0.008218371123075486,
+  0.05442636311054229
+ ],
+ "minilm/ContractNLIPermissibleAcquirementOfSimilarInformationLegalBenchClassification": [
+  0.03015236184000969,
+  -0.015130434930324553,
+  0.07748891096562147
+ ],
+ "minilm/ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification": [
+  0.024912353605031967,
+  -0.024369693361222744,
+  0.08453765064477918
+ ],
+ "minilm/ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification": [
+  -0.19153866171836853,
+  -0.398995291441679,
+  -0.02257700441405178
+ ],
+ "minilm/ContractNLISharingWithThirdPartiesLegalBenchClassification": [
+  0.05560997873544693,
+  -0.015556921600364149,
+  0.13497437536716453
+ ],
+ "minilm/ContractNLISurvivalOfObligationsLegalBenchClassification": [
+  -0.19548818469047546,
+  -0.3481363832950592,
+  -0.0579933429136873
+ ],
+ "minilm/DBpediaClassification.v2": [
+  0.004838643129914999,
+  -0.02141045285388827,
+  0.02693300484679639
+ ],
+ "minilm/Diversity1LegalBenchClassification": [
+  0.006362567655742168,
+  -0.017777948593720793,
+  0.035093299392610786
+ ],
+ "minilm/Diversity3LegalBenchClassification": [
+  -0.0882066860795021,
+  -0.2364567220211029,
+  0.05176617065444588
+ ],
+ "minilm/Diversity4LegalBenchClassification": [
+  0.01970520429313183,
+  -0.002814836631296202,
+  0.04188618008047342
+ ],
+ "minilm/Diversity5LegalBenchClassification": [
+  0.11618612706661224,
+  0.05590917021036148,
+  0.17260011993348595
+ ],
+ "minilm/Diversity6LegalBenchClassification": [
+  -0.005105811171233654,
+  -0.02954426980577409,
+  0.017281678458675728
+ ],
+ "minilm/EmotionClassification.v2": [
+  -0.04202400892972946,
+  -0.0684065168723464,
+  -0.016781772067770363
+ ],
+ "minilm/FinancialPhrasebankClassification.v2": [
+  -0.013058476150035858,
+  -0.030698510026559232,
+  0.0049851519637741145
+ ],
+ "minilm/FrenkEnClassification.v2": [
+  0.0015078182332217693,
+  -0.011304032616317272,
+  0.0166740502696484
+ ],
+ "minilm/FunctionOfDecisionSectionLegalBenchClassification": [
+  0.0020364669617265463,
+  -0.05332978460937738,
+  0.06804907768964762
+ ],
+ "minilm/HUMEEmotionClassification": [
+  -0.06916704028844833,
+  -0.09512493908405303,
+  -0.041271304059773695
+ ],
+ "minilm/HUMEToxicConversationsClassification": [
+  0.04379988834261894,
+  0.025965932151302697,
+  0.06166550107300282
+ ],
+ "minilm/HUMETweetSentimentExtractionClassification": [
+  -0.007632529828697443,
+  -0.018458285089582204,
+  0.0022905574413016436
+ ],
+ "minilm/ImdbClassification.v2": [
+  0.005014621652662754,
+  -0.0046738093835301696,
+  0.016040166979655622
+ ],
+ "minilm/InsurancePolicyInterpretationLegalBenchClassification": [
+  -0.09887135773897171,
+  -0.1922231636941433,
+  -0.008439466264098902
+ ],
+ "minilm/LearnedHandsConsumerLegalBenchClassification": [
+  -0.04675433412194252,
+  -0.07642841432243586,
+  -0.018295926041901115
+ ],
+ "minilm/LearnedHandsCourtsLegalBenchClassification": [
+  0.05074973404407501,
+  -0.02066766987554729,
+  0.13615278638899325
+ ],
+ "minilm/LearnedHandsCrimeLegalBenchClassification": [
+  -0.023795129731297493,
+  -0.06669370923191309,
+  0.02162837390787899
+ ],
+ "minilm/LearnedHandsDivorceLegalBenchClassification": [
+  0.01625720225274563,
+  -0.03743475824594498,
+  0.07887445744127035
+ ],
+ "minilm/LearnedHandsEmploymentLegalBenchClassification": [
+  0.0037524246145039797,
+  -0.020599084580317138,
+  0.03065528175793588
+ ],
+ "minilm/LearnedHandsEstatesLegalBenchClassification": [
+  -0.08808789402246475,
+  -0.19916561134159563,
+  -0.011056512524373934
+ ],
+ "minilm/LearnedHandsFamilyLegalBenchClassification": [
+  -0.004656254313886166,
+  -0.021688968269154427,
+  0.012984836613759392
+ ],
+ "minilm/LearnedHandsHealthLegalBenchClassification": [
+  -0.01880447193980217,
+  -0.048051562439650294,
+  0.004586081474553788
+ ],
+ "minilm/LearnedHandsHousingLegalBenchClassification": [
+  -0.021491175517439842,
+  -0.03303039008751511,
+  -0.010360388294793667
+ ],
+ "minilm/LearnedHandsTrafficLegalBenchClassification": [
+  -0.003682781709358096,
+  -0.017701414693146945,
+  0.011101766279898579
+ ],
+ "minilm/MAUDLegalBenchClassification.v2": [
+  -0.08285754919052124,
+  -0.11076754499226808,
+  -0.05194464605301619
+ ],
+ "minilm/NYSJudicialEthicsLegalBenchClassification": [
+  -0.020061887800693512,
+  -0.07689377721399068,
+  0.0459394571371376
+ ],
+ "minilm/NewsClassification.v2": [
+  -0.10288194566965103,
+  -0.13145514540374278,
+  -0.07236268725246192
+ ],
+ "minilm/OPP115DataSecurityLegalBenchClassification.v2": [
+  0.008249757811427116,
+  -0.015471434243954717,
+  0.03617615075781941
+ ],
+ "minilm/OPP115FirstPartyCollectionUseLegalBenchClassification": [
+  -0.025543352589011192,
+  -0.04293867656961083,
+  -0.006058434234000744
+ ],
+ "minilm/OPP115InternationalAndSpecificAudiencesLegalBenchClassification": [
+  -0.022368304431438446,
+  -0.04068828374147415,
+  -0.004616499494295571
+ ],
+ "minilm/OPP115PolicyChangeLegalBenchClassification": [
+  -0.045718081295490265,
+  -0.09845650158822536,
+  0.0014257068251026744
+ ],
+ "minilm/OPP115ThirdPartySharingCollectionLegalBenchClassification": [
+  -0.04043780639767647,
+  -0.06920935176312923,
+  -0.0146098766475916
+ ],
+ "minilm/OralArgumentQuestionPurposeLegalBenchClassification.v2": [
+  -0.017172759398818016,
+  -0.0792575553059578,
+  0.04326660279184575
+ ],
+ "minilm/PatentClassification.v2": [
+  -0.07250111550092697,
+  -0.10987861305475234,
+  -0.030679143546149146
+ ],
+ "minilm/PoemSentimentClassification.v2": [
+  -0.028803467750549316,
+  -0.049296656902879474,
+  -0.006639723735861489
+ ],
+ "minilm/SCDBPAccountabilityLegalBenchClassification": [
+  -0.017348410561680794,
+  -0.03819077704101801,
+  0.0018104598653735488
+ ],
+ "minilm/SCDBPCertificationLegalBenchClassification": [
+  0.02272379770874977,
+  -0.017925809370353818,
+  0.06912581641227006
+ ],
+ "minilm/SCDBPTrainingLegalBenchClassification": [
+  0.0656084418296814,
+  -0.021124127227813004,
+  0.19873259924352163
+ ],
+ "minilm/SCDDTrainingLegalBenchClassification": [
+  -0.01967005617916584,
+  -0.03881143173202872,
+  -0.000258050468983144
+ ],
+ "minilm/SDSEyeProtectionClassification.v2": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "minilm/SDSGlovesClassification.v2": [
+  -0.0032100642565637827,
+  -0.005003925645723939,
+  -0.0015825753216631713
+ ],
+ "minilm/TextualismToolDictionariesLegalBenchClassification": [
+  -0.14669013023376465,
+  -0.3381607562303543,
+  -0.008946464315522639
+ ],
+ "minilm/TextualismToolPlainLegalBenchClassification": [
+  -0.08761079609394073,
+  -0.13877899311482905,
+  -0.03650226406753063
+ ],
+ "minilm/ToxicChatClassification.v2": [
+  -0.015817420557141304,
+  -0.02893516360782087,
+  -0.002616495057009165
+ ],
+ "minilm/ToxicConversationsClassification.v2": [
+  0.003482384607195854,
+  -0.0006523000862216576,
+  0.0073168028844520444
+ ],
+ "minilm/TweetSentimentExtractionClassification.v2": [
+  -0.016478093340992928,
+  -0.03244847748428583,
+  0.0001372172904666359
+ ],
+ "minilm/TweetTopicSingleClassification.v2": [
+  -0.08107664436101913,
+  -0.10867581572383642,
+  -0.05283569078892471
+ ],
+ "minilm/UCCVCommonLawLegalBenchClassification": [
+  -0.013911748304963112,
+  -0.03553968137130141,
+  0.010500253806821997
+ ],
+ "minilm/WikipediaBioMetChemClassification.v2": [
+  -0.0012952294200658798,
+  -0.003512096829945221,
+  0.0004013093981484407
+ ],
+ "minilm/WikipediaBiolumNeurochemClassification": [
+  -0.03676346316933632,
+  -0.07811104413121939,
+  -0.0017254344245884639
+ ],
+ "minilm/WikipediaChemEngSpecialtiesClassification": [
+  -0.17346549034118652,
+  -0.25773627758026124,
+  -0.09262870121747258
+ ],
+ "minilm/WikipediaChemFieldsClassification.v2": [
+  -0.19184301793575287,
+  -0.24430665448307992,
+  -0.1435084518045188
+ ],
+ "minilm/WikipediaChemistryTopicsClassification": [
+  -0.13671348989009857,
+  -0.17485170513391496,
+  -0.10155989807099104
+ ],
+ "minilm/WikipediaCompChemSpectroscopyClassification.v2": [
+  -0.06882362812757492,
+  -0.1008175591006875,
+  -0.03288125079125166
+ ],
+ "minilm/WikipediaCryobiologySeparationClassification": [
+  -0.05965837836265564,
+  -0.08183742091059684,
+  -0.038084080349653965
+ ],
+ "minilm/WikipediaCrystallographyAnalyticalClassification.v2": [
+  -0.0400138683617115,
+  -0.06435129903256893,
+  -0.01919630058109761
+ ],
+ "minilm/WikipediaGreenhouseEnantiopureClassification": [
+  -0.012901386246085167,
+  -0.028629461536183953,
+  -0.0011215500853722948
+ ],
+ "minilm/WikipediaIsotopesFissionClassification": [
+  -0.05165975168347359,
+  -0.0906814569607377,
+  -0.017578505538404014
+ ],
+ "minilm/WikipediaLuminescenceClassification": [
+  -0.0835927277803421,
+  -0.17556821517646312,
+  -0.01686535142362118
+ ],
+ "minilm/WikipediaOrganicInorganicClassification": [
+  -0.10165835916996002,
+  -0.13760920539498328,
+  -0.06302108820527795
+ ],
+ "minilm/WikipediaSaltsSemiconductorsClassification": [
+  -0.052342407405376434,
+  -0.10908399224281311,
+  -0.0059658187441528
+ ],
+ "minilm/WikipediaSolidStateColloidalClassification": [
+  -0.17383866012096405,
+  -0.19800667949020861,
+  -0.14681491181254386
+ ],
+ "minilm/WikipediaTheoreticalAppliedClassification.v2": [
+  -0.11274145543575287,
+  -0.13800034821033477,
+  -0.08459594305604697
+ ],
+ "minilm/YahooAnswersTopicsClassification.v2": [
+  -0.17314864695072174,
+  -0.21836107932031154,
+  -0.13717043809592724
+ ],
+ "minilm/YelpReviewFullClassification.v2": [
+  -0.005490269046276808,
+  -0.01823331625200808,
+  0.006383980181999504
+ ]
+}

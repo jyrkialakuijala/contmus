@@ -6,6 +6,8 @@ cd "$(dirname "$0")"
 I=$1; TH=${2:-4}; DEV=${3:-cpu}
 export OMP_NUM_THREADS=$TH MKL_NUM_THREADS=$TH
 O=results/ideas/$I; mkdir -p $O
+S=${SPLIT:-0}                                           # SPLIT=… for the resplit analyses (302, 303)
+TASKS=${TASKS:-}                                        # TASKS=pattern: only tasks whose name contains it
 # One device per encoder, the same for every idea: a validation near-tie can flip between
 # CPU and GPU arithmetic, so an idea and its reference must run on the same device.
 if [ -z "$ENCS" ]; then ENCS=bge; [ "$DEV" = cuda ] && ENCS=minilm; fi   # ENCS=… overrides
@@ -13,12 +15,13 @@ for enc in $ENCS; do
   if [ -e cache/mteb/$enc/tasks.txt ]; then L=$(cat cache/mteb/$enc/tasks.txt)   # a domain's own tasks
   else L=$(ls results/sslr/mteb_lowc/bge/ | sed -n 's/_s0.json$//p'); fi           # the 100 MTEB tasks
   for t in $L; do
-    out=$O/${enc}__${t}_s0.json; lock=$O/${enc}__${t}.lock
+    [ -n "$TASKS" ] && case "$t" in *$TASKS*) ;; *) continue ;; esac
+    out=$O/${enc}__${t}_s$S.json; lock=$O/${enc}__${t}_s$S.lock
     [ -e $out ] && continue
     mkdir $lock 2>/dev/null || continue
     name=$t; [ $enc != bge ] && name=$enc/$t
     [ $enc != bge ] && [ ! -e cache/mteb/$enc/$t.npz ] && { rmdir $lock; continue; }
-    ../.venv/bin/python ideas.py $I $name --split 0 --threads $TH --device $DEV --dump $out \
+    ../.venv/bin/python ideas.py $I $name --split $S --threads $TH --device $DEV --dump $out \
       >> $O/log.txt 2>&1 || echo "$enc $t" >> $O/failed.txt
     rmdir $lock
   done

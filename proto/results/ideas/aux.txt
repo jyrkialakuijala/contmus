@@ -1,0 +1,55 @@
+# IDEA ENCS SPLIT [TASKS]   (2610 = reference, 2611 = LR, on any cache; see ideas_x.py)
+2610 tab 0
+2611 tab 0
+2610 minilm_cls 0
+2611 minilm_cls 0
+2610 e5 0
+2611 e5 0
+2610 gte 0
+2611 gte 0
+2610 mpnet 0
+2611 mpnet 0
+2610 legalbert 0
+2611 legalbert 0
+2610 minilm 1
+2611 minilm 1
+2610 minilm 2
+2611 minilm 2
+2610 minilm 3
+2611 minilm 3
+2610 img 0
+2611 img 0
+2610 audio 0
+2611 audio 0
+2610 massive 0
+2611 massive 0
+2610 xling 0
+2611 xling 0
+2610 pair 0
+2611 pair 0
+2610 bge_instr 0
+2611 bge_instr 0
+2610 bge_chunk 0
+2611 bge_chunk 0
+2610 mrl 0
+2611 mrl 0
+267 mrl 0
+2610 minilm_int8 0
+2610 minilm_fp16 0
+2610 minilm_setfit 0
+2611 minilm_setfit 0
+2610 minilm_ft 0
+2610 minilm_simcse 0
+2611 minilm_simcse 0
+2610 bge 4 LegalBench
+2611 bge 4 LegalBench
+2610 bge 5 LegalBench
+2611 bge 5 LegalBench
+2610 bge 6 LegalBench
+2611 bge 6 LegalBench
+2610 bge 7 LegalBench
+2611 bge 7 LegalBench
+2610 bge 8 LegalBench
+2611 bge 8 LegalBench
+2610 bge 9 LegalBench
+2611 bge 9 LegalBench

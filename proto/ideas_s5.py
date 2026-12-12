@@ -181,7 +181,7 @@ def top_k_truncation(t):
         D = D.clone()
         if loo:
             D.fill_diagonal_(float("inf"))
-        kth = torch.topk(D, 64, 1, largest=False).values[:, -1:]
+        kth = torch.topk(D, min(64, D.shape[1] - loo), 1, largest=False).values[:, -1:]
         return torch.where(D <= kth, D, torch.full_like(D, float("inf")))
     D3 = (trunc(dist(t.xs, t.xs), True), trunc(dist(t.xv, t.xs), False), trunc(dist(t.xt, t.xs), False))
     w = lambda D, tau: torch.exp(-D / tau)

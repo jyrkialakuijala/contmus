@@ -52,7 +52,7 @@ def gradient_boosting(t):
     from sklearn.decomposition import PCA
     from sklearn.ensemble import HistGradientBoostingClassifier
     xs, xv, xt, ys = np3(t)
-    p = PCA(64, random_state=0).fit(xs)
+    p = PCA(min(64, *xs.shape), random_state=0).fit(xs)
     Z = [p.transform(x) for x in (xs, xv, xt)]
     out = []
     for lr in (0.05, 0.1):
@@ -125,7 +125,7 @@ def gp_classifier(t):
     from sklearn.gaussian_process import GaussianProcessClassifier
     from sklearn.gaussian_process.kernels import RBF, ConstantKernel
     xs, xv, xt, ys = np3(t)
-    p = PCA(32, random_state=0).fit(xs)
+    p = PCA(min(32, *xs.shape), random_state=0).fit(xs)
     Z = [p.transform(x) for x in (xs, xv, xt)]
     m = GaussianProcessClassifier(ConstantKernel(1.0) * RBF(1.0), random_state=0, n_restarts_optimizer=0).fit(Z[0], ys)
     vb, _ = nl_acc(sk_probs(m, Z[1], t.K), t.yv)

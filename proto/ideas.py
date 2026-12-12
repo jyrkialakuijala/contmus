@@ -904,7 +904,7 @@ def main():
     t = Task(args.name, args.split)
     cand = IDEAS[args.idea](t)
     vb, tb, acc, tag = min(cand, key=lambda c: c[0])
-    print(f"idea {args.idea} {args.name} split {args.split}: {tb:.4f} bits {100 * acc:.1f}% "
+    print(f"idea {args.idea} {args.name} split {args.split}: {tb:.4f} bits {"–" if acc is None else f"{100 * acc:.1f}"}% "
           f"{tag} ({time.time() - t0:.0f}s)")
     if args.dump and CACHE:
         np.savez_compressed(args.dump.replace(".json", ".npz"), **{

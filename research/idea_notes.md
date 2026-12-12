@@ -166,3 +166,8 @@ Not runnable here, with the reason:
 - 208 (multi-label): measured in the paper on NLU++ (§5.2).
 - 379 (GPU memory plan): followed rather than tested; GPU jobs run one at a time in fp16 beside
   llama-server, LM work on the CPU.
+
+### Idea 232: transductive memory (unlabelled test points added with soft labels) (prior rank 17, predicted −0.0020, p_win 0.40)
+- **Result:** no gain. BGE +0.0008 ± 0.0029 (better on 52/99, p = 0.69); MiniLM +0.0021 ± 0.0028 (54/99, p = 0.42).
+- **Per family:** it helps the topic tasks (Wikipedia chemistry −0.009, 25/30 better) and LearnedHands, and hurts CUAD (+0.013) and the other small legal tasks.
+- **Lesson:** soft labels propagated from the stored set add density where classes are already well separated (topics), but in legal tasks with near-duplicate clauses they reinforce the model's own mistakes. A gate per family would split the difference, but nothing in validation picks it reliably. Prior roughly right on size and sign odds; the sign is the losing one.

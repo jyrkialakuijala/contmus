@@ -191,3 +191,68 @@ def more_training_rows(t):
     t._F = {}
     from ideas import reference
     return [(v, b, a, tag + f" +{len(ye)} rows") for v, b, a, tag in reference(t)[0]]
+
+
+def rule_hits(t):
+    """(stored, validation, test) binary hit matrices of the LLM rules, and the rules."""
+    import json
+    import re
+    p = HERE / "cache" / "llm_rules" / f"{base_name(t)}.json"
+    if not p.exists():
+        raise FileNotFoundError(p)
+    rules = json.load(open(p))
+    if not rules:
+        return None, rules
+    from ideas_x import texts
+    pats = [re.compile(r["pattern"], re.I) for r in rules]
+    return tuple(torch.tensor([[1.0 if q.search(s) else 0.0 for q in pats] for s in T]) for T in texts(t)), rules
+
+
+@idea(190)
+def llm_rule_features(t):
+    """LLM-proposed regex rules (from stored examples only) as binary LR features, scaled by
+    s ∈ {0.1, 0.3}; validation decides with the grid (the untrusted-proposer rule: a rule
+    only matters if it saves validation bits)."""
+    H, rules = rule_hits(t)
+    if H is None:
+        return fallback(t, "no rules")
+    xs, xv, xt = t.xs, t.xv, t.xt
+    F = {a: t.F(a) for a in BACKOFF}
+    cand = []
+    try:
+        for s in (0.1, 0.3):
+            t.xs, t.xv, t.xt = (torch.cat([x, s * h], 1) for x, h in zip((xs, xv, xt), H))
+            for a in BACKOFF:
+                cc, _ = fit_score(t, *F[a], GRID16, f" a={a:g} +{len(rules)} rules×{s:g}", coef="shared")
+                cand += cc
+    finally:
+        t.xs, t.xv, t.xt = xs, xv, xt
+    return cand
+
+
+@idea(191)
+def llm_rule_table(t):
+    """Rules as precedent tables: for each rule, the class distribution of the stored rows it
+    fires on (pseudo-count 2 of the prior; leave-one-out for stored rows); a query's reading
+    is the mean log distribution over its firing rules (the prior if none fire), added as
+    one more level of the shared c."""
+    H, rules = rule_hits(t)
+    if H is None:
+        return fallback(t, "no rules")
+    Hs = H[0]
+    prior = (t.Ys.sum(0) + 0.5) / (len(t.Ys) + 0.5 * t.K)
+    cnt = Hs.T @ t.Ys                                                  # (R, K)
+
+    def table(h, own=None):
+        c = cnt[None] - (h[:, :, None] * own[:, None, :] if own is not None else 0)   # (n, R, K)
+        p = (c + 2 * prior) / (c.sum(2, keepdim=True) + 2)
+        lp = torch.log(p)
+        nf = h.sum(1, keepdim=True)
+        r = (h[:, :, None] * lp).sum(1) / nf.clamp_min(1)
+        return torch.where(nf > 0, r, torch.log(prior)[None].expand_as(r))[:, :, None]
+    cols = (table(Hs, t.Ys), table(H[1]), table(H[2]))
+
+    def Fx(a):
+        return tuple(torch.cat([X, c], 2) for X, c in zip(t.F(a), cols))
+    from ideas import with_penalty
+    return with_penalty(t, sslr.SSLR.level_penalty, f" +{len(rules)}-rule table", F=Fx)

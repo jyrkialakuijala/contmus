@@ -34,6 +34,8 @@ class Mini:
         from transformers import AutoModel, AutoTokenizer
         self.tok = AutoTokenizer.from_pretrained(MINILM)
         self.m = AutoModel.from_pretrained(MINILM).to(device).eval()
+        if device == "cuda":
+            self.m = self.m.half()
         self.device = device
 
     @torch.no_grad()
@@ -97,12 +99,14 @@ def splade(texts, args):
     name = "naver/splade-cocondenser-ensembledistil"
     tok = AutoTokenizer.from_pretrained(name)
     m = AutoModelForMaskedLM.from_pretrained(name).to(args.device).eval()
+    if args.device == "cuda":
+        m = m.half()
     idx = np.zeros((len(texts), 256), dtype=np.int32)
     val = np.zeros((len(texts), 256), dtype=np.float16)
     with torch.no_grad():
-        for i in range(0, len(texts), 16):
-            b = tok(texts[i:i + 16], padding=True, truncation=True, max_length=256, return_tensors="pt").to(args.device)
-            lg = m(**b).logits
+        for i in range(0, len(texts), 8):
+            b = tok(texts[i:i + 8], padding=True, truncation=True, max_length=256, return_tensors="pt").to(args.device)
+            lg = m(**b).logits.float()
             w = (torch.log1p(torch.relu(lg)) * b["attention_mask"][..., None]).max(1).values   # (b, V)
             v, j = torch.topk(w, 256, 1)
             idx[i:i + len(v)] = j.cpu().numpy(); val[i:i + len(v)] = v.cpu().numpy()
@@ -116,10 +120,12 @@ def nli(texts, args, task):
     name = "cross-encoder/nli-deberta-v3-small"
     tok = AutoTokenizer.from_pretrained(name)
     m = AutoModelForSequenceClassification.from_pretrained(name).to(args.device).eval()
+    if args.device == "cuda":
+        m = m.half()
     out = []
     with torch.no_grad():
-        for i in range(0, len(texts), 16):
-            b = tok(texts[i:i + 16], [hyp] * len(texts[i:i + 16]), padding=True, truncation=True,
+        for i in range(0, len(texts), 8):
+            b = tok(texts[i:i + 8], [hyp] * len(texts[i:i + 8]), padding=True, truncation=True,
                     max_length=512, return_tensors="pt").to(args.device)
             out.append(m(**b).logits.float().cpu().numpy())
     return {"x": np.concatenate(out)}

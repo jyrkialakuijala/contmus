@@ -111,3 +111,58 @@ fixed and re-queued.
 - Lesson: any feature that multiplies the readings needs a bounded range at test time;
   winner 29 got away without the clip only because log k-NN distances shift little
   between stored and query points.
+
+## Batch 9: designs for the remaining ideas
+
+Every remaining E, X, B, L and A idea now has an experiment. How they are run:
+
+- **Harness ideas** (bits on the 200 development runs, against idea 0), modules `ideas_x.py`,
+  `ideas_x2.py`, `ideas_e2.py`, `ideas_a.py`: 94 (TF-IDF bank), 95 (character n-gram bank), 99
+  (dense × lexical product kernel), 198 (entity-overlap bank), 269 (BGE + MiniLM ensemble), 241 /
+  242 (label-name prior / label names as stored examples; MTEB `label_text` names, informative
+  names only), 263 / 264 / 2640 (layer-3, CLS and max-pooled MiniLM for the readings; MiniLM
+  tasks), 266 (unnormalized MiniLM for the LR part), 270 (token MaxSim bank), 271 (chunk
+  max-similarity bank), 272 (augmentation-averaged readings), 189 (word-dropout copies in the
+  memory, group leave-one-out), 183 (diff-span bank), 276 (SPLADE bank), 184 (NLI cross-encoder
+  features against the task description, ContractNLI), 202 (up to 6000 more training rows,
+  MiniLM), 190 / 191 (LLM-proposed regex rules as LR features / precedent-table reading), 66
+  (template detector), 134 (family subspace prior), 278 (tuned shrunk whitening), 294 (vector
+  scaling or isotonic recalibration chosen by CV on validation), 2350 (leave-one-out backoff
+  prior, from the 235 audit), few-shot and learning curves 2070–2073, 2010–2013 (207, 201,
+  298), 2600 (260: names + 8 per class), ablations 3100–3112 (310, 311), 3120 (312), 3170 (317),
+  90000 (the analysis dump).
+- **Other encoders and domains** through 2610 (reference) / 2611 (LR) on new caches
+  (`aux_queue.sh`): mpnet, E5, GTE (261, 262, 17, 277), legal-BERT (192), BGE with the task
+  description as instruction (199, 268), BGE chunk mean (194), Matryoshka mpnet (267, plus idea
+  267 on 64–256 dimensions), int8 / fp16 MiniLM (274), SetFit (323) and the reference on SetFit
+  embeddings (265), fine-tuned MiniLM (322, own head; 370 = readings over its states),
+  SimCSE on legal text (275), multi-temperature MiniLM fine-tuning (367), tabular OpenML (214),
+  DINOv2 images (212), CLAP audio (213), MASSIVE in 5 languages (206), English memory /
+  other-language queries (279), pair classification (210), MiniLM splits 1–3 (302),
+  LegalBench splits 4–9 (303), a new pool of 30 unused MTEB tasks (309, predictor 308 fixed
+  first).
+- **Simulations** (`xp_sim.py`): 215 / 245 (held-out classes: AUROC of OOD scores, open-set
+  bits), 217 (memory additions without refit), 218 (memory removal against retraining), 238
+  (active learning); `xp_other.py`: 209 (STS regression), 220 / 240 (prequential stream by date,
+  ageing); `xp_llm.py`: 335 / 336 (zero-shot and retrieved few-shot Qwen4-35B, 150 test rows per
+  task, raw and temperature-calibrated).
+- **LM ideas**: `xp_knnlm.py` (361–364, 371–374 on GPT-2 small, WikiText-2 and LegalBench text),
+  `xp_spec.py` (375, 380), `xp_tinylm.py` (365, 366, 369, 376, 377, 378 from scratch; 368 on
+  GPT-2).
+- **Analyses**: `analyses.py` (54 sections in `research/analyses.md`), `audit_loo.py` (7, 235,
+  168).
+
+Not runnable here, with the reason:
+
+- 337 (TabPFN): v2 needs a Prior Labs account and licence token; v1 does not import with this
+  torch. Left for the user.
+- 185 (separate hypothesis and premise): the MTEB ContractNLI tasks give one text per example;
+  the hypothesis is fixed per task (184 uses the task description as the hypothesis instead).
+- 204 / 259 (label hierarchies): no task here has hierarchical label names; 248 (learned class
+  groups) and 247 (class merging) are the closest tests.
+- 211 (retrieval as classification): no reranking data with stored relevance labels in the
+  pool; pair classification (210) and Banking77 (paper §5) are the nearest measured settings.
+- 255 (soft labels from annotators): no annotator distributions in these datasets.
+- 208 (multi-label): measured in the paper on NLU++ (§5.2).
+- 379 (GPU memory plan): followed rather than tested; GPU jobs run one at a time in fp16 beside
+  llama-server, LM work on the CPU.

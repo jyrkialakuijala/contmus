@@ -9,6 +9,7 @@ Compared with the reference and LR on the same rows (from the idea-0 dump).
 
     python3 xp_llm.py EXP TASK [--n 150]
 """
+import os
 import argparse
 import json
 import pathlib
@@ -22,7 +23,7 @@ from ideas import Task
 from ideas_x import label_names, texts
 
 HERE = pathlib.Path(__file__).parent
-URL = "http://127.0.0.1:34603/v1/chat/completions"
+URL = os.environ.get("LLM_URL", "http://127.0.0.1:8080/v1/chat/completions")   # the llama-server moved from 34603
 LET = string.ascii_uppercase
 
 

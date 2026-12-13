@@ -4,6 +4,7 @@ cache/llm_rules/<task>.json = [{"pattern": regex, "label": name}, …] (compilin
 
     python3 xp_rules.py [TASK …]
 """
+import os
 import json
 import pathlib
 import re
@@ -18,7 +19,7 @@ from ideas_x import label_names, texts
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / "cache" / "llm_rules"
-URL = "http://127.0.0.1:34603/v1/chat/completions"
+URL = os.environ.get("LLM_URL", "http://127.0.0.1:8080/v1/chat/completions")   # the llama-server moved from 34603
 
 
 def ask(prompt):

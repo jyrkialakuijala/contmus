@@ -181,3 +181,13 @@ Not runnable here, with the reason:
 - **Result:** much worse. BGE +0.110 ± 0.051 (36/99), MiniLM +0.153 ± 0.047 (24/99, p = 3e-7). The worst of all tested ideas.
 - **Per family:** small losses on the large topic and CUAD tasks; catastrophic on small legal tasks (+0.90 bits in "legal: other"), Diversity (+0.23) and sentiment (+0.13).
 - **Lesson:** NCA fitted on the stored set pulls same-label points together *on the stored set*, which makes the leave-one-out readings look far more certain than they will be on new queries; the c weights then trust the readings too much. A learned metric needs its own held-out fit (or cross-fitting) before the readings are computed. My prior flagged the overfitting but badly underestimated its size.
+
+### Idea 124: stronger parametric base (one-hidden-layer MLP, 64 tanh units, under the same readings) (prior rank 32, predicted −0.0020, p_win 0.35)
+- **Result:** clearly worse, the first idea stopped by the MiniLM screen (research/screening.md). MiniLM +0.0348 ± 0.0082 (better on 23/99, p = 8.5e-8); BGE +0.0275 ± 0.0134 on the 81 tasks run before the screen (27/80).
+- **Per family (both encoders):** it wins only on the Diversity legal tasks (−0.057, 6/9) and is neutral on OPP115. It loses most on "legal: other" (+0.092), ContractNLI (+0.081) and CUAD (+0.045), the small legal tasks where 64 × dim extra weights have a few hundred examples to fit.
+- **Lesson:** a stronger base does not stack with the readings. The readings already supply the non-linear, local part of the decision, and an MLP under the same C overfits it again on small tasks. An MLP would need its own, stronger regularisation and validation-chosen width before it could be compared fairly, but nothing here suggests the linear base is what limits the model. The prior had the sign odds roughly right (0.35) and underestimated the size of the loss.
+
+### Idea 187: local label entropy gate (level weights move with neighbour-label entropy at three scales) (prior rank 64, predicted −0.0010, p_win 0.35)
+- **Result:** worse, screened out on MiniLM: +0.0196 ± 0.0065 (better on 37/99, p = 0.015). Not run on BGE.
+- **Per family:** small gains on ContractNLI (−0.005), neutral on CUAD and chemistry topics, and large losses on the tiny legal tasks (SCDBP/SCDD +0.19, Diversity +0.12, "legal: other" +0.04).
+- **Lesson:** this matches idea 29 (+0.023), of which it is a variant. Gating the level weights per query adds 48 weights that the small tasks cannot pin down, and the entropy of leave-one-out readings on the stored set is a poor proxy for the entropy around a new query. Every per-query adaptation of the readings tested so far (2, 3, 29, 80, 187) has lost.

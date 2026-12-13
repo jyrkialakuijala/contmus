@@ -1,1 +1,8 @@
-{}
+{
+ "acc up|bits better": 93,
+ "acc same|bits better": 28,
+ "acc up|bits worse": 15,
+ "acc down|bits worse": 29,
+ "acc same|bits worse": 13,
+ "acc down|bits better": 22
+}

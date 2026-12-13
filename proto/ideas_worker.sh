@@ -12,6 +12,11 @@ TASKS=${TASKS:-}                                        # TASKS=pattern: only ta
 # CPU and GPU arithmetic, so an idea and its reference must run on the same device.
 if [ -z "$ENCS" ]; then ENCS=bge; [ "$DEV" = cuda ] && ENCS=minilm; fi   # ENCS=… overrides
 for enc in $ENCS; do
+  # MiniLM screens BGE (research/screening.md): BGE runs only once MiniLM is in and not
+  # significantly worse than its reference. SCREEN=0 turns the gate off.
+  if [ "$enc" = bge ] && [ "${SCREEN:-1}" = 1 ]; then
+    ../.venv/bin/python screen.py $I || continue
+  fi
   if [ -e cache/mteb/$enc/tasks.txt ]; then L=$(cat cache/mteb/$enc/tasks.txt)   # a domain's own tasks
   else L=$(ls results/sslr/mteb_lowc/bge/ | sed -n 's/_s0.json$//p'); fi           # the 100 MTEB tasks
   for t in $L; do

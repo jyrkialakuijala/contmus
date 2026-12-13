@@ -108,6 +108,11 @@ def table():
         s = stats(rows)
         if s and s["n"] >= 200:
             done.append((p, s))
+        elif (RES / p["id"] / "screen.txt").exists() and \
+                (RES / p["id"] / "screen.txt").read_text()[0] == "1":
+            # BGE skipped by the MiniLM screen (research/screening.md): measured on MiniLM only
+            p["screened"] = True
+            done.append((p, stats([r for r in rows if r[0] == "minilm"])))
     done.sort(key=lambda ps: ps[1]["mean"])
     post_rank = {p["id"]: k + 1 for k, (p, _) in enumerate(done)}
     L = ["# Improvement ideas: predicted against measured", "",
@@ -121,6 +126,9 @@ def table():
          "- **Development set:** BGE split 0 and MiniLM split 0, 100 tasks each.",
          "- **Δ:** test bits/label of the idea minus the reference, mean over the 200 task runs; "
          "negative is better. Better/worse count task runs; p is a two-sided sign test.",
+         "- **MiniLM only:** since 2026-12-13 an idea runs on BGE only if MiniLM does not show "
+         "it significantly worse (research/screening.md). For screened-out ideas the measured Δ is "
+         "the MiniLM mean over 100 runs; a BGE count in parentheses marks runs made before the screen.",
          "- **Prior rank:** the order of my predictions among the experiment ideas (kinds E and X), "
          "by predicted Δ and then P(win). **Measured rank:** order by measured Δ among tested ideas.",
          "", "## Tested", "",
@@ -129,10 +137,12 @@ def table():
     for p, s in done:
         rows = load(p.get("run", p["id"]))
         e = {enc: stats([r for r in rows if r[0] == enc]) for enc in ("bge", "minilm")}
-        L.append(f"| {post_rank[p['id']]} | {prior_rank[p['id']]} | {p['id']}. {titles[p['id']]} | "
+        fmt = lambda t: f"{t['mean']:+.4f}" + ("" if t["n"] >= 100 else f" ({t['n']})") if t else "—"
+        tag = " *(MiniLM only)*" if p.get("screened") else ""
+        L.append(f"| {post_rank[p['id']]} | {prior_rank[p['id']]} | {p['id']}. {titles[p['id']]}{tag} | "
                  f"{float(p['p_win']):.2f} | {float(p['d_pred']):+.4f} | {s['mean']:+.4f} | "
                  f"{s['se']:.4f} | {s['wins']} / {s['losses']} | {s['p']:.2g} | "
-                 f"{e['bge']['mean']:+.4f} | {e['minilm']['mean']:+.4f} |")
+                 f"{fmt(e['bge'])} | {fmt(e['minilm'])} |")
     L += ["", "## Predictions for the experiment ideas, in prior rank order", "",
           "| Prior rank | Idea | Kind | P(win) | Predicted Δ | Why |", "| --- | --- | --- | --- | --- | --- |"]
     for p in exp:

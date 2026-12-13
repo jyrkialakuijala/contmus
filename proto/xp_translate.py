@@ -5,10 +5,11 @@ ENCS=ml_trans) against the same tasks on BGE-M3 and on English BGE without trans
 (ml_bgeen, 416).
 
 Translations are cached per text (cache/mteb_texts_trans/<task>.json) so a stopped run resumes.
-Needs the llama-server on 127.0.0.1:34603; waits for it.
+Needs the llama-server on 127.0.0.1:8080 (LLM_URL); waits for it.
 
     python3 xp_translate.py [--device cuda]
 """
+import os
 import argparse
 import json
 import pathlib
@@ -18,7 +19,7 @@ import urllib.request
 import numpy as np
 
 HERE = pathlib.Path(__file__).parent
-URL = "http://127.0.0.1:34603/v1/chat/completions"
+URL = os.environ.get("LLM_URL", "http://127.0.0.1:8080/v1/chat/completions")   # the llama-server moved from 34603
 TASKS = [f"{d}_{l}" for d in ("MLMassiveIntent", "MLSIB200") for l in ("de", "fi", "zh", "sw")]
 NAMES = {"de": "German", "fi": "Finnish", "zh": "Chinese", "sw": "Swahili"}
 OUT = HERE / "cache" / "mteb_texts_trans"

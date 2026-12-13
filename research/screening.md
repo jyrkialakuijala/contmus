@@ -84,3 +84,9 @@ The rule was chosen so that it would have kept every idea that won on BGE.
 - The 7 BGE workers still running idea 124 were stopped, with 81 of its 100 BGE tasks done
   at +0.028 (MiniLM +0.035 ± 0.008, so it fails the screen). Idea 187 (MiniLM +0.020 ± 0.007)
   never started on BGE.
+
+## Overrides
+
+- **54 (let Σc float), 2026-12-13.** MiniLM is significantly worse (+0.0076 ± 0.0033), but the 52 BGE
+  runs made before the screen lean towards a win: −0.0048 ± 0.0060, better on 38/52 (sign p = 0.001).
+  This is the encoder disagreement the screen can hide, so the remaining 48 BGE tasks run as well.

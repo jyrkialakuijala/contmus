@@ -10,23 +10,38 @@ A wider within-task spread of nearest-neighbour distances means no single adapti
 
 ## 14. τ against n and intrinsic dimension
 
-(needs the 90000 dumps)
+τ-peak/d₁ against log n: ρ = -0.05; against the TwoNN intrinsic dimension (median 12.0): ρ = -0.23. Kernel theory predicts the ratio to fall with n at a rate set by the intrinsic dimension; a ρ near 0 means the d₁ normalization already absorbs it.
 
 ## 34. Conditioning of the readings
 
-(no dumps yet)
+Condition number of the stored set's standardized 16-column reading block (true-label column): median 297221568, 90th pct 84634796818432. The half-octave levels are close to collinear, which is why individual weights are poorly determined (37) and the penalty on Σ|c| matters.
 
 ## 37. Resampling bands on c
 
-(no dumps yet)
+Eight 80 % subsamples of the stored set, refitted at the chosen setting: mean per-level SD of c 0.057; summed SD / Σ|c| median 0.38. Individual level weights are poorly determined (adjacent half-octave readings are nearly collinear), while the profile's overall shape and Σ are stable.
 
 ## 41. Is the cold negative weight anti-duplicate?
 
-(no dumps yet)
+Spearman ρ between the stored set's near-duplicate rate (cos > 0.98) and the summed weight of the 4 coldest levels: +0.01 over 200 runs. In the 66 runs with duplicates, removing them and refitting moves the cold weight from -0.170 to -0.117 on average.
 
 ## 45. Label noise and the cold weight (246)
 
-(no dumps yet)
+Noise estimate: share of stored rows whose leave-one-out reading at level 8 gives their own label < 0.05. Mean 0.010; Spearman ρ with the cold weight +0.29.
+
+| Family | n | Mean |
+| --- | --- | --- |
+| legal: LearnedHands | 20 | 0.000 |
+| legal: SCDBP/SCDD | 8 | 0.000 |
+| legal: ContractNLI | 16 | 0.001 |
+| toxicity | 8 | 0.001 |
+| legal: CUAD | 46 | 0.003 |
+| other | 4 | 0.003 |
+| legal: OPP115 | 10 | 0.004 |
+| topic: Wikipedia chemistry | 30 | 0.005 |
+| sentiment/emotion | 18 | 0.006 |
+| legal: Diversity | 10 | 0.009 |
+| topic: other | 12 | 0.017 |
+| legal: other | 18 | 0.066 |
 
 ## 53. The Σc outliers
 
@@ -45,7 +60,7 @@ The five smallest and largest Σc among the stored c vectors (the level penalty 
 
 ## 58. Bits from the negative part alone
 
-(no dumps yet)
+Test bits with the negative level weights set to 0 (no refit) minus the full model: mean +0.0324, median +0.0022; positive in 0.66 of runs. Without refitting this overstates the negative part's value (the positive weights were fitted to work with it).
 
 ## 59. Sign stability of the cold weight across splits
 
@@ -76,7 +91,7 @@ Threshold θ learned on all other families, applied to the held-out family: gate
 
 ## 75. Monotone guarantee check
 
-(no dumps yet)
+Training log loss of the chosen reference fit minus LR's at the nearest C: median -0.0074 nats; the reference fits its training data worse than LR in 0.39 of runs. Positive values are not optimization failures by themselves (the level penalty and the leave-one-out readings make the reference a different objective), but large ones flag them.
 
 ## 79. How often validation prefers LR alone, per family
 
@@ -99,7 +114,22 @@ Share of runs whose best LR candidate beats the best reference candidate on vali
 
 ## 118. Prior shift (196, 254)
 
-(no dumps yet)
+Total-variation distance between the stored and test label priors: mean 0.045; Spearman ρ with Δ +0.02.
+
+| Family | n | Mean |
+| --- | --- | --- |
+| other | 4 | 0.001 |
+| toxicity | 8 | 0.012 |
+| legal: OPP115 | 10 | 0.017 |
+| sentiment/emotion | 18 | 0.026 |
+| topic: Wikipedia chemistry | 30 | 0.032 |
+| legal: CUAD | 46 | 0.037 |
+| legal: LearnedHands | 20 | 0.038 |
+| legal: Diversity | 10 | 0.039 |
+| legal: SCDBP/SCDD | 8 | 0.044 |
+| topic: other | 12 | 0.051 |
+| legal: ContractNLI | 16 | 0.091 |
+| legal: other | 18 | 0.113 |
 
 ## 152. Selection regret
 
@@ -115,19 +145,32 @@ On the second half of each test set: candidates chosen on validation 0.5415 bits
 
 ## 162. Restarts
 
-(no dumps yet)
+Three random starts (noise 0.1 on all parameters) against the usual zero start: max L1 distance between c vectors median 0.020 (90th pct 0.689); max test-bits difference median 0.00001, max 0.0261. The fits land in the same place: the non-convexity is benign at a fixed setting.
 
 ## 167. Convergence
 
-(no dumps yet)
+Gradient norm of the full objective at the end of L-BFGS (max 1500 iterations), chosen reference setting: median 1.10e-02, 90th pct 5.11e-02, max 2.82e-01; runs above 1e-3: 0.99. LR fits (worst of 21 C values): median 1.50e-05.
 
 ## 181. Reading the Diversity examples (76, 219)
 
-(no Diversity dumps yet)
+**Diversity1LegalBenchClassification**: the 3 test examples the reference loses most on, with their nearest stored example:
+- loses 0.77 bits. Test (label 1): “Elijah is from New Jersey. Benjamin is from Hawaii. Elijah sues Benjamin for legal malpractice for $4,626,000. The parties are diverse. The Amount-in-controversy was met.…”  
+  Nearest stored (cos 0.875): “Elijah is from Montana. Henry is from Montana. Elijah sues Henry for medical malpractice for $9,419,000. The parties are not diverse. The Amount-in-controversy was met.…”
+- loses 0.70 bits. Test (label 1): “Noah is from Nebraska. Evelyn is from Mississippi. Noah sues Evelyn for negligence for $7,361,000. The parties are diverse. The Amount-in-controversy was met.…”  
+  Nearest stored (cos 0.905): “Noah is from Wisconsin. Evelyn is from Wisconsin. Noah sues Evelyn for trademark infringement for $33,000. The parties are not diverse. The Amount-in-controversy was not met.…”
+- loses 0.60 bits. Test (label 1): “Evelyn is from Arizona. William is from Nebraska. Evelyn sues William for breach of contract for $3,052,000. The parties are diverse. The Amount-in-controversy was met.…”  
+  Nearest stored (cos 0.868): “Evelyn is from Wisconsin. Amelia is from Iowa. Evelyn sues Amelia for breach of contract for $51,000. The parties are diverse. The Amount-in-controversy was not met.…”
+**Diversity3LegalBenchClassification**: the 3 test examples the reference loses most on, with their nearest stored example:
+- loses 1.71 bits. Test (label 0): “James is from Mississippi. Charlotte is from Oregon. James sues Charlotte for patent infringement for $41,000 and negligence for $3,000. The parties are diverse. The Amount-in-controversy was not met.…”  
+  Nearest stored (cos 0.905): “Charlotte is from Oregon. James is from Florida. Charlotte sues James for securities fraud for $48,000 and legal malpractice for $38,000. The parties are diverse. The Amount-in-controversy was met.…”
+- loses 1.65 bits. Test (label 0): “James is from Montana. Mia is from Montana. James sues Mia for legal malpractice for $65,000 and securities fraud for $13,000. The parties are not diverse. The Amount-in-controversy was met.…”  
+  Nearest stored (cos 0.930): “James is from Oklahoma. Mia is from Oklahoma. James sues Mia for legal malpractice for $27,000 and trespass for $58,000. The parties are not diverse. The Amount-in-controversy was met.…”
+- loses 1.49 bits. Test (label 0): “Charlotte is from South Carolina. Emma is from Florida. Charlotte sues Emma for breach of contract for $40,000 and wrongful eviction for $16,000. The parties are diverse. The Amount-in-controversy was not met.…”  
+  Nearest stored (cos 0.854): “Noah is from New Jersey. Charlotte is from Montana. Noah sues Charlotte for wrongful eviction for $59,000 and breach of contract for $86,000. The parties are diverse. The Amount-in-controversy was met.…”
 
 ## 193. Length and truncation
 
-(no dumps yet)
+Per run, Spearman ρ between a test text's length (words) and its Δ bits: median -0.020. Texts above ~380 words (≈ 512 tokens, the BGE limit): mean share 0.085.
 
 ## 195. Label conflicts
 
@@ -174,21 +217,35 @@ The most negative level weight of each stored c vector, mean per family:
 
 Share of each sentiment task's total saving coming from its 2 best of 10 k-means topic clusters (0.2 if spread evenly):
 
+- AmazonPolarityClassification.v2: 0.63
+- EmotionClassification.v2: 0.55
+- FinancialPhrasebankClassification.v2: nan
+- HUMEEmotionClassification: 0.59
+- HUMETweetSentimentExtractionClassification: 2.06
+- ImdbClassification.v2: 0.31
+- PoemSentimentClassification.v2: 0.58
+- TweetSentimentExtractionClassification.v2: 0.52
+- YelpReviewFullClassification.v2: 0.41
+
 ## 247. Class merging
 
-(no multi-class dumps yet)
+Merging the pair of classes the reference confuses most (multi-class runs, 44): Δ (reference − LR) before -0.0538, after -0.0469 bits. If the readings mostly lose on inseparable pairs, the merged Δ improves.
 
 ## 249. Per-class bits and rare classes (253)
 
-(no dumps yet)
+- classes with 0–9 stored examples: 22 classes, mean Δ -0.1893 bits (test-weighted)
+- classes with 10–29 stored examples: 64 classes, mean Δ -0.0740 bits (test-weighted)
+- classes with 30–99 stored examples: 286 classes, mean Δ -0.0614 bits (test-weighted)
+- classes with 100– stored examples: 220 classes, mean Δ -0.0244 bits (test-weighted)
+- share of (run, class) cells where the reference costs more than LR: 0.31
 
 ## 251. Cost-sensitive decisions
 
-(no binary dumps yet)
+Binary runs (154), costs FN = 5, FP = 1, Bayes decisions from each model's probabilities: mean cost per example reference 0.2216, LR 0.2224 (Δ -0.0008, lower in 0.51 of runs, p = 0.0027).
 
 ## 256. Calibrated abstention: conformal prediction sets
 
-(no dumps yet)
+Split-conformal sets at 90 % target coverage (validation as calibration): mean set size reference 1.311, LR 1.336 classes; coverage 0.903 and 0.905. Smaller sets at the same coverage mean the readings' uncertainty is more useful.
 
 ## 262. Encoder strength curve (261, 17, 277)
 
@@ -198,6 +255,14 @@ Reference (2610) and LR (2611) on each encoder's cache, split 0, the 100 MTEB ta
 | --- | --- | --- | --- | --- | --- |
 | bge | 100 | 0.5210 | -0.0148 | 72 / 27 | nan |
 | minilm | 100 | 0.6179 | -0.0334 | 71 / 28 | nan |
+| mpnet | 100 | 0.5362 | -0.0086 | 59 / 40 | 0.188 |
+| e5 | 100 | 0.5056 | -0.0196 | 70 / 29 | 0.164 |
+| gte | 100 | 0.5309 | -0.0099 | 71 / 28 | 0.172 |
+| legalbert | 100 | 0.5847 | +0.0062 | 50 / 49 | 0.191 |
+| minilm_cls | 100 | 0.6970 | -0.0089 | 56 / 43 | 0.185 |
+| bge_instr | 100 | 0.5659 | +0.0045 | 63 / 36 | 0.182 |
+| bge_chunk | 100 | 0.5202 | -0.0138 | 69 / 30 | 0.172 |
+| mrl | 100 | 0.5202 | -0.0186 | 74 / 25 | 0.183 |
 
 τ-peak = the c-weighted (positive part) geometric mean temperature; the 0.17 rule predicts the last column ≈ 0.17 for every encoder.
 
@@ -207,11 +272,11 @@ Share of the (nearest-neighbour − random-pair) cosine difference carried by th
 
 ## 280. Throughput budget
 
-16 readings over 750 stored examples cost ≈ 0.050 ms per query on this (loaded) CPU, against tens of ms to encode a text with BGE base on the CPU: the readings add < 1 % to inference. Mean gain +0.0241 bits/label.
+16 readings over 750 stored examples cost ≈ 0.054 ms per query on this (loaded) CPU, against tens of ms to encode a text with BGE base on the CPU: the readings add < 1 % to inference. Mean gain +0.0241 bits/label.
 
 ## 281. Full MDL accounting (284, 297)
 
-(no dumps yet)
+Per test label, test bits + ½ log₂ n per parameter + log₂(#candidates) for the selection: LR 23.722, reference 23.973; charging the reference also for its stored labels (n·H(π)) gives 24.894. The parameter cost dominates both for these sizes; the 16 extra weights and 4.6 bits of extra selection are negligible against the d·K LR weights, while the memory charge is large — under strict two-part MDL the stored labels must be counted once, and they are the same labels LR is trained on, so a fair account charges them to both or to neither.
 
 ## 285. Reliability per family
 
@@ -219,10 +284,34 @@ Top-label confidence against accuracy, pooled per family (bins of 0.1; only bins
 
 | Family | Model | 0.0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| legal: CUAD | reference |  |  |  |  |  | +0.03 | +0.04 | +0.02 | +0.02 | -0.00 |
+| legal: CUAD | LR |  |  |  |  |  | +0.00 | +0.02 | +0.04 | +0.03 | -0.01 |
+| legal: ContractNLI | reference |  |  |  |  |  | +0.06 | +0.01 | +0.01 | +0.03 | -0.02 |
+| legal: ContractNLI | LR |  |  |  |  |  | -0.03 | +0.09 | +0.06 | +0.01 | -0.02 |
+| legal: Diversity | reference |  |  |  |  |  | -0.07 | -0.08 | -0.03 | -0.05 | -0.06 |
+| legal: Diversity | LR |  |  |  |  |  | -0.03 | -0.06 | -0.05 | -0.12 | -0.06 |
+| legal: LearnedHands | reference |  |  |  |  |  | -0.01 | +0.02 | +0.03 | +0.02 | -0.00 |
+| legal: LearnedHands | LR |  |  |  |  |  | -0.00 | +0.03 | +0.04 | +0.02 | -0.00 |
+| legal: OPP115 | reference |  |  |  |  |  | +0.02 | +0.01 | +0.03 | +0.02 | -0.01 |
+| legal: OPP115 | LR |  |  |  |  |  | +0.02 | -0.01 | +0.04 | +0.01 | -0.01 |
+| legal: SCDBP/SCDD | reference |  |  |  |  |  | -0.02 | +0.02 | +0.06 | +0.02 | +0.02 |
+| legal: SCDBP/SCDD | LR |  |  |  |  |  | +0.04 | +0.01 | +0.03 | +0.02 | +0.02 |
+| legal: other | reference |  |  | +0.00 | +0.00 | -0.04 | -0.06 | -0.05 | -0.00 | -0.02 | -0.03 |
+| legal: other | LR |  |  | -0.02 | -0.01 | -0.04 | -0.05 | -0.07 | -0.01 | -0.04 | -0.05 |
+| other | reference |  |  |  |  |  |  |  |  |  | +0.00 |
+| other | LR |  |  |  |  |  |  |  |  |  | +0.00 |
+| sentiment/emotion | reference |  |  | -0.00 | +0.05 | -0.00 | +0.00 | -0.01 | +0.02 | -0.01 | -0.01 |
+| sentiment/emotion | LR |  |  | +0.03 | +0.01 | +0.01 | -0.01 | +0.00 | +0.02 | -0.01 | +0.00 |
+| topic: Wikipedia chemistry | reference |  |  | -0.02 | +0.04 | +0.01 | -0.01 | +0.02 | +0.03 | +0.05 | +0.01 |
+| topic: Wikipedia chemistry | LR |  |  | -0.03 | +0.00 | -0.03 | -0.00 | +0.04 | +0.02 | +0.02 | -0.00 |
+| topic: other | reference |  |  | +0.02 | +0.02 | +0.05 | +0.05 | +0.06 | +0.03 | +0.03 | +0.01 |
+| topic: other | LR |  | +0.00 | +0.03 | +0.04 | +0.06 | +0.06 | +0.05 | +0.05 | +0.03 | +0.00 |
+| toxicity | reference |  |  |  |  |  | -0.02 | +0.04 | +0.01 | -0.02 | -0.01 |
+| toxicity | LR |  |  |  |  |  | -0.01 | +0.03 | +0.01 | -0.01 | -0.01 |
 
 ## 286. Expected calibration error
 
-(no 90000 dumps yet)
+Over 200 runs: ECE (15 bins, top label) reference 0.0482, LR 0.0529. 287 decomposition: log loss = refinement (bits left after the best single test-set temperature) + calibration (the rest). Reference: 0.5225 + 0.0229; LR: 0.5373 + 0.0322 bits. 52: the sharper reference outputs are not less calibrated than LR's; its gain is in refinement.
 
 ## 288. Where the gain comes from: per-example distribution
 
@@ -230,7 +319,7 @@ Share of a run's total saving carried by its best 10 % of test examples: median 
 
 ## 289. Bits on errors only
 
-(no dumps yet)
+Bits per label split into those spent on correctly and wrongly classified examples: reference 0.1689 + 0.3765, LR 0.1676 + 0.4019.
 
 ## 290. Bootstrap confidence bounds on Δ per task
 
@@ -239,6 +328,7 @@ Share of a run's total saving carried by its best 10 % of test examples: median 
 ## 291. Compression framing
 
 Bits per label of three codes for the test labels, mean over runs: the class prior from the stored set (no text), LR given the text, and the reference given the text; the readings act as a text-conditional compressor on top of LR.
+Prior 1.235, LR 0.569, reference 0.545 bits/label (200 runs): the text removes 54% of the prior code length through LR, and the readings a further 4.2%.
 
 ## 292. Bits per parameter
 
@@ -246,19 +336,28 @@ The 16 shared level weights gain +0.0241 bits/label over LR, 1.51 mbit per param
 
 ## 295. Bits under label shift
 
-(no dumps yet)
+Δ (reference − LR) with the test examples as drawn -0.0241; reweighted to a uniform class prior -0.0409 bits. A large change would mean the gain depends on the majority classes.
 
 ## 296. Accuracy against bits disagreement
 
-(no dumps yet)
+Runs by the sign of the accuracy change and the bits change (reference vs LR):
+
+- acc down, bits better: 22
+- acc down, bits worse: 29
+- acc same, bits better: 28
+- acc same, bits worse: 13
+- acc up, bits better: 93
+- acc up, bits worse: 15
 
 ## 301. The learned-τ runs
 
-481 of 500 learned-τ runs present (fields: what, unit, runs, res, d1).
+487 of 500 learned-τ runs present (fields: what, unit, runs, res, d1).
 
 ## 302. Resplits: MiniLM splits 1–3, LegalBench splits 4–9, validation reseed (303, 317)
 
-(no resplit runs yet)
+- minilm split 1: Δ -0.0189 over 100 tasks, better 74 / worse 26
+- minilm split 2: Δ -0.0282 over 100 tasks, better 73 / worse 27
+- minilm split 3: Δ -0.0216 over 100 tasks, better 71 / worse 29
 
 ## 304. Paired tests per family with multiple-testing correction
 
@@ -319,8 +418,35 @@ Mean Δ unweighted -0.0241, weighted by test-set size -0.0344 bits/label (sizes 
 
 ## 316. Duplicate leakage audit
 
-(no dumps yet)
+Test examples with a near-duplicate (cos > 0.98) in the stored set: mean 0.010 of a test set. In runs that have them, their share of the run's total saving: median 0.02. Near-duplicates are legitimate memory hits, but a large share means the gain is copying rather than generalization.
 
 ## 386. Bias–variance decomposition of the log loss
 
-(no dumps yet)
+Heskes' decomposition over the eight 80 % subsample fits (bits/label): bias term = log loss of the normalized geometric mean, variance term = mean KL from it.
+
+| Family | Model | Bias | Variance |
+| --- | --- | --- | --- |
+| legal: CUAD | lr | 0.2999 | 0.0131 |
+| legal: CUAD | ref | 0.2944 | 0.0157 |
+| legal: ContractNLI | lr | 0.4272 | 0.0298 |
+| legal: ContractNLI | ref | 0.4361 | 0.0429 |
+| legal: Diversity | lr | 0.8614 | 0.0943 |
+| legal: Diversity | ref | 0.8744 | 0.0662 |
+| legal: LearnedHands | lr | 0.4016 | 0.0118 |
+| legal: LearnedHands | ref | 0.4043 | 0.0129 |
+| legal: OPP115 | lr | 0.4166 | 0.0134 |
+| legal: OPP115 | ref | 0.3910 | 0.0159 |
+| legal: SCDBP/SCDD | lr | 0.6422 | 0.0047 |
+| legal: SCDBP/SCDD | ref | 0.6578 | 0.0078 |
+| legal: other | lr | 1.3393 | 0.0269 |
+| legal: other | ref | 1.3176 | 0.0336 |
+| other | lr | 0.0228 | 0.0001 |
+| other | ref | 0.0211 | 0.0002 |
+| sentiment/emotion | lr | 0.9823 | 0.0199 |
+| sentiment/emotion | ref | 0.9604 | 0.0232 |
+| topic: Wikipedia chemistry | lr | 0.3202 | 0.0146 |
+| topic: Wikipedia chemistry | ref | 0.2572 | 0.0158 |
+| topic: other | lr | 1.0330 | 0.0262 |
+| topic: other | ref | 0.9609 | 0.0282 |
+| toxicity | lr | 0.4510 | 0.0038 |
+| toxicity | ref | 0.4489 | 0.0060 |

@@ -46,6 +46,10 @@ def npz(idea, enc, task):
     if k not in _c:
         p = RES / "ideas" / str(idea) / f"{enc}__{task}_s0.npz"
         _c[k] = dict(np.load(p, allow_pickle=True)) if p.exists() else None
+        if _c[k] is not None:                    # the dumps store labels as float32
+            for y in ("ys", "yv", "yt"):
+                if y in _c[k]:
+                    _c[k][y] = _c[k][y].astype(np.int64)
     return _c[k]
 
 

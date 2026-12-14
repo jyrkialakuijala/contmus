@@ -90,3 +90,5 @@ The rule was chosen so that it would have kept every idea that won on BGE.
 - **54 (let Σc float), 2026-12-13.** MiniLM is significantly worse (+0.0076 ± 0.0033), but the 52 BGE
   runs made before the screen lean towards a win: −0.0048 ± 0.0060, better on 38/52 (sign p = 0.001).
   This is the encoder disagreement the screen can hide, so the remaining 48 BGE tasks run as well.
+  **Outcome (2026-12-14):** BGE ended at −0.0025 ± 0.0031, better on 56/93 (sign p = 0.06), not a
+  win; the early lean came from the order of the tasks. The override changed no verdict.

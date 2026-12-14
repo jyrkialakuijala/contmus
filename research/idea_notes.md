@@ -407,3 +407,8 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Result:** neutral. BGE −0.0024 ± 0.0032 (53/99), MiniLM +0.0005 ± 0.0013 (53/99); overall about −0.001, better on 106/198.
 - **Per family:** LearnedHands (−0.014, 12/20) and ContractNLI (−0.012, 12/16) gain; Diversity (+0.009) loses; the rest is within ±0.004.
 - **Lesson:** the half-octave ladder already resolves the peak: finer steps there, paid for by coarser steps in the tails, change little. ContractNLI is also one of the two families where the distance rescalings helped, so what helps there may be the ladder's position relative to d₁ rather than its density (not checked). The prior's reason ("half-octave is already fine") was right.
+
+### Idea 122: finer C grid near the optimum (the reference's candidates plus its chosen setting with C × {0.5, 0.71, 1, 1.41, 2}; validation picks) (prior rank 83, predicted −0.0005, p_win 0.35)
+- **Result:** worse; screened out on MiniLM: +0.0095 ± 0.0035, better on 43/96 (sign p = 0.36: the mean loss is carried by a few tasks).
+- **Per family:** ContractNLI loses most (+0.051, 4/8), then CUAD (+0.015) and "legal: other" (+0.013); toxicity, Diversity and sentiment gain a little.
+- **Lesson:** the candidate set is a superset of the reference's, so the loss is pure selection noise: more candidates close to the optimum give validation more chances to pick a setting that is better on validation by chance. This is the converse of the wins from steadier selection (141, 142, 61). Grid refinement needs a steadier selection criterion (cross-validation, as in 141) to pay; that combination is not tested. The prior named this risk ("more selection noise") but expected a small gain.

@@ -321,3 +321,8 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Result:** worse. BGE +0.0008 ± 0.0047 (45/99), MiniLM +0.0101 ± 0.0055 (40/99); overall +0.0054 ± 0.0036, better on 85/198.
 - **Per family:** ContractNLI −0.023 (11/16) and LearnedHands −0.013 gain. The small legal sets lose heavily ("legal: other" +0.044, Diversity +0.022, SCDBP/SCDD +0.021), as does CUAD (+0.008).
 - **Lesson:** the seventh distance modification with the same signature: ContractNLI wins, small sets lose. A likely cause (not checked): pushing dense-region points away also pushes away the clusters of same-label examples that small tasks depend on. The prior was right that hubness is not a big problem at 384–768 dimensions.
+
+### Idea 103: back off to LR instead of π (p = (Σ w y + a p_LR(x)) / (Σ w + a), out-of-fold LR for stored points, a ∈ {0.001, 0.003, 0.03}) (prior rank 60, predicted −0.0010, p_win 0.35)
+- **Result:** the encoders disagree. BGE −0.0057 ± 0.0054 (47/99), MiniLM +0.0112 ± 0.0059 (41/99); overall +0.0028 ± 0.0041, better on 88/198.
+- **Per family:** this is the inverse of the distance ideas. It helps the small legal sets (Diversity −0.034, "legal: other" −0.020, LearnedHands −0.010, SCDBP/SCDD −0.009), where a reading with few neighbours falls back on a sensible model instead of the prior. It loses on ContractNLI (+0.032) and Wikipedia chemistry (+0.025), where the out-of-fold LR is itself weak, so the readings lose their independence from the linear part.
+- **Lesson:** the family split is the mirror image of every distance idea. A per-task choice between the two backoffs (π or LR) would collect both halves. The MiniLM loss suggests the weaker encoder's LR is too poor a fallback. The prior was right on size and sign odds.

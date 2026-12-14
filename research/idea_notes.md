@@ -304,5 +304,5 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 
 ### Idea 21: dictionary parametrization (c = D α with 3 signed NMF atoms learned from the other tasks' c vectors, leaving this task out; 3 free numbers per model) (prior rank 50, predicted −0.0010, p_win 0.40)
 - **Result:** a small mean gain, no more wins than losses. BGE −0.0008 ± 0.0057, MiniLM −0.0034 ± 0.0036 (better on 48/99 each); overall −0.0021 ± 0.0034, better on 96/198.
-- **Per family:** gains on ContractNLI (−0.033, 12/16), LearnedHands (−0.027, 14/20), CUAD (−0.007) and SCDBP/SCDD. A large loss on Diversity (+0.077, better on 3/10), whose c is unlike the other tasks' (the atoms cannot express it), plus small losses on topics and sentiment.
+- **Per family:** gains on ContractNLI (−0.033, 12/16), LearnedHands (−0.027, 14/20), CUAD (−0.007) and SCDBP/SCDD. A large loss on Diversity (+0.077, better on 3/10; probably because its c is unlike the other tasks', not checked), plus small losses on topics and sentiment.
 - **Lesson:** three atoms capture the c shape of the typical legal task, so fewer parameters help where the prior said (small legal tasks). An unusual task is forced into the wrong shape. The obvious repair is the atoms as a prior, c = D α + δ with δ shrunk, or as a validation choice. The prior was right on the pattern, the sign and roughly the size.

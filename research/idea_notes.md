@@ -356,3 +356,8 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Result:** clearly worse; screened out on MiniLM: +0.0315 ± 0.0066 (better on only 21/99, p = 7e-9).
 - **Per family:** only toxicity gains. Everything else loses, most on Diversity (+0.090, 0/5), "legal: other" (+0.073) and the topic tasks (+0.04, 1/21 better).
 - **Lesson:** one free weight per stored example, tuned on the same examples' leave-one-out likelihood, overfits even with the penalty: n parameters on n points. A likely reading (not checked): the weights learn which points agree with their neighbours on the stored set, which is not the same as which points help new queries. Pruning noise needs a held-out signal (a split or cross-fit), not leave-one-out on the memory itself. The prior's "overfit small ones" was right, but it reached the large tasks too.
+
+### Idea 182: template subtraction (readings on embeddings with the stored-mean direction projected out, renormalized; LR unchanged) (prior rank 63, predicted −0.0010, p_win 0.35)
+- **Result:** neutral. BGE +0.0013 ± 0.0027 (47/99), MiniLM +0.0007 ± 0.0021 (49/99); overall +0.0010 ± 0.0017, better on 96/198.
+- **Per family:** almost identical to 83 (centring). OPP115 −0.013 (9/10), other topics −0.012, ContractNLI −0.007 gain; CUAD (+0.008) and SCDBP/SCDD (+0.011) lose.
+- **Lesson:** projecting out the mean direction and subtracting the mean are the same idea at this resolution, and both are neutral. With 278's whitening (Diversity −0.21) that makes three anisotropy fixes: the two that touch only the mean do nothing overall, and the one that rescales all directions has a large family-specific effect. The prior was right.

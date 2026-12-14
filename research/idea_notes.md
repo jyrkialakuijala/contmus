@@ -434,3 +434,8 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Result:** neutral to slightly worse. BGE +0.0024 ± 0.0025 (43/99), MiniLM +0.0011 ± 0.0039 (50/99); overall about +0.002, better on 93/198.
 - **Per family:** ContractNLI gains (−0.030, 13/16); Diversity (+0.024), SCDBP/SCDD (+0.011) and LearnedHands (+0.010) lose.
 - **Lesson:** doubling the columns to tune smoothing per level costs more in fitting than it gains: backoff was a minor knob, as the prior said. ContractNLI again stands out as the family that gains from almost any change in the readings' geometry (distance rescalings, 67, 9, 183, now 101), but a count across all 84 finished ideas does not support a special case: ContractNLI's family mean is better in 51/84 ideas (61 %, sign p ≈ 0.06), and the mean over the 84 is +0.007, worse than the reference. It gains often and loses more when it loses, as expected of a family of small, noisy test sets.
+
+### Idea 102: backoff ∝ 1/τ below the peak (a_j = a·max(1, τ_peak/τ_j): stronger smoothing at the levels colder than 0.17·d₁) (prior rank 92, predicted −0.0005, p_win 0.30)
+- **Result:** neutral to slightly worse. BGE +0.0016 ± 0.0009 (43/99), MiniLM +0.0009 ± 0.0013 (48/99); overall about +0.0013, better on 91/198.
+- **Per family:** OPP115 (−0.004, 8/10) and ContractNLI (−0.003) gain a little; Diversity (+0.011, 2/10) and CUAD (+0.004) lose.
+- **Lesson:** smoothing the cold levels harder blunts the sharp readings, and Diversity, the family that needs them (see 67), loses most. With 101 this closes the backoff question: neither a second strength nor a schedule over τ beats one backoff chosen on validation. The prior ("a minor knob") was right.

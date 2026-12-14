@@ -326,3 +326,13 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Result:** the encoders disagree. BGE −0.0057 ± 0.0054 (47/99), MiniLM +0.0112 ± 0.0059 (41/99); overall +0.0028 ± 0.0041, better on 88/198.
 - **Per family:** this is the inverse of the distance ideas. It helps the small legal sets (Diversity −0.034, "legal: other" −0.020, LearnedHands −0.010, SCDBP/SCDD −0.009), where a reading with few neighbours can fall back on a model instead of the prior. It loses on ContractNLI (+0.032) and Wikipedia chemistry (+0.025); a possible cause (not checked) is that the readings then lose their independence from the linear part.
 - **Lesson:** the family split is the mirror image of every distance idea. A per-task choice between the two backoffs (π or LR) would collect both halves. The MiniLM loss suggests the weaker encoder's LR is too poor a fallback. The prior was right on size and sign odds.
+
+### Idea 105: local density as a gate feature (level weights move with log Σw at three scales) (prior rank 61, predicted −0.0010, p_win 0.35)
+- **Result:** worse; screened out on MiniLM: +0.0128 ± 0.0055 (better on 38/99, p = 0.027).
+- **Per family:** small gains on toxicity and OPP115; losses on the small legal sets (Diversity +0.062, 0/5; "legal: other" +0.045; SCDBP/SCDD +0.041, 0/4).
+- **Lesson:** the fifth per-query gate on c (29, 187, 65, 104, 105), and the fifth to lose by +0.013 to +0.030.
+
+### Idea 231: class-mean bank (16 more readings over class centroids, leave-one-out centroids for stored points; one shared c over 32 levels) (prior rank 66, predicted −0.0010, p_win 0.35)
+- **Result:** worse; screened out on MiniLM: +0.0167 ± 0.0061 (better on 40/99).
+- **Per family:** OPP115 gains (−0.019, 5/5) and toxicity a little. Wikipedia chemistry (+0.035) and CUAD (+0.033) lose most, multi-modal classes where one centroid describes a class badly.
+- **Lesson:** the centroid bank duplicates what LR already provides (a linear, class-mean-like view) at the cost of 16 more weights. Only tasks with tight, single-mode classes (OPP115) gain. Extra banks pay only when they bring information the model does not already have: another encoder (93, 270), surface form (95), not another summary of the same embeddings.

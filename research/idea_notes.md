@@ -439,3 +439,10 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Result:** neutral to slightly worse. BGE +0.0016 ± 0.0009 (43/99), MiniLM +0.0009 ± 0.0013 (48/99); overall about +0.0013, better on 91/198.
 - **Per family:** OPP115 (−0.004, 8/10) and ContractNLI (−0.003) gain a little; Diversity (+0.011, 2/10) and CUAD (+0.004) lose.
 - **Lesson:** smoothing the cold levels harder blunts the sharp readings, and Diversity, the family that needs them (see 67), loses most. With 101 this closes the backoff question: neither a second strength nor a schedule over τ beats one backoff chosen on validation. The prior ("a minor knob") was right.
+
+### Idea 413: translate-test (the stored and query texts of MASSIVE intent and SIB200 in de, fi, zh, sw translated to English by the local Qwen4-35B-A3B, thinking off, 10 lines per request; embedded with English BGE base; reference and LR in the usual way) (2026-12-14)
+- **Result:** a clear win. Reference on translated text against the BGE-M3 reference on the original: −0.155 ± 0.048 bits/label, better on 7/8 tasks. Against English BGE on the untranslated text: −1.73, 8/8 (English BGE alone is nearly blind in these languages).
+- **Per task (reference bits/label, translated / BGE-M3):** MASSIVE de 1.057 / 1.323, fi 1.150 / 1.301, sw 1.434 / 1.784, zh 0.989 / 1.119; SIB200 de 1.150 / 1.216, fi 1.106 / 1.139, sw 1.124 / 1.405, zh 1.102 / 1.065 (the one loss). LR shows the same ordering, so the gain is in the embedding, not in the readings.
+- **Where:** largest on Swahili (−0.35, −0.28), the language BGE-M3 handles worst; smallest on SIB200 Finnish and Chinese.
+- **Caveats:** 6 of 13 736 texts stayed untranslated (short MASSIVE commands); 4 server errors were retried. The cost is large: a 35B model reads every stored and query text, against one pass of a 568M encoder. Only 2 tasks × 4 languages.
+- **Lesson:** a strong LLM translator plus an English encoder beats a multilingual encoder, most where the language is low-resource. It fits the extra-source pattern to try both: the translated-English readings as a second bank next to BGE-M3 (as 418 did with mE5); not tested.

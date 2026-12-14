@@ -473,4 +473,4 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 ### Idea 154: leave-one-out for the backoff (backoff chosen by the leave-one-out likelihood of the peak-level reading on the stored points instead of on validation; C, C_c, T chosen on validation as before) (prior rank 98, predicted −0.0005, p_win 0.30)
 - **Result:** neutral. BGE −0.0003 ± 0.0017 (44/92), MiniLM +0.0002 ± 0.0012 (50/96); overall 0.000, better on 94/188.
 - **Per family:** ContractNLI gains (−0.015, 9/16) and SCDBP/SCDD (−0.004, 7/8); Diversity (+0.008) and "legal: other" (+0.007) lose.
-- **Lesson:** the backoff is a minor knob (101, 102, 112), so how it is chosen matters little: leave-one-out on the stored set and validation pick nearly the same value, or values that score alike. Leave-one-out is cheaper and does not spend validation, but neither saving shows in the score. The prior was right.
+- **Lesson:** the backoff is a minor knob (101, 102, 112), so how it is chosen matters little: whether leave-one-out and validation pick the same value is not checked, but any difference scores alike. The prior was right.

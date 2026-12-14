@@ -296,3 +296,8 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Result:** neutral, with the encoders pulling apart. BGE −0.0020 ± 0.0024 (better on 59/99, p = 0.07), MiniLM +0.0019 ± 0.0026 (43/99); overall −0.0000 ± 0.0018, better on 102/198.
 - **Per family:** exactly what the prior's "why" said. It helps the topic tasks with uneven classes (other topics −0.014, 11/12) and the templated legal tasks (ContractNLI −0.006, OPP115 −0.004), and overfits the small ones (Diversity +0.038, SCDBP/SCDD +0.007).
 - **Lesson:** per-class reading weights carry real signal on topic tasks, but K × 16 extra weights cost too much on small sets even with shrinkage. The shrinkage strength is tied to C_c rather than chosen separately, so a validation-chosen strength (or none on tasks with fewer than about 30 stored examples per class) is the obvious next step. The prior was right on the pattern and the size.
+
+### Idea 104: effective neighbour count as a gate feature (level weights move with log n_eff at three scales, 48 extra weights) (prior rank 54, predicted −0.0010, p_win 0.40)
+- **Result:** worse; screened out on MiniLM: +0.0132 ± 0.0050 (better on 37/99, p = 0.015). This is the run with clipped features; the first, unclipped run had blown up like 65's.
+- **Per family:** gains on ContractNLI (−0.012, 6/8), losses on the small legal sets (SCDBP/SCDD +0.078, Diversity +0.055, LearnedHands +0.036).
+- **Lesson:** the fourth per-query gate on c (29, 187, 65, 104), and the fourth to lose. Like the others it helps only ContractNLI. It confirms the note under 65: per-query adaptation of the level weights is closed in this model.

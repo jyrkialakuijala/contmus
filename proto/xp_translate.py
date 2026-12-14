@@ -41,6 +41,19 @@ def ask(lines, lang):
     return [out.get(i) for i in range(len(lines))]
 
 
+def ask_retry(lines, lang, tries=4):
+    """ask() with retries on server errors (HTTP 500, timeouts): 30, 60, 120 s apart; None-filled
+    when all fail, so the caller falls back to one line at a time and then to the source text."""
+    for k in range(tries):
+        try:
+            return ask(lines, lang)
+        except Exception as e:                                 # noqa: BLE001 (server or network)
+            print(f"  server error ({e!r:.120}), retry {k + 1}/{tries}", flush=True)
+            if k + 1 < tries:
+                time.sleep(30 * 2 ** k)
+    return [None] * len(lines)
+
+
 def wait_server():
     while True:
         try:
@@ -63,15 +76,24 @@ def main():
         tr = json.load(open(p)) if p.exists() else [None] * len(tx)
         lang = task.rsplit("_", 1)[1]
         B = 10
+        t0 = last = time.time()
+        done0 = sum(1 for x in tr if x)
         for i in range(0, len(tx), B):
             if all(tr[i:i + B]):
                 continue
-            got = ask(tx[i:i + B], lang)
+            got = ask_retry(tx[i:i + B], lang)
             for k, g in enumerate(got):
                 if g is None:                                  # misaligned answer: one at a time
-                    g = ask([tx[i + k]], lang)[0] or tx[i + k]
+                    g = ask_retry([tx[i + k]], lang, tries=2)[0] or tx[i + k]
                 tr[i + k] = g
             json.dump(tr, open(p, "w"), ensure_ascii=False)
+            if time.time() - last >= 60:
+                last = time.time()
+                done = sum(1 for x in tr if x)
+                rate = (done - done0) / (last - t0)
+                print(f"  {task}: {done}/{len(tx)} translated, {last - t0:.0f} s, "
+                      f"about {(len(tx) - done) / max(rate, 1e-9) / 60:.0f} min left for this task; "
+                      f"e.g. {tr[i]!r:.80}", flush=True)
         print(task, "translated", flush=True)
     from sentence_transformers import SentenceTransformer
     m = SentenceTransformer("BAAI/bge-base-en-v1.5", device=args.device)

@@ -314,5 +314,5 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 
 ### Idea 42: leave-nearest-out readings (16 more readings with each query's nearest stored neighbour left out; one shared c over 32 levels) (prior rank 57, predicted −0.0010, p_win 0.35)
 - **Result:** neutral. BGE +0.0014 ± 0.0030 (48/99), MiniLM −0.0002 ± 0.0035 (51/99); overall +0.0006 ± 0.0023, exactly 99/99 better/worse.
-- **Per family:** ContractNLI −0.028 (13/16), where a single near-copy can carry the wrong label. Losses on Diversity (+0.028), "legal: other", LearnedHands and SCDBP/SCDD, where 16 extra weights cost more than they bring.
+- **Per family:** ContractNLI −0.028 (13/16; possibly because a single near-copy there can carry the wrong label, not checked). Losses on Diversity (+0.028), "legal: other", LearnedHands and SCDBP/SCDD, where 16 extra weights cost more than they bring.
 - **Lesson:** discounting the nearest copy explicitly does not beat the reference's negative cold weight, which already does that job implicitly with no extra levels. It helps only on ContractNLI, like most surround and distance ideas, so ContractNLI is the family with spare signal that a task-level switch could collect. The prior was right.

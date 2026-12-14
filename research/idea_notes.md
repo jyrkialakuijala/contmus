@@ -479,3 +479,8 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Result:** neutral to slightly worse. BGE −0.0003 ± 0.0024 (57/99), MiniLM +0.0045 ± 0.0042 (49/99); overall about +0.002, better on 106/198.
 - **Per family:** topics gain (Wikipedia chemistry −0.008, 21/30; other topics −0.005, 10/12), with ContractNLI (−0.006, 12/16); SCDBP/SCDD loses heavily (+0.052, 3/8), Diversity +0.012.
 - **Lesson:** the same split as 130 (per-class gain): class-specific freedom in c helps the topic tasks and costs the small legal sets, here more so because u_k v_l has more parameters than a scalar per class. Two ideas now point the same way, so a switch on task size or class count is worth testing (not tested). The prior was right.
+
+### Idea 186: opposite-label close pairs (level weights that move with the label disagreement among the query's 5 nearest stored neighbours, 1 − the top class share; a per-query gate on c) (prior rank 99, predicted −0.0005, p_win 0.30)
+- **Result:** worse, significantly on BGE. BGE +0.0137 ± 0.0046 (33/99, sign p = 0.001), MiniLM +0.0042 ± 0.0034 (47/99); overall about +0.009, better on 80/198.
+- **Per family:** Diversity loses heavily (+0.097, 2/10), SCDBP/SCDD on all 8 (+0.020), "legal: other" +0.015; nothing gains by more than 0.002.
+- **Lesson:** the seventh per-query gate on c, and the seventh to lose. Neighbour disagreement is high exactly on the templated legal sets, where near-identical texts carry different labels and the sharpest reading is what separates them (67); moving the level weights there costs most. The linear combination over levels already sees disagreement in the readings themselves. The prior ("local signal, weak") was right about the size of the signal, but not the sign.

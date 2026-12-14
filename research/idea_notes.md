@@ -446,3 +446,8 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Where:** largest on Swahili (−0.35, −0.28), the language BGE-M3 handles worst; smallest on SIB200 Finnish and Chinese.
 - **Caveats:** 6 of 13 736 texts stayed untranslated (short MASSIVE commands); 4 server errors were retried. The cost is large: a 35B model reads every stored and query text, against one pass of a 568M encoder. Only 2 tasks × 4 languages.
 - **Lesson:** a strong LLM translator plus an English encoder beats a multilingual encoder, most where the language is low-resource. It fits the extra-source pattern to try both: the translated-English readings as a second bank next to BGE-M3 (as 418 did with mE5); not tested.
+
+### Idea 112: backoff chain (each level backs off, with weight a, to the next hotter level's estimate; the hottest to π) (prior rank 94, predicted −0.0005, p_win 0.30)
+- **Result:** worse; screened out on MiniLM: +0.0122 ± 0.0035, better on 42/99.
+- **Per family:** only Wikipedia chemistry gains (−0.005, 10/15). ContractNLI (+0.033), SCDBP/SCDD (+0.031), CUAD (+0.024) and Diversity (+0.021) lose.
+- **Lesson:** chaining makes every level a blend of all hotter ones, so the levels become correlated and less distinct, and the linear combination over them loses resolution. Backing off to the flat prior keeps each level its own reading and lets c do the blending; that is the better split of work. With 101 and 102, the third backoff variant to lose. The prior's "sensible" was wrong.

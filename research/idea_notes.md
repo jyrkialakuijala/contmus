@@ -316,3 +316,8 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Result:** neutral. BGE +0.0014 ± 0.0030 (48/99), MiniLM −0.0002 ± 0.0035 (51/99); overall +0.0006 ± 0.0023, exactly 99/99 better/worse.
 - **Per family:** ContractNLI −0.028 (13/16; possibly because a single near-copy there can carry the wrong label, not checked). Losses on Diversity (+0.028), "legal: other", LearnedHands and SCDBP/SCDD, where 16 extra weights cost more than they bring.
 - **Lesson:** discounting the nearest copy explicitly does not beat the reference's negative cold weight, which already does that job implicitly with no extra levels. It helps only on ContractNLI, like most surround and distance ideas, so ContractNLI is the family with spare signal that a task-level switch could collect. The prior was right.
+
+### Idea 88: hubness correction (CSLS-style: d' = d + (mean r − r_i), r_i = stored point's mean distance to its 10 nearest stored neighbours) (prior rank 59, predicted −0.0010, p_win 0.35)
+- **Result:** worse. BGE +0.0008 ± 0.0047 (45/99), MiniLM +0.0101 ± 0.0055 (40/99); overall +0.0054 ± 0.0036, better on 85/198.
+- **Per family:** ContractNLI −0.023 (11/16) and LearnedHands −0.013 gain. The small legal sets lose heavily ("legal: other" +0.044, Diversity +0.022, SCDBP/SCDD +0.021), as does CUAD (+0.008).
+- **Lesson:** the seventh distance modification with the same signature: ContractNLI wins, small sets lose. Pushing dense-region points away also pushes away the clusters of same-label examples that small tasks depend on. The prior was right that hubness is not a big problem at 384–768 dimensions.

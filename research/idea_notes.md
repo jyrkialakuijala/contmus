@@ -341,3 +341,8 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Result:** tiny loss, very tight. BGE +0.0005 ± 0.0006 (45/99), MiniLM +0.0007 ± 0.0009 (46/99); overall +0.0006 ± 0.0005, better on 91/198.
 - **Per family:** all within ±0.003. OPP115 is worse on 10/10 (+0.003), while SCDBP/SCDD (7/8) and ContractNLI (11/16) gain a little.
 - **Lesson:** there is little label shift between these splits to correct (analysis 118: mean total-variation distance 0.045, uncorrelated with Δ). EM then fits noise in the test prior. The prior was right; this idea matters only for real deployment drift, which the benchmark does not contain.
+
+### Idea 30: agreement gate (level weights move with how many of the cold, peak and broad readings agree on the argmax; one feature, 16 extra weights) (prior rank 56, predicted −0.0010, p_win 0.35)
+- **Result:** worse. BGE +0.0060 ± 0.0035 (42/99), MiniLM +0.0026 ± 0.0024 (48/92); overall +0.0043 ± 0.0021, better on 90/191.
+- **Per family:** ContractNLI (−0.008, 11/16), OPP115 and other topics gain a little; Diversity (+0.028) and "legal: other" (+0.026) lose.
+- **Lesson:** the sixth per-query gate on c, and the sixth to lose. It loses least of the six (+0.004), having one feature against 3 for the others, which fits the reading that the cost is in the extra weights on small tasks. As the prior said, the linear combination already sees agreement between levels.

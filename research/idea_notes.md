@@ -334,5 +334,5 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 
 ### Idea 231: class-mean bank (16 more readings over class centroids, leave-one-out centroids for stored points; one shared c over 32 levels) (prior rank 66, predicted −0.0010, p_win 0.35)
 - **Result:** worse; screened out on MiniLM: +0.0167 ± 0.0061 (better on 40/99).
-- **Per family:** OPP115 gains (−0.019, 5/5) and toxicity a little. Wikipedia chemistry (+0.035) and CUAD (+0.033) lose most, multi-modal classes where one centroid describes a class badly.
-- **Lesson:** the centroid bank duplicates what LR already provides (a linear, class-mean-like view) at the cost of 16 more weights. Only tasks with tight, single-mode classes (OPP115) gain. Extra banks pay only when they bring information the model does not already have: another encoder (93, 270), surface form (95), not another summary of the same embeddings.
+- **Per family:** OPP115 gains (−0.019, 5/5) and toxicity a little. Wikipedia chemistry (+0.035) and CUAD (+0.033) lose most; possibly (not checked) because their classes are multi-modal and one centroid describes them badly.
+- **Lesson:** a likely reading: the centroid bank largely duplicates what LR already provides (a linear, class-mean-like view) at the cost of 16 more weights. Only tasks with tight, single-mode classes (OPP115) gain. Extra banks pay only when they bring information the model does not already have: another encoder (93, 270), surface form (95), not another summary of the same embeddings.

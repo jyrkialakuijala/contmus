@@ -474,3 +474,8 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Result:** neutral. BGE −0.0003 ± 0.0017 (44/92), MiniLM +0.0002 ± 0.0012 (50/96); overall 0.000, better on 94/188.
 - **Per family:** ContractNLI gains (−0.015, 9/16) and SCDBP/SCDD (−0.004, 7/8); Diversity (+0.008) and "legal: other" (+0.007) lose.
 - **Lesson:** the backoff is a minor knob (101, 102, 112), so how it is chosen matters little: whether leave-one-out and validation pick the same value is not checked, but any difference scores alike. The prior was right.
+
+### Idea 129: low-rank class × level weights (c_kl = c_l + u_k v_l, a rank-1 class-specific correction to the shared c, u and v L2-pulled to 0 under C_c) (prior rank 97, predicted −0.0005, p_win 0.30)
+- **Result:** neutral to slightly worse. BGE −0.0003 ± 0.0024 (57/99), MiniLM +0.0045 ± 0.0042 (49/99); overall about +0.002, better on 106/198.
+- **Per family:** topics gain (Wikipedia chemistry −0.008, 21/30; other topics −0.005, 10/12), with ContractNLI (−0.006, 12/16); SCDBP/SCDD loses heavily (+0.052, 3/8), Diversity +0.012.
+- **Lesson:** the same split as 130 (per-class gain): class-specific freedom in c helps the topic tasks and costs the small legal sets, here more so because u_k v_l has more parameters than a scalar per class. Two ideas now point the same way, so a switch on task size or class count is worth testing (not tested). The prior was right.

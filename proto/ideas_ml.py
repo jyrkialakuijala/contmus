@@ -216,3 +216,16 @@ def second_multilingual_bank(t):
     rs, rv, rt = other_encoder(t, enc)
     D3 = (dist(rs, rs), dist(rv, rs), dist(rt, rs))
     return with_bank(t, D3, f" +{enc} bank", taus=rel_ladder(D3[0]))
+
+
+@idea(419)
+def translated_bank(t):
+    """413 as a second bank: readings on the LLM-translated English text (English BGE, ml_trans)
+    next to the BGE-M3 readings, as 418 did with mE5. Tasks without a translation (all but
+    MASSIVE intent and SIB200 in de, fi, zh, sw) return the reference unchanged."""
+    if not (ROOT / "cache" / "mteb" / "ml_trans" / f"{base_name(t)}.npz").exists():
+        from ideas import ref_cands
+        return [(v, b, a, tag + " (no translation: reference)") for v, b, a, tag in ref_cands(t)]
+    rs, rv, rt = other_encoder(t, "ml_trans")
+    D3 = (dist(rs, rs), dist(rv, rs), dist(rt, rs))
+    return with_bank(t, D3, " +ml_trans bank", taus=rel_ladder(D3[0]))

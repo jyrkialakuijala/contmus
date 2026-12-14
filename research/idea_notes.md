@@ -451,3 +451,8 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Result:** worse; screened out on MiniLM: +0.0122 ± 0.0035, better on 42/99.
 - **Per family:** only Wikipedia chemistry gains (−0.005, 10/15). ContractNLI (+0.033), SCDBP/SCDD (+0.031), CUAD (+0.024) and Diversity (+0.021) lose.
 - **Lesson:** chaining makes every level a blend of all hotter ones, so the levels likely become correlated and less distinct, and the linear combination over them loses resolution (not checked). Backing off to the flat prior keeps each level its own reading and lets c do the blending; that is the better split of work. With 101 and 102, the third backoff variant to lose. The prior's "sensible" was wrong.
+
+### Idea 107: soft stored labels (the stored labels in the readings replaced by ½ one-hot + ½ out-of-fold LR probability) (prior rank 93, predicted −0.0005, p_win 0.30)
+- **Result:** neutral. BGE −0.0003 ± 0.0027 (43/99), MiniLM −0.0007 ± 0.0024 (50/99); overall about −0.0005, better on 93/198.
+- **Per family:** ContractNLI (−0.019), SCDBP/SCDD (−0.017), other topics (−0.010, 10/12) and OPP115 (−0.006, 8/10) gain; Wikipedia chemistry (+0.009, 8/30), "legal: other" (+0.007) and toxicity lose.
+- **Lesson:** mixing the linear model into the stored labels feeds LR's view back into the readings, so they duplicate part of W, the same double counting that 108 (residual readings, +0.002) tried to remove from the other side. Both are neutral: the joint fit of W and c already balances the two, and moving information between them changes little. The prior's reason (smoothing the cold levels) is untested; the families that gain are not the cold-peak family (Diversity, +0.003).

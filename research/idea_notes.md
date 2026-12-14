@@ -336,3 +336,8 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 - **Result:** worse; screened out on MiniLM: +0.0167 ± 0.0061 (better on 40/99).
 - **Per family:** OPP115 gains (−0.019, 5/5) and toxicity a little. Wikipedia chemistry (+0.035) and CUAD (+0.033) lose most; possibly (not checked) because their classes are multi-modal and one centroid describes them badly.
 - **Lesson:** a likely reading: the centroid bank largely duplicates what LR already provides (a linear, class-mean-like view) at the cost of 16 more weights. Only tasks with tight, single-mode classes (OPP115) gain. Extra banks pay only when they bring information the model does not already have: another encoder (93, 270), surface form (95), not another summary of the same embeddings.
+
+### Idea 117: test-time prior adaptation (EM estimate of the test label prior, Saerens et al. 2002, applied to the reference's test predictions) (prior rank 62, predicted −0.0010, p_win 0.35)
+- **Result:** tiny loss, very tight. BGE +0.0005 ± 0.0006 (45/99), MiniLM +0.0007 ± 0.0009 (46/99); overall +0.0006 ± 0.0005, better on 91/198.
+- **Per family:** all within ±0.003. OPP115 is worse on 10/10 (+0.003), while SCDBP/SCDD (7/8) and ContractNLI (11/16) gain a little.
+- **Lesson:** there is little label shift between these splits to correct (analysis 118: mean total-variation distance 0.045, uncorrelated with Δ). EM then fits noise in the test prior. The prior was right; this idea matters only for real deployment drift, which the benchmark does not contain.

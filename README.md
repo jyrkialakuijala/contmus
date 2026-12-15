@@ -25,3 +25,5 @@ improvement search), 29 encoders, multilingual benchmarks, images, tabular data,
 and language-model experiments (kNN-LM and TinyLM). Next steps: running the
 multi-bank BMA combinations (`500`–`506`), full two-part MDL bit accounting, and
 continuous signal-prediction experiments.
+
+License: [Apache License 2.0](LICENSE).

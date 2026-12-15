@@ -1,29 +1,63 @@
 # contmus: Contrastive Multi-Scale Softmax
 
-*Data and parameter efficient prediction.*
+*What if you ran Photoshop's unsharp mask on a filing cabinet of past examples—and then put that cabinet in the same room as logistic regression?*
 
-Finding small, explicit, reviewable models that predict signals and decisions
-from little data and with few parameters, scored in bits, with neural
-networks used only as untrusted proposers or perception front-ends.
+**contmus** started with an obsession: build small, explicit, data-efficient predictors scored strictly in **bits**, keeping giant neural networks locked outside the decision core (used only as frozen encoders or untrusted hypothesis proposers). Along the way, following the data turned that idea into **Scale-Space Logistic Regression (SSLR)**—a tiny, fast classifier that pairs a flat linear rule with multi-temperature "precedent lookup" over stored examples.
 
-| document | what it covers |
+---
+
+## The 30-second pitch
+
+Every predictor has a blind spot:
+
+- **Logistic regression** draws one flat fence per class. It is great at subtle global rules and multi-label combinations, but struggles with rare classes (<10 examples) and topics split into separate islands.
+- **Nearest-neighbor / key–value softmax** reasons by precedent—looking up similar past examples and counting their labels. Reading the *same* memory at multiple softmax temperatures acts like a zoom dial: **cold** reads the ~5 closest precedents, **warm** reads the neighborhood default, and **subtracting the blur** (contrastive softmax) makes local exceptions pop out.
+
+**Scale-Space Logistic Regression** simply adds the two in log-probability space:
+
+$$z_k(x) = \underbrace{b_k + w_k^\top x}_{\text{global rule}} \;+\; \underbrace{\sum_{j=1}^{16} c_j \log p(y = k \mid x; \tau_j)}_{\text{multi-scale precedent memory}}$$
+
+No encoder fine-tuning. About **0.05 ms per query** on CPU (<1% of encoding cost). Scored honestly in **bits per label** (where overconfident mistakes hurt).
+
+---
+
+## Highlights (and plot twists) from the experiments
+
+- **Beats logistic regression across 100 MTEB tasks:** SSLR wins on **143 / 200** runs (100 tasks × frozen BGE and MiniLM) by **−0.0241 bits/label**, with the biggest payoffs on topics and rare classes (**−0.189 bits** on classes with fewer than 10 examples).
+- **Zero-cost Bayesian Model Averaging fixes every losing family:** Instead of picking one lucky hyperparameter setting on a small validation set, averaging all already-fitted SSLR + LR grid models (`idea 720`) pushes the gain to **−0.0350 bits/label** (**149 / 200**, $p = 2.5 \times 10^{-12}$) with **zero losing task families**—at zero extra training cost.
+- **The accidental universal constant (`0.17`):** Across **19 frozen text encoders** spanning an 11× range in spacing, the optimal temperature always lands at $\tau_{\text{peak}} \approx 0.17 \times d_1$ (the median nearest-neighbor distance). That turns out not to be magic, but physics: the $2 / d_{\text{int}}$ locality phase transition on a ~12-dimensional semantic manifold (~5 effective neighbors).
+- **A graveyard of 78 pre-registered ideas:** We listed 400 ideas, pre-registered our predictions, and benchmarked 78 of them. **All eight** clever per-query gates lost. Every memory-pruning and Wilson-editing trick lost. Validation temperature scaling overfit and lost. What actually won? Extra information banks (a second encoder, character $n$-grams, token MaxSim, label spreading, shrunk whitening) and averaging instead of picking one winner—reaching **−0.0488 bits/label** over the SSLR reference via honest validation selection.
+- **Instant continual learning & unlearning:** Dropping new examples into memory *without refitting* captures **52%** of a full retrain's gain; deleting forgotten examples raises their bits immediately at just 0.003 bits test cost.
+- **Not just English text:** Transfers to **8 languages** (pooling + centring memory wins **24 / 24** parallel tasks by −0.082 bits; adding a translated bank wins **8 / 8** by −0.220 bits), **images** (4 / 4), **tabular data** (5 / 7), **GPT-2 kNN-LM** (−0.055 bits/token on legal text), and **TinyLM MoE routing** (−0.051 bpc).
+- **Small frozen encoder vs. 35B LLM:** On 100 MTEB tasks, SSLR scores **0.506 bits/label** vs. **0.727** for few-shot Qwen4-35B (and **1.061** zero-shot).
+
+---
+
+## Choose your own reading adventure
+
+New here? Start with **[STORY.md](STORY.md)**—it begins with a gentle, zero-jargon primer on linear regression vs. logistic regression vs. softmax, then tells the full story of how the project evolved and whether it stayed explainable to a common person.
+
+| Document | Best for... |
 |---|---|
-| [STORY.md](STORY.md) | plain-language intro (linear vs logistic regression, softmax subtleties), how the project shifted to SSLR on BGE/MiniLM, and explainability |
-| [DESIGN.md](DESIGN.md) | overall design: bits as the objective, the predictor language, trusted core vs untrusted search, levels of proof |
-| [ContrastiveSoftmax.md](ContrastiveSoftmax.md) | soft key–value context models read at several temperatures; detailed experiment log |
-| [RulesToCode.md](RulesToCode.md) | the same structure as a fuzzy rule system with defaults and exceptions; precedent tables over embeddings |
-| [LUTNetworks.md](LUTNetworks.md) | soft lookup tables as differentiable functions; stacking, butterfly wiring, width expansion |
-| [research/paper.md](research/paper.md) | the method and empirical findings written up as a draft paper |
-| [research/idea_trials.md](research/idea_trials.md) | pre-registered predictions vs measured results across the 78-idea MTEB improvement search |
-| [research/synthesis_2026-12-15.md](research/synthesis_2026-12-15.md) | dump audit, exact full-grid BMA + fairness controls, winning-bank complementarity, and ablations |
-| [research/search_status.md](research/search_status.md) | current queue state and how to resume the benchmark workers |
-| [proto/](proto/README.md) | prototype code, MTEB/multilingual/LM harnesses, and results |
+| [STORY.md](STORY.md) | **Starting here:** plain-language intro, softmax vs. LR subtleties, how the project pivoted, and an honest explainability check |
+| [research/paper.md](research/paper.md) | **The full scientific draft:** method, derivations, ablations, 100-task MTEB, multilingual, images, tabular, and LM results |
+| [research/synthesis_2026-12-15.md](research/synthesis_2026-12-15.md) | **Latest breakthroughs:** exact full-grid BMA (`idea 720`), bank complementarity, fairness controls, and the $0.17$ derivation |
+| [research/idea_trials.md](research/idea_trials.md) | **Watching hypotheses live or die:** pre-registered predictions vs. measured bits across 78 ideas |
+| [DESIGN.md](DESIGN.md) | **The original vision ("the formalizer"):** bits as the one objective, DSL predictors, trusted kernel, and proof tiers |
+| [ContrastiveSoftmax.md](ContrastiveSoftmax.md) | **The lab notebook:** early synthetic Bayes-floor runs, Banking77, NLU++, and the birth of SSLR |
+| [RulesToCode.md](RulesToCode.md) | **Fuzzy rules & case law:** defaults, exceptions, precedent tables, and turning opaque behavior into auditable rules |
+| [LUTNetworks.md](LUTNetworks.md) | **Differentiable lookup tables:** soft LUTs, unsharp masking in input space, and sparse composition |
+| [research/search_status.md](research/search_status.md) | **Resuming the cluster:** current queue state and worker commands |
+| [proto/](proto/README.md) | **Running the code:** MTEB, multilingual, kNN-LM, TinyLM, and synthetic prototypes |
 
-Status: evaluated on a synthetic Bayes-floor task, Banking77, NLU++, 100 MTEB
-classification tasks (with ablations, exact full-grid BMA, and a 78-idea
-improvement search), 29 encoders, multilingual benchmarks, images, tabular data,
-and language-model experiments (kNN-LM and TinyLM). Next steps: running the
-multi-bank BMA combinations (`500`–`506`), full two-part MDL bit accounting, and
-continuous signal-prediction experiments.
+---
 
-License: [Apache License 2.0](LICENSE).
+## What's next
+
+- Running the multi-bank BMA combinations (`500`–`506`) stacked with full-data refitting.
+- Full two-part MDL bit accounting (charging honestly for stored labels and model grids).
+- Returning to the original explainability mission: testing named concepts / sparse attributes at the perception boundary and measuring the exact "explainability tax" in bits, plus continuous signal prediction.
+
+---
+
+Licensed under the [Apache License 2.0](LICENSE).

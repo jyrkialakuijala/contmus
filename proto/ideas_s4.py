@@ -359,7 +359,11 @@ def margin_gate(t):
     """Level weights that move with the LR margin (top-1 minus top-2 probability; out-of-fold
     for stored points)."""
     ps, pv, pt = lr_probs(t)
-    m = lambda P: (lambda s: (s[:, -1] - s[:, -2])[:, None])(torch.sort(P, 1).values)
+    def m(P):
+        if P.shape[1] < 2:
+            return torch.ones(len(P), 1, dtype=P.dtype, device=P.device)
+        s = torch.sort(P, 1).values
+        return (s[:, -1] - s[:, -2])[:, None]
     gs, gv, gt = m(ps), m(pv), m(pt)
     mu, sd = gs.mean(0), gs.std(0) + 1e-9
     return gate_on(t, ((gs - mu) / sd, (gv - mu) / sd, (gt - mu) / sd), " margin gate")

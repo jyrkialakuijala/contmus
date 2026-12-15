@@ -104,7 +104,8 @@ def table():
     for p in exp:
         if p["id"] in VARIANT and (RES / VARIANT[p["id"]]).exists():
             p["run"] = VARIANT[p["id"]]
-        rows = load(p.get("run", p["id"])) if (RES / p["id"]).exists() else []
+        run_id = p.get("run", p["id"])
+        rows = load(run_id) if (RES / run_id).exists() else []
         s = stats(rows)
         if s and s["n"] >= 200:
             done.append((p, s))

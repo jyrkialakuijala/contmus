@@ -1,0 +1,48 @@
+# Position of the idea search (stopped 2026-12-15)
+
+The one-by-one benchmark of `research/improvements.md` was stopped on request on 2026-12-15. This file says where it stopped and how to resume. Results so far are in `research/idea_trials.md` (generated) and `research/idea_notes.md` (one note per idea); the screening rule is in `research/screening.md`.
+
+## What was running, and what was stopped
+
+- **Idea runners:** 2 GPU runners (`ideas_queue.sh 2 cuda`, MiniLM) were stopped mid-idea 161. The 7 CPU runners (BGE) had already exited after a pass that found no BGE work.
+- **Other runners:** the aux runners (`aux_queue.sh`), the multilingual runners (`ml_queue.sh`) and the waiter (`ideas_wait.sh`) were stopped.
+- **Clean-up:** the two lock directories of the killed workers were removed. Partial results are per task, so no finished task result is lost.
+- **LLM jobs:** none were running. 335 (zero-shot) and 413 (translate-test) are complete.
+
+## Position in the queue (`proto/results/ideas/queue.txt`, 220 entries)
+
+| State | Count | Ideas |
+| --- | --- | --- |
+| Complete, or decided by the screen | 72 | everything with a note in `idea_notes.md`; the last are 60, 86, 96, 63, 10, 11, 157 and 31 (99/100 per encoder) |
+| MiniLM complete, passed the screen, BGE not run | 2 | 128 (MiniLM +0.0014), 159 (+0.0014) |
+| MiniLM partial | 1 | 161 (26/100) |
+| BGE-only variants, MiniLM not run | 27 | 860, 1320, 1330, 2010–2013, 2070–2073, 2270, 2350, 2600, 2640, 3100–3103, 3110–3112, 3120, 3170, 3210 |
+| Not started | 117 | in queue order below |
+
+**Not started, in queue order:** 500 501 502 241 242 226 24 26 32 33 35 36 64 87 90 100 114 125 138 174 225 244 57 92 66 106 110 115 120 136 144 149 150 153 173 188 243 250 258 43 44 47 48 73 84 91 198 264 294 39 135 116 119 137 146 148 239 257 266 109 147 163 51 55 77 56 113 228 8 13 203 139 145 16 18 111 49 97 237 248 229 171 20 121 151 170 172 19 40 46 236 252 222 127 131 38 98 140 155 227 282 283 299 313 314 321 324 325 326 327 328 329 330 331 332 333 334 338 339 340
+
+Ideas in `improvements.md` with no entry in the queue are either class N in `idea_priors.tsv` (not run by decision) or not yet implemented.
+
+## Next step that was planned: combining the winners
+
+Ideas 500–502 (`proto/ideas_combo.py`, commit 8169a66) are first in the queue and have no results yet:
+- **500:** 269 (two encoders) plus 95 (character n-gram bank).
+- **501:** 500 plus 270 (MaxSim token bank).
+- **502:** 501 plus 234 (label-spreading column).
+
+One test task (MiniLM Diversity1) gave 0.638 bits/label for 502, against 0.793 for the reference and 0.586 for 270 alone. That may mean the shared c dilutes the strongest bank; if the full run shows the same, the next version gives each bank its own penalty. After that, the selection winners (141, 142, 61) and the refit steps (132, 133) are to be stacked on the best of 500–502.
+
+## Multilingual and LLM work
+
+Complete: 401–419, including 413 (translate-test, −0.155 against BGE-M3) and 419 (translated bank next to BGE-M3, −0.220, 8/8). The LLM translations are cached in `proto/cache/mteb_texts_trans/` and the embeddings in `proto/cache/mteb/ml_trans/`. Not done: translating more tasks and languages, which needs the llama-server on 127.0.0.1:8080.
+
+## How to resume
+
+From `proto/`, each line started detached (`setsid nohup … < /dev/null &`):
+
+    ./ideas_queue.sh 4 cpu      # BGE, 7 of these on the shared 32-core machine
+    ./ideas_queue.sh 2 cuda     # MiniLM, 2 of these on the GPU
+    ./ml_queue.sh 2             # multilingual (all queued jobs are done; picks up new lines in ml.txt)
+    ./ideas_wait.sh             # returns when the next queued idea completes
+
+Finished tasks are skipped, so the queue continues where it stopped. The MiniLM screen gates the BGE runs of ideas 1–400 (`SCREEN=0` turns it off).

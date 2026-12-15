@@ -162,7 +162,8 @@ def platt_isotonic(t):
             R = np.stack([f[k].predict(Q[:, k]) for k in range(zz.shape[1])], 1).clip(1e-4)
             return torch.as_tensor(R / R.sum(1, keepdims=True))
         return apply
-    idx = torch.randperm(len(yv), generator=torch.Generator().manual_seed(0))
+    idx = torch.randperm(len(yv), generator=torch.Generator(device="cpu").manual_seed(0),
+                         device="cpu").to(yv.device)
     h = len(idx) // 2
     folds = [(idx[:h], idx[h:]), (idx[h:], idx[:h])]
     cv = {}

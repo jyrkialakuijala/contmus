@@ -215,9 +215,18 @@ def label_embeddings(t):
     names = label_names(t)
     model = ("sentence-transformers/all-MiniLM-L6-v2" if t.name.startswith("minilm/")
              else "BAAI/bge-base-en-v1.5")
-    m = SentenceTransformer(model, device="cpu")
-    e = m.encode([str(n).replace("_", " ") for n in names], normalize_embeddings=True)
-    return torch.as_tensor(e).to(torch.get_default_dtype()), names
+    # ideas.main() sets global default device/dtype (often cuda/float64); temporarily
+    # switch to cpu/float32 so SentenceTransformer does not dispatch CUDA kernels on CPU.
+    prev_dev, prev_dt = torch.get_default_device(), torch.get_default_dtype()
+    torch.set_default_device("cpu")
+    torch.set_default_dtype(torch.float32)
+    try:
+        m = SentenceTransformer(model, device="cpu")
+        e = m.encode([str(n).replace("_", " ") for n in names], normalize_embeddings=True)
+    finally:
+        torch.set_default_device(prev_dev)
+        torch.set_default_dtype(prev_dt)
+    return torch.as_tensor(e, dtype=prev_dt, device=prev_dev), names
 
 
 def informative_names(names):
@@ -242,13 +251,17 @@ def label_name_prior(t):
 
 
 @idea(242)
-def label_bank(t):
+def label_bank(t, fallback=None):
     """Label names as stored examples: each name joins the stored set with its class, at
     weight w ∈ {1, 5} (a pseudo-count), in every level's kernel sum."""
     E, names = label_embeddings(t)
     if not informative_names(names) or len(names) != t.K:
-        from ideas import ref_cands
-        return [(v, b, a, tag + " (names uninformative)") for v, b, a, tag in ref_cands(t)]
+        if fallback is None:
+            from ideas import ref_cands
+            base = ref_cands(t)
+        else:
+            base = fallback(t)
+        return [(v, b, a, tag + " (names uninformative)") for v, b, a, tag in base]
     prior = (t.Ys.sum(0) + 0.5) / (len(t.Ys) + 0.5 * t.K)
     cand = []
     for wgt in (1.0, 5.0):
@@ -385,4 +398,5 @@ def zero_shot_start(t):
     """260: 8 examples per class plus the label names as stored examples (242's bank, w = 5);
     compare with 2070 (8 per class without names)."""
     subsample(t, per_class=8)
-    return label_bank(t)
+    from ideas import reference
+    return label_bank(t, fallback=lambda t: reference(t)[0])

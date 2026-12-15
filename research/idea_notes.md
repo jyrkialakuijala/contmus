@@ -509,7 +509,7 @@ Tables: `research/multilingual.md`. 43 tasks: MASSIVE intent and scenario plus S
 
 ### Ideas screened out when the search stopped (2026-12-15)
 All six have 100 MiniLM runs and fail the screen (MiniLM Δ − 2·SE > 0); BGE was not run. Notes are brief; per-family results are in `proto/ideas_summary.py <id>`.
-- **86, heavy-tailed kernels** (Laplacian, Student-t, Cauchy against the exponential): +0.0102 ± 0.0035, better on 36/99. The exponential ladder is not the weak point; a heavier tail lets far neighbours vote.
+- **86, heavy-tailed kernels** (Laplacian, Student-t, Cauchy against the exponential): +0.0102 ± 0.0035, better on 36/99. The exponential kernel is not the weak point; a likely reason (not checked) is that a heavier tail lets far neighbours vote.
 - **96, template-residual distance** (each example minus its projection on its nearest-neighbour cluster centre): +0.0106 ± 0.0040, 36/99. With 183 and 182, another attempt to isolate what differs between templates that does not pay.
 - **63, gate on the 1-NN/LR accuracy gap** (a per-task gate from validation): +0.0089 ± 0.0036, 44/95. A per-task gate where 30, 186 and the others were per-query; it loses as well.
 - **10, prune unused levels:** +0.0073 ± 0.0033, 40/99. Levels with zero weight on validation still help at test, or the pruning choice is noisy (not checked).

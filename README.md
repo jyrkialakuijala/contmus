@@ -8,6 +8,7 @@ networks used only as untrusted proposers or perception front-ends.
 
 | document | what it covers |
 |---|---|
+| [STORY.md](STORY.md) | plain-language intro (linear vs logistic regression, softmax subtleties), how the project shifted to SSLR on BGE/MiniLM, and explainability |
 | [DESIGN.md](DESIGN.md) | overall design: bits as the objective, the predictor language, trusted core vs untrusted search, levels of proof |
 | [ContrastiveSoftmax.md](ContrastiveSoftmax.md) | soft key–value context models read at several temperatures; detailed experiment log |
 | [RulesToCode.md](RulesToCode.md) | the same structure as a fuzzy rule system with defaults and exceptions; precedent tables over embeddings |

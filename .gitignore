@@ -10,3 +10,5 @@ proto/results/sslr/**/*.log
 proto/results/ideas/**/*.npz
 proto/results/ideas/**/log.txt
 proto/results/ideas/**/*.lock
+proto/results/xp/**/*.npz
+proto/results/**/*.log

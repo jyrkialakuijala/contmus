@@ -20,6 +20,7 @@ import torch
 
 import sslr
 
+HERE = pathlib.Path(__file__).parent
 LADDER = sslr.LADDER
 BACKOFF = (0.001, 0.003)                      # as in the low-C sweep
 GRID16 = [(C, Cu, T) for C in sslr.CS_READ_LOW for Cu in sslr.CU for T in (1.25, 1.5)]
@@ -72,7 +73,7 @@ def reference(t):
 def chosen(t):
     """The reference's validation choice, read from its low-C dump: (a, (C, C_c, T), test bits)."""
     enc, task = t.name.split("/") if "/" in t.name else ("bge", t.name)
-    d = json.load(open(f"results/sslr/mteb_lowc/{enc}/{task}_s{t.split}.json"))
+    d = json.load(open(HERE / f"results/sslr/mteb_lowc/{enc}/{task}_s{t.split}.json"))
     tb, _, tag = d["res"]["LR + 16 levels, shared c"][0]
     kv = dict(p.split("=") for p in tag.split() if "=" in p and not p.startswith("Σ"))
     return float(kv["a"]), (float(kv["C"]), float(kv["Cc"]), float(kv["T"])), tb
@@ -200,7 +201,7 @@ def ref_cands(t):
     """The reference candidates (validation bits, test bits, None, tag) from idea 0's cache
     when it is there, else refitted."""
     enc, task = t.name.split("/") if "/" in t.name else ("bge", t.name)
-    f = pathlib.Path(f"results/ideas/0/{enc}__{task}_s{t.split}.npz")
+    f = HERE / f"results/ideas/0/{enc}__{task}_s{t.split}.npz"
     if f.exists():
         c = np.load(f)
         nl = lambda p: -np.log2(np.clip(p, 1e-12, 1)).mean(1)
@@ -545,7 +546,7 @@ def mlp_base(t):
 def cached_choice(t):
     """(a, grid index) of the validation-best reference candidate, from idea 0's cache."""
     enc, task = t.name.split("/") if "/" in t.name else ("bge", t.name)
-    c = np.load(f"results/ideas/0/{enc}__{task}_s{t.split}.npz")
+    c = np.load(HERE / f"results/ideas/0/{enc}__{task}_s{t.split}.npz")
     g = int(np.argmin(-np.log2(np.clip(c["ref_v"], 1e-12, 1)).mean(1)))
     return BACKOFF[g // len(GRID16)], g % len(GRID16)
 
@@ -822,36 +823,6 @@ def per_class_shrunk(t):
         c, _ = fit_score_x(t, *F(t.F(a)), L, GRID16, f" a={a:g} per-class δ")
         cand += c
     return cand
-
-
-@idea(141)
-def cv_selection(t):
-    """Setting chosen by 4-fold cross-validation on the 1000 labelled examples (fold 0 is
-    the original stored/validation split) instead of the single validation quarter; the
-    chosen setting's fold-0 model (the reference fit) is tested."""
-    xa = torch.cat([t.xs, t.xv]); ya = torch.cat([t.ys, t.yv])
-    n, ns = len(xa), len(t.xs)
-    rest = np.random.default_rng(77).permutation(ns)       # folds 1-3 cut the stored part
-    folds = [np.arange(ns, n)] + [np.sort(rest[f::3]) for f in range(3)]
-    vb = None
-    tests = None
-    for f, held in enumerate(folds):
-        keep = np.setdiff1d(np.arange(n), held)
-        xs, ys, xh, yh = xa[keep], ya[keep], xa[held], ya[held]
-        Ys = torch.nn.functional.one_hot(ys, t.K).double()
-        out_v, out_t = [], []
-        for a in BACKOFF:
-            Fs = sslr.readings(xs, xs, Ys, LADDER, a, False, self_loo=True)
-            Fh = sslr.readings(xh, xs, Ys, LADDER, a, False)
-            m = sslr.fit(xs, ys, Fs, GRID16, False, t.K, coef="shared")
-            out_v += [b * len(held) for b, _ in sslr.score(m, xh, Fh, yh, False)]
-            if f == 0:
-                out_t += sslr.score(m, t.xt, sslr.readings(t.xt, xs, Ys, LADDER, a, False), t.yt, False)
-        vb = np.array(out_v) if vb is None else vb + np.array(out_v)
-        if f == 0:
-            tests = out_t
-    tags = [f"a={a:g} grid {g}" for a in BACKOFF for g in range(len(GRID16))]
-    return [(v / n, tb, acc, tag + " 4-fold CV") for v, (tb, acc), tag in zip(vb, tests, tags)]
 
 
 @idea(9999)

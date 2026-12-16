@@ -8,6 +8,8 @@ step's contribution can be read off against the previous one:
   504  503 with per-bank excess-surround penalty (avoids shared-c dilution across banks)
   505  exact full-grid BMA across LR + 7 specialized bank families (ref, 93, 269, 95, 270, 234, 278)
   506  exact full-grid BMA across per-bank multi-bank (own & concat LR), LR, and 278 shrunk whitening
+  507  strictly inductive 504 (own-LR, per-bank penalty, 93+95+270 — no transductive 234)
+  508  strictly inductive 505 (full-grid BMA over LR + ref + 93 + 269 + 95 + 270 + 278 — no 234)
 
 All banks in 500–503 share one c under the reference level penalty; 504 replaces it with a per-bank
 penalty; 505–506 use exact validation-likelihood BMA at a = 0.003 (validated on 90000).
@@ -267,3 +269,35 @@ def combo_all_bma(t):
     ]
     fams += _whitened_families(t, a)
     return _combine_bma(fams, t.yv, t.yt, "all-BMA")
+
+
+@idea(507)
+def combo_per_bank_inductive(t):
+    """Strictly inductive 504: own-encoder LR + 93 + 95 + 270 with per-bank penalty (no transductive 234)."""
+    return combined(t, [char_d3(t), maxsim_d3(t)], " 93+95+270 inductive per-bank",
+                    concat_lr=False, per_bank=True)
+
+
+@idea(508)
+def combo_portfolio_bma_inductive(t):
+    """Strictly inductive 505: exact full-grid BMA (τ = 1, a = 0.003) across LR + 6 inductive
+    families (ref, 93, 269, 95, 270, 278) without transductive label spreading (234)."""
+    a = 0.003
+    lr_grid = [(C, None, 0.0) for C in sslr.CS_FINE]
+    own = t.F(a)
+    (os_, ov, ot), D_other = _other_enc_data(t)
+    cs, cv, ct = (torch.cat([p, q], 1) / np.sqrt(2) for p, q in ((t.xs, os_), (t.xv, ov), (t.xt, ot)))
+    cat2 = lambda B: tuple(torch.cat([own[i], B[i]], 2) for i in range(3))
+
+    fams = [
+        _fit_bma_family(t.xs, t.ys, None, t.xv, t.yv, None, t.xt, None, lr_grid, t.K, "LR"),
+        _fit_bma_family(t.xs, t.ys, own[0], t.xv, t.yv, own[1], t.xt, own[2], GRID16, t.K, "ref"),
+    ]
+    F_oth = cat2(bank(t, D_other, a, LADDER))
+    fams.append(_fit_bma_family(t.xs, t.ys, F_oth[0], t.xv, t.yv, F_oth[1], t.xt, F_oth[2], GRID16, t.K, "93"))
+    fams.append(_fit_bma_family(cs, t.ys, F_oth[0], cv, t.yv, F_oth[1], ct, F_oth[2], GRID16, t.K, "269"))
+    for name, B in [("95", bank(t, char_d3(t), a)), ("270", bank(t, maxsim_d3(t), a))]:
+        Fb = cat2(B)
+        fams.append(_fit_bma_family(t.xs, t.ys, Fb[0], t.xv, t.yv, Fb[1], t.xt, Fb[2], GRID16, t.K, name))
+    fams += _whitened_families(t, a)
+    return _combine_bma(fams, t.yv, t.yt, "portfolio-BMA-inductive")

@@ -98,5 +98,23 @@ for j in range(3):
 rel = float(np.max(np.abs(np.array(fd) - g.numpy()) / (np.abs(g.numpy()) + 1e-12)))
 print("168 learned-τ gradient: autograd", g.numpy().round(6), "finite diff", np.round(fd, 6), f"max rel err {rel:.1e}")
 out["168"] = {"autograd": g.tolist(), "finite_difference": fd, "max_rel_err": rel}
+
+# 167: batched-by-C + polish convergence & batched-vs-solo consistency
+Fs = sslr.readings(x, x, Y, LADDER, a, False, self_loo=True)
+test_grid = [(0.03, 0.1, 1.25), (1.0, 0.1, 1.5), (100.0, 1.0, 1.5)]
+mb = sslr.fit(x, y, Fs, test_grid, False, K, coef="shared")
+max_gn = float(mb.grad_norms.max())
+diffs = []
+for idx, setting in enumerate(test_grid):
+    ms = sslr.fit(x, y, Fs, [setting], False, K, coef="shared")
+    with torch.no_grad():
+        zb = mb(x, Fs)[idx:idx + 1]
+        zs = ms(x, Fs)
+        diffs.append(float((sslr.bits(zb, y, False).mean() - sslr.bits(zs, y, False).mean()).abs()))
+max_diff = max(diffs)
+print(f"167 batched-vs-solo convergence: max grad_norm {max_gn:.2e}, max bits diff {max_diff:.2e} "
+      f"{'OK' if max_gn < 1e-3 and max_diff < 1e-4 else 'WARN'}")
+out["167"] = {"max_grad_norm": max_gn, "max_batched_vs_solo_bits_diff": max_diff,
+              "ok": max_gn < 1e-3 and max_diff < 1e-4}
 (HERE / "results" / "analyses").mkdir(parents=True, exist_ok=True)
 json.dump(out, open(HERE / "results" / "analyses" / "audit_loo.json", "w"), indent=1)

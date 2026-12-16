@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_simcse/WikipediaGreenhouseEnantiopureClassification", "split": 0, "bits": 0.04360182928805661, "acc": 0.9911971830985915, "tag": "LR C=316.228", "val_bits": 0.0398203331181199, "seconds": 13.792312383651733, "device": "cpu"}

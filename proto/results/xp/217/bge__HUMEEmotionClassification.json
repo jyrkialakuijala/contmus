@@ -1,0 +1,15 @@
+{
+ "half": 1.3782950626806598,
+ "half_plus_memory": 1.259211348487084,
+ "refit_all": 1.229414524737157,
+ "lr_half": 1.493621836208345,
+ "lr_all": 1.3513311521122842,
+ "share_of_refit_gain": 0.7998608537992106,
+ "task": "HUMEEmotionClassification",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  1.0,
+  1.5
+ ]
+}

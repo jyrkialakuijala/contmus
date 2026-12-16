@@ -1,0 +1,13 @@
+{
+ "random": 0.5472911847215254,
+ "lr_margin": 0.6715823851303567,
+ "reading_entropy": 0.6056066244747522,
+ "n_labelled": 39,
+ "task": "SCDDTrainingLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  0.03,
+  1.25
+ ]
+}

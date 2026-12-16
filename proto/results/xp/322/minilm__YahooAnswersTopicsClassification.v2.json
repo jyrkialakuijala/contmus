@@ -1,0 +1,1 @@
+{"task": "YahooAnswersTopicsClassification.v2", "val_bits": 1.796916127204895, "test_bits": 1.7355623245239258, "acc": 0.6190000176429749, "epochs": 3}

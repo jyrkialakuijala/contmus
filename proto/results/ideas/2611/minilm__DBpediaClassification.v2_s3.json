@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm/DBpediaClassification.v2", "split": 3, "bits": 0.26486582697731065, "acc": 0.939, "tag": "LR C=1000", "val_bits": 0.2547117556472059, "seconds": 82.18437004089355, "device": "cpu"}

@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": -0.0,
+ "forget_bits_removed": -0.0,
+ "forget_bits_retrained": -0.0,
+ "test_bits_full": -0.0,
+ "test_bits_removed": -0.0,
+ "test_bits_retrained": -0.0,
+ "task": "SDSEyeProtectionClassification.v2",
+ "a": 0.001,
+ "setting": [
+  0.03,
+  0.03,
+  1.25
+ ]
+}

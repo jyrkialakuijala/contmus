@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_simcse/CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.19778872520967997, "acc": 0.967741935483871, "tag": "LR C=56.2341", "val_bits": 0.46092971731246707, "seconds": 7.496982574462891, "device": "cpu"}

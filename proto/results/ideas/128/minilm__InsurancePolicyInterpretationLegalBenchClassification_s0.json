@@ -1,0 +1,1 @@
+{"idea": 128, "task": "minilm/InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 1.9204319061604262, "acc": 0.30434782608695654, "tag": "C=0.3 Cc=0.03 T=1.5 a=0.001 per-class c", "val_bits": 1.4811037597307117, "seconds": 19.736103057861328, "device": "cuda"}

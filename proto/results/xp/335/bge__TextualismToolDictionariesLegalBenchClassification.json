@@ -1,0 +1,15 @@
+{
+ "task": "TextualismToolDictionariesLegalBenchClassification",
+ "n": 56,
+ "K": 2,
+ "llm_bits": 3.9654137813292563,
+ "llm_bits_cal": 1.047080552532906,
+ "T": 30.000000000000004,
+ "llm_acc": 0.26785714285714285,
+ "ref_bits": 0.32245615124702454,
+ "lr_bits": 0.44237858057022095,
+ "names": [
+  "0",
+  "1"
+ ]
+}

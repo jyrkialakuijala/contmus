@@ -1,0 +1,1 @@
+{"idea": 2640, "task": "WikipediaOrganicInorganicClassification", "split": 0, "bits": 0.14141900837421417, "acc": null, "tag": "C=3 Cc=1 T=1.25 a=0.001 [reference] (MiniLM variant: MiniLM tasks only)", "val_bits": 0.11186017096042633, "seconds": 0.06560611724853516, "device": "cpu"}

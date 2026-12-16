@@ -1,0 +1,15 @@
+{
+ "task": "WikipediaSaltsSemiconductorsClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 1.5460875129762537,
+ "llm_bits_cal": 0.7138071219559526,
+ "T": 6.211792322823781,
+ "llm_acc": 0.7666666666666667,
+ "ref_bits": 0.13575460016727448,
+ "lr_bits": 0.17539454996585846,
+ "names": [
+  "Salts",
+  "Semiconductor Materials"
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm/SDSGlovesClassification.v2", "split": 1, "bits": 0.09740200832107512, "acc": 0.99, "tag": "LR C=0.0316228", "val_bits": 0.07832633701692682, "seconds": 13.903129577636719, "device": "cpu"}

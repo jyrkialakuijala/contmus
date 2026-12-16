@@ -1,0 +1,15 @@
+{
+ "task": "HUMEToxicConversationsClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 4.430115306156826,
+ "llm_bits_cal": 1.045135392852623,
+ "T": 30.000000000000004,
+ "llm_acc": 0.35333333333333333,
+ "ref_bits": 0.3224560022354126,
+ "lr_bits": 0.3208368420600891,
+ "names": [
+  "not toxic",
+  "toxic"
+ ]
+}

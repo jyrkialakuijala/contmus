@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "new/LearnedHandsTortsLegalBenchClassification", "split": 0, "bits": 0.6708919269844081, "acc": 0.8447488584474886, "tag": "LR C=100", "val_bits": 0.37474624156948905, "seconds": 33.82605051994324, "device": "cpu"}

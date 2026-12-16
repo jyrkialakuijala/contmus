@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.0008038714989463572,
+ "forget_bits_removed": 0.9581856855614967,
+ "forget_bits_retrained": 1.40871043485648,
+ "test_bits_full": 1.3067653119895881,
+ "test_bits_removed": 1.3282962097258502,
+ "test_bits_retrained": 1.351614952565296,
+ "task": "EmotionClassification.v2",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

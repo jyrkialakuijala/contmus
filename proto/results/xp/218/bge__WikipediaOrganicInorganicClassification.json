@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.6191966617139429,
+ "forget_bits_removed": 0.09916461449508246,
+ "forget_bits_retrained": 0.13907872820876468,
+ "test_bits_full": 0.14302192673237202,
+ "test_bits_removed": 0.1459019027468621,
+ "test_bits_retrained": 0.15558243803151658,
+ "task": "WikipediaOrganicInorganicClassification",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

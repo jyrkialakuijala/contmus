@@ -1,0 +1,15 @@
+{
+ "task": "WikipediaLuminescenceClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.3425313563897616,
+ "llm_bits_cal": 0.26567466466590145,
+ "T": 2.174105975049579,
+ "llm_acc": 0.9466666666666667,
+ "ref_bits": 0.17070461809635162,
+ "lr_bits": 0.2798497676849365,
+ "names": [
+  "Luminescence",
+  "Bioluminescence"
+ ]
+}

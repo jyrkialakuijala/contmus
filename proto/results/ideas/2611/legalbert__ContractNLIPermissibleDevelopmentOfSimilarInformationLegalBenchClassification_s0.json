@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification", "split": 0, "bits": 0.23596127447356732, "acc": 0.8888888888888888, "tag": "LR C=3162.28", "val_bits": 0.038596519310748395, "seconds": 9.37216567993164, "device": "cpu"}

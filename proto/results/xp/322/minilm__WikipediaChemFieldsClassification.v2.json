@@ -1,0 +1,1 @@
+{"task": "WikipediaChemFieldsClassification.v2", "val_bits": 1.5531209707260132, "test_bits": 1.5768251419067383, "acc": 0.6630000472068787, "epochs": 4}

@@ -1,0 +1,25 @@
+{
+ "K": 5,
+ "held_out": [
+  3,
+  0
+ ],
+ "n_in": 340,
+ "n_out": 137,
+ "auroc": {
+  "ref_maxprob": 0.9829325890940318,
+  "lr_maxprob": 0.9660154572778016,
+  "density": 0.9498067840274796,
+  "nn_cos": 0.9542507513954487
+ },
+ "open_bits_density": 0.4126257410707613,
+ "open_bits_lr_maxprob": 0.6412287499191833,
+ "open_bits_ref_maxprob": 0.30465931235489374,
+ "task": "WikipediaCryobiologySeparationClassification",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  1.0,
+  1.5
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 60, "task": "minilm/FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.4293410835216952, "acc": 0.887, "tag": "C=10 Cc=0.03 T=1.5 a=0.003 class×level extra", "val_bits": 0.33534604243735433, "seconds": 108.1839063167572, "device": "cuda"}

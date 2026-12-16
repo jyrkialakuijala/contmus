@@ -1,0 +1,13 @@
+{
+ "random": 1.7169112494753593,
+ "lr_margin": 1.7586391283267253,
+ "reading_entropy": 1.7984457428530063,
+ "n_labelled": 100,
+ "task": "YelpReviewFullClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  0.03,
+  1.25
+ ]
+}

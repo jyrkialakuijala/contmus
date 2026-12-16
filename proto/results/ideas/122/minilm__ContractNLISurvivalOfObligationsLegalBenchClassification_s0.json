@@ -1,0 +1,1 @@
+{"idea": 122, "task": "minilm/ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.9027931214491979, "acc": 0.8674698795180723, "tag": "C=2000 Cc=0.03 T=1.25 a=0.003 finer C", "val_bits": 0.004920248589212911, "seconds": 34.536500215530396, "device": "cuda"}

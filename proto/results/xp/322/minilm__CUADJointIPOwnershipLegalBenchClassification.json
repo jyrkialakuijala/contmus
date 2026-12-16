@@ -1,0 +1,1 @@
+{"task": "CUADJointIPOwnershipLegalBenchClassification", "val_bits": 0.5226365327835083, "test_bits": 0.5736268162727356, "acc": 0.8888888955116272, "epochs": 4}

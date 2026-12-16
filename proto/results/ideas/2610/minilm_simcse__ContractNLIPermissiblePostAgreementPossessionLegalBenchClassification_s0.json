@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm_simcse/ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification", "split": 0, "bits": 0.7637970774303596, "acc": 0.8166666666666667, "tag": "C=1000 Cc=1 T=1.25 a=0.001", "val_bits": 0.32371213487276745, "seconds": 8.94759750366211, "device": "cpu"}

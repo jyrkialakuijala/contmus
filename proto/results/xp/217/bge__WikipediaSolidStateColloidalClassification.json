@@ -1,0 +1,15 @@
+{
+ "half": 0.17434090482850245,
+ "half_plus_memory": 0.1546399070992521,
+ "refit_all": 0.13354209417295387,
+ "lr_half": 0.3130525555447947,
+ "lr_all": 0.2607302792391947,
+ "share_of_refit_gain": 0.48288166769319896,
+ "task": "WikipediaSolidStateColloidalClassification",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

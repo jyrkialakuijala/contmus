@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "bge_chunk/LearnedHandsCrimeLegalBenchClassification", "split": 0, "bits": 0.4874846647082382, "acc": 0.8760806916426513, "tag": "C=1 Cc=1 T=1.25 a=0.001", "val_bits": 0.33021586735080183, "seconds": 51.73641395568848, "device": "cpu"}

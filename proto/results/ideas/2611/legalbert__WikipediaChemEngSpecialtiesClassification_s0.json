@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.9543076150105406, "acc": 0.7605177993527508, "tag": "LR C=100", "val_bits": 1.246394496189344, "seconds": 15.177361488342285, "device": "cpu"}

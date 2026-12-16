@@ -1,0 +1,1 @@
+{"idea": 234, "task": "ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.33721446147820233, "acc": 0.927710843373494, "tag": "C=1000 Cc=0.1 T=1.5 a=0.001 +label spreading", "val_bits": 0.05007430143500424, "seconds": 72.70801115036011, "device": "cpu"}

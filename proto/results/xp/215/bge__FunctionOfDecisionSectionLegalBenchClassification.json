@@ -1,0 +1,25 @@
+{
+ "K": 7,
+ "held_out": [
+  5,
+  6
+ ],
+ "n_in": 126,
+ "n_out": 32,
+ "auroc": {
+  "ref_maxprob": 0.5994543650793651,
+  "lr_maxprob": 0.5575396825396826,
+  "density": 0.6941964285714286,
+  "nn_cos": 0.767609126984127
+ },
+ "open_bits_density": 2.15375121299776,
+ "open_bits_lr_maxprob": 2.365419989993049,
+ "open_bits_ref_maxprob": 2.2558987031804456,
+ "task": "FunctionOfDecisionSectionLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  0.1,
+  1.5
+ ]
+}

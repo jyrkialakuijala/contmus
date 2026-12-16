@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/DBpediaClassification.v2", "split": 0, "bits": 0.19164905398986912, "acc": 0.957, "tag": "C=1000 Cc=0.03 T=1.25 a=0.001 reads mrl256", "val_bits": 0.20778327768431443, "seconds": 978.1132380962372, "device": "cpu"}

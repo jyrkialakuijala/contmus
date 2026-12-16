@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/CUADGoverningLawLegalBenchClassification", "split": 0, "bits": 0.00726979655051044, "acc": 1.0, "tag": "C=1000 Cc=0.03 T=1.5 a=0.001 reads mrl256", "val_bits": 0.008979623418482935, "seconds": 280.77519941329956, "device": "cpu"}

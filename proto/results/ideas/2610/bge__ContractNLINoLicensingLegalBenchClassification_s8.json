@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "ContractNLINoLicensingLegalBenchClassification", "split": 8, "bits": 0.3540968981062562, "acc": 0.9294117647058824, "tag": "C=1000 Cc=0.1 T=1.5 a=0.003", "val_bits": 0.123096507722397, "seconds": 15.05103611946106, "device": "cpu"}

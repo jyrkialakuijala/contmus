@@ -1,0 +1,1 @@
+{"idea": 3210, "task": "WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.20633434332388648, "acc": 0.9512195121951219, "tag": "LR C=562.341", "val_bits": 0.226774068561958, "seconds": 52.392348527908325, "device": "cpu"}

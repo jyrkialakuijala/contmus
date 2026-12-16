@@ -1,0 +1,1 @@
+{"idea": 69, "task": "minilm/CUADExpirationDateLegalBenchClassification", "split": 0, "bits": 0.2856730523933173, "acc": 0.9229024943310657, "tag": "C=1 Cc=1 T=1.5 a=0.001 stacked", "val_bits": 0.2595903904784825, "seconds": 38.91687273979187, "device": "cuda"}

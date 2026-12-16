@@ -1,0 +1,15 @@
+{
+ "task": "WikipediaBiolumNeurochemClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.37808659870970096,
+ "llm_bits_cal": 0.3396186633427615,
+ "T": 1.5867183496832409,
+ "llm_acc": 0.9133333333333333,
+ "ref_bits": 0.0739252045750618,
+ "lr_bits": 0.11629455536603928,
+ "names": [
+  "Neurochemistry",
+  "Bioluminescence"
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_simcse/WikipediaChemistryTopicsClassification", "split": 0, "bits": 0.33924383953502163, "acc": 0.926, "tag": "LR C=177.828", "val_bits": 0.31385648797634896, "seconds": 29.701794862747192, "device": "cpu"}

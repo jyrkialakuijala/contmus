@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "ml_bgeen/MLTenKGnad_de", "split": 0, "bits": 1.1443417605563104, "acc": 0.727, "tag": "LR C=17.7828", "val_bits": 1.035613082129416, "seconds": 13.950311183929443, "device": "cuda"}

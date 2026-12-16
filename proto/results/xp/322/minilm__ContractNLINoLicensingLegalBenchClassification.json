@@ -1,0 +1,1 @@
+{"task": "ContractNLINoLicensingLegalBenchClassification", "val_bits": 0.5118457674980164, "test_bits": 0.4071245789527893, "acc": 0.8823529481887817, "epochs": 4}

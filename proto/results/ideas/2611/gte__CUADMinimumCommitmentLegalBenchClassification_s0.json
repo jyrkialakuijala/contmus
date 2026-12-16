@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "gte/CUADMinimumCommitmentLegalBenchClassification", "split": 0, "bits": 0.3156407810483942, "acc": 0.9203084832904884, "tag": "LR C=56.2341", "val_bits": 0.2566577872149936, "seconds": 10.679565668106079, "device": "cpu"}

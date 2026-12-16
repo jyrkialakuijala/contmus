@@ -1,0 +1,25 @@
+{
+ "K": 6,
+ "held_out": [
+  3,
+  0
+ ],
+ "n_in": 564,
+ "n_out": 291,
+ "auroc": {
+  "ref_maxprob": 0.7089761399917136,
+  "lr_maxprob": 0.6980880310009505,
+  "density": 0.5317747556725403,
+  "nn_cos": 0.5525639150885916
+ },
+ "open_bits_density": 1.6223919613959055,
+ "open_bits_lr_maxprob": 1.592899234746781,
+ "open_bits_ref_maxprob": 1.5279453763642719,
+ "task": "EmotionClassification.v2",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

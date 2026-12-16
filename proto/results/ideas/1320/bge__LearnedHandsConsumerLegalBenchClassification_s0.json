@@ -1,0 +1,1 @@
+{"idea": 1320, "task": "LearnedHandsConsumerLegalBenchClassification", "split": 0, "bits": 0.4643088700473103, "acc": 0.8774193548387097, "tag": "a=0.001 grid 23 refit batched on stored+val", "val_bits": 0.0, "seconds": 38.2156822681427, "device": "cpu"}

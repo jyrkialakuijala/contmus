@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 6.317786119809781e-05,
+ "forget_bits_removed": 0.0037598724482061684,
+ "forget_bits_retrained": 0.03314663393233089,
+ "test_bits_full": 0.29654586951539574,
+ "test_bits_removed": 0.30261895627129015,
+ "test_bits_retrained": 0.2932806112800746,
+ "task": "ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  1.0,
+  1.25
+ ]
+}

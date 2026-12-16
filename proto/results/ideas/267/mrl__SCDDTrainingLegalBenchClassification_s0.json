@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/SCDDTrainingLegalBenchClassification", "split": 0, "bits": 0.500379765743204, "acc": 0.8814432989690721, "tag": "C=1 Cc=1 T=1.25 a=0.001 reads mrl256", "val_bits": 0.620743748414449, "seconds": 67.69380593299866, "device": "cpu"}

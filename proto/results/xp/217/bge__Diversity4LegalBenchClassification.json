@@ -1,0 +1,15 @@
+{
+ "half": 0.9149021622055947,
+ "half_plus_memory": 0.9130875056365497,
+ "refit_all": 0.5312862220117607,
+ "lr_half": 0.9185130868260611,
+ "lr_all": 0.5310410651181118,
+ "share_of_refit_gain": 0.004730399284576368,
+ "task": "Diversity4LegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  100.0,
+  0.03,
+  1.25
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 278, "task": "minilm/SCDBPAccountabilityLegalBenchClassification", "split": 0, "bits": 0.5265474631601853, "acc": 0.8814432989690721, "tag": "C=1 Cc=0.03 T=1.25 a=0.003 ε=1", "val_bits": 0.6350317799416695, "seconds": 113.5930404663086, "device": "cuda"}

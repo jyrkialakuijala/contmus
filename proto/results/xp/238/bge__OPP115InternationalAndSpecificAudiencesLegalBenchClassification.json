@@ -1,0 +1,13 @@
+{
+ "random": 0.3680161355123646,
+ "lr_margin": 0.3886764862502299,
+ "reading_entropy": 0.3751705247339626,
+ "n_labelled": 39,
+ "task": "OPP115InternationalAndSpecificAudiencesLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  10.0,
+  1.0,
+  1.5
+ ]
+}

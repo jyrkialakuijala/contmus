@@ -1,0 +1,1 @@
+{"idea": 1320, "task": "SDSEyeProtectionClassification.v2", "split": 0, "bits": 0.0, "acc": 1.0, "tag": "a=0.001 grid 0 refit batched on stored+val", "val_bits": 0.0, "seconds": 3.1021857261657715, "device": "cpu"}

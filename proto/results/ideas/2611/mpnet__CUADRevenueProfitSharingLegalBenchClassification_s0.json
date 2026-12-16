@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mpnet/CUADRevenueProfitSharingLegalBenchClassification", "split": 0, "bits": 0.13970567880429502, "acc": 0.9666666666666667, "tag": "LR C=56.2341", "val_bits": 0.16178332064540166, "seconds": 28.448717832565308, "device": "cpu"}

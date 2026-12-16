@@ -1,0 +1,1 @@
+{"idea": 123, "task": "minilm/HUMETweetSentimentExtractionClassification", "split": 0, "bits": 1.1493088945020034, "acc": 0.646, "tag": "C=2.64075 Cc=0.813129 T=1.92137 a=0.003 random", "val_bits": 1.0708193538829465, "seconds": 57.29246258735657, "device": "cuda"}

@@ -1,0 +1,19 @@
+{
+ "task": "EmotionClassification.v2",
+ "n": 150,
+ "K": 6,
+ "llm_bits": 2.546131972463786,
+ "llm_bits_cal": 1.5788881635492478,
+ "T": 2.6820566901153593,
+ "llm_acc": 0.6533333333333333,
+ "ref_bits": 1.3788973093032837,
+ "lr_bits": 1.4593092203140259,
+ "names": [
+  "sadness",
+  "joy",
+  "love",
+  "anger",
+  "fear",
+  "surprise"
+ ]
+}

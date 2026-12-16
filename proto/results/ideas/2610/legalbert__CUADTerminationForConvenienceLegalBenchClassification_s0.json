@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "legalbert/CUADTerminationForConvenienceLegalBenchClassification", "split": 0, "bits": 0.2846063252207222, "acc": 0.9311926605504587, "tag": "C=1000 Cc=0.03 T=1.25 a=0.001", "val_bits": 0.14858362206079434, "seconds": 102.04129600524902, "device": "cpu"}

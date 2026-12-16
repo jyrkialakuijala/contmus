@@ -1,0 +1,1 @@
+{"idea": 1320, "task": "WikipediaOrganicInorganicClassification", "split": 0, "bits": 0.11776027214628651, "acc": 0.9740853658536586, "tag": "a=0.001 grid 28 refit batched on stored+val", "val_bits": 0.0, "seconds": 44.19129967689514, "device": "cpu"}

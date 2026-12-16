@@ -1,0 +1,1 @@
+{"idea": 1320, "task": "YahooAnswersTopicsClassification.v2", "split": 0, "bits": 1.676319196336344, "acc": 0.635, "tag": "a=0.001 grid 22 refit batched on stored+val", "val_bits": 0.0, "seconds": 210.9050042629242, "device": "cpu"}

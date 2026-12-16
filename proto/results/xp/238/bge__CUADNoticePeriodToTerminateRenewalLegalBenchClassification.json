@@ -1,0 +1,13 @@
+{
+ "random": 0.31644441036930127,
+ "lr_margin": 0.3290793618550223,
+ "reading_entropy": 0.37695358357392295,
+ "n_labelled": 24,
+ "task": "CUADNoticePeriodToTerminateRenewalLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  1.0,
+  1.25
+ ]
+}

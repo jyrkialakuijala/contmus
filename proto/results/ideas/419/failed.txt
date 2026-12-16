@@ -1,0 +1,8 @@
+ml_bgem3 MLMassiveIntent_de
+ml_bgem3 MLMassiveIntent_en
+ml_bgem3 MLMassiveIntent_fi
+ml_bgem3 MLMassiveIntent_ja
+ml_bgem3 MLMassiveIntent_ru
+ml_bgem3 MLMassiveIntent_sw
+ml_bgem3 MLMassiveIntent_zh
+ml_bgem3 MLMassiveIntent_zh

@@ -1,0 +1,13 @@
+{
+ "random": 1.3088111295125069,
+ "lr_margin": 1.3899368987965999,
+ "reading_entropy": 1.3056213208769125,
+ "n_labelled": 56,
+ "task": "HUMETweetSentimentExtractionClassification",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  1.0,
+  1.25
+ ]
+}

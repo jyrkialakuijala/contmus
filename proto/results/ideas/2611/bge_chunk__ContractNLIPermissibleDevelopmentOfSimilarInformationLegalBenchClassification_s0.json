@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification", "split": 0, "bits": 0.2747671116878533, "acc": 0.9027777777777778, "tag": "LR C=177.828", "val_bits": 0.26439000299489823, "seconds": 7.6516547203063965, "device": "cpu"}

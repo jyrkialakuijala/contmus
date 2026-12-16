@@ -1,0 +1,1 @@
+{"idea": 2071, "task": "LearnedHandsCrimeLegalBenchClassification", "split": 0, "bits": 0.6902401929529199, "acc": 0.7665706051873199, "tag": "LR C=100", "val_bits": 0.7111219424743631, "seconds": 15.525387287139893, "device": "cpu"}

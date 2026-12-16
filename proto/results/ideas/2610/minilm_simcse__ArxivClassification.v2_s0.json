@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm_simcse/ArxivClassification.v2", "split": 0, "bits": 0.9088279479682849, "acc": 0.796, "tag": "C=1 Cc=1 T=1.5 a=0.003", "val_bits": 0.9880708927990728, "seconds": 157.3766462802887, "device": "cpu"}

@@ -1,0 +1,15 @@
+{
+ "task": "CUADMinimumCommitmentLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.7101732943376028,
+ "llm_bits_cal": 0.4931275246415062,
+ "T": 3.308683280183026,
+ "llm_acc": 0.8466666666666667,
+ "ref_bits": 0.2835032045841217,
+ "lr_bits": 0.3020056188106537,
+ "names": [
+  "0",
+  "1"
+ ]
+}

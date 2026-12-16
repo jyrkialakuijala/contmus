@@ -1,0 +1,23 @@
+{
+ "task": "WikipediaChemFieldsClassification.v2",
+ "n": 150,
+ "K": 10,
+ "llm_bits": 3.4570796743777246,
+ "llm_bits_cal": 2.357811168580439,
+ "T": 1.762355288076695,
+ "llm_acc": 0.5733333333333334,
+ "ref_bits": 1.5181348323822021,
+ "lr_bits": 1.786711573600769,
+ "names": [
+  "Organic Chemistry",
+  "Biochemistry",
+  "Environmental Chemistry",
+  "Analytical Chemistry",
+  "Stereochemistry",
+  "Photochemistry",
+  "Supramolecular Chemistry",
+  "Physical Chemistry",
+  "Metallurgy",
+  "Geochemistry"
+ ]
+}

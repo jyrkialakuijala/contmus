@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 3.088596469532774e-05,
+ "forget_bits_removed": 0.0049055836409694995,
+ "forget_bits_retrained": 0.011917099837469825,
+ "test_bits_full": 0.19330719156039686,
+ "test_bits_removed": 0.2083927547372089,
+ "test_bits_retrained": 0.20667059120000533,
+ "task": "WikipediaLuminescenceClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 2071, "task": "ml_bgem3/MLMassiveScenario_fi", "split": 0, "bits": 1.23423660222228, "acc": 0.752, "tag": "LR C=1778.28", "val_bits": 1.2349646977464255, "seconds": 23.18446683883667, "device": "cuda"}

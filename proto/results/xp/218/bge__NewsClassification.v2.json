@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 5.418944061031578,
+ "forget_bits_removed": 0.27140087834096144,
+ "forget_bits_retrained": 0.4465363469901566,
+ "test_bits_full": 0.4136898522798348,
+ "test_bits_removed": 0.4153589691028365,
+ "test_bits_retrained": 0.4398379744907763,
+ "task": "NewsClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

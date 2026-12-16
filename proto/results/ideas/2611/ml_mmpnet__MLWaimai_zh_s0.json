@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "ml_mmpnet/MLWaimai_zh", "split": 0, "bits": 0.42259361890241975, "acc": 0.893, "tag": "LR C=5.62341", "val_bits": 0.48351720082322314, "seconds": 24.183905124664307, "device": "cuda"}

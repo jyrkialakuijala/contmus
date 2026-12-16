@@ -1,0 +1,1 @@
+{"task": "CUADNonCompeteLegalBenchClassification", "val_bits": 0.2708990275859833, "test_bits": 0.33659079670906067, "acc": 0.8928571939468384, "epochs": 4}

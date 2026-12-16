@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_instr/EmotionClassification.v2", "split": 0, "bits": 1.4972174316093734, "acc": 0.637, "tag": "LR C=56.2341", "val_bits": 1.5493827025062206, "seconds": 58.29969525337219, "device": "cpu"}

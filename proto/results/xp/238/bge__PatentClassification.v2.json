@@ -1,0 +1,13 @@
+{
+ "random": 2.0455030034332755,
+ "lr_margin": 2.081268804650692,
+ "reading_entropy": 2.0300278962985736,
+ "n_labelled": 178,
+ "task": "PatentClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  1.0,
+  1.5
+ ]
+}

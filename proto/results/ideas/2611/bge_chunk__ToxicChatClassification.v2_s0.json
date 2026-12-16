@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/ToxicChatClassification.v2", "split": 0, "bits": 0.27452581298017503, "acc": 0.929, "tag": "LR C=5.62341", "val_bits": 0.25268835178616544, "seconds": 17.870291233062744, "device": "cpu"}

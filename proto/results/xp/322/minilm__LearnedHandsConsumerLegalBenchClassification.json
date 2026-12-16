@@ -1,0 +1,1 @@
+{"task": "LearnedHandsConsumerLegalBenchClassification", "val_bits": 0.6393724679946899, "test_bits": 0.5035130381584167, "acc": 0.8677419424057007, "epochs": 2}

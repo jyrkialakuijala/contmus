@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.0014208919654500715,
+ "forget_bits_removed": 0.02464360673074617,
+ "forget_bits_retrained": 0.2856761438752502,
+ "test_bits_full": 0.28118850486050556,
+ "test_bits_removed": 0.2751120047501127,
+ "test_bits_retrained": 0.2941160624250782,
+ "task": "CUADRofrRofoRofnLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  100.0,
+  1.0,
+  1.5
+ ]
+}

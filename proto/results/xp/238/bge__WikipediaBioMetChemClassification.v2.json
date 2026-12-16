@@ -1,0 +1,13 @@
+{
+ "random": 0.03952466466962383,
+ "lr_margin": 0.025027145066543636,
+ "reading_entropy": 0.045068831974563885,
+ "n_labelled": 39,
+ "task": "WikipediaBioMetChemClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  0.03,
+  1.5
+ ]
+}

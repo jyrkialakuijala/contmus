@@ -1,0 +1,1 @@
+{"task": "CUADWarrantyDurationLegalBenchClassification", "val_bits": 0.15656855702400208, "test_bits": 0.3036689758300781, "acc": 0.9141104221343994, "epochs": 4}

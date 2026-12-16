@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_simcse/ImdbClassification.v2", "split": 0, "bits": 0.691167747497428, "acc": 0.763, "tag": "LR C=3.16228", "val_bits": 0.622462586335449, "seconds": 14.56294059753418, "device": "cpu"}

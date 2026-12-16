@@ -1,0 +1,1 @@
+{"task": "FunctionOfDecisionSectionLegalBenchClassification", "val_bits": 2.4695165157318115, "test_bits": 2.520167112350464, "acc": 0.33689841628074646, "epochs": 4}

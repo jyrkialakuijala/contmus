@@ -1,0 +1,1 @@
+{"idea": 3102, "task": "WikipediaBiolumNeurochemClassification", "split": 0, "bits": 0.03971325670066582, "acc": 0.9958847736625515, "tag": "C=0.1 Cc=1 T=1.5 a=1e-09", "val_bits": 0.018621959408199537, "seconds": 43.035616874694824, "device": "cpu"}

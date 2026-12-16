@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "tab/diabetes", "split": 0, "bits": 0.690307392258004, "acc": 0.765625, "tag": "LR C=0.316228", "val_bits": 0.7841739395362152, "seconds": 15.894004583358765, "device": "cpu"}

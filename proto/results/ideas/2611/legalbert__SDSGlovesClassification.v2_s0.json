@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/SDSGlovesClassification.v2", "split": 0, "bits": 0.04574099118538133, "acc": 0.995, "tag": "LR C=0.0316228", "val_bits": 0.0962816646003789, "seconds": 17.444880962371826, "device": "cpu"}

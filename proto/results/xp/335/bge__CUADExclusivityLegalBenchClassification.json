@@ -1,0 +1,15 @@
+{
+ "task": "CUADExclusivityLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 5.375178300553648,
+ "llm_bits_cal": 1.0094345878043816,
+ "T": 30.000000000000004,
+ "llm_acc": 0.4666666666666667,
+ "ref_bits": 0.4331003725528717,
+ "lr_bits": 0.3866319954395294,
+ "names": [
+  "0",
+  "1"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.0005559839078959108,
+ "forget_bits_removed": 0.06533011267333978,
+ "forget_bits_retrained": 1.6171101915754404,
+ "test_bits_full": 0.8010530830501056,
+ "test_bits_removed": 0.8070384498644839,
+ "test_bits_retrained": 1.1599534921635613,
+ "task": "Diversity3LegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm_ft/ToxicConversationsClassification.v2", "split": 0, "bits": 0.3888831160196922, "acc": 0.912, "tag": "C=0.03 Cc=0.03 T=1.25 a=0.001", "val_bits": 0.3677799555166793, "seconds": 26.64493179321289, "device": "cpu"}

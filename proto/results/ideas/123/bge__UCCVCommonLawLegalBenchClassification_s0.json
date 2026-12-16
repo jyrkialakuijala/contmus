@@ -1,0 +1,1 @@
+{"idea": 123, "task": "UCCVCommonLawLegalBenchClassification", "split": 0, "bits": 0.7102319444614351, "acc": 0.8, "tag": "C=2.64075 Cc=0.813129 T=1.92137 a=0.001 random", "val_bits": 0.9263817605156944, "seconds": 22.709401845932007, "device": "cpu"}

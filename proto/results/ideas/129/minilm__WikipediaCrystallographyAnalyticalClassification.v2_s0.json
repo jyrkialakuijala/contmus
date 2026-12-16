@@ -1,0 +1,1 @@
+{"idea": 129, "task": "minilm/WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.061718683261247624, "acc": 0.9848275862068965, "tag": "C=1000 Cc=1 T=1.25 a=0.003 rank-2 class×level", "val_bits": 0.029612533343947967, "seconds": 70.125981092453, "device": "cuda"}

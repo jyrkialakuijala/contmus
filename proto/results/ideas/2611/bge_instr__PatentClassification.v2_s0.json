@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_instr/PatentClassification.v2", "split": 0, "bits": 1.8908737967011096, "acc": 0.538, "tag": "LR C=10", "val_bits": 1.7328882772270953, "seconds": 97.45497536659241, "device": "cpu"}

@@ -1,0 +1,27 @@
+{
+ "task": "DBpediaClassification.v2",
+ "n": 150,
+ "K": 14,
+ "llm_bits": 0.11821191276600118,
+ "llm_bits_cal": 0.12036068364414682,
+ "T": 1.4285854494011325,
+ "llm_acc": 0.98,
+ "ref_bits": 0.2086319923400879,
+ "lr_bits": 0.1965135931968689,
+ "names": [
+  "Company",
+  "EducationalInstitution",
+  "Plant",
+  "Album",
+  "Film",
+  "WrittenWork",
+  "Artist",
+  "Athlete",
+  "OfficeHolder",
+  "MeanOfTransportation",
+  "Building",
+  "NaturalPlace",
+  "Village",
+  "Animal"
+ ]
+}

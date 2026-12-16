@@ -1,0 +1,15 @@
+{
+ "task": "CUADLiquidatedDamagesLegalBenchClassification",
+ "n": 113,
+ "K": 2,
+ "llm_bits": 0.6451797765103197,
+ "llm_bits_cal": 0.5492730026062586,
+ "T": 5.592722948505173,
+ "llm_acc": 0.9026548672566371,
+ "ref_bits": 0.28757423162460327,
+ "lr_bits": 0.2901670038700104,
+ "names": [
+  "0",
+  "1"
+ ]
+}

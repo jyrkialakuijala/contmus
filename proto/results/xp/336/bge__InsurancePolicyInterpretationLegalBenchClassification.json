@@ -1,0 +1,16 @@
+{
+ "task": "InsurancePolicyInterpretationLegalBenchClassification",
+ "n": 69,
+ "K": 3,
+ "llm_bits": 4.9119241725492655,
+ "llm_bits_cal": 1.7106865828983022,
+ "T": 6.211792322823781,
+ "llm_acc": 0.34782608695652173,
+ "ref_bits": 1.9171271324157715,
+ "lr_bits": 1.9968416690826416,
+ "names": [
+  "A",
+  "B",
+  "C"
+ ]
+}

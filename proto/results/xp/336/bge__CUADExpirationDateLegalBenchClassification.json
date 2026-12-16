@@ -1,0 +1,15 @@
+{
+ "task": "CUADExpirationDateLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.7124405240457705,
+ "llm_bits_cal": 0.5460603174061954,
+ "T": 1.762355288076695,
+ "llm_acc": 0.82,
+ "ref_bits": 0.2302408367395401,
+ "lr_bits": 0.23156768083572388,
+ "names": [
+  "0",
+  "1"
+ ]
+}

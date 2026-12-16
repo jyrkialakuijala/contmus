@@ -1,0 +1,1 @@
+{"idea": 2600, "task": "HUMEEmotionClassification", "split": 0, "bits": 1.9765047916911442, "acc": 0.477, "tag": "C=10 Cc=1 T=1.5 a=0.001 names w=5", "val_bits": 1.9190314287180246, "seconds": 648.3057625293732, "device": "cpu"}

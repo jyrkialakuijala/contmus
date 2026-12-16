@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "ml_me5b/MLTenKGnad_de", "split": 0, "bits": 0.7692599902986819, "acc": 0.8200000000000001, "tag": "C=1000 Cc=0.03 T=1.5 a=0.003", "val_bits": 0.5959304459398588, "seconds": 73.67866396903992, "device": "cuda"}

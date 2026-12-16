@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm/LearnedHandsTrafficLegalBenchClassification", "split": 1, "bits": 0.21792567949660718, "acc": 0.9608540925266904, "tag": "C=3 Cc=0.03 T=1.25 a=0.003", "val_bits": 0.33938860960719874, "seconds": 32.995413064956665, "device": "cpu"}

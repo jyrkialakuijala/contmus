@@ -1,0 +1,1 @@
+{"idea": 42, "task": "minilm/WikipediaChemistryTopicsClassification", "split": 0, "bits": 0.15713158651650555, "acc": 0.969, "tag": "C=1 Cc=1 T=1.25 a=0.001 +LNO", "val_bits": 0.12210177595618982, "seconds": 39.77523636817932, "device": "cuda"}

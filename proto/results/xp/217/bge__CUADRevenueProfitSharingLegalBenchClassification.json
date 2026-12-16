@@ -1,0 +1,15 @@
+{
+ "half": 0.16890760708075359,
+ "half_plus_memory": 0.1448563098112427,
+ "refit_all": 0.1386927133916145,
+ "lr_half": 0.21635932826103443,
+ "lr_all": 0.17561238997635004,
+ "share_of_refit_gain": 0.7960080057523509,
+ "task": "CUADRevenueProfitSharingLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  10.0,
+  1.0,
+  1.5
+ ]
+}

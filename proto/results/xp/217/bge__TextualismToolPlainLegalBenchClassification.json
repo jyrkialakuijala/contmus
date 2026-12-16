@@ -1,0 +1,15 @@
+{
+ "half": 1.257844344846806,
+ "half_plus_memory": 1.2439441399982119,
+ "refit_all": 1.0914528373435872,
+ "lr_half": 1.2555721393377706,
+ "lr_all": 1.0800969180192825,
+ "share_of_refit_gain": 0.08353914846480504,
+ "task": "TextualismToolPlainLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

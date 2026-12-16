@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "bge_chunk/ContractNLINoticeOnCompelledDisclosureLegalBenchClassification", "split": 0, "bits": 0.23536939741428606, "acc": 0.9466666666666667, "tag": "C=3 Cc=0.1 T=1.5 a=0.003", "val_bits": 0.4574252073462914, "seconds": 38.021116495132446, "device": "cpu"}

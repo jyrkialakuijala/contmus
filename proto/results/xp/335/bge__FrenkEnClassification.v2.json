@@ -1,0 +1,15 @@
+{
+ "task": "FrenkEnClassification.v2",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 2.8285095006941416,
+ "llm_bits_cal": 0.9962217464158137,
+ "T": 30.000000000000004,
+ "llm_acc": 0.49333333333333335,
+ "ref_bits": 0.7537524700164795,
+ "lr_bits": 0.7806476950645447,
+ "names": [
+  "Acceptable",
+  "Offensive"
+ ]
+}

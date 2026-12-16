@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "bge_chunk/HUMETweetSentimentExtractionClassification", "split": 0, "bits": 0.9910623186807085, "acc": 0.69, "tag": "C=1 Cc=1 T=1.25 a=0.003", "val_bits": 1.0176768825435807, "seconds": 111.99568748474121, "device": "cpu"}

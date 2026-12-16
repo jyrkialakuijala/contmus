@@ -1,0 +1,25 @@
+{
+ "K": 6,
+ "held_out": [
+  3,
+  0
+ ],
+ "n_in": 539,
+ "n_out": 317,
+ "auroc": {
+  "ref_maxprob": 0.7272024955666235,
+  "lr_maxprob": 0.7436308621527189,
+  "density": 0.5606948256790528,
+  "nn_cos": 0.5665357625700123
+ },
+ "open_bits_density": 1.6610549855759682,
+ "open_bits_lr_maxprob": 1.5823257307859144,
+ "open_bits_ref_maxprob": 1.516392736239806,
+ "task": "HUMEEmotionClassification",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  1.0,
+  1.5
+ ]
+}

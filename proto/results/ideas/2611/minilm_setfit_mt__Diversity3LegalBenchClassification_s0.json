@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_setfit_mt/Diversity3LegalBenchClassification", "split": 0, "bits": 0.11421825463735223, "acc": 0.9738562091503268, "tag": "LR C=3162.28", "val_bits": 0.08218998357786378, "seconds": 7.708193778991699, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 23, "task": "minilm/CUADMinimumCommitmentLegalBenchClassification", "split": 0, "bits": 0.3092924867892638, "acc": 0.8946015424164524, "tag": "C=3 Cc=1 T=1.25 a=0.001 shifted shape", "val_bits": 0.30008214574282066, "seconds": 36.952908992767334, "device": "cuda"}

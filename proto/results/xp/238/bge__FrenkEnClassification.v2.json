@@ -1,0 +1,13 @@
+{
+ "random": 0.9347840301847689,
+ "lr_margin": 0.9242312500813759,
+ "reading_entropy": 0.9464755420817599,
+ "n_labelled": 39,
+ "task": "FrenkEnClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  0.03,
+  1.5
+ ]
+}

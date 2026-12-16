@@ -1,0 +1,1 @@
+{"idea": 3170, "task": "NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.0213943761331077, "acc": 0.5533333333333333, "tag": "C=0.03 Cc=0.1 T=1.25 a=0.003", "val_bits": 1.0058085278673565, "seconds": 53.60088920593262, "device": "cpu"}

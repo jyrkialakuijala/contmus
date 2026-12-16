@@ -1,0 +1,1 @@
+{"idea": 410, "task": "ml_bgem3/MLWaimai_zh", "split": 0, "bits": 0.3646243015975191, "acc": 0.908, "tag": "C=1 Cc=1 T=1.25 a=0.001 +m3 colbert", "val_bits": 0.40257134594121863, "seconds": 63.48939371109009, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.0930470799028202, "acc": 0.658, "tag": "LR C=3.16228", "val_bits": 1.0857658694810859, "seconds": 38.375203371047974, "device": "cpu"}

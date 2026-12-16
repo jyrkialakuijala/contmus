@@ -1,0 +1,1 @@
+{"task": "ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification", "val_bits": 0.7068487405776978, "test_bits": 0.8082169890403748, "acc": 0.7833333611488342, "epochs": 4}

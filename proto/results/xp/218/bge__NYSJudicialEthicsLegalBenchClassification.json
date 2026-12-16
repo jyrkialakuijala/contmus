@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.0007009574196780337,
+ "forget_bits_removed": 0.3927799233301151,
+ "forget_bits_retrained": 1.1755897252479033,
+ "test_bits_full": 1.1314380717612464,
+ "test_bits_removed": 1.136460886328838,
+ "test_bits_retrained": 1.151747547697611,
+ "task": "NYSJudicialEthicsLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  10.0,
+  0.03,
+  1.25
+ ]
+}

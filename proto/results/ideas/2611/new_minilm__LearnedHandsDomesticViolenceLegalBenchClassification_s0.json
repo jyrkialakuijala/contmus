@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "new_minilm/LearnedHandsDomesticViolenceLegalBenchClassification", "split": 0, "bits": 0.5798619490894364, "acc": 0.8888888888888888, "tag": "LR C=1", "val_bits": 0.8138126454876967, "seconds": 9.23271369934082, "device": "cpu"}

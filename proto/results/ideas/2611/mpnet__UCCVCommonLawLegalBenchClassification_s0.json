@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mpnet/UCCVCommonLawLegalBenchClassification", "split": 0, "bits": 0.49174815091704116, "acc": 0.86, "tag": "LR C=31.6228", "val_bits": 0.6469767288101962, "seconds": 31.327423334121704, "device": "cpu"}

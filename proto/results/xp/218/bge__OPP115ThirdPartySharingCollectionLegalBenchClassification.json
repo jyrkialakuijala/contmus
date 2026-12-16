@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.005985155570586023,
+ "forget_bits_removed": 0.22883908360531138,
+ "forget_bits_retrained": 0.45879311610964024,
+ "test_bits_full": 0.45827936115288165,
+ "test_bits_removed": 0.4565040694733274,
+ "test_bits_retrained": 0.46126514191644424,
+ "task": "OPP115ThirdPartySharingCollectionLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  10.0,
+  1.0,
+  1.5
+ ]
+}

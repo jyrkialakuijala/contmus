@@ -1,0 +1,1 @@
+{"task": "WikipediaSaltsSemiconductorsClassification", "val_bits": 0.2024652361869812, "test_bits": 0.23443055152893066, "acc": 0.9227641820907593, "epochs": 4}

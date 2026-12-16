@@ -1,0 +1,1 @@
+{"task": "SCDBPAccountabilityLegalBenchClassification", "val_bits": 0.6725404262542725, "test_bits": 0.5347673892974854, "acc": 0.8814432621002197, "epochs": 3}

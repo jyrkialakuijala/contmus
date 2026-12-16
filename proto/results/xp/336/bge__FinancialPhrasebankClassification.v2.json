@@ -1,0 +1,16 @@
+{
+ "task": "FinancialPhrasebankClassification.v2",
+ "n": 150,
+ "K": 3,
+ "llm_bits": 1.0587666820150832,
+ "llm_bits_cal": 0.8408878551359221,
+ "T": 1.9574338205844317,
+ "llm_acc": 0.8,
+ "ref_bits": 0.3648728132247925,
+ "lr_bits": 0.3600781559944153,
+ "names": [
+  0,
+  1,
+  2
+ ]
+}

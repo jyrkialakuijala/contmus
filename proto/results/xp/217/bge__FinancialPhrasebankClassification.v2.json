@@ -1,0 +1,15 @@
+{
+ "half": 0.3334398016417294,
+ "half_plus_memory": 0.3106379193769703,
+ "refit_all": 0.2868838390290158,
+ "lr_half": 0.3159482405706707,
+ "lr_all": 0.29019236727476455,
+ "share_of_refit_gain": 0.48977361835350314,
+ "task": "FinancialPhrasebankClassification.v2",
+ "a": 0.003,
+ "setting": [
+  100.0,
+  1.0,
+  1.25
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.6000847808175731,
+ "forget_bits_removed": 1.2094124749553365,
+ "forget_bits_retrained": 1.284428682796549,
+ "test_bits_full": 1.3009110497114103,
+ "test_bits_removed": 1.3225888977953135,
+ "test_bits_retrained": 1.3285225643778324,
+ "task": "MAUDLegalBenchClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  0.1,
+  1.25
+ ]
+}

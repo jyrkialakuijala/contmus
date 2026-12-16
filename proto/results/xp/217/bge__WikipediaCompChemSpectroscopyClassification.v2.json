@@ -1,0 +1,15 @@
+{
+ "half": 0.42781057970398095,
+ "half_plus_memory": 0.3766946338728865,
+ "refit_all": 0.2985410007969894,
+ "lr_half": 0.49210162373242516,
+ "lr_all": 0.37178249255454704,
+ "share_of_refit_gain": 0.3954213068789525,
+ "task": "WikipediaCompChemSpectroscopyClassification.v2",
+ "a": 0.001,
+ "setting": [
+  10.0,
+  1.0,
+  1.5
+ ]
+}

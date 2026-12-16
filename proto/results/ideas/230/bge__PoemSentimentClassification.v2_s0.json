@@ -1,0 +1,1 @@
+{"idea": 230, "task": "PoemSentimentClassification.v2", "split": 0, "bits": 0.7371478824614266, "acc": 0.7989031078610603, "tag": "C=10 Cc=1 T=1.25 a=0.003", "val_bits": 0.801614319415284, "seconds": 117.69994020462036, "device": "cpu"}

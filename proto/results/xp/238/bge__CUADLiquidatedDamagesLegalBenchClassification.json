@@ -1,0 +1,13 @@
+{
+ "random": 0.4666762720081483,
+ "lr_margin": 0.3893456469642692,
+ "reading_entropy": 0.4748782457581823,
+ "n_labelled": 24,
+ "task": "CUADLiquidatedDamagesLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  0.3,
+  1.0,
+  1.25
+ ]
+}

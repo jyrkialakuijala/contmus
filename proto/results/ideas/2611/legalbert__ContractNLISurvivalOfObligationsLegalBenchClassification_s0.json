@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.3498704056817121, "acc": 0.9397590361445783, "tag": "LR C=177.828", "val_bits": 0.21725192932279733, "seconds": 18.550731897354126, "device": "cpu"}

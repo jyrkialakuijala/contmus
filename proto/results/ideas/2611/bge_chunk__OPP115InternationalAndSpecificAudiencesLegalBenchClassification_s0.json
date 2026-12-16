@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "split": 0, "bits": 0.2847547222938123, "acc": 0.9331983805668016, "tag": "LR C=56.2341", "val_bits": 0.18509264907225356, "seconds": 14.943450689315796, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 31, "task": "CUADRevenueProfitSharingLegalBenchClassification", "split": 0, "bits": 0.14831223308201422, "acc": 0.9666666666666667, "tag": "C=10 Cc=1 T=1.25 a=0.003 margin gate", "val_bits": 0.16909918842196703, "seconds": 102.53310322761536, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 2640, "task": "HUMETweetSentimentExtractionClassification", "split": 0, "bits": 0.990983784198761, "acc": null, "tag": "C=1 Cc=1 T=1.25 a=0.003 [reference] (MiniLM variant: MiniLM tasks only)", "val_bits": 1.0167841911315918, "seconds": 0.05629754066467285, "device": "cpu"}

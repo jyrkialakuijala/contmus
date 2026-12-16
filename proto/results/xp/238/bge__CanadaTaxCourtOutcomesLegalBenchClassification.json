@@ -1,0 +1,13 @@
+{
+ "random": 0.4221957717841934,
+ "lr_margin": 0.3049490051112476,
+ "reading_entropy": 0.494492856750202,
+ "n_labelled": 31,
+ "task": "CanadaTaxCourtOutcomesLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  100.0,
+  1.0,
+  1.5
+ ]
+}

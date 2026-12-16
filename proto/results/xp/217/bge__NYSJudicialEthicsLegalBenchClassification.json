@@ -1,0 +1,15 @@
+{
+ "half": 1.1211167910843116,
+ "half_plus_memory": 1.1228757424796938,
+ "refit_all": 1.1314380717612464,
+ "lr_half": 1.1530483275233652,
+ "lr_all": 1.1636913738061487,
+ "share_of_refit_gain": 0.17041987815649112,
+ "task": "NYSJudicialEthicsLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  10.0,
+  0.03,
+  1.25
+ ]
+}

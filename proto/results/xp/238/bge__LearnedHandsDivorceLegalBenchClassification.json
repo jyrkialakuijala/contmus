@@ -1,0 +1,13 @@
+{
+ "random": 0.7750840497825023,
+ "lr_margin": 0.6455591525175405,
+ "reading_entropy": 0.7768007776784837,
+ "n_labelled": 19,
+ "task": "LearnedHandsDivorceLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

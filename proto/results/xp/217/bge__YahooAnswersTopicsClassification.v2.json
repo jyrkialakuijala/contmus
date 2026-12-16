@@ -1,0 +1,15 @@
+{
+ "half": 1.8570626734651332,
+ "half_plus_memory": 1.7521354834341691,
+ "refit_all": 1.7317252351764523,
+ "lr_half": 2.3939303497380435,
+ "lr_all": 2.0883215291446096,
+ "share_of_refit_gain": 0.8371576080029067,
+ "task": "YahooAnswersTopicsClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  1.0,
+  1.25
+ ]
+}

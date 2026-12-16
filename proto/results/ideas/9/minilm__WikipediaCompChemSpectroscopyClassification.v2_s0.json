@@ -1,0 +1,1 @@
+{"idea": 9, "task": "minilm/WikipediaCompChemSpectroscopyClassification.v2", "split": 0, "bits": 0.28941577653868805, "acc": 0.9254545454545454, "tag": "C=1 Cc=1 T=1.5 a=0.001 dense peak", "val_bits": 0.3238438199308484, "seconds": 81.83533573150635, "device": "cuda"}

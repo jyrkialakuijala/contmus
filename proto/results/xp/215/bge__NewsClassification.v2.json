@@ -1,0 +1,25 @@
+{
+ "K": 4,
+ "held_out": [
+  2,
+  0
+ ],
+ "n_in": 504,
+ "n_out": 248,
+ "auroc": {
+  "ref_maxprob": 0.9527009728622632,
+  "lr_maxprob": 0.9489007296466974,
+  "density": 0.7967309907834101,
+  "nn_cos": 0.8745279697900665
+ },
+ "open_bits_density": 0.7902933132763964,
+ "open_bits_lr_maxprob": 0.5595072510484003,
+ "open_bits_ref_maxprob": 0.5502412202493852,
+ "task": "NewsClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

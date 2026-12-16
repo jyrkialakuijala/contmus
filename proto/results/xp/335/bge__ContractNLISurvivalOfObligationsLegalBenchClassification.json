@@ -1,0 +1,15 @@
+{
+ "task": "ContractNLISurvivalOfObligationsLegalBenchClassification",
+ "n": 83,
+ "K": 2,
+ "llm_bits": 6.498289048636071,
+ "llm_bits_cal": 1.034293773115573,
+ "T": 30.000000000000004,
+ "llm_acc": 0.4578313253012048,
+ "ref_bits": 0.3297181725502014,
+ "lr_bits": 0.37182503938674927,
+ "names": [
+  "0",
+  "1"
+ ]
+}

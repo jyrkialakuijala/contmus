@@ -1,0 +1,13 @@
+{
+ "random": 0.719707372589402,
+ "lr_margin": 0.6301970290105892,
+ "reading_entropy": 0.857813386984747,
+ "n_labelled": 73,
+ "task": "WikipediaChemEngSpecialtiesClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.5
+ ]
+}

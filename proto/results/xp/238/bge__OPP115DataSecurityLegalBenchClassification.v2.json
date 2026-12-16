@@ -1,0 +1,13 @@
+{
+ "random": 0.5033968756773152,
+ "lr_margin": 0.5525232363607252,
+ "reading_entropy": 0.5344730637433055,
+ "n_labelled": 39,
+ "task": "OPP115DataSecurityLegalBenchClassification.v2",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  0.1,
+  1.25
+ ]
+}

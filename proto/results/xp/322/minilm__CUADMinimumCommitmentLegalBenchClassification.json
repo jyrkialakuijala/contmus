@@ -1,0 +1,1 @@
+{"task": "CUADMinimumCommitmentLegalBenchClassification", "val_bits": 0.17212209105491638, "test_bits": 0.259371280670166, "acc": 0.922879159450531, "epochs": 4}

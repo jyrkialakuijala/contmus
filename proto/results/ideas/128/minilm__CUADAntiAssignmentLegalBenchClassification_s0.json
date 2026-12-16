@@ -1,0 +1,1 @@
+{"idea": 128, "task": "minilm/CUADAntiAssignmentLegalBenchClassification", "split": 0, "bits": 0.4081651957993419, "acc": 0.9032258064516129, "tag": "C=100 Cc=0.03 T=1.25 a=0.003 per-class c", "val_bits": 0.11324841509163887, "seconds": 24.925716638565063, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 134, "task": "minilm/WikipediaLuminescenceClassification", "split": 0, "bits": 0.28174457459288715, "acc": 0.9512195121951219, "tag": "C=1000 Cc=0.03 T=1.25 a=0.003 family topic: Wikipedia chemistry ×4", "val_bits": 0.014511167639664722, "seconds": 52.00484538078308, "device": "cuda"}

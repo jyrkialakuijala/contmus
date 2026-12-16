@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/CUADAuditRightsLegalBenchClassification", "split": 0, "bits": 0.05610003041749093, "acc": 0.9885433715220949, "tag": "LR C=562.341", "val_bits": 0.05773918721862481, "seconds": 21.644248723983765, "device": "cpu"}

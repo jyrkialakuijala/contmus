@@ -1,0 +1,1 @@
+{"idea": 90000, "task": "minilm/CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.6609456931754318, "acc": 0.856, "tag": "C=1 Cc=1 T=1.25 a=0.003 [analysis dump]", "val_bits": 0.7250237359695935, "seconds": 92.61550331115723, "device": "cuda"}

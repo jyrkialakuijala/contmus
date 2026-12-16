@@ -1,0 +1,13 @@
+{
+ "random": 0.2879797076499502,
+ "lr_margin": 0.38506982688409547,
+ "reading_entropy": 0.23398063400741823,
+ "n_labelled": 34,
+ "task": "CUADIrrevocableOrPerpetualLicenseLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

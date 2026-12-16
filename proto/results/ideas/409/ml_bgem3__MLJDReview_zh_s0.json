@@ -1,0 +1,1 @@
+{"idea": 409, "task": "ml_bgem3/MLJDReview_zh", "split": 0, "bits": 0.33941065436484397, "acc": 0.897, "tag": "C=3 Cc=0.03 T=1.5 a=0.001 +m3 sparse", "val_bits": 0.33832907122521294, "seconds": 102.91804361343384, "device": "cuda"}

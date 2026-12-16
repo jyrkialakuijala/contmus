@@ -1,0 +1,1 @@
+{"idea": 134, "task": "minilm/HUMEEmotionClassification", "split": 0, "bits": 1.422184163992458, "acc": 0.638, "tag": "C=1 Cc=0.03 T=1.5 a=0.003 family sentiment/emotion ×2", "val_bits": 1.4420038033451938, "seconds": 64.53308963775635, "device": "cuda"}

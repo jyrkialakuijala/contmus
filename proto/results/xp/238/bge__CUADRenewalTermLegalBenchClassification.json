@@ -1,0 +1,13 @@
+{
+ "random": 0.23024329944643093,
+ "lr_margin": 0.25277185312691863,
+ "reading_entropy": 0.2912046888381445,
+ "n_labelled": 39,
+ "task": "CUADRenewalTermLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

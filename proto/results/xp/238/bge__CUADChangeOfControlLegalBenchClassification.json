@@ -1,0 +1,13 @@
+{
+ "random": 0.4829487294931207,
+ "lr_margin": 0.47529614063532477,
+ "reading_entropy": 0.46203663317051413,
+ "n_labelled": 39,
+ "task": "CUADChangeOfControlLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  10.0,
+  1.0,
+  1.25
+ ]
+}

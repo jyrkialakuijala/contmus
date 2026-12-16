@@ -1,0 +1,1 @@
+{"idea": 1320, "task": "SCDBPTrainingLegalBenchClassification", "split": 0, "bits": 0.841411772613338, "acc": 0.7474226804123711, "tag": "a=0.001 grid 29 refit batched on stored+val", "val_bits": 0.0, "seconds": 16.315995931625366, "device": "cpu"}

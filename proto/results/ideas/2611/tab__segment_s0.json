@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "tab/segment", "split": 0, "bits": 0.2802406209346436, "acc": 0.94, "tag": "LR C=562.341", "val_bits": 0.19024368224668473, "seconds": 152.0296368598938, "device": "cpu"}

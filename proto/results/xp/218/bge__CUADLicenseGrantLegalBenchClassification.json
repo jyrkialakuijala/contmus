@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 1.8629622236707215,
+ "forget_bits_removed": 0.3047617069667096,
+ "forget_bits_retrained": 0.34769732369182205,
+ "test_bits_full": 0.26069219050766207,
+ "test_bits_removed": 0.26306573103534875,
+ "test_bits_retrained": 0.279892566895448,
+ "task": "CUADLicenseGrantLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  0.3,
+  1.0,
+  1.25
+ ]
+}

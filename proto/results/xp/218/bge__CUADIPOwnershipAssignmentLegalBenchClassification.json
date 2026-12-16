@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.07060667388766134,
+ "forget_bits_removed": 0.17975982919401357,
+ "forget_bits_retrained": 0.2541909700736981,
+ "test_bits_full": 0.24382103211958323,
+ "test_bits_removed": 0.2595156746086141,
+ "test_bits_retrained": 0.23359532268295943,
+ "task": "CUADIPOwnershipAssignmentLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.5
+ ]
+}

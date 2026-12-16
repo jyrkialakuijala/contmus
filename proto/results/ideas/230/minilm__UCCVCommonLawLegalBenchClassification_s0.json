@@ -1,0 +1,1 @@
+{"idea": 230, "task": "minilm/UCCVCommonLawLegalBenchClassification", "split": 0, "bits": 0.722330188751712, "acc": 0.74, "tag": "C=0.3 Cc=0.1 T=1.25 a=0.003", "val_bits": 0.8455239617356646, "seconds": 72.8361303806305, "device": "cuda"}

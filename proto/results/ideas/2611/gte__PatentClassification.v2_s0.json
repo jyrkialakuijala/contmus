@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "gte/PatentClassification.v2", "split": 0, "bits": 1.9228740938061677, "acc": 0.541, "tag": "LR C=10", "val_bits": 1.7736985819454067, "seconds": 28.902661085128784, "device": "cpu"}

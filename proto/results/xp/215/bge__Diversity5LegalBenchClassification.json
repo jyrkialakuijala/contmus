@@ -1,0 +1,10 @@
+{
+ "skipped": "K < 4",
+ "task": "Diversity5LegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  100.0,
+  0.03,
+  1.25
+ ]
+}

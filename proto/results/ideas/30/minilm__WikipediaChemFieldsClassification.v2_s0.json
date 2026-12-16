@@ -1,0 +1,1 @@
+{"idea": 30, "task": "minilm/WikipediaChemFieldsClassification.v2", "split": 0, "bits": 1.3428928909916398, "acc": 0.6900000000000001, "tag": "C=1 Cc=1 T=1.5 a=0.001 agreement gate", "val_bits": 1.1478278279823628, "seconds": 46.27339768409729, "device": "cuda"}

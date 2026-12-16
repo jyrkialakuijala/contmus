@@ -1,0 +1,15 @@
+{
+ "half": 0.16128070634113523,
+ "half_plus_memory": 0.1435721231291059,
+ "refit_all": 0.11262287327477005,
+ "lr_half": 0.16456404218434967,
+ "lr_all": 0.10957676560694037,
+ "share_of_refit_gain": 0.36394105729855103,
+ "task": "WikipediaIsotopesFissionClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

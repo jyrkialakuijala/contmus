@@ -1,0 +1,1 @@
+{"idea": 269, "task": "minilm/ArxivClassification.v2", "split": 0, "bits": 0.768206782505755, "acc": 0.833, "tag": "C=3 Cc=1 T=1.25 a=0.001 +bge bank, concat LR", "val_bits": 0.9125891875820611, "seconds": 37.627121925354004, "device": "cuda"}

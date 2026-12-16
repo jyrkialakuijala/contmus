@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "bge_instr/NewsClassification.v2", "split": 0, "bits": 0.4390263066320088, "acc": 0.9, "tag": "C=10 Cc=1 T=1.25 a=0.001", "val_bits": 0.4954959653277621, "seconds": 121.39669418334961, "device": "cpu"}

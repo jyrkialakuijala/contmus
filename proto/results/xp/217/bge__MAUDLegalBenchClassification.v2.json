@@ -1,0 +1,15 @@
+{
+ "half": 1.4069193931272987,
+ "half_plus_memory": 1.3227380646752367,
+ "refit_all": 1.3009110497114103,
+ "lr_half": 1.6631357132595022,
+ "lr_all": 1.5309626063526043,
+ "share_of_refit_gain": 0.7941009711075722,
+ "task": "MAUDLegalBenchClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  0.1,
+  1.25
+ ]
+}

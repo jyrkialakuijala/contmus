@@ -1,0 +1,1 @@
+{"idea": 30, "task": "minilm/WikipediaBiolumNeurochemClassification", "split": 0, "bits": 0.08054219188958717, "acc": 0.9876543209876544, "tag": "C=10 Cc=0.03 T=1.5 a=0.001 agreement gate", "val_bits": 0.10096929763349283, "seconds": 22.549450874328613, "device": "cuda"}

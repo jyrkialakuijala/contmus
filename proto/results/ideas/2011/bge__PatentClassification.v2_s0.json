@@ -1,0 +1,1 @@
+{"idea": 2011, "task": "PatentClassification.v2", "split": 0, "bits": 2.22849428201689, "acc": 0.439, "tag": "LR C=17.7828", "val_bits": 2.1454230902139, "seconds": 50.47744297981262, "device": "cpu"}

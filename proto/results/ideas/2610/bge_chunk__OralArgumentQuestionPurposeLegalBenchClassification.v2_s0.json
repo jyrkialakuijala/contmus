@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "bge_chunk/OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.3726243952339074, "acc": 0.379746835443038, "tag": "C=1 Cc=0.03 T=1.5 a=0.003", "val_bits": 2.3406695438010456, "seconds": 114.5165867805481, "device": "cpu"}

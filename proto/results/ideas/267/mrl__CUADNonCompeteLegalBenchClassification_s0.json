@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/CUADNonCompeteLegalBenchClassification", "split": 0, "bits": 0.4205578873120344, "acc": 0.9107142857142857, "tag": "C=100 Cc=0.03 T=1.25 a=0.003 reads mrl64", "val_bits": 0.15708846948747382, "seconds": 100.16715097427368, "device": "cpu"}

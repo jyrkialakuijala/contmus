@@ -1,0 +1,1 @@
+{"task": "WikipediaCompChemSpectroscopyClassification.v2", "val_bits": 0.38276612758636475, "test_bits": 0.37368252873420715, "acc": 0.885454535484314, "epochs": 4}

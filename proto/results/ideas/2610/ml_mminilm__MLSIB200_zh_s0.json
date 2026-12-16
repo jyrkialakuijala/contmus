@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "ml_mminilm/MLSIB200_zh", "split": 0, "bits": 1.136417919819967, "acc": 0.7336122733612274, "tag": "C=1 Cc=1 T=1.25 a=0.003", "val_bits": 1.0706804955830926, "seconds": 66.01493406295776, "device": "cuda"}

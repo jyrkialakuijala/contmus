@@ -1,0 +1,1 @@
+{"idea": 95, "task": "ml_bgem3/MLOnlineShopping_zh", "split": 0, "bits": 0.26121362779329954, "acc": 0.936, "tag": "C=1 Cc=1 T=1.5 a=0.001 +char", "val_bits": 0.29547711699269597, "seconds": 55.32706594467163, "device": "cuda"}

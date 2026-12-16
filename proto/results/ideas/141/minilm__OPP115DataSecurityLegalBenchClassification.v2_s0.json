@@ -1,0 +1,1 @@
+{"idea": 141, "task": "minilm/OPP115DataSecurityLegalBenchClassification.v2", "split": 0, "bits": 0.388184037764184, "acc": 0.8941877794336811, "tag": "C=10 Cc=0.03 T=1.25 a=0.003 4-fold CV (top 8)", "val_bits": 0.4721871657928318, "seconds": 147.78461050987244, "device": "cuda"}

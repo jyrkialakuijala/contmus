@@ -1,0 +1,15 @@
+{
+ "half": 0.03140677494907934,
+ "half_plus_memory": 0.03084550591044203,
+ "refit_all": 0.018254670258652714,
+ "lr_half": 0.03650342582797511,
+ "lr_all": 0.02524466494067453,
+ "share_of_refit_gain": 0.04267522589337793,
+ "task": "WikipediaGreenhouseEnantiopureClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

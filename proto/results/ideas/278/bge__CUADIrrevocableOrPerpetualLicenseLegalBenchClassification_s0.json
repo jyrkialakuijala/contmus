@@ -1,0 +1,1 @@
+{"idea": 278, "task": "CUADIrrevocableOrPerpetualLicenseLegalBenchClassification", "split": 0, "bits": 0.280565083026886, "acc": null, "tag": "C=1000 Cc=0.03 T=1.25 a=0.001 [reference] ε=∞", "val_bits": 0.0844796672463417, "seconds": 104.22528743743896, "device": "cpu"}

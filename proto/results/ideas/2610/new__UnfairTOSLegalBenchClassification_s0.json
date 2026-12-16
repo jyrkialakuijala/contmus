@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "new/UnfairTOSLegalBenchClassification", "split": 0, "bits": 0.3008385512670001, "acc": 0.933, "tag": "C=10 Cc=0.1 T=1.5 a=0.001", "val_bits": 0.40053144136913676, "seconds": 318.40892934799194, "device": "cpu"}

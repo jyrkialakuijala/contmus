@@ -1,0 +1,15 @@
+{
+ "task": "ContractNLINoticeOnCompelledDisclosureLegalBenchClassification",
+ "n": 75,
+ "K": 2,
+ "llm_bits": 6.613327553974197,
+ "llm_bits_cal": 1.0264125656025358,
+ "T": 30.000000000000004,
+ "llm_acc": 0.4666666666666667,
+ "ref_bits": 0.2496357262134552,
+ "lr_bits": 0.13145391643047333,
+ "names": [
+  "0",
+  "1"
+ ]
+}

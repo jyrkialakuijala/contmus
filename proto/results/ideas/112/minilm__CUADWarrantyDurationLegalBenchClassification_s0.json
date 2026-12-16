@@ -1,0 +1,1 @@
+{"idea": 112, "task": "minilm/CUADWarrantyDurationLegalBenchClassification", "split": 0, "bits": 0.2338905897234993, "acc": 0.9570552147239264, "tag": "C=1000 Cc=0.03 T=1.25 a=0.003 backoff chain", "val_bits": 0.12476440361633012, "seconds": 35.37671232223511, "device": "cuda"}

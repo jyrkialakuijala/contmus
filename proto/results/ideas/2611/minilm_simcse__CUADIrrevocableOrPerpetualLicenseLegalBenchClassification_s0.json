@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_simcse/CUADIrrevocableOrPerpetualLicenseLegalBenchClassification", "split": 0, "bits": 0.38455087482207106, "acc": 0.916083916083916, "tag": "LR C=100", "val_bits": 0.20343329850055125, "seconds": 4.258036375045776, "device": "cpu"}

@@ -1,0 +1,16 @@
+{
+ "task": "HUMETweetSentimentExtractionClassification",
+ "n": 150,
+ "K": 3,
+ "llm_bits": 1.978744533742137,
+ "llm_bits_cal": 1.3117191336230778,
+ "T": 2.978938758532595,
+ "llm_acc": 0.6533333333333333,
+ "ref_bits": 1.0850917100906372,
+ "lr_bits": 1.0801868438720703,
+ "names": [
+  "negative",
+  "neutral",
+  "positive"
+ ]
+}

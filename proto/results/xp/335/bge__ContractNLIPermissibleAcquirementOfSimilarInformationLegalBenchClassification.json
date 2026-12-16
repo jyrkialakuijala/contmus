@@ -1,0 +1,15 @@
+{
+ "task": "ContractNLIPermissibleAcquirementOfSimilarInformationLegalBenchClassification",
+ "n": 93,
+ "K": 2,
+ "llm_bits": 6.018796154804234,
+ "llm_bits_cal": 1.0621776332419544,
+ "T": 19.712729726091947,
+ "llm_acc": 0.45161290322580644,
+ "ref_bits": 0.32885298132896423,
+ "lr_bits": 0.3486936092376709,
+ "names": [
+  "0",
+  "1"
+ ]
+}

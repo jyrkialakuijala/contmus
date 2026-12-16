@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/CUADEffectiveDateLegalBenchClassification", "split": 0, "bits": 0.26272573558827583, "acc": 0.9586776859504132, "tag": "C=1000 Cc=0.03 T=1.5 a=0.001 reads mrl64", "val_bits": 0.04709690081119488, "seconds": 229.6298806667328, "device": "cpu"}

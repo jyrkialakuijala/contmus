@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_instr/Diversity4LegalBenchClassification", "split": 0, "bits": 0.1956031044009187, "acc": 0.954248366013072, "tag": "LR C=3162.28", "val_bits": 0.1935016471034257, "seconds": 24.486059188842773, "device": "cpu"}

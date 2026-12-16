@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/CUADTerminationForConvenienceLegalBenchClassification", "split": 0, "bits": 0.2188078593318504, "acc": 0.944954128440367, "tag": "C=3 Cc=1 T=1.5 a=0.001 reads mrl256", "val_bits": 0.15159917844938592, "seconds": 112.5282244682312, "device": "cpu"}

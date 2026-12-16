@@ -1,0 +1,1 @@
+{"idea": 1320, "task": "UCCVCommonLawLegalBenchClassification", "split": 0, "bits": 0.7609503167974725, "acc": 0.8, "tag": "a=0.001 grid 23 refit batched on stored+val", "val_bits": 0.0, "seconds": 32.12962031364441, "device": "cpu"}

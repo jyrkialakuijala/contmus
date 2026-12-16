@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "bge_instr/HUMEToxicConversationsClassification", "split": 0, "bits": 0.3156988758282387, "acc": 0.923, "tag": "C=10 Cc=1 T=1.5 a=0.001", "val_bits": 0.3138772722717465, "seconds": 81.36339044570923, "device": "cpu"}

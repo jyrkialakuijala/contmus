@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 1.610019638473599e-05,
+ "forget_bits_removed": 0.05287571711663125,
+ "forget_bits_retrained": 0.05497830614709397,
+ "test_bits_full": 0.04162911481018561,
+ "test_bits_removed": 0.042280312980750995,
+ "test_bits_retrained": 0.04257326880965366,
+ "task": "SDSGlovesClassification.v2",
+ "a": 0.001,
+ "setting": [
+  0.1,
+  0.1,
+  1.25
+ ]
+}

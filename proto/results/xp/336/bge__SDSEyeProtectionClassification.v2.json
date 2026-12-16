@@ -1,0 +1,14 @@
+{
+ "task": "SDSEyeProtectionClassification.v2",
+ "n": 150,
+ "K": 1,
+ "llm_bits": 0.0,
+ "llm_bits_cal": -0.0,
+ "T": 0.5,
+ "llm_acc": 1.0,
+ "ref_bits": 0.0,
+ "lr_bits": 0.0,
+ "names": [
+  "eyes_protection_mandatory"
+ ]
+}

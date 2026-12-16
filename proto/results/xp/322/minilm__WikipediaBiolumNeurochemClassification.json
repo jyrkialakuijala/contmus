@@ -1,0 +1,1 @@
+{"task": "WikipediaBiolumNeurochemClassification", "val_bits": 0.192243754863739, "test_bits": 0.09881579875946045, "acc": 0.9835390448570251, "epochs": 4}

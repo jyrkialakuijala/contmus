@@ -1,0 +1,15 @@
+{
+ "task": "CUADCovenantNotToSueLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 5.731063704972812,
+ "llm_bits_cal": 0.9996090880187564,
+ "T": 30.000000000000004,
+ "llm_acc": 0.5466666666666666,
+ "ref_bits": 0.2981722950935364,
+ "lr_bits": 0.30615848302841187,
+ "names": [
+  "0",
+  "1"
+ ]
+}

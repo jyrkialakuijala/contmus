@@ -1,0 +1,1 @@
+{"idea": 224, "task": "minilm/SCDBPTrainingLegalBenchClassification", "split": 0, "bits": 0.8983650849090532, "acc": 0.7268041237113402, "tag": "C=0.03 Cc=0.1 T=1.25 a=0.001 example weights (min 0.51)", "val_bits": 0.8838671064101021, "seconds": 23.048300743103027, "device": "cuda"}

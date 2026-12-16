@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 3.05724268292333e-05,
+ "forget_bits_removed": 0.0018196181484861984,
+ "forget_bits_retrained": 0.039144175194763514,
+ "test_bits_full": 0.0701301871882947,
+ "test_bits_removed": 0.0703237890282799,
+ "test_bits_retrained": 0.06910230343201207,
+ "task": "WikipediaBiolumNeurochemClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.5
+ ]
+}

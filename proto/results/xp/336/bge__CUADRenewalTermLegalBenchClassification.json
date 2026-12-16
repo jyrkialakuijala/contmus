@@ -1,0 +1,15 @@
+{
+ "task": "CUADRenewalTermLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.5375127659463539,
+ "llm_bits_cal": 0.3761403716576073,
+ "T": 2.174105975049579,
+ "llm_acc": 0.9066666666666666,
+ "ref_bits": 0.14709393680095673,
+ "lr_bits": 0.16290941834449768,
+ "names": [
+  "0",
+  "1"
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "ml_bgeen/MLTNews_zh", "split": 0, "bits": 3.3803546044654667, "acc": 0.271, "tag": "LR C=3.16228", "val_bits": 3.451538630278776, "seconds": 26.095550537109375, "device": "cuda"}

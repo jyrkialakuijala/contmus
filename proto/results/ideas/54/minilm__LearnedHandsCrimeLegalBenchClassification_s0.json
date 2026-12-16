@@ -1,0 +1,1 @@
+{"idea": 54, "task": "minilm/LearnedHandsCrimeLegalBenchClassification", "split": 0, "bits": 0.500579668017023, "acc": 0.8328530259365994, "tag": "C=0.3 Cc=1 T=1.5 a=0.003 R=1", "val_bits": 0.3537319286967433, "seconds": 16.068166732788086, "device": "cuda"}

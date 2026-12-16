@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_cls/WikipediaChemFieldsClassification.v2", "split": 0, "bits": 1.5800532060609618, "acc": 0.635, "tag": "LR C=17.7828", "val_bits": 1.49058636717499, "seconds": 45.807535886764526, "device": "cpu"}

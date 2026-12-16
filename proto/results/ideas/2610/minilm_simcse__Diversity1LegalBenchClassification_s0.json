@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm_simcse/Diversity1LegalBenchClassification", "split": 0, "bits": 0.7829686872472453, "acc": 0.7647058823529411, "tag": "C=0.03 Cc=1 T=1.5 a=0.003", "val_bits": 0.7226586772976893, "seconds": 22.612066745758057, "device": "cpu"}

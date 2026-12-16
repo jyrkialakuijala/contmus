@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 4.664961953235299e-05,
+ "forget_bits_removed": 0.0015334595736536665,
+ "forget_bits_retrained": 0.06306207725734297,
+ "test_bits_full": 0.21403984074677626,
+ "test_bits_removed": 0.211488866779215,
+ "test_bits_retrained": 0.2193732962762931,
+ "task": "CUADRenewalTermLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

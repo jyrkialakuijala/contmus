@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "legalbert/WikipediaCryobiologySeparationClassification", "split": 0, "bits": 0.366559454687958, "acc": 0.9261168384879725, "tag": "C=1000 Cc=0.03 T=1.25 a=0.001", "val_bits": 0.30236109803753486, "seconds": 195.33338737487793, "device": "cpu"}

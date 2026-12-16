@@ -1,0 +1,1 @@
+{"idea": 89, "task": "CUADExpirationDateLegalBenchClassification", "split": 0, "bits": 0.2611437907203268, "acc": 0.9523809523809523, "tag": "C=100 Cc=0.1 T=1.25 a=0.003", "val_bits": 0.20214412164541298, "seconds": 112.2680311203003, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "ml_bgem3/MLScandiSent_fi", "split": 0, "bits": 0.20710708100903646, "acc": 0.9530000000000001, "tag": "C=3 Cc=1 T=1.25 a=0.001", "val_bits": 0.24765460366237857, "seconds": 110.16408276557922, "device": "cuda"}

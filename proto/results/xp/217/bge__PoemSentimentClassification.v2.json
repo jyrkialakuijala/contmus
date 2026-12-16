@@ -1,0 +1,15 @@
+{
+ "half": 0.8144642298886409,
+ "half_plus_memory": 0.7475834232453027,
+ "refit_all": 0.7239489133026392,
+ "lr_half": 0.8391467162246307,
+ "lr_all": 0.7535489290455962,
+ "share_of_refit_gain": 0.7388893854201181,
+ "task": "PoemSentimentClassification.v2",
+ "a": 0.001,
+ "setting": [
+  10.0,
+  0.1,
+  1.25
+ ]
+}

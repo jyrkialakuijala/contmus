@@ -1,0 +1,1 @@
+{"task": "TweetTopicSingleClassification.v2", "val_bits": 0.5212789177894592, "test_bits": 0.6725645661354065, "acc": 0.8490000367164612, "epochs": 4}

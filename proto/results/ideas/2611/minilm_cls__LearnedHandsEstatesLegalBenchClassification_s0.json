@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_cls/LearnedHandsEstatesLegalBenchClassification", "split": 0, "bits": 0.3560724536212954, "acc": 0.8804347826086957, "tag": "LR C=3162.28", "val_bits": 0.13402334998262028, "seconds": 6.774181842803955, "device": "cpu"}

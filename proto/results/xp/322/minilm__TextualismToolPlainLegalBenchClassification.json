@@ -1,0 +1,1 @@
+{"task": "TextualismToolPlainLegalBenchClassification", "val_bits": 0.9976233839988708, "test_bits": 0.913884162902832, "acc": 0.6823529601097107, "epochs": 4}

@@ -1,0 +1,15 @@
+{
+ "task": "ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification",
+ "n": 74,
+ "K": 2,
+ "llm_bits": 6.870611335653359,
+ "llm_bits_cal": 1.0302882163112612,
+ "T": 30.000000000000004,
+ "llm_acc": 0.4594594594594595,
+ "ref_bits": 0.6542350649833679,
+ "lr_bits": 0.6277835965156555,
+ "names": [
+  "0",
+  "1"
+ ]
+}

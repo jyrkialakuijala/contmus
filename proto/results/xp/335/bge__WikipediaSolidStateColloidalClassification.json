@@ -1,0 +1,15 @@
+{
+ "task": "WikipediaSolidStateColloidalClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.9271236881031232,
+ "llm_bits_cal": 0.6401951433959105,
+ "T": 2.6820566901153593,
+ "llm_acc": 0.7933333333333333,
+ "ref_bits": 0.10700973868370056,
+ "lr_bits": 0.21603113412857056,
+ "names": [
+  "Colloidal Chemistry",
+  "Solid-state chemistry"
+ ]
+}

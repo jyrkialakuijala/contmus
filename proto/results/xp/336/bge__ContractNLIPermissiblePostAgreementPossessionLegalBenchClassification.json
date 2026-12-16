@@ -1,0 +1,15 @@
+{
+ "task": "ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification",
+ "n": 60,
+ "K": 2,
+ "llm_bits": 0.6633134595575239,
+ "llm_bits_cal": 0.5807348611440746,
+ "T": 1.2862121287297492,
+ "llm_acc": 0.8666666666666667,
+ "ref_bits": 0.5466844439506531,
+ "lr_bits": 0.6895228624343872,
+ "names": [
+  "0",
+  "1"
+ ]
+}

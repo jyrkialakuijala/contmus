@@ -1,0 +1,1 @@
+{"task": "ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification", "val_bits": 0.6769775152206421, "test_bits": 0.6276944875717163, "acc": 0.8378378748893738, "epochs": 4}

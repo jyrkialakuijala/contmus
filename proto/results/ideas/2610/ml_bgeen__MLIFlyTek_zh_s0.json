@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "ml_bgeen/MLIFlyTek_zh", "split": 0, "bits": 4.422651287370984, "acc": 0.30261780104712044, "tag": "C=10 Cc=0.03 T=1.25 a=0.003", "val_bits": 4.42634162361985, "seconds": 124.87540078163147, "device": "cuda"}

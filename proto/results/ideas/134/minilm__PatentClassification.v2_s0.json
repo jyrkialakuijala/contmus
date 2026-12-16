@@ -1,0 +1,1 @@
+{"idea": 134, "task": "minilm/PatentClassification.v2", "split": 0, "bits": 1.9360337988928922, "acc": 0.537, "tag": "C=0.1 Cc=1 T=1.25 a=0.003 family topic: other ×4", "val_bits": 1.8126932126613962, "seconds": 98.69653034210205, "device": "cuda"}

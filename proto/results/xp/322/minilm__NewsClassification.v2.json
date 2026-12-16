@@ -1,0 +1,1 @@
+{"task": "NewsClassification.v2", "val_bits": 0.5191552639007568, "test_bits": 0.43092080950737, "acc": 0.8970000147819519, "epochs": 3}

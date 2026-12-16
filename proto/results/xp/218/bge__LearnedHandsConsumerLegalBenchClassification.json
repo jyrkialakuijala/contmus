@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.0003904631172145572,
+ "forget_bits_removed": 0.3673144705172745,
+ "forget_bits_retrained": 0.44019688129490936,
+ "test_bits_full": 0.4448912718631671,
+ "test_bits_removed": 0.4487370065933818,
+ "test_bits_retrained": 0.45344408953208515,
+ "task": "LearnedHandsConsumerLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  1.0,
+  1.5
+ ]
+}

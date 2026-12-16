@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm_simcse/TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.2230294589967765, "acc": 0.591, "tag": "C=1 Cc=0.1 T=1.25 a=0.001", "val_bits": 1.1196625759150411, "seconds": 42.918426275253296, "device": "cpu"}

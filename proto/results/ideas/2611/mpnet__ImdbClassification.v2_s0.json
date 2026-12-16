@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mpnet/ImdbClassification.v2", "split": 0, "bits": 0.4860521734102886, "acc": 0.867, "tag": "LR C=5.62341", "val_bits": 0.43637405024803955, "seconds": 51.273679971694946, "device": "cpu"}

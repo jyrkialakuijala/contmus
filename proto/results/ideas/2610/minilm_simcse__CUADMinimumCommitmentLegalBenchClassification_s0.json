@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm_simcse/CUADMinimumCommitmentLegalBenchClassification", "split": 0, "bits": 0.3180559129958861, "acc": 0.9074550128534704, "tag": "C=1 Cc=1 T=1.5 a=0.001", "val_bits": 0.3307244841504485, "seconds": 13.567795038223267, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 105, "task": "minilm/MAUDLegalBenchClassification.v2", "split": 0, "bits": 1.3084335703192005, "acc": 0.6316316316316316, "tag": "C=0.3 Cc=0.03 T=1.25 a=0.003 density gate", "val_bits": 1.3343694541607234, "seconds": 39.07275629043579, "device": "cuda"}

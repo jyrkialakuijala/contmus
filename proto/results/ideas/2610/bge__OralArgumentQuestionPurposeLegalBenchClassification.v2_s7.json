@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 7, "bits": 2.3217476111278064, "acc": 0.34810126582278483, "tag": "C=10 Cc=0.03 T=1.25 a=0.003", "val_bits": 2.172382071388031, "seconds": 104.89432787895203, "device": "cpu"}

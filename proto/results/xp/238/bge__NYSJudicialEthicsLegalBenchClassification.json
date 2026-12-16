@@ -1,0 +1,13 @@
+{
+ "random": 1.1223280817872636,
+ "lr_margin": 1.155495030511342,
+ "reading_entropy": 1.4732538939284832,
+ "n_labelled": 34,
+ "task": "NYSJudicialEthicsLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  10.0,
+  0.03,
+  1.25
+ ]
+}

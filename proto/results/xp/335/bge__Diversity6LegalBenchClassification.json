@@ -1,0 +1,15 @@
+{
+ "task": "Diversity6LegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 2.988513269533548,
+ "llm_bits_cal": 0.9581290926146183,
+ "T": 21.894770097125416,
+ "llm_acc": 0.56,
+ "ref_bits": 1.0006026029586792,
+ "lr_bits": 1.000942587852478,
+ "names": [
+  "0",
+  "1"
+ ]
+}

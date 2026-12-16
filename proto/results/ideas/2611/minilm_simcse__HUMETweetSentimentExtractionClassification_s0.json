@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_simcse/HUMETweetSentimentExtractionClassification", "split": 0, "bits": 1.168909741746305, "acc": 0.627, "tag": "LR C=3.16228", "val_bits": 1.0834398247917076, "seconds": 15.671085119247437, "device": "cpu"}

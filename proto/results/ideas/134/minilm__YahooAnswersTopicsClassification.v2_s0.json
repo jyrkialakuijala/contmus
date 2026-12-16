@@ -1,0 +1,1 @@
+{"idea": 134, "task": "minilm/YahooAnswersTopicsClassification.v2", "split": 0, "bits": 1.7532439051812516, "acc": 0.628, "tag": "C=0.1 Cc=1 T=1.25 a=0.003 family topic: other ×4", "val_bits": 1.7663338634717058, "seconds": 64.07425451278687, "device": "cuda"}

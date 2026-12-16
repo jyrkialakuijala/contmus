@@ -1,0 +1,15 @@
+{
+ "task": "SCDBPCertificationLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 1.6306616624701773,
+ "llm_bits_cal": 0.7975178564558707,
+ "T": 4.081712772481271,
+ "llm_acc": 0.7933333333333333,
+ "ref_bits": 0.7523059844970703,
+ "lr_bits": 0.7306221723556519,
+ "names": [
+  "0",
+  "1"
+ ]
+}

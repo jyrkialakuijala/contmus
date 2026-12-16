@@ -1,0 +1,15 @@
+{
+ "task": "WikipediaOrganicInorganicClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.37400712904882627,
+ "llm_bits_cal": 0.3022628467003819,
+ "T": 2.174105975049579,
+ "llm_acc": 0.92,
+ "ref_bits": 0.13564454019069672,
+ "lr_bits": 0.14937281608581543,
+ "names": [
+  "Organic Reactions",
+  "Inorganic Reactions + Inorganic Compounds"
+ ]
+}

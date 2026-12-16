@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 4.862554064138564e-05,
+ "forget_bits_removed": 0.0032819847660710668,
+ "forget_bits_retrained": 0.22257416576587277,
+ "test_bits_full": 0.38482673013457724,
+ "test_bits_removed": 0.377853110800045,
+ "test_bits_retrained": 0.4102449613639912,
+ "task": "TextualismToolDictionariesLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

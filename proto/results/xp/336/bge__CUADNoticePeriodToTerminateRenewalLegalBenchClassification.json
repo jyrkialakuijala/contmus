@@ -1,0 +1,15 @@
+{
+ "task": "CUADNoticePeriodToTerminateRenewalLegalBenchClassification",
+ "n": 114,
+ "K": 2,
+ "llm_bits": 0.8639141997722624,
+ "llm_bits_cal": 0.5715715851631572,
+ "T": 1.9574338205844317,
+ "llm_acc": 0.8070175438596491,
+ "ref_bits": 0.1855114996433258,
+ "lr_bits": 0.18712180852890015,
+ "names": [
+  "0",
+  "1"
+ ]
+}

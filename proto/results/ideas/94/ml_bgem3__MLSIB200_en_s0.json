@@ -1,0 +1,1 @@
+{"idea": 94, "task": "ml_bgem3/MLSIB200_en", "split": 0, "bits": 1.0768227241777946, "acc": 0.7601115760111575, "tag": "C=100 Cc=0.03 T=1.25 a=0.003 +tfidf", "val_bits": 0.9661323725625921, "seconds": 45.195489168167114, "device": "cuda"}

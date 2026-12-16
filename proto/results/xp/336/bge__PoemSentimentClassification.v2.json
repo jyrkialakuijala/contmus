@@ -1,0 +1,17 @@
+{
+ "task": "PoemSentimentClassification.v2",
+ "n": 150,
+ "K": 4,
+ "llm_bits": 4.063645484688773,
+ "llm_bits_cal": 1.8851204255675422,
+ "T": 7.663094323935529,
+ "llm_acc": 0.3333333333333333,
+ "ref_bits": 0.8066090941429138,
+ "lr_bits": 0.8396170139312744,
+ "names": [
+  "negative",
+  "positive",
+  "no_impact",
+  "mixed"
+ ]
+}

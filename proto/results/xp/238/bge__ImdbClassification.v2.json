@@ -1,0 +1,13 @@
+{
+ "random": 0.31648328332032133,
+ "lr_margin": 0.41862988027331666,
+ "reading_entropy": 0.41992526064683705,
+ "n_labelled": 39,
+ "task": "ImdbClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.5
+ ]
+}

@@ -1,0 +1,1 @@
+{"task": "WikipediaChemEngSpecialtiesClassification", "val_bits": 0.6855912208557129, "test_bits": 0.5115106701850891, "acc": 0.8867314457893372, "epochs": 4}

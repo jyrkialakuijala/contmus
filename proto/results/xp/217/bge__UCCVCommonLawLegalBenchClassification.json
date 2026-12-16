@@ -1,0 +1,15 @@
+{
+ "half": 0.8416165272534354,
+ "half_plus_memory": 0.8867567306045879,
+ "refit_all": 0.7503093243368946,
+ "lr_half": 0.9166586540833022,
+ "lr_all": 0.9293659505901666,
+ "share_of_refit_gain": -0.4943772441744039,
+ "task": "UCCVCommonLawLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  1.0,
+  1.5
+ ]
+}

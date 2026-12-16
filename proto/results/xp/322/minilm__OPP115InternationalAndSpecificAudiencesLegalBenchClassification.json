@@ -1,0 +1,1 @@
+{"task": "OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "val_bits": 0.20029959082603455, "test_bits": 0.2861059606075287, "acc": 0.9271255135536194, "epochs": 3}

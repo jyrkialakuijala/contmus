@@ -1,0 +1,1 @@
+{"task": "CUADTerminationForConvenienceLegalBenchClassification", "val_bits": 0.23140384256839752, "test_bits": 0.23216615617275238, "acc": 0.9495412707328796, "epochs": 4}

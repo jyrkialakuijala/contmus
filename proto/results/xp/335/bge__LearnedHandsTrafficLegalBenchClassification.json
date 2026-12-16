@@ -1,0 +1,15 @@
+{
+ "task": "LearnedHandsTrafficLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 4.522226155800656,
+ "llm_bits_cal": 0.993195151508441,
+ "T": 30.000000000000004,
+ "llm_acc": 0.5133333333333333,
+ "ref_bits": 0.1520545929670334,
+ "lr_bits": 0.17327359318733215,
+ "names": [
+  "0",
+  "1"
+ ]
+}

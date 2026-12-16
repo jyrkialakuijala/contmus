@@ -1,0 +1,13 @@
+{
+ "random": 0.2342548298891274,
+ "lr_margin": 0.2807870852928429,
+ "reading_entropy": 0.24784674700444942,
+ "n_labelled": 39,
+ "task": "CUADWarrantyDurationLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  10.0,
+  1.0,
+  1.5
+ ]
+}

@@ -1,0 +1,1 @@
+{"task": "MAUDLegalBenchClassification.v2", "val_bits": 1.491654396057129, "test_bits": 1.4825478792190552, "acc": 0.5945945978164673, "epochs": 4}

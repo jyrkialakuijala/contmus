@@ -1,0 +1,8 @@
+{
+ "375_greedy_agreement_plain": 0.6516629157289322,
+ "375_expected_acceptance_plain": 0.7141166350341205,
+ "375_greedy_agreement_readings": 0.6424106026506626,
+ "375_expected_acceptance_readings": 0.699170540765341,
+ "380_copied_8gram_share_plain": 0.0008130081300813008,
+ "380_copied_8gram_share_readings": 0.0008130081300813008
+}

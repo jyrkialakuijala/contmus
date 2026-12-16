@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "mpnet/LearnedHandsEmploymentLegalBenchClassification", "split": 0, "bits": 0.0964820699463525, "acc": 0.9832402234636871, "tag": "C=100 Cc=1 T=1.5 a=0.001", "val_bits": 0.155020317506638, "seconds": 60.9089150428772, "device": "cpu"}

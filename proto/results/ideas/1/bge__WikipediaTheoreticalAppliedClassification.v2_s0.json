@@ -1,0 +1,1 @@
+{"idea": 1, "task": "WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.5993358721819707, "acc": 0.81, "tag": "C=0.3 Cc=1 T=1.5 a=0.003 d₁=0.617", "val_bits": 0.6612597119976217, "seconds": 542.2406942844391, "device": "cpu"}

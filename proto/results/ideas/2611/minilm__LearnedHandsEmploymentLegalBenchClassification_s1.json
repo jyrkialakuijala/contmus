@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm/LearnedHandsEmploymentLegalBenchClassification", "split": 1, "bits": 0.21658828337426475, "acc": 0.952513966480447, "tag": "LR C=10", "val_bits": 0.29242915432071065, "seconds": 14.476907014846802, "device": "cpu"}

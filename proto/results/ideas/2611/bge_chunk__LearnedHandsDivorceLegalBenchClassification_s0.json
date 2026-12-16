@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/LearnedHandsDivorceLegalBenchClassification", "split": 0, "bits": 0.46598042468039125, "acc": 0.8974358974358975, "tag": "LR C=177.828", "val_bits": 0.3164213261202919, "seconds": 7.784456729888916, "device": "cpu"}

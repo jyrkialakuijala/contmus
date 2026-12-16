@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/DBpediaClassification.v2", "split": 0, "bits": 0.34268828995666845, "acc": 0.927, "tag": "LR C=3162.28", "val_bits": 0.368207802431166, "seconds": 146.64722728729248, "device": "cpu"}

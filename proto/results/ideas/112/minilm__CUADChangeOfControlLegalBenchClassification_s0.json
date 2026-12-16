@@ -1,0 +1,1 @@
+{"idea": 112, "task": "minilm/CUADChangeOfControlLegalBenchClassification", "split": 0, "bits": 0.3790309406655786, "acc": 0.8815165876777252, "tag": "C=10 Cc=1 T=1.5 a=0.001 backoff chain", "val_bits": 0.3665346790447374, "seconds": 60.28929615020752, "device": "cuda"}

@@ -1,0 +1,15 @@
+{
+ "half": 0.27346880466535145,
+ "half_plus_memory": 0.264387747365914,
+ "refit_all": 0.26211942125833,
+ "lr_half": 0.28044255711008836,
+ "lr_all": 0.2692152133973419,
+ "share_of_refit_gain": 0.8001366218555356,
+ "task": "LearnedHandsHousingLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  10.0,
+  1.0,
+  1.5
+ ]
+}

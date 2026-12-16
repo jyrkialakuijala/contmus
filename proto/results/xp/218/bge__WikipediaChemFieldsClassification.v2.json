@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.0021407386295693373,
+ "forget_bits_removed": 1.0132936735219795,
+ "forget_bits_retrained": 1.4458295046602976,
+ "test_bits_full": 1.2471562113209573,
+ "test_bits_removed": 1.3011874601588502,
+ "test_bits_retrained": 1.3202141484392655,
+ "task": "WikipediaChemFieldsClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

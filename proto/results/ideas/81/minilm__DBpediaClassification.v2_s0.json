@@ -1,0 +1,1 @@
+{"idea": 81, "task": "minilm/DBpediaClassification.v2", "split": 0, "bits": 0.239970557897518, "acc": 0.9520000000000001, "tag": "C=100 Cc=1 T=1.25 a=0.001", "val_bits": 0.25969164551757684, "seconds": 89.78881931304932, "device": "cuda"}

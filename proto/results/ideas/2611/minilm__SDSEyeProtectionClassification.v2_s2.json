@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm/SDSEyeProtectionClassification.v2", "split": 2, "bits": 0.06681541738933411, "acc": 0.996, "tag": "LR C=3162.28", "val_bits": 0.00013107451387061906, "seconds": 17.206992149353027, "device": "cpu"}

@@ -1,0 +1,10 @@
+{
+ "skipped": "K < 4",
+ "task": "SDSGlovesClassification.v2",
+ "a": 0.001,
+ "setting": [
+  0.1,
+  0.1,
+  1.25
+ ]
+}

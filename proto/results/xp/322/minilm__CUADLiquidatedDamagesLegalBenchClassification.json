@@ -1,0 +1,1 @@
+{"task": "CUADLiquidatedDamagesLegalBenchClassification", "val_bits": 0.5579504370689392, "test_bits": 0.33913812041282654, "acc": 0.9292035102844238, "epochs": 4}

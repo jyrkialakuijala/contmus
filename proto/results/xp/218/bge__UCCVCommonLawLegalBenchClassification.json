@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.012852672522989815,
+ "forget_bits_removed": 0.5189025345301114,
+ "forget_bits_retrained": 0.7980535993249018,
+ "test_bits_full": 0.7503093243368946,
+ "test_bits_removed": 0.7538054829771832,
+ "test_bits_retrained": 0.8489098431376629,
+ "task": "UCCVCommonLawLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  1.0,
+  1.5
+ ]
+}

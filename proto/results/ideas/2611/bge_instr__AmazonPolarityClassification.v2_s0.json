@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_instr/AmazonPolarityClassification.v2", "split": 0, "bits": 0.2516746918064604, "acc": 0.932, "tag": "LR C=10", "val_bits": 0.2664767770437738, "seconds": 37.06900238990784, "device": "cpu"}

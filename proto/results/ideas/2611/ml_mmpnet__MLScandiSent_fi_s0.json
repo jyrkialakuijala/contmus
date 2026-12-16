@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "ml_mmpnet/MLScandiSent_fi", "split": 0, "bits": 0.2851448349059492, "acc": 0.926, "tag": "LR C=1", "val_bits": 0.4098609005069803, "seconds": 25.969762325286865, "device": "cuda"}

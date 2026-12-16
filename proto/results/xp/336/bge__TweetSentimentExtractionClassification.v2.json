@@ -1,0 +1,16 @@
+{
+ "task": "TweetSentimentExtractionClassification.v2",
+ "n": 150,
+ "K": 3,
+ "llm_bits": 2.278877032761384,
+ "llm_bits_cal": 1.26871317035809,
+ "T": 5.035350242443014,
+ "llm_acc": 0.6333333333333333,
+ "ref_bits": 1.2128676176071167,
+ "lr_bits": 1.1840661764144897,
+ "names": [
+  "negative",
+  "neutral",
+  "positive"
+ ]
+}

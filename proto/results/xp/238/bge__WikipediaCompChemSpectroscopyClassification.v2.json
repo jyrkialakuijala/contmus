@@ -1,0 +1,13 @@
+{
+ "random": 0.7090990028598908,
+ "lr_margin": 0.6030098481400522,
+ "reading_entropy": 0.7102610716504744,
+ "n_labelled": 39,
+ "task": "WikipediaCompChemSpectroscopyClassification.v2",
+ "a": 0.001,
+ "setting": [
+  10.0,
+  1.0,
+  1.5
+ ]
+}

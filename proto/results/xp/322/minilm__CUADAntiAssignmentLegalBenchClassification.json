@@ -1,0 +1,1 @@
+{"task": "CUADAntiAssignmentLegalBenchClassification", "val_bits": 0.040053483098745346, "test_bits": 0.3103693127632141, "acc": 0.9252971410751343, "epochs": 4}

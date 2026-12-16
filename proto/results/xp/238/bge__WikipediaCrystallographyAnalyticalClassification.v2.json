@@ -1,0 +1,13 @@
+{
+ "random": 0.10856968735200118,
+ "lr_margin": 0.06633167588712066,
+ "reading_entropy": 0.08666520789806981,
+ "n_labelled": 39,
+ "task": "WikipediaCrystallographyAnalyticalClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  0.03,
+  1.5
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 860, "task": "TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.3238825435025677, "acc": 0.9285714285714286, "tag": "C=1000 Cc=0.03 T=1.5 a=0.001 Cauchy", "val_bits": 0.12047504753542734, "seconds": 59.506075859069824, "device": "cpu"}

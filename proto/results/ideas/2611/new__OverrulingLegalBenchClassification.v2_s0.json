@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "new/OverrulingLegalBenchClassification.v2", "split": 0, "bits": 0.25582240709836246, "acc": 0.93, "tag": "LR C=17.7828", "val_bits": 0.22627501842910816, "seconds": 32.02300977706909, "device": "cpu"}

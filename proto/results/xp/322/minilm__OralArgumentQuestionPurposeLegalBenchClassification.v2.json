@@ -1,0 +1,1 @@
+{"task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "val_bits": 2.4902467727661133, "test_bits": 2.486593008041382, "acc": 0.3734177350997925, "epochs": 4}

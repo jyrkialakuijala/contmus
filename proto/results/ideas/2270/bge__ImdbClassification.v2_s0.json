@@ -1,0 +1,1 @@
+{"idea": 2270, "task": "ImdbClassification.v2", "split": 0, "bits": 0.29602738284675306, "acc": 0.915, "tag": "C=3 Cc=1 T=1.5 a=0.003 quarter memory", "val_bits": 0.23243906723351757, "seconds": 696.7651765346527, "device": "cpu"}

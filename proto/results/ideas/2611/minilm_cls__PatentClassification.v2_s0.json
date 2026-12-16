@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_cls/PatentClassification.v2", "split": 0, "bits": 2.0505450237203333, "acc": 0.481, "tag": "LR C=10", "val_bits": 1.9388238632334978, "seconds": 32.95992732048035, "device": "cpu"}

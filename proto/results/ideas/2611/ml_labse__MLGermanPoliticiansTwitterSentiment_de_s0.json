@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "ml_labse/MLGermanPoliticiansTwitterSentiment_de", "split": 0, "bits": 0.8973815946292147, "acc": 0.719910011248594, "tag": "LR C=3.16228", "val_bits": 0.892449610675937, "seconds": 28.662771940231323, "device": "cuda"}

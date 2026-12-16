@@ -1,0 +1,1 @@
+{"task": "OPP115PolicyChangeLegalBenchClassification", "val_bits": 0.2637174129486084, "test_bits": 0.34973040223121643, "acc": 0.9363635778427124, "epochs": 4}

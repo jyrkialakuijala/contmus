@@ -1,0 +1,15 @@
+{
+ "task": "LearnedHandsFamilyLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.8496126911246616,
+ "llm_bits_cal": 0.49890375677171817,
+ "T": 2.6820566901153593,
+ "llm_acc": 0.86,
+ "ref_bits": 0.1651001125574112,
+ "lr_bits": 0.17500656843185425,
+ "names": [
+  "0",
+  "1"
+ ]
+}

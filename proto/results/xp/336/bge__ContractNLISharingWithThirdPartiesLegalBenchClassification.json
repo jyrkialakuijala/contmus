@@ -1,0 +1,15 @@
+{
+ "task": "ContractNLISharingWithThirdPartiesLegalBenchClassification",
+ "n": 94,
+ "K": 2,
+ "llm_bits": 1.478316673019354,
+ "llm_bits_cal": 0.736603881750877,
+ "T": 4.081712772481271,
+ "llm_acc": 0.7872340425531915,
+ "ref_bits": 0.38181498646736145,
+ "lr_bits": 0.38803529739379883,
+ "names": [
+  "0",
+  "1"
+ ]
+}

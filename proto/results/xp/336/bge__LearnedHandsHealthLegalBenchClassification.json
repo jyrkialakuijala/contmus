@@ -1,0 +1,15 @@
+{
+ "task": "LearnedHandsHealthLegalBenchClassification",
+ "n": 116,
+ "K": 2,
+ "llm_bits": 1.144061937636061,
+ "llm_bits_cal": 0.6679098350248248,
+ "T": 2.4147619914603387,
+ "llm_acc": 0.8275862068965517,
+ "ref_bits": 0.4154997169971466,
+ "lr_bits": 0.39360079169273376,
+ "names": [
+  "0",
+  "1"
+ ]
+}

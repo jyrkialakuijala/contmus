@@ -1,0 +1,1 @@
+{"idea": 410, "task": "ml_bgem3/MLAmazonReviews_de", "split": 0, "bits": 1.3952374164905774, "acc": 0.5630000000000001, "tag": "C=1 Cc=1 T=1.5 a=0.003 +m3 colbert", "val_bits": 1.47729384814996, "seconds": 67.98032450675964, "device": "cuda"}

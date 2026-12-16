@@ -1,0 +1,15 @@
+{
+ "task": "SCDDTrainingLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 1.0244667476778648,
+ "llm_bits_cal": 0.6676744739228216,
+ "T": 3.674927863893152,
+ "llm_acc": 0.78,
+ "ref_bits": 0.4990667700767517,
+ "lr_bits": 0.4922015964984894,
+ "names": [
+  "0",
+  "1"
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mpnet/EmotionClassification.v2", "split": 0, "bits": 1.621643550815522, "acc": 0.58, "tag": "LR C=3.16228", "val_bits": 1.6698401762221995, "seconds": 84.7316198348999, "device": "cpu"}

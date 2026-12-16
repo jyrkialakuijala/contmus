@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm_simcse/NewsClassification.v2", "split": 0, "bits": 0.5422104390099236, "acc": 0.88, "tag": "C=1 Cc=1 T=1.25 a=0.001", "val_bits": 0.6041889150297431, "seconds": 43.01478815078735, "device": "cpu"}

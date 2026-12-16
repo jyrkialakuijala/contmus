@@ -1,0 +1,1 @@
+{"idea": 105, "task": "minilm/CUADRofrRofoRofnLegalBenchClassification", "split": 0, "bits": 0.32901470498444796, "acc": 0.9137931034482758, "tag": "C=10 Cc=0.1 T=1.5 a=0.001 density gate", "val_bits": 0.3164112650703997, "seconds": 25.98494839668274, "device": "cuda"}

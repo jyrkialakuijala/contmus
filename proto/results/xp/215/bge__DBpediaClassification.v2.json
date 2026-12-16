@@ -1,0 +1,25 @@
+{
+ "K": 14,
+ "held_out": [
+  0,
+  11
+ ],
+ "n_in": 843,
+ "n_out": 80,
+ "auroc": {
+  "ref_maxprob": 0.9281731909845788,
+  "lr_maxprob": 0.919632265717675,
+  "density": 0.7115361803084223,
+  "nn_cos": 0.8133303677342824
+ },
+ "open_bits_density": 0.5971794062651007,
+ "open_bits_lr_maxprob": 0.4988216303273729,
+ "open_bits_ref_maxprob": 0.47925113421393184,
+ "task": "DBpediaClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.5
+ ]
+}

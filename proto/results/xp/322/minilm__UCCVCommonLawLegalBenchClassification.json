@@ -1,0 +1,1 @@
+{"task": "UCCVCommonLawLegalBenchClassification", "val_bits": 1.0570100545883179, "test_bits": 0.9584008455276489, "acc": 0.5999999642372131, "epochs": 4}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "img/fashion_mnist", "split": 0, "bits": 0.54790337355278, "acc": 0.873, "tag": "LR C=31.6228", "val_bits": 0.6571016326944661, "seconds": 58.265562534332275, "device": "cpu"}

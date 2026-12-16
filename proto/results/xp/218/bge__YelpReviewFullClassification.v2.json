@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.7013476678682968,
+ "forget_bits_removed": 1.0469459566163115,
+ "forget_bits_retrained": 1.4499719263374922,
+ "test_bits_full": 1.4471720223124365,
+ "test_bits_removed": 1.4476835430569284,
+ "test_bits_retrained": 1.4590626432017035,
+ "task": "YelpReviewFullClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  0.03,
+  1.25
+ ]
+}

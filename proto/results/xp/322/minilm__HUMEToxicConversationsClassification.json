@@ -1,0 +1,1 @@
+{"task": "HUMEToxicConversationsClassification", "val_bits": 0.3248012363910675, "test_bits": 0.3277272880077362, "acc": 0.9250000715255737, "epochs": 3}

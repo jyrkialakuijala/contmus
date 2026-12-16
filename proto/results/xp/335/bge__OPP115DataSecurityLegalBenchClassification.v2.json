@@ -1,0 +1,15 @@
+{
+ "task": "OPP115DataSecurityLegalBenchClassification.v2",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 4.600842217180178,
+ "llm_bits_cal": 1.0228461409365994,
+ "T": 21.894770097125416,
+ "llm_acc": 0.4533333333333333,
+ "ref_bits": 0.3464941382408142,
+ "lr_bits": 0.35508596897125244,
+ "names": [
+  "0",
+  "1"
+ ]
+}

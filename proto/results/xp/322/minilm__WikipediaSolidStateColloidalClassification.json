@@ -1,0 +1,1 @@
+{"task": "WikipediaSolidStateColloidalClassification", "val_bits": 0.3003595769405365, "test_bits": 0.2869218587875366, "acc": 0.9310000538825989, "epochs": 4}

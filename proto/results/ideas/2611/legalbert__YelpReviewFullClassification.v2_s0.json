@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/YelpReviewFullClassification.v2", "split": 0, "bits": 1.8974955392714286, "acc": 0.437, "tag": "LR C=31.6228", "val_bits": 1.8320366238869203, "seconds": 49.64175009727478, "device": "cpu"}

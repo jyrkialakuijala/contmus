@@ -1,0 +1,15 @@
+{
+ "half": 0.42545248986749806,
+ "half_plus_memory": 0.4244249928384213,
+ "refit_all": 0.3797143256797707,
+ "lr_half": 0.3832991797868437,
+ "lr_all": 0.33450607036702634,
+ "share_of_refit_gain": 0.02246476323053838,
+ "task": "ContractNLISurvivalOfObligationsLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  1.0,
+  1.5
+ ]
+}

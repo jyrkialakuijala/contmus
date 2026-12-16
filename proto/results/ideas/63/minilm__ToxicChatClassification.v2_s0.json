@@ -1,0 +1,1 @@
+{"idea": 63, "task": "minilm/ToxicChatClassification.v2", "split": 0, "bits": 0.2844400703907013, "acc": null, "tag": "C=1 Cc=0.03 T=1.25 a=0.003 (1-NN 0.89 vs LR 0.93)", "val_bits": 0.30338194966316223, "seconds": 57.048943519592285, "device": "cuda"}

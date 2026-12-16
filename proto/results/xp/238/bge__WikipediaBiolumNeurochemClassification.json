@@ -1,0 +1,13 @@
+{
+ "random": 0.17842802055317253,
+ "lr_margin": 0.07871346965400797,
+ "reading_entropy": 0.09854788825218809,
+ "n_labelled": 39,
+ "task": "WikipediaBiolumNeurochemClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.5
+ ]
+}

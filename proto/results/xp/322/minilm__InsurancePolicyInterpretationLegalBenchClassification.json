@@ -1,0 +1,1 @@
+{"task": "InsurancePolicyInterpretationLegalBenchClassification", "val_bits": 1.6507408618927002, "test_bits": 1.8727155923843384, "acc": 0.3478260934352875, "epochs": 1}

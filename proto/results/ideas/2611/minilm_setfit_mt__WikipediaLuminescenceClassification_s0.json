@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_setfit_mt/WikipediaLuminescenceClassification", "split": 0, "bits": 0.299446112856492, "acc": 0.9463414634146341, "tag": "LR C=1778.28", "val_bits": 0.04141292963064704, "seconds": 20.01296591758728, "device": "cpu"}

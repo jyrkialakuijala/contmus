@@ -1,0 +1,13 @@
+{
+ "random": 1.1364091820914373,
+ "lr_margin": 1.056958627867723,
+ "reading_entropy": 0.9891973107974277,
+ "n_labelled": 78,
+ "task": "PoemSentimentClassification.v2",
+ "a": 0.001,
+ "setting": [
+  10.0,
+  0.1,
+  1.25
+ ]
+}

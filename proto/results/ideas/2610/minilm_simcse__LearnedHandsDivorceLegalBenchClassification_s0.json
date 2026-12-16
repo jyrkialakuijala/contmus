@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm_simcse/LearnedHandsDivorceLegalBenchClassification", "split": 0, "bits": 0.5198151362039644, "acc": 0.8205128205128205, "tag": "C=100 Cc=0.03 T=1.25 a=0.003", "val_bits": 0.3868283413980289, "seconds": 21.722492456436157, "device": "cpu"}

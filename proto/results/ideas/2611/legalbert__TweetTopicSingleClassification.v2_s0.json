@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/TweetTopicSingleClassification.v2", "split": 0, "bits": 1.1744763784765915, "acc": 0.7, "tag": "LR C=56.2341", "val_bits": 1.0859194394694112, "seconds": 75.37896800041199, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/CUADAntiAssignmentLegalBenchClassification", "split": 0, "bits": 0.2623661738249232, "acc": 0.9286926994906621, "tag": "C=10 Cc=1 T=1.5 a=0.001 reads mrl256", "val_bits": 0.12134654008053011, "seconds": 325.25825095176697, "device": "cpu"}

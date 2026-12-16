@@ -1,0 +1,10 @@
+{
+ "skipped": "K < 4",
+ "task": "WikipediaTheoreticalAppliedClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  0.03,
+  1.5
+ ]
+}

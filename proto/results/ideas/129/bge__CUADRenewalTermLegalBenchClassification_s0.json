@@ -1,0 +1,1 @@
+{"idea": 129, "task": "CUADRenewalTermLegalBenchClassification", "split": 0, "bits": 0.19294974742370063, "acc": 0.9591836734693877, "tag": "C=1000 Cc=0.03 T=1.25 a=0.003 rank-2 class×level", "val_bits": 0.06679195421475652, "seconds": 91.6316409111023, "device": "cpu"}

@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 5.2872154796709716e-05,
+ "forget_bits_removed": 0.46548795496656253,
+ "forget_bits_retrained": 0.47303405057219133,
+ "test_bits_full": 0.23325040811487682,
+ "test_bits_removed": 0.22282490649717385,
+ "test_bits_retrained": 0.21814987867104174,
+ "task": "CUADSourceCodeEscrowLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  0.03,
+  1.0,
+  1.5
+ ]
+}

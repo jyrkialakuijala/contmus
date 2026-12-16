@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "ml_bgeen/MLJDReview_zh", "split": 0, "bits": 0.5762506358778282, "acc": 0.8310000000000001, "tag": "C=3 Cc=0.1 T=1.5 a=0.001", "val_bits": 0.5551982486029433, "seconds": 84.01741075515747, "device": "cuda"}

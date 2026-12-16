@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_setfit/TweetTopicSingleClassification.v2", "split": 0, "bits": 0.6767369625606124, "acc": 0.849, "tag": "LR C=17.7828", "val_bits": 0.49857390735801765, "seconds": 18.39365315437317, "device": "cpu"}

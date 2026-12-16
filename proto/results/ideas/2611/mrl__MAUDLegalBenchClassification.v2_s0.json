@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mrl/MAUDLegalBenchClassification.v2", "split": 0, "bits": 1.3306563787026067, "acc": 0.6336336336336337, "tag": "LR C=10", "val_bits": 1.3440163095683788, "seconds": 54.829437494277954, "device": "cpu"}

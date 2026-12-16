@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.5659771646787928, "acc": 0.836, "tag": "LR C=177.828", "val_bits": 0.467179088118384, "seconds": 22.87995934486389, "device": "cpu"}

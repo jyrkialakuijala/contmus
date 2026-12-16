@@ -1,0 +1,25 @@
+{
+ "K": 10,
+ "held_out": [
+  1,
+  0
+ ],
+ "n_in": 779,
+ "n_out": 113,
+ "auroc": {
+  "ref_maxprob": 0.6766333056902996,
+  "lr_maxprob": 0.6565939995683142,
+  "density": 0.4949617730923467,
+  "nn_cos": 0.5565678712213298
+ },
+ "open_bits_density": 1.856196723652623,
+ "open_bits_lr_maxprob": 2.1271437917014007,
+ "open_bits_ref_maxprob": 1.8033164719222532,
+ "task": "YahooAnswersTopicsClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  1.0,
+  1.25
+ ]
+}

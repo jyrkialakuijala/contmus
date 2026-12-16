@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.09465346503438685,
+ "forget_bits_removed": 0.11686437065257567,
+ "forget_bits_retrained": 0.16408984656779468,
+ "test_bits_full": 0.08419294297982698,
+ "test_bits_removed": 0.08972111626423084,
+ "test_bits_retrained": 0.08939876983197197,
+ "task": "WikipediaCryobiologySeparationClassification",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  1.0,
+  1.5
+ ]
+}

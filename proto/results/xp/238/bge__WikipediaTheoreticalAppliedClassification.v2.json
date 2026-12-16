@@ -1,0 +1,13 @@
+{
+ "random": 0.8460624741964551,
+ "lr_margin": 0.7675954675255955,
+ "reading_entropy": 0.8412558844199787,
+ "n_labelled": 39,
+ "task": "WikipediaTheoreticalAppliedClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  0.03,
+  1.5
+ ]
+}

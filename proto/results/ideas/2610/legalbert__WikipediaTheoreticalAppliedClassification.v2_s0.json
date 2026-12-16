@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "legalbert/WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.7484153899113091, "acc": 0.764, "tag": "C=3 Cc=0.1 T=1.25 a=0.003", "val_bits": 0.7856401192667969, "seconds": 133.05452823638916, "device": "cpu"}

@@ -1,0 +1,13 @@
+{
+ "random": 0.07475792698109289,
+ "lr_margin": 0.11481543710830168,
+ "reading_entropy": 0.11234115624113036,
+ "n_labelled": 39,
+ "task": "SDSGlovesClassification.v2",
+ "a": 0.001,
+ "setting": [
+  0.1,
+  0.1,
+  1.25
+ ]
+}

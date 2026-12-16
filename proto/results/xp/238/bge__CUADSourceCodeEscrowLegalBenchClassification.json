@@ -1,0 +1,13 @@
+{
+ "random": 0.6687064788106083,
+ "lr_margin": 0.4231304322764861,
+ "reading_entropy": 0.595932249352951,
+ "n_labelled": 14,
+ "task": "CUADSourceCodeEscrowLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  0.03,
+  1.0,
+  1.5
+ ]
+}

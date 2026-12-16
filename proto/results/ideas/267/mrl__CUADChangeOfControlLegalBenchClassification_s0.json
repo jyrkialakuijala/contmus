@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/CUADChangeOfControlLegalBenchClassification", "split": 0, "bits": 0.37511166726018563, "acc": 0.9052132701421801, "tag": "C=3 Cc=1 T=1.5 a=0.001 reads mrl256", "val_bits": 0.37715389808631195, "seconds": 271.7217400074005, "device": "cpu"}

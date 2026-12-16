@@ -1,0 +1,18 @@
+{
+ "task": "WikipediaCryobiologySeparationClassification",
+ "n": 150,
+ "K": 5,
+ "llm_bits": 0.17688790000132168,
+ "llm_bits_cal": 0.2223887109487884,
+ "T": 1.9574338205844317,
+ "llm_acc": 0.9666666666666667,
+ "ref_bits": 0.09954658150672913,
+ "lr_bits": 0.14205849170684814,
+ "names": [
+  "Cryobiology",
+  "Separation Processes",
+  "Carbohydrates",
+  "Magnetic Ordering",
+  "Ultraviolet Radiation"
+ ]
+}

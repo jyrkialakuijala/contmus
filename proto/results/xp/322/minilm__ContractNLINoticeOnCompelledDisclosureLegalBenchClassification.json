@@ -1,0 +1,1 @@
+{"task": "ContractNLINoticeOnCompelledDisclosureLegalBenchClassification", "val_bits": 0.5821859240531921, "test_bits": 0.604810357093811, "acc": 0.9066666960716248, "epochs": 3}

@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "mpnet/TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.2275151591872193, "acc": 0.583, "tag": "C=1 Cc=0.1 T=1.5 a=0.001", "val_bits": 1.1532109640121666, "seconds": 227.12530827522278, "device": "cpu"}

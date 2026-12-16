@@ -1,0 +1,1 @@
+{"idea": 108, "task": "minilm/SCDBPCertificationLegalBenchClassification", "split": 0, "bits": 0.7979926443034446, "acc": 0.7720207253886011, "tag": "C=0.03 Cc=0.03 T=1.25 a=0.003 +residuals", "val_bits": 0.9745974596267671, "seconds": 36.165430545806885, "device": "cuda"}

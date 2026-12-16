@@ -1,0 +1,15 @@
+{
+ "task": "CUADRofrRofoRofnLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.8630663576007794,
+ "llm_bits_cal": 0.7219002828661383,
+ "T": 1.2862121287297492,
+ "llm_acc": 0.8333333333333334,
+ "ref_bits": 0.3054557144641876,
+ "lr_bits": 0.3066403567790985,
+ "names": [
+  "0",
+  "1"
+ ]
+}

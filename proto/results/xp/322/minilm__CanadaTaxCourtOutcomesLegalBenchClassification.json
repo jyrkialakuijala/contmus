@@ -1,0 +1,1 @@
+{"task": "CanadaTaxCourtOutcomesLegalBenchClassification", "val_bits": 0.741418719291687, "test_bits": 0.5685575008392334, "acc": 0.8800000548362732, "epochs": 4}

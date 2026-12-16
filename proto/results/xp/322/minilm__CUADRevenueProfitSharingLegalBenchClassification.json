@@ -1,0 +1,1 @@
+{"task": "CUADRevenueProfitSharingLegalBenchClassification", "val_bits": 0.17716054618358612, "test_bits": 0.1519608199596405, "acc": 0.964102566242218, "epochs": 4}

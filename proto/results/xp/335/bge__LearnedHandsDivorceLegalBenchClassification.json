@@ -1,0 +1,15 @@
+{
+ "task": "LearnedHandsDivorceLegalBenchClassification",
+ "n": 78,
+ "K": 2,
+ "llm_bits": 1.8860166051101646,
+ "llm_bits_cal": 0.9578798183298125,
+ "T": 30.000000000000004,
+ "llm_acc": 0.6923076923076923,
+ "ref_bits": 0.43855127692222595,
+ "lr_bits": 0.46608293056488037,
+ "names": [
+  "0",
+  "1"
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "new_minilm/OPP115UserAccessEditAndDeletionLegalBenchClassification", "split": 0, "bits": 0.5741898169875685, "acc": 0.8297872340425532, "tag": "LR C=3.16228", "val_bits": 0.4975726431760386, "seconds": 14.589003086090088, "device": "cpu"}

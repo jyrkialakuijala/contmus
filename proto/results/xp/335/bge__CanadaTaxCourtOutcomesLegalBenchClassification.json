@@ -1,0 +1,16 @@
+{
+ "task": "CanadaTaxCourtOutcomesLegalBenchClassification",
+ "n": 125,
+ "K": 3,
+ "llm_bits": 0.5414774479907781,
+ "llm_bits_cal": 0.46336238354593934,
+ "T": 2.6820566901153593,
+ "llm_acc": 0.952,
+ "ref_bits": 0.23300419747829437,
+ "lr_bits": 0.23985633254051208,
+ "names": [
+  "allowed",
+  "dismissed",
+  "other"
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm_setfit/AmazonPolarityClassification.v2", "split": 0, "bits": 0.38954234137181504, "acc": 0.887, "tag": "C=0.1 Cc=0.1 T=1.5 a=0.003", "val_bits": 0.3928473850946806, "seconds": 32.34846615791321, "device": "cpu"}

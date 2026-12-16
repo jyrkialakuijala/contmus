@@ -1,0 +1,25 @@
+{
+ "K": 4,
+ "held_out": [
+  1,
+  0
+ ],
+ "n_in": 371,
+ "n_out": 92,
+ "auroc": {
+  "ref_maxprob": 0.8792335638110864,
+  "lr_maxprob": 0.8862357904605649,
+  "density": 0.6279737489745694,
+  "nn_cos": 0.6191843431384039
+ },
+ "open_bits_density": 0.8445206725612573,
+ "open_bits_lr_maxprob": 0.7214579244621706,
+ "open_bits_ref_maxprob": 0.709100580269976,
+ "task": "PoemSentimentClassification.v2",
+ "a": 0.001,
+ "setting": [
+  10.0,
+  0.1,
+  1.25
+ ]
+}

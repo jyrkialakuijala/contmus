@@ -1,0 +1,1 @@
+{"idea": 223, "task": "minilm/Diversity4LegalBenchClassification", "split": 0, "bits": 1.0782356739654582, "acc": 0.4901960784313726, "tag": "C=0.03 Cc=0.03 T=1.25 a=0.001 edited (60 dropped)", "val_bits": 0.956533069986637, "seconds": 90.332111120224, "device": "cuda"}

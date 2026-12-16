@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 4.5144264965673595e-05,
+ "forget_bits_removed": 0.0010174180921899392,
+ "forget_bits_retrained": 0.014269907541905245,
+ "test_bits_full": 0.029024355904479285,
+ "test_bits_removed": 0.029641151285583735,
+ "test_bits_retrained": 0.03090889597136213,
+ "task": "WikipediaCrystallographyAnalyticalClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  0.03,
+  1.5
+ ]
+}

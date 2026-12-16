@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/CUADWarrantyDurationLegalBenchClassification", "split": 0, "bits": 0.20790113941252208, "acc": 0.950920245398773, "tag": "LR C=1778.28", "val_bits": 0.1364737866355365, "seconds": 11.502065658569336, "device": "cpu"}

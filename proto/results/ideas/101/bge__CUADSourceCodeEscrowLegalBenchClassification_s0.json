@@ -1,0 +1,1 @@
+{"idea": 101, "task": "CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.23068864117538787, "acc": 0.967741935483871, "tag": "C=0.03 Cc=1 T=1.5 a=0.001+0.03", "val_bits": 0.3142793974307452, "seconds": 23.144968032836914, "device": "cpu"}

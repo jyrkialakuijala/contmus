@@ -1,0 +1,15 @@
+{
+ "half": 0.38550226039748453,
+ "half_plus_memory": 0.2884142666866915,
+ "refit_all": 0.23325040811487682,
+ "lr_half": 1.0431094058838979,
+ "lr_all": 0.9778341633715167,
+ "share_of_refit_gain": 0.6376802137722415,
+ "task": "CUADSourceCodeEscrowLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  0.03,
+  1.0,
+  1.5
+ ]
+}

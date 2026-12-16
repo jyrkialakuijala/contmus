@@ -1,0 +1,13 @@
+{
+ "random": 0.4050799919795508,
+ "lr_margin": 0.40523008178540076,
+ "reading_entropy": 0.4032231187245478,
+ "n_labelled": 39,
+ "task": "HUMEToxicConversationsClassification",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.5
+ ]
+}

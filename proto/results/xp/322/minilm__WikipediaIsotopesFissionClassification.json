@@ -1,0 +1,1 @@
+{"task": "WikipediaIsotopesFissionClassification", "val_bits": 0.19341863691806793, "test_bits": 0.2193128913640976, "acc": 0.9425836801528931, "epochs": 4}

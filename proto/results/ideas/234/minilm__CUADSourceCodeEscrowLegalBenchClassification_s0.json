@@ -1,0 +1,1 @@
+{"idea": 234, "task": "minilm/CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.21266414069734932, "acc": 0.9516129032258064, "tag": "C=0.03 Cc=1 T=1.5 a=0.003 +label spreading", "val_bits": 0.3713591417588529, "seconds": 21.179872274398804, "device": "cuda"}

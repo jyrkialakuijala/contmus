@@ -1,0 +1,25 @@
+{
+ "K": 9,
+ "held_out": [
+  5,
+  1
+ ],
+ "n_in": 740,
+ "n_out": 141,
+ "auroc": {
+  "ref_maxprob": 0.90149511213341,
+  "lr_maxprob": 0.866637914510255,
+  "density": 0.936467318382212,
+  "nn_cos": 0.9753210657465977
+ },
+ "open_bits_density": 0.42861337784608716,
+ "open_bits_lr_maxprob": 0.6721431332778025,
+ "open_bits_ref_maxprob": 0.6297093532642868,
+ "task": "WikipediaChemistryTopicsClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.25
+ ]
+}

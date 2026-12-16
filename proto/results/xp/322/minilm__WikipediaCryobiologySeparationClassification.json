@@ -1,0 +1,1 @@
+{"task": "WikipediaCryobiologySeparationClassification", "val_bits": 0.2653304934501648, "test_bits": 0.2594248354434967, "acc": 0.9536082744598389, "epochs": 4}

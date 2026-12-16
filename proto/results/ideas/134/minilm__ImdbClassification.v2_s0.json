@@ -1,0 +1,1 @@
+{"idea": 134, "task": "minilm/ImdbClassification.v2", "split": 0, "bits": 0.6686299385092075, "acc": 0.78, "tag": "C=1 Cc=0.03 T=1.5 a=0.003 family sentiment/emotion ×4", "val_bits": 0.5799087236662552, "seconds": 46.31970572471619, "device": "cuda"}

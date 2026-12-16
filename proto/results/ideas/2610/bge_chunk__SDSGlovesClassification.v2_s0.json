@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "bge_chunk/SDSGlovesClassification.v2", "split": 0, "bits": 0.045482274148032735, "acc": 0.995, "tag": "C=0.03 Cc=0.03 T=1.25 a=0.001", "val_bits": 0.10176952367024458, "seconds": 116.5147454738617, "device": "cpu"}

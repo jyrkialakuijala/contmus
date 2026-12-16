@@ -1,0 +1,1 @@
+{"task": "CUADIrrevocableOrPerpetualLicenseLegalBenchClassification", "val_bits": 0.2386937290430069, "test_bits": 0.2347702831029892, "acc": 0.9720279574394226, "epochs": 4}

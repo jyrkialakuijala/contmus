@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/LearnedHandsConsumerLegalBenchClassification", "split": 0, "bits": 0.5444537580054226, "acc": 0.832258064516129, "tag": "LR C=56.2341", "val_bits": 0.6744531362001307, "seconds": 11.374183177947998, "device": "cpu"}

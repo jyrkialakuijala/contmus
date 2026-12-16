@@ -1,0 +1,1 @@
+{"task": "CUADSourceCodeEscrowLegalBenchClassification", "val_bits": 0.8070715665817261, "test_bits": 0.6489245891571045, "acc": 0.9354838132858276, "epochs": 4}

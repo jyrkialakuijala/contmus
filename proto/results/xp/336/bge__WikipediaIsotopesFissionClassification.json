@@ -1,0 +1,15 @@
+{
+ "task": "WikipediaIsotopesFissionClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.49816456514552016,
+ "llm_bits_cal": 0.38131152846747934,
+ "T": 2.174105975049579,
+ "llm_acc": 0.8866666666666667,
+ "ref_bits": 0.1322353184223175,
+ "lr_bits": 0.11496632546186447,
+ "names": [
+  "Isotopes",
+  "Fission Products + Nuclear Fission"
+ ]
+}

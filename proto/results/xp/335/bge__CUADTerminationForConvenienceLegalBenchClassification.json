@@ -1,0 +1,15 @@
+{
+ "task": "CUADTerminationForConvenienceLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 3.9843847378841564,
+ "llm_bits_cal": 1.0042648667651688,
+ "T": 30.000000000000004,
+ "llm_acc": 0.5133333333333333,
+ "ref_bits": 0.19342511892318726,
+ "lr_bits": 0.23832611739635468,
+ "names": [
+  "0",
+  "1"
+ ]
+}

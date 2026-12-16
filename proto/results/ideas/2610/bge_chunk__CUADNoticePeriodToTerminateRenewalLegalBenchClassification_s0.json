@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "bge_chunk/CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.18741868667932418, "acc": 0.9473684210526315, "tag": "C=1000 Cc=1 T=1.5 a=0.003", "val_bits": 0.10368430255218768, "seconds": 52.847081899642944, "device": "cpu"}

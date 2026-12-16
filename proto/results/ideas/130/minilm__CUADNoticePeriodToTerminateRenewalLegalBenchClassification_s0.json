@@ -1,0 +1,1 @@
+{"idea": 130, "task": "minilm/CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.3362455490260321, "acc": 0.9298245614035088, "tag": "C=1000 Cc=1 T=1.5 a=0.003 class gain", "val_bits": 0.08469907073122752, "seconds": 46.51598644256592, "device": "cuda"}

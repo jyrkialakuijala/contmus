@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_setfit/CUADTerminationForConvenienceLegalBenchClassification", "split": 0, "bits": 0.3437766871546232, "acc": 0.9311926605504587, "tag": "LR C=316.228", "val_bits": 0.1657133604972708, "seconds": 4.562022924423218, "device": "cpu"}

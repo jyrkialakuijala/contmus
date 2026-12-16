@@ -7,7 +7,7 @@ Exit 0: run BGE (MiniLM not significantly worse than its reference, or the idea 
 import sys
 from pathlib import Path
 
-from ideas_summary import load, stats
+from ideas_summary import TRACK_D, load, stats
 
 RES = Path(__file__).parent / "results/ideas"
 N_TASKS = 100
@@ -18,15 +18,18 @@ OVERRIDE = RES / "bge_always.txt"         # ideas that run on BGE whatever MiniL
 def verdict(i):
     if not 1 <= i <= 400:
         return 0, "not screened (variants, references, dumps)"
+    if str(i) in TRACK_D:
+        return 0, "not screened (Track D external baseline — always run on both encoders)"
     if OVERRIDE.exists() and str(i) in OVERRIDE.read_text().split():
         return 0, "override"
     s = stats([r for r in load(i) if r[0] == "minilm"])
     n = s["n"] if s else 0
     if n < N_DONE:                       # failed.txt is not used: it keeps failures since rerun
         return 2, f"pending: MiniLM {n}/{N_TASKS}"
-    if s["mean"] - 2 * s["se"] > 0:
-        return 1, f"skip BGE: MiniLM Δ={s['mean']:+.4f} ± {s['se']:.4f}"
-    return 0, f"run BGE: MiniLM Δ={s['mean']:+.4f} ± {s['se']:.4f}"
+    se = max(s["se"], s.get("cse", s["se"]))
+    if s["mean"] - 2 * se > 0:
+        return 1, f"skip BGE: MiniLM Δ={s['mean']:+.4f} ± {se:.4f} (cSE={s['cse']:.4f})"
+    return 0, f"run BGE: MiniLM Δ={s['mean']:+.4f} ± {se:.4f} (cSE={s['cse']:.4f})"
 
 
 if __name__ == "__main__":

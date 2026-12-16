@@ -61,8 +61,9 @@ def sts():
     def evaluate(name, fit_pred):
         pv, pt = fit_pred
         sd = float((yv - pv).std())
-        res[name] = {"bits": gauss_bits(yt.numpy(), pt.numpy(), sd), "spearman": float(spearmanr(pt, yt)[0]),
-                     "val_bits": gauss_bits(yv.numpy(), pv.numpy(), sd)}
+        res[name] = {"bits": gauss_bits(yt.cpu().numpy(), pt.cpu().numpy(), sd),
+                     "spearman": float(spearmanr(pt.cpu().numpy(), yt.cpu().numpy())[0]),
+                     "val_bits": gauss_bits(yv.cpu().numpy(), pv.cpu().numpy(), sd)}
 
     X1 = lambda c: torch.stack([torch.ones_like(c), c], 1)
     b = torch.linalg.lstsq(X1(cs), ys[:, None]).solution[:, 0]

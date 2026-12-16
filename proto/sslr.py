@@ -150,10 +150,32 @@ def bits(z, y, multilabel):
         z.reshape(G * n, K), y.repeat(G), reduction="none").reshape(G, n) / LN2
 
 
-def fit(x, y, F, grid, multilabel, K, **kw):
-    """grid: list of (C, C_c, T). Returns the G = len(grid) models, fitted together."""
+def _grad_norms(m, x, y, F, lam, lam_u, target, multilabel):
+    """Per-model L2 gradient norm of the exact objective (shape (G,))."""
+    m.zero_grad()
+    loss = (bits(m(x, F), y, multilabel).mean(1) * LN2 + lam * m.penalty()
+            + lam_u * m.level_penalty(target)).sum()
+    loss.backward()
+    G = m.b.shape[0]
+    sq = torch.zeros(G, dtype=m.b.dtype, device=m.b.device)
+    for p in m.parameters():
+        if p.grad is not None:
+            sq = sq + (p.grad.detach() ** 2).reshape(G, -1).sum(1)
+    m.zero_grad()
+    return torch.sqrt(sq)
+
+
+def _fit_sub(x, y, F, grid, multilabel, K, history_size=50, max_iter=1500, init=None, **kw):
+    """Fit one homogeneous batch of models with L-BFGS; returns (model, grad_norms)."""
     G = len(grid)
     m = SSLR(G, x.shape[1], K, F.shape[2] if F is not None else 0, **kw)
+    if init is not None:
+        with torch.no_grad():
+            if m.W is not None and init.get("W") is not None:
+                m.W.copy_(init["W"])
+            m.b.copy_(init["b"])
+            if m.c is not None and not m.fixed and init.get("c") is not None:
+                m.c.copy_(init["c"])
     if multilabel:
         pos = y.sum(0)
         m.const = (pos == 0) | (pos == len(y))
@@ -163,8 +185,9 @@ def fit(x, y, F, grid, multilabel, K, **kw):
     lam = torch.tensor([1.0 / (2.0 * C * n) for C, _, _ in grid])
     lam_u = torch.tensor([1.0 / (2.0 * (Cu or C) * n) for C, Cu, _ in grid])
     target = torch.tensor([T for _, _, T in grid])
-    opt = torch.optim.LBFGS(m.parameters(), lr=1.0, max_iter=1500, tolerance_grad=1e-9,
-                            tolerance_change=1e-13, history_size=20, line_search_fn="strong_wolfe")
+    opt = torch.optim.LBFGS(m.parameters(), lr=1.0, max_iter=max_iter, tolerance_grad=1e-9,
+                            tolerance_change=1e-13, history_size=history_size,
+                            line_search_fn="strong_wolfe")
 
     def closure():
         opt.zero_grad()
@@ -173,6 +196,67 @@ def fit(x, y, F, grid, multilabel, K, **kw):
         loss.backward()
         return loss
     opt.step(closure)
+    gn = _grad_norms(m, x, y, F, lam, lam_u, target, multilabel)
+    return m, gn
+
+
+def fit(x, y, F, grid, multilabel, K, batch_by_c=True, polish_tol=1e-4, **kw):
+    """grid: list of (C, C_c, T). Returns the G = len(grid) models.
+
+    When readings F are present and G > 1, grouping by C avoids heterogeneous L2 curvatures
+    (C ∈ [0.03, 1000]) hijacking one shared L-BFGS line search, and any model whose gradient
+    norm remains above polish_tol receives a warm-started solo polish. This fixes the
+    batched-vs-lone convergence gap (research/analyses.md §167) with the exact same objective.
+    """
+    G = len(grid)
+    if F is None or not batch_by_c or G <= 1:
+        m, gn = _fit_sub(x, y, F, grid, multilabel, K,
+                         history_size=20 if F is None else 50, **kw)
+        m.grad_norms = gn
+        return m
+
+    m = SSLR(G, x.shape[1], K, F.shape[2], **kw)
+    if multilabel:
+        pos = y.sum(0)
+        m.const = (pos == 0) | (pos == len(y))
+        pi = (pos + 0.5) / (len(y) + 1.0)
+        m.const_logit = torch.log(pi) - torch.log1p(-pi)
+
+    groups = {}
+    for g, entry in enumerate(grid):
+        groups.setdefault(entry[0], []).append(g)
+
+    gn_all = torch.zeros(G, dtype=m.b.dtype, device=m.b.device)
+    for idxs in groups.values():
+        sub_grid = [grid[g] for g in idxs]
+        sub, gn = _fit_sub(x, y, F, sub_grid, multilabel, K, history_size=50, **kw)
+        with torch.no_grad():
+            for j, g in enumerate(idxs):
+                if m.W is not None:
+                    m.W[g].copy_(sub.W[j])
+                m.b[g].copy_(sub.b[j])
+                if m.c is not None and not m.fixed:
+                    m.c[g].copy_(sub.c[j])
+                gn_all[g] = gn[j]
+
+    if polish_tol is not None:
+        for g in range(G):
+            if float(gn_all[g]) > polish_tol:
+                init = {
+                    "W": m.W[g:g + 1].detach().clone() if m.W is not None else None,
+                    "b": m.b[g:g + 1].detach().clone(),
+                    "c": m.c[g:g + 1].detach().clone() if (m.c is not None and not m.fixed) else None,
+                }
+                solo, sgn = _fit_sub(x, y, F, [grid[g]], multilabel, K,
+                                     history_size=50, max_iter=500, init=init, **kw)
+                with torch.no_grad():
+                    if m.W is not None:
+                        m.W[g].copy_(solo.W[0])
+                    m.b[g].copy_(solo.b[0])
+                    if m.c is not None and not m.fixed:
+                        m.c[g].copy_(solo.c[0])
+                    gn_all[g] = sgn[0]
+    m.grad_norms = gn_all
     return m
 
 

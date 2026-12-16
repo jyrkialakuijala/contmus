@@ -878,6 +878,8 @@ def stagewise(t):
 def boosted_trees(t):
     """Gradient boosting (sklearn HistGradientBoosting) on [K × 16 readings, 32 PCs], depth
     3, early stopping on an internal split; learning rate chosen on validation (0.03, 0.1)."""
+    if t.K < 2:
+        return [(0.0, 0.0, 1.0, "GBT (single class)")]
     from sklearn.ensemble import HistGradientBoostingClassifier
     mu = t.xs.mean(0)
     V = torch.linalg.svd(t.xs - mu, full_matrices=False).Vh[:32]
@@ -920,14 +922,15 @@ def class_mahalanobis(t):
     covariance in the top-32 PCs (soft QDA), as one extra column per model (log-softmaxed)."""
     mu0 = t.xs.mean(0)
     V = torch.linalg.svd(t.xs - mu0, full_matrices=False).Vh[:32]
+    d = len(V)
     P = lambda x: (x - mu0) @ V.T
     zs = P(t.xs)
     pooled = torch.cov(zs.T)
     params = []
     for k in range(t.K):
         z = zs[t.ys == k]
-        m = z.mean(0) if len(z) else torch.zeros(32)
-        S = (torch.cov(z.T) if len(z) > 2 else pooled) * 0.5 + 0.5 * pooled + 1e-4 * torch.eye(32)
+        m = z.mean(0) if len(z) else torch.zeros(d)
+        S = (torch.cov(z.T) if len(z) > 2 else pooled) * 0.5 + 0.5 * pooled + 1e-4 * torch.eye(d)
         params.append((m, torch.linalg.inv(S), torch.logdet(S)))
 
     def col(x):

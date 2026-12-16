@@ -41,7 +41,7 @@ def main():
         ts, _, _ = texts(t)
         lab = label_names(t)
         rng = np.random.default_rng(0)
-        y = t.ys.numpy()
+        y = t.ys.cpu().numpy()
         per = max(2, 40 // t.K)
         idx = np.concatenate([rng.permutation(np.flatnonzero(y == k))[:per] for k in range(t.K)])[:60]
         rng.shuffle(idx)

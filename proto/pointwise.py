@@ -177,7 +177,7 @@ def fit(x, y, n_classes, signed=True, ladder=True, steps=600, lr=0.05,
     opt = torch.optim.Adam(groups)
     # cosine=True: every learning rate follows a cosine from its start value to 0
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=steps) if cosine else None
-    gen = torch.Generator().manual_seed(seed)
+    gen = torch.Generator(device="cpu").manual_seed(seed)
     for step in range(steps):
         idx = torch.randperm(n, generator=gen, device="cpu")[:batch].to(m.X.device)
         opt.zero_grad()
@@ -243,8 +243,8 @@ def main():
                 m = fit(z, ytr, prob.n_classes, seed=s, **kw)
                 res[name][n].append(bits(m, zt, yte).mean() - bayes)
                 info[name].setdefault(n, []).append(
-                    (m.level_weights().detach().numpy(),
-                     np.exp(m.log_scale.detach().numpy()), m.log_a.exp().item()))
+                    (m.level_weights().detach().cpu().numpy(),
+                     np.exp(m.log_scale.detach().cpu().numpy()), m.log_a.exp().item()))
             print(f"  n={n:<6} seed={s} done in {time.time() - t0:6.1f}s", flush=True)
 
     head = f"{'one key per data point':<24}" + "".join(f"{'n=' + str(n):>14}" for n in args.sizes)
@@ -257,7 +257,7 @@ def main():
             for n in args.sizes))
 
     n = args.sizes[-1]
-    taus = Pointwise(z[:2], ytr[:2], prob.n_classes).taus.numpy()
+    taus = Pointwise(z[:2], ytr[:2], prob.n_classes).taus.cpu().numpy()
     print(f"\nLearned temperature weights at n={n} (mean over seeds):")
     print(f"{'tau':<22}" + "".join(f"{t:7.2f}" for t in taus))
     for name, _ in VARIANTS[1:]:

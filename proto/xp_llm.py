@@ -82,11 +82,11 @@ def main():
         return np.array(P)
     P = run(t.xt[:n], tt[:n])
     nv = min(50, len(tv))
-    Pv, yv = run(t.xv[:nv], tv[:nv]), t.yv[:nv].numpy()
+    Pv, yv = run(t.xv[:nv], tv[:nv]), t.yv[:nv].cpu().numpy()
     temper = lambda Q, T: (lambda L: np.exp(L - L.max(1, keepdims=True)) / np.exp(L - L.max(1, keepdims=True)).sum(1, keepdims=True))(np.log(Q) / T)
     Ts = np.exp(np.linspace(np.log(0.5), np.log(30), 40))
     Tb = Ts[int(np.argmin([-np.log2(temper(Pv, T)[np.arange(nv), yv]).mean() for T in Ts]))]
-    y = t.yt[:n].numpy()
+    y = t.yt[:n].cpu().numpy()
     bits = -np.log2(P[np.arange(n), y])
     d = np.load(HERE / "results" / "ideas" / "0" / f"bge__{t.name}_s0.npz")
     nl = lambda p: -np.log2(np.clip(p, 1e-12, 1))

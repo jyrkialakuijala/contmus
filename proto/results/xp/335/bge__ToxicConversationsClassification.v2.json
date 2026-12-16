@@ -1,0 +1,15 @@
+{
+ "task": "ToxicConversationsClassification.v2",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 1.333344798842803,
+ "llm_bits_cal": 0.7598687993995671,
+ "T": 4.081712772481271,
+ "llm_acc": 0.76,
+ "ref_bits": 0.2856330871582031,
+ "lr_bits": 0.2962538003921509,
+ "names": [
+  "not toxic",
+  "toxic"
+ ]
+}

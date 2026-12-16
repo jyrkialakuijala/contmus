@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm/CUADEffectiveDateLegalBenchClassification", "split": 1, "bits": 0.17418681402066766, "acc": 0.9338842975206612, "tag": "LR C=56.2341", "val_bits": 0.32250830469124625, "seconds": 5.9821038246154785, "device": "cpu"}

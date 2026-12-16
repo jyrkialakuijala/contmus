@@ -1,0 +1,1 @@
+{"idea": 1320, "task": "TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 0.988938856961411, "acc": 0.7411764705882353, "tag": "a=0.003 grid 42 refit batched on stored+val", "val_bits": 0.0, "seconds": 23.891956090927124, "device": "cpu"}

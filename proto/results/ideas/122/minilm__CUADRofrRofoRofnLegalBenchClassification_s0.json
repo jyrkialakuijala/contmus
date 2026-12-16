@@ -1,0 +1,1 @@
+{"idea": 122, "task": "minilm/CUADRofrRofoRofnLegalBenchClassification", "split": 0, "bits": 0.332289094956893, "acc": 0.9080459770114943, "tag": "C=10 Cc=1 T=1.5 a=0.001 finer C", "val_bits": 0.330855414032435, "seconds": 25.981930017471313, "device": "cuda"}

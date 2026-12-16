@@ -1,0 +1,17 @@
+{
+ "task": "WikipediaChemEngSpecialtiesClassification",
+ "n": 150,
+ "K": 4,
+ "llm_bits": 1.1330755860580033,
+ "llm_bits_cal": 0.8311398241814004,
+ "T": 3.308683280183026,
+ "llm_acc": 0.8,
+ "ref_bits": 0.3611738979816437,
+ "lr_bits": 0.4497348964214325,
+ "names": [
+  "Biochemists",
+  "Geochemists",
+  "Electrochemists",
+  "Atmospheric Chemists"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.007266894121466696,
+ "forget_bits_removed": 0.19388219943447865,
+ "forget_bits_retrained": 0.2866298804171482,
+ "test_bits_full": 0.2954984273667274,
+ "test_bits_removed": 0.29609178698302197,
+ "test_bits_retrained": 0.3002935612654547,
+ "task": "ImdbClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.5
+ ]
+}

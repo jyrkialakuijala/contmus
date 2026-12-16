@@ -1,0 +1,1 @@
+{"task": "PatentClassification.v2", "val_bits": 1.8327007293701172, "test_bits": 2.0161800384521484, "acc": 0.5049999952316284, "epochs": 3}

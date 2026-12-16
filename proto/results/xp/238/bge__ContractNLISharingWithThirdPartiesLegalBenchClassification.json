@@ -1,0 +1,13 @@
+{
+ "random": 0.6843331505574681,
+ "lr_margin": 0.5299168215763223,
+ "reading_entropy": 0.5835265853524653,
+ "n_labelled": 19,
+ "task": "ContractNLISharingWithThirdPartiesLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

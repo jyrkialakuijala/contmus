@@ -1,0 +1,15 @@
+{
+ "half": 0.303635179109052,
+ "half_plus_memory": 0.26834518361789583,
+ "refit_all": 0.25555015286346483,
+ "lr_half": 0.3167632581789348,
+ "lr_all": 0.2787738446290262,
+ "share_of_refit_gain": 0.7339082089904191,
+ "task": "ToxicChatClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  0.03,
+  1.25
+ ]
+}

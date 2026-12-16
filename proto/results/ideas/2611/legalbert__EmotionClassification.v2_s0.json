@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/EmotionClassification.v2", "split": 0, "bits": 2.007476090485432, "acc": 0.471, "tag": "LR C=10", "val_bits": 2.0192433157750735, "seconds": 75.8786973953247, "device": "cpu"}

@@ -1,0 +1,15 @@
+{
+ "task": "CUADIrrevocableOrPerpetualLicenseLegalBenchClassification",
+ "n": 143,
+ "K": 2,
+ "llm_bits": 0.35345626780916384,
+ "llm_bits_cal": 0.29408957791678514,
+ "T": 1.4285854494011325,
+ "llm_acc": 0.9300699300699301,
+ "ref_bits": 0.280565083026886,
+ "lr_bits": 0.2308228462934494,
+ "names": [
+  "0",
+  "1"
+ ]
+}

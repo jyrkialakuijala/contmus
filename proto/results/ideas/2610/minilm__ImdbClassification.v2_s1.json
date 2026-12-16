@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm/ImdbClassification.v2", "split": 1, "bits": 0.7177204906250993, "acc": 0.744, "tag": "C=1 Cc=1 T=1.5 a=0.003", "val_bits": 0.6633254511982214, "seconds": 67.98426246643066, "device": "cpu"}

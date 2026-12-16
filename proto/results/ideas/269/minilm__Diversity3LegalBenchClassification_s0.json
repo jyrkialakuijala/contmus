@@ -1,0 +1,1 @@
+{"idea": 269, "task": "minilm/Diversity3LegalBenchClassification", "split": 0, "bits": 0.9327138689760135, "acc": 0.6274509803921569, "tag": "C=10 Cc=0.03 T=1.25 a=0.003 +bge bank, concat LR", "val_bits": 0.7992846373396789, "seconds": 23.151102304458618, "device": "cuda"}

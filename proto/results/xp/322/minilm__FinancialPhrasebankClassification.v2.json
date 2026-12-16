@@ -1,0 +1,1 @@
+{"task": "FinancialPhrasebankClassification.v2", "val_bits": 0.26526978611946106, "test_bits": 0.25699326395988464, "acc": 0.9340000152587891, "epochs": 3}

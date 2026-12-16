@@ -1,0 +1,1 @@
+{"task": "PoemSentimentClassification.v2", "val_bits": 0.9519377946853638, "test_bits": 0.9109058976173401, "acc": 0.7842779159545898, "epochs": 4}

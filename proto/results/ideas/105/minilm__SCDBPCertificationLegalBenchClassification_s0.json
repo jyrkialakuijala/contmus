@@ -1,0 +1,1 @@
+{"idea": 105, "task": "minilm/SCDBPCertificationLegalBenchClassification", "split": 0, "bits": 0.8880724265916897, "acc": 0.7616580310880829, "tag": "C=1 Cc=1 T=1.25 a=0.003 density gate", "val_bits": 0.9489292781230765, "seconds": 28.698471307754517, "device": "cuda"}

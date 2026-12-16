@@ -1,0 +1,1 @@
+{"task": "AmazonPolarityClassification.v2", "val_bits": 0.37047243118286133, "test_bits": 0.3856450915336609, "acc": 0.893000066280365, "epochs": 2}

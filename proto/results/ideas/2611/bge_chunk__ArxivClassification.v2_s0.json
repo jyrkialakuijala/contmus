@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/ArxivClassification.v2", "split": 0, "bits": 0.8316812729656976, "acc": 0.825, "tag": "LR C=31.6228", "val_bits": 0.935583398125379, "seconds": 119.47627067565918, "device": "cpu"}

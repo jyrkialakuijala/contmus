@@ -1,0 +1,13 @@
+{
+ "random": 1.5887868653130959,
+ "lr_margin": 1.5211747280825698,
+ "reading_entropy": 1.545536215030081,
+ "n_labelled": 200,
+ "task": "WikipediaChemFieldsClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

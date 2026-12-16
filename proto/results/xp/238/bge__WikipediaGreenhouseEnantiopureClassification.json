@@ -1,0 +1,13 @@
+{
+ "random": 0.05175494697345124,
+ "lr_margin": 0.024278936797791043,
+ "reading_entropy": 0.019291014080528822,
+ "n_labelled": 39,
+ "task": "WikipediaGreenhouseEnantiopureClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

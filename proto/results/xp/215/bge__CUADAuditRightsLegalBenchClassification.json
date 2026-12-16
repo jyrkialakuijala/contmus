@@ -1,0 +1,10 @@
+{
+ "skipped": "K < 4",
+ "task": "CUADAuditRightsLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  0.1,
+  1.5
+ ]
+}

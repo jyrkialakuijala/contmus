@@ -1,0 +1,1 @@
+{"idea": 406, "task": "ml_bgem3/MLScandiSent_en", "split": 0, "bits": 0.14912082968379045, "acc": 0.972, "tag": "C=10 Cc=0.03 T=1.5 a=0.003 (not parallel: reference)", "val_bits": 0.06700790004378256, "seconds": 65.97524118423462, "device": "cuda"}

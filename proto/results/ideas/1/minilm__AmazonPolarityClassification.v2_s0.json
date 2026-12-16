@@ -1,0 +1,1 @@
+{"idea": 1, "task": "minilm/AmazonPolarityClassification.v2", "split": 0, "bits": 0.5979719092792011, "acc": 0.81, "tag": "C=1 Cc=0.1 T=1.5 a=0.001 d₁=1.01", "val_bits": 0.6532097991355876, "seconds": 17.108525276184082, "device": "cuda"}

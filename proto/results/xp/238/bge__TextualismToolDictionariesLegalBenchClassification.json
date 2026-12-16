@@ -1,0 +1,13 @@
+{
+ "random": 0.41093429455230046,
+ "lr_margin": 0.2703279051029315,
+ "reading_entropy": 0.377219686327057,
+ "n_labelled": 14,
+ "task": "TextualismToolDictionariesLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

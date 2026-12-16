@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.006606563935342701,
+ "forget_bits_removed": 0.6746699834771974,
+ "forget_bits_retrained": 0.7932237158254096,
+ "test_bits_full": 0.7879005962121144,
+ "test_bits_removed": 0.7976749774872812,
+ "test_bits_retrained": 0.8016872119591794,
+ "task": "FrenkEnClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  0.03,
+  1.5
+ ]
+}

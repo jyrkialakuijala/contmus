@@ -1,0 +1,25 @@
+{
+ "K": 10,
+ "held_out": [
+  0,
+  7
+ ],
+ "n_in": 656,
+ "n_out": 212,
+ "auroc": {
+  "ref_maxprob": 0.7971266682006443,
+  "lr_maxprob": 0.7998303037275656,
+  "density": 0.5574019213069489,
+  "nn_cos": 0.6430338242061666
+ },
+ "open_bits_density": 1.4891760833736063,
+ "open_bits_lr_maxprob": 1.5593531634552746,
+ "open_bits_ref_maxprob": 1.3498586537595392,
+ "task": "WikipediaChemFieldsClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

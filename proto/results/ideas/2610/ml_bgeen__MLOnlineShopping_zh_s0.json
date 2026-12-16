@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "ml_bgeen/MLOnlineShopping_zh", "split": 0, "bits": 0.8645777621241972, "acc": 0.668, "tag": "C=3 Cc=0.1 T=1.25 a=0.003", "val_bits": 0.8947858337015683, "seconds": 73.6665952205658, "device": "cuda"}

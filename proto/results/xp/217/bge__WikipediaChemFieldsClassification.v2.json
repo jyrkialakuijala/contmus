@@ -1,0 +1,15 @@
+{
+ "half": 1.4293155757711025,
+ "half_plus_memory": 1.2624264112828618,
+ "refit_all": 1.2471562113209573,
+ "lr_half": 1.6887202971319344,
+ "lr_all": 1.5166406733663866,
+ "share_of_refit_gain": 0.9161712053179469,
+ "task": "WikipediaChemFieldsClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 130, "task": "minilm/LearnedHandsDivorceLegalBenchClassification", "split": 0, "bits": 0.6315090725124655, "acc": 0.7948717948717948, "tag": "C=0.1 Cc=1 T=1.5 a=0.001 class gain", "val_bits": 0.35504802238700434, "seconds": 58.850414514541626, "device": "cuda"}

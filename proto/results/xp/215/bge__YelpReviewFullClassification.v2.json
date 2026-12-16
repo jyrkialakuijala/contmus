@@ -1,0 +1,25 @@
+{
+ "K": 5,
+ "held_out": [
+  3,
+  4
+ ],
+ "n_in": 586,
+ "n_out": 208,
+ "auroc": {
+  "ref_maxprob": 0.31341887634549753,
+  "lr_maxprob": 0.28741139406668414,
+  "density": 0.7088146495143082,
+  "nn_cos": 0.7021774087687057
+ },
+ "open_bits_density": 1.5575043656376337,
+ "open_bits_lr_maxprob": 1.5440769440044655,
+ "open_bits_ref_maxprob": 1.5537113806504441,
+ "task": "YelpReviewFullClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  0.03,
+  1.25
+ ]
+}

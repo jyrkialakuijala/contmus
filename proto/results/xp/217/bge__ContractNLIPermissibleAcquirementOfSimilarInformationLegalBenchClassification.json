@@ -1,0 +1,15 @@
+{
+ "half": 0.45882099980076557,
+ "half_plus_memory": 0.4681577478229039,
+ "refit_all": 0.3394848311764335,
+ "lr_half": 0.4215640456067819,
+ "lr_all": 0.3325562916003575,
+ "share_of_refit_gain": -0.07823904629894944,
+ "task": "ContractNLIPermissibleAcquirementOfSimilarInformationLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  100.0,
+  0.03,
+  1.5
+ ]
+}

@@ -1,0 +1,1 @@
+{"task": "ContractNLISharingWithThirdPartiesLegalBenchClassification", "val_bits": 0.5865458846092224, "test_bits": 0.5544419884681702, "acc": 0.8723403811454773, "epochs": 4}

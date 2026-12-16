@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "pair/sprintduplicates", "split": 0, "bits": 0.04932316122654349, "acc": 0.992, "tag": "LR C=17.7828", "val_bits": 0.11583882580312863, "seconds": 35.074918270111084, "device": "cpu"}

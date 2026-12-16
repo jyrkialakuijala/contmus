@@ -1,0 +1,15 @@
+{
+ "task": "SDSGlovesClassification.v2",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.1980725374276373,
+ "llm_bits_cal": 0.19256499596972268,
+ "T": 0.845158402135698,
+ "llm_acc": 0.98,
+ "ref_bits": 0.09399835765361786,
+ "lr_bits": 0.10588925331830978,
+ "names": [
+  "gloves_not_mandatory",
+  "gloves_mandatory"
+ ]
+}

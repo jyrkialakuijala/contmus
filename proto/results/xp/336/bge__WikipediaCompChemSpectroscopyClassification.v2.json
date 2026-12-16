@@ -1,0 +1,15 @@
+{
+ "task": "WikipediaCompChemSpectroscopyClassification.v2",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 1.9641065548593444,
+ "llm_bits_cal": 0.8429759024555264,
+ "T": 7.663094323935529,
+ "llm_acc": 0.68,
+ "ref_bits": 0.2009168565273285,
+ "lr_bits": 0.24140480160713196,
+ "names": [
+  "Computational Chemists",
+  "Spectroscopists"
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/PoemSentimentClassification.v2", "split": 0, "bits": 0.755339725319498, "acc": 0.7952468007312614, "tag": "C=1 Cc=1 T=1.25 a=0.001 reads mrl128", "val_bits": 0.7693773892562973, "seconds": 214.12596988677979, "device": "cpu"}

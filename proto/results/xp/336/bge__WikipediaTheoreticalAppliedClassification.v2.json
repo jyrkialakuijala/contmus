@@ -1,0 +1,15 @@
+{
+ "task": "WikipediaTheoreticalAppliedClassification.v2",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 1.6832276509139703,
+ "llm_bits_cal": 0.7976109607692276,
+ "T": 5.592722948505173,
+ "llm_acc": 0.7066666666666667,
+ "ref_bits": 0.6250064373016357,
+ "lr_bits": 0.6595221757888794,
+ "names": [
+  "Theoretical and Fundamental Chemistry",
+  "Applied and Interdisciplinary Chemistry"
+ ]
+}

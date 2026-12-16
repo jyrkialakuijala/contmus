@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "gte/ArxivClassification.v2", "split": 0, "bits": 0.9292229599630454, "acc": 0.806, "tag": "LR C=31.6228", "val_bits": 1.0783324543709445, "seconds": 43.20873284339905, "device": "cpu"}

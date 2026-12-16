@@ -1,0 +1,1 @@
+{"task": "EmotionClassification.v2", "val_bits": 1.1048063039779663, "test_bits": 1.111982822418213, "acc": 0.7300000190734863, "epochs": 4}

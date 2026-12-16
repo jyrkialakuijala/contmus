@@ -1,0 +1,15 @@
+{
+ "half": 0.018269163970015535,
+ "half_plus_memory": 0.015159776476589695,
+ "refit_all": 0.011707548445927838,
+ "lr_half": 0.02119059127071679,
+ "lr_all": 0.015131796349092737,
+ "share_of_refit_gain": 0.47387529519388566,
+ "task": "WikipediaBioMetChemClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  0.03,
+  1.5
+ ]
+}

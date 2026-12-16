@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mpnet/CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.0922183998243524, "acc": 0.9838709677419355, "tag": "LR C=1778.28", "val_bits": 0.189717486693294, "seconds": 7.693878650665283, "device": "cpu"}

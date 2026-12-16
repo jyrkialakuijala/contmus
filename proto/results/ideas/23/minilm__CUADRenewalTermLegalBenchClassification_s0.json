@@ -1,0 +1,1 @@
+{"idea": 23, "task": "minilm/CUADRenewalTermLegalBenchClassification", "split": 0, "bits": 0.32135014711584176, "acc": 0.9540816326530611, "tag": "C=1000 Cc=0.1 T=1.25 a=0.001 shifted shape", "val_bits": 0.0360371054883879, "seconds": 65.3825511932373, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"task": "NYSJudicialEthicsLegalBenchClassification", "val_bits": 1.0350801944732666, "test_bits": 1.0541938543319702, "acc": 0.5, "epochs": 1}

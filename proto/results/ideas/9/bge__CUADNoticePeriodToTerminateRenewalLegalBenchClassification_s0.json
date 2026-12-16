@@ -1,0 +1,1 @@
+{"idea": 9, "task": "CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.1900877901820913, "acc": 0.956140350877193, "tag": "C=1000 Cc=1 T=1.5 a=0.003 dense peak", "val_bits": 0.09589180280410803, "seconds": 53.80935621261597, "device": "cpu"}

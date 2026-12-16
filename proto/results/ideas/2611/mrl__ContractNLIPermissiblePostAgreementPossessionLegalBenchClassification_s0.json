@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mrl/ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification", "split": 0, "bits": 0.3073745425996193, "acc": 0.9166666666666666, "tag": "LR C=3162.28", "val_bits": 0.024217456012698174, "seconds": 10.795202493667603, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"task": "ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification", "val_bits": 0.5348380208015442, "test_bits": 0.6289014220237732, "acc": 0.8472222089767456, "epochs": 4}

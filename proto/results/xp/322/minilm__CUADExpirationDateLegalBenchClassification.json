@@ -1,0 +1,1 @@
+{"task": "CUADExpirationDateLegalBenchClassification", "val_bits": 0.23532815277576447, "test_bits": 0.2622591257095337, "acc": 0.9365079402923584, "epochs": 3}

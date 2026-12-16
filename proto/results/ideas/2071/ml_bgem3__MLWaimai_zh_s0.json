@@ -1,0 +1,1 @@
+{"idea": 2071, "task": "ml_bgem3/MLWaimai_zh", "split": 0, "bits": 0.4133648807010864, "acc": 0.888, "tag": "LR C=100", "val_bits": 0.4900882798678531, "seconds": 24.146573305130005, "device": "cuda"}

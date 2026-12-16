@@ -1,0 +1,15 @@
+{
+ "task": "CUADSourceCodeEscrowLegalBenchClassification",
+ "n": 62,
+ "K": 2,
+ "llm_bits": 5.714993124207668,
+ "llm_bits_cal": 1.0283045485695814,
+ "T": 19.712729726091947,
+ "llm_acc": 0.46774193548387094,
+ "ref_bits": 0.22943122684955597,
+ "lr_bits": 0.20090313255786896,
+ "names": [
+  "0",
+  "1"
+ ]
+}

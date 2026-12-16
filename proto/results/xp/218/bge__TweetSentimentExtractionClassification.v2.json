@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.30182581889685134,
+ "forget_bits_removed": 0.9414945057028327,
+ "forget_bits_retrained": 1.1314469951795731,
+ "test_bits_full": 1.0716532951644975,
+ "test_bits_removed": 1.081839880836138,
+ "test_bits_retrained": 1.0866437595132676,
+ "task": "TweetSentimentExtractionClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  0.1,
+  1.5
+ ]
+}

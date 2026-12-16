@@ -1,0 +1,13 @@
+{
+ "random": 1.6441208555227633,
+ "lr_margin": 1.605663692014186,
+ "reading_entropy": 1.7142505450786163,
+ "n_labelled": 117,
+ "task": "EmotionClassification.v2",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

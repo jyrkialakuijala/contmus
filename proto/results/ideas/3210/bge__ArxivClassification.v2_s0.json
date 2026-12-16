@@ -1,0 +1,1 @@
+{"idea": 3210, "task": "ArxivClassification.v2", "split": 0, "bits": 0.8749662774184617, "acc": 0.797, "tag": "LR C=31.6228", "val_bits": 0.9956934034579553, "seconds": 70.67671608924866, "device": "cpu"}

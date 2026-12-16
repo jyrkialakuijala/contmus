@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mpnet/ContractNLINoLicensingLegalBenchClassification", "split": 0, "bits": 0.21275295109109055, "acc": 0.9529411764705882, "tag": "LR C=56.2341", "val_bits": 0.4516447693605133, "seconds": 19.936737060546875, "device": "cpu"}

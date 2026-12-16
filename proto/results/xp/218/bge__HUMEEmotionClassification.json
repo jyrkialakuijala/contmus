@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 6.640646603576192e-05,
+ "forget_bits_removed": 1.0440087123785058,
+ "forget_bits_retrained": 1.4487068285218865,
+ "test_bits_full": 1.229414524737157,
+ "test_bits_removed": 1.2590261574692896,
+ "test_bits_retrained": 1.2724273426686787,
+ "task": "HUMEEmotionClassification",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  1.0,
+  1.5
+ ]
+}

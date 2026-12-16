@@ -1,0 +1,20 @@
+{
+ "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2",
+ "n": 150,
+ "K": 7,
+ "llm_bits": 6.2096455211226,
+ "llm_bits_cal": 2.5636169920172174,
+ "T": 6.211792322823781,
+ "llm_acc": 0.24,
+ "ref_bits": 2.339423418045044,
+ "lr_bits": 2.334817409515381,
+ "names": [
+  "Background",
+  "Clarification",
+  "Communicate",
+  "Criticism",
+  "Humor",
+  "Implications",
+  "Support"
+ ]
+}

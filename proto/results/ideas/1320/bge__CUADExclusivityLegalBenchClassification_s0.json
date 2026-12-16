@@ -1,0 +1,1 @@
+{"idea": 1320, "task": "CUADExclusivityLegalBenchClassification", "split": 0, "bits": 0.45575719805963644, "acc": 0.8854166666666666, "tag": "a=0.001 grid 34 refit batched on stored+val", "val_bits": 0.0, "seconds": 26.58627223968506, "device": "cpu"}

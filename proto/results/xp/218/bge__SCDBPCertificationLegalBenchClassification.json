@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.0006748034758084059,
+ "forget_bits_removed": 0.710642754785219,
+ "forget_bits_retrained": 0.7258107449658153,
+ "test_bits_full": 0.784891931949977,
+ "test_bits_removed": 0.7924512366997071,
+ "test_bits_retrained": 0.7923599609807104,
+ "task": "SCDBPCertificationLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  0.1,
+  0.03,
+  1.5
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "skipped": "K < 4",
+ "task": "ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  100.0,
+  1.0,
+  1.25
+ ]
+}

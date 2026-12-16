@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_instr/WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.04705875986689701, "acc": 0.9903448275862069, "tag": "LR C=3162.28", "val_bits": 0.03549667042199787, "seconds": 35.59639835357666, "device": "cpu"}

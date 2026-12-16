@@ -1,0 +1,13 @@
+{
+ "random": 2.564602929690272,
+ "lr_margin": 2.509907201880249,
+ "reading_entropy": 2.6031018148476956,
+ "n_labelled": 39,
+ "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  0.03,
+  1.25
+ ]
+}

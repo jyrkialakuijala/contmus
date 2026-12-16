@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "gte/EmotionClassification.v2", "split": 0, "bits": 1.4965395096531857, "acc": 0.627, "tag": "LR C=17.7828", "val_bits": 1.4987334382985542, "seconds": 37.24966549873352, "device": "cpu"}

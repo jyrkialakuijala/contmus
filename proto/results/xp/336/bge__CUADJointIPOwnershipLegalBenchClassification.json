@@ -1,0 +1,15 @@
+{
+ "task": "CUADJointIPOwnershipLegalBenchClassification",
+ "n": 99,
+ "K": 2,
+ "llm_bits": 0.6189815106144838,
+ "llm_bits_cal": 0.4455115658906647,
+ "T": 3.674927863893152,
+ "llm_acc": 0.8686868686868687,
+ "ref_bits": 0.18293523788452148,
+ "lr_bits": 0.19415834546089172,
+ "names": [
+  "0",
+  "1"
+ ]
+}

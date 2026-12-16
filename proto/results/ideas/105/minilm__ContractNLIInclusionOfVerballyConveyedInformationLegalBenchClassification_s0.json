@@ -1,0 +1,1 @@
+{"idea": 105, "task": "minilm/ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification", "split": 0, "bits": 0.6258891691629694, "acc": 0.9054054054054055, "tag": "C=10 Cc=0.03 T=1.25 a=0.003 density gate", "val_bits": 0.8431849729664065, "seconds": 32.48208546638489, "device": "cuda"}

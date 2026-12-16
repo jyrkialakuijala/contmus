@@ -1,0 +1,1 @@
+{"task": "DBpediaClassification.v2", "val_bits": 0.28077754378318787, "test_bits": 0.2330702692270279, "acc": 0.9810000658035278, "epochs": 4}

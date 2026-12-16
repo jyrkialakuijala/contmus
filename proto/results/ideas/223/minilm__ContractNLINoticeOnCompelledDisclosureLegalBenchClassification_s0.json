@@ -1,0 +1,1 @@
+{"idea": 223, "task": "minilm/ContractNLINoticeOnCompelledDisclosureLegalBenchClassification", "split": 0, "bits": 0.1540632413693967, "acc": 0.9466666666666668, "tag": "C=1000 Cc=0.1 T=1.25 a=0.003 edited (19 dropped)", "val_bits": 0.2655843010313107, "seconds": 84.59892511367798, "device": "cuda"}

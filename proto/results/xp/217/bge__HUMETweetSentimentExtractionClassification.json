@@ -1,0 +1,15 @@
+{
+ "half": 1.0416336375074629,
+ "half_plus_memory": 1.0073670099944179,
+ "refit_all": 0.9869941576532133,
+ "lr_half": 1.118022075597689,
+ "lr_all": 1.039711888848174,
+ "share_of_refit_gain": 0.6271404413887356,
+ "task": "HUMETweetSentimentExtractionClassification",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  1.0,
+  1.25
+ ]
+}

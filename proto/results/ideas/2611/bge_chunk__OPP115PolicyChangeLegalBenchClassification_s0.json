@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/OPP115PolicyChangeLegalBenchClassification", "split": 0, "bits": 0.34971435131738726, "acc": 0.9090909090909091, "tag": "LR C=10", "val_bits": 0.30296400896420145, "seconds": 8.718173742294312, "device": "cpu"}

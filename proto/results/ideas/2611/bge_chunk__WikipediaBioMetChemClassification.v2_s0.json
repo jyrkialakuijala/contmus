@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/WikipediaBioMetChemClassification.v2", "split": 0, "bits": 0.016081888905870808, "acc": 0.995, "tag": "LR C=3162.28", "val_bits": 0.004300991756927452, "seconds": 19.877217769622803, "device": "cpu"}

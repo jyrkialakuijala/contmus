@@ -1,0 +1,1 @@
+{"task": "WikipediaChemistryTopicsClassification", "val_bits": 0.4525448977947235, "test_bits": 0.4219598174095154, "acc": 0.9350000619888306, "epochs": 4}

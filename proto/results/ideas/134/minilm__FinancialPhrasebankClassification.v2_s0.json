@@ -1,0 +1,1 @@
+{"idea": 134, "task": "minilm/FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.43542720518212275, "acc": 0.888, "tag": "C=10 Cc=0.1 T=1.25 a=0.003 family sentiment/emotion ×2", "val_bits": 0.3453478568134429, "seconds": 58.15466332435608, "device": "cuda"}

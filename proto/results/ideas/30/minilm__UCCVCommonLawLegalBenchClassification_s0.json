@@ -1,0 +1,1 @@
+{"idea": 30, "task": "minilm/UCCVCommonLawLegalBenchClassification", "split": 0, "bits": 0.7971285135553642, "acc": 0.7000000000000001, "tag": "C=10 Cc=0.03 T=1.5 a=0.001 agreement gate", "val_bits": 0.8796340680264194, "seconds": 29.026289463043213, "device": "cuda"}

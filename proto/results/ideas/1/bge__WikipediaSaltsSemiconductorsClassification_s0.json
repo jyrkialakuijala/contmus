@@ -1,0 +1,1 @@
+{"idea": 1, "task": "WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.14469752801792693, "acc": 0.9715447154471545, "tag": "C=1000 Cc=1 T=1.5 a=0.001 d₁=0.487", "val_bits": 0.09761830229610774, "seconds": 523.8229703903198, "device": "cpu"}

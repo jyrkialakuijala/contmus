@@ -1,0 +1,1 @@
+{"task": "Diversity5LegalBenchClassification", "val_bits": 0.6935234069824219, "test_bits": 0.708450198173523, "acc": 0.7843137383460999, "epochs": 4}

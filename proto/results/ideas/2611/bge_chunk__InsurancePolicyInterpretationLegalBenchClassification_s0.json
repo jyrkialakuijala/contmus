@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 1.9968781781106997, "acc": 0.2463768115942029, "tag": "LR C=1", "val_bits": 1.6905717865482939, "seconds": 13.00918984413147, "device": "cpu"}

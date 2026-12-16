@@ -1,0 +1,1 @@
+{"task": "CUADGoverningLawLegalBenchClassification", "val_bits": 0.006016847677528858, "test_bits": 0.007251186296343803, "acc": 1.0, "epochs": 4}

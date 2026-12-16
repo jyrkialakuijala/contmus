@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/YahooAnswersTopicsClassification.v2", "split": 0, "bits": 1.9111681719906217, "acc": 0.575, "tag": "C=1 Cc=1 T=1.5 a=0.003 reads mrl256", "val_bits": 1.8725610990248334, "seconds": 818.8983483314514, "device": "cpu"}

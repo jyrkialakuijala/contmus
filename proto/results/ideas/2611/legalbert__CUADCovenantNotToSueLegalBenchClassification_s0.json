@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/CUADCovenantNotToSueLegalBenchClassification", "split": 0, "bits": 0.15584195823210953, "acc": 0.9490445859872612, "tag": "LR C=562.341", "val_bits": 0.18747055764373138, "seconds": 8.788607120513916, "device": "cpu"}

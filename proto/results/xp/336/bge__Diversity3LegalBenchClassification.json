@@ -1,0 +1,15 @@
+{
+ "task": "Diversity3LegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.32623646403701856,
+ "llm_bits_cal": 0.5475708846756615,
+ "T": 0.5,
+ "llm_acc": 0.92,
+ "ref_bits": 0.7584162354469299,
+ "lr_bits": 0.6772003173828125,
+ "names": [
+  "0",
+  "1"
+ ]
+}

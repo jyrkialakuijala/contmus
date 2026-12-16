@@ -1,0 +1,25 @@
+{
+ "K": 6,
+ "held_out": [
+  3,
+  4
+ ],
+ "n_in": 493,
+ "n_out": 368,
+ "auroc": {
+  "ref_maxprob": 0.8059187318105653,
+  "lr_maxprob": 0.7437439368551019,
+  "density": 0.7585104506570244,
+  "nn_cos": 0.7996020372166858
+ },
+ "open_bits_density": 1.2221034613082336,
+ "open_bits_lr_maxprob": 1.3992173379422361,
+ "open_bits_ref_maxprob": 1.2264866200753437,
+ "task": "TweetTopicSingleClassification.v2",
+ "a": 0.003,
+ "setting": [
+  10.0,
+  1.0,
+  1.5
+ ]
+}

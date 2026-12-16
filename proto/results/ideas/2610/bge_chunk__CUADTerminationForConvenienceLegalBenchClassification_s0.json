@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "bge_chunk/CUADTerminationForConvenienceLegalBenchClassification", "split": 0, "bits": 0.18286040401060244, "acc": 0.9587155963302753, "tag": "C=100 Cc=1 T=1.5 a=0.001", "val_bits": 0.11597574965694703, "seconds": 64.52903342247009, "device": "cpu"}

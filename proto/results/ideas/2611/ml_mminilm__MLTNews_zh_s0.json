@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "ml_mminilm/MLTNews_zh", "split": 0, "bits": 2.4838838438833357, "acc": 0.445, "tag": "LR C=3.16228", "val_bits": 2.535340419995938, "seconds": 23.219701766967773, "device": "cuda"}

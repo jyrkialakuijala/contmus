@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_simcse/CUADCompetitiveRestrictionExceptionLegalBenchClassification", "split": 0, "bits": 0.6363580261640513, "acc": 0.8141592920353983, "tag": "LR C=5.62341", "val_bits": 0.7550008830490651, "seconds": 6.512653112411499, "device": "cpu"}

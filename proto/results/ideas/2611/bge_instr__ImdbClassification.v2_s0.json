@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_instr/ImdbClassification.v2", "split": 0, "bits": 0.35512814712217416, "acc": 0.894, "tag": "LR C=5.62341", "val_bits": 0.3029715779159284, "seconds": 20.154426097869873, "device": "cpu"}

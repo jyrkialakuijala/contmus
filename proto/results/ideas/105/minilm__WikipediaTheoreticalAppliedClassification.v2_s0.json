@@ -1,0 +1,1 @@
+{"idea": 105, "task": "minilm/WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.6452317652792375, "acc": 0.794, "tag": "C=1 Cc=0.03 T=1.5 a=0.003 density gate", "val_bits": 0.7028104622453739, "seconds": 40.81117796897888, "device": "cuda"}

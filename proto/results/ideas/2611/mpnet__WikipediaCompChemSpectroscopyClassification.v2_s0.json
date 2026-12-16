@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mpnet/WikipediaCompChemSpectroscopyClassification.v2", "split": 0, "bits": 0.3324177573966906, "acc": 0.9072727272727272, "tag": "LR C=5.62341", "val_bits": 0.3708424609122565, "seconds": 32.83503222465515, "device": "cpu"}

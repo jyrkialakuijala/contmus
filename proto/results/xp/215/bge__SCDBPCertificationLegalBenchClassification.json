@@ -1,0 +1,10 @@
+{
+ "skipped": "K < 4",
+ "task": "SCDBPCertificationLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  0.1,
+  0.03,
+  1.5
+ ]
+}

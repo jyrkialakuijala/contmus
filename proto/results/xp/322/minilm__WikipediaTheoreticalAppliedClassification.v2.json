@@ -1,0 +1,1 @@
+{"task": "WikipediaTheoreticalAppliedClassification.v2", "val_bits": 0.6693275570869446, "test_bits": 0.7018777132034302, "acc": 0.76500004529953, "epochs": 2}

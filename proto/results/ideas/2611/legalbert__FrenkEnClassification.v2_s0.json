@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/FrenkEnClassification.v2", "split": 0, "bits": 0.8668941287623491, "acc": 0.667, "tag": "LR C=5.62341", "val_bits": 0.8804096097928107, "seconds": 27.040693759918213, "device": "cpu"}

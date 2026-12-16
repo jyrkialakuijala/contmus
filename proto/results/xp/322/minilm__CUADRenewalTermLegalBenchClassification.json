@@ -1,0 +1,1 @@
+{"task": "CUADRenewalTermLegalBenchClassification", "val_bits": 0.1323385387659073, "test_bits": 0.2394261658191681, "acc": 0.9591836333274841, "epochs": 3}

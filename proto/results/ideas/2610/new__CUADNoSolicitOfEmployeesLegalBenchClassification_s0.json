@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "new/CUADNoSolicitOfEmployeesLegalBenchClassification", "split": 0, "bits": 0.102192906380076, "acc": 0.972972972972973, "tag": "C=1000 Cc=0.03 T=1.5 a=0.001", "val_bits": 0.05188480809755877, "seconds": 53.86265230178833, "device": "cpu"}

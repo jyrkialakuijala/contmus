@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.00022074166433148164,
+ "forget_bits_removed": 0.049372396690452874,
+ "forget_bits_retrained": 0.51199451292784,
+ "test_bits_full": 0.2203630097501373,
+ "test_bits_removed": 0.22504900453035634,
+ "test_bits_retrained": 0.24914808825072782,
+ "task": "CanadaTaxCourtOutcomesLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  100.0,
+  1.0,
+  1.5
+ ]
+}

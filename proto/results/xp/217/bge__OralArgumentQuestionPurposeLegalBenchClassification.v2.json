@@ -1,0 +1,15 @@
+{
+ "half": 2.470922000447241,
+ "half_plus_memory": 2.482253864067038,
+ "refit_all": 2.3689404100335523,
+ "lr_half": 2.4960246937588666,
+ "lr_all": 2.469849929420075,
+ "share_of_refit_gain": -0.11111675718949857,
+ "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  0.03,
+  1.25
+ ]
+}

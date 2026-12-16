@@ -1,0 +1,1 @@
+{"idea": 270, "task": "SDSGlovesClassification.v2", "split": 0, "bits": 0.04180926886942861, "acc": 0.994, "tag": "C=0.1 Cc=0.1 T=1.5 a=0.001 +maxsim", "val_bits": 0.09959968827239245, "seconds": 228.92818117141724, "device": "cpu"}

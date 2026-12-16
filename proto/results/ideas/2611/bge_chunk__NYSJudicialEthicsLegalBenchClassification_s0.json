@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.098446110235355, "acc": 0.48, "tag": "LR C=5.62341", "val_bits": 1.005923431558987, "seconds": 6.880751609802246, "device": "cpu"}

@@ -1,0 +1,13 @@
+{
+ "random": 0.9525746941832824,
+ "lr_margin": 0.9635350047898751,
+ "reading_entropy": 0.9701143335444155,
+ "n_labelled": 9,
+ "task": "UCCVCommonLawLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  1.0,
+  1.5
+ ]
+}

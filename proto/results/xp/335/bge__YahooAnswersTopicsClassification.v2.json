@@ -1,0 +1,23 @@
+{
+ "task": "YahooAnswersTopicsClassification.v2",
+ "n": 150,
+ "K": 10,
+ "llm_bits": 3.662862091643374,
+ "llm_bits_cal": 2.1371256183210607,
+ "T": 2.978938758532595,
+ "llm_acc": 0.5933333333333334,
+ "ref_bits": 1.681057095527649,
+ "lr_bits": 1.8450688123703003,
+ "names": [
+  "Society & Culture",
+  "Science & Mathematics",
+  "Health",
+  "Education & Reference",
+  "Computers & Internet",
+  "Sports",
+  "Business & Finance",
+  "Entertainment & Music",
+  "Family & Relationships",
+  "Politics & Government"
+ ]
+}

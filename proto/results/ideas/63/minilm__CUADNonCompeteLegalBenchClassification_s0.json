@@ -1,0 +1,1 @@
+{"idea": 63, "task": "minilm/CUADNonCompeteLegalBenchClassification", "split": 0, "bits": 0.39714860916137695, "acc": null, "tag": "LR (1-NN 0.71 vs LR 0.84)", "val_bits": 0.457023948431015, "seconds": 59.745530128479004, "device": "cuda"}

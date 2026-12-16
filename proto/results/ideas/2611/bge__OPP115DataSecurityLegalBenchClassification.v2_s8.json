@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "OPP115DataSecurityLegalBenchClassification.v2", "split": 8, "bits": 0.35985122042169104, "acc": 0.9016393442622951, "tag": "LR C=3.16228", "val_bits": 0.4109210865290444, "seconds": 20.23640537261963, "device": "cpu"}

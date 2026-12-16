@@ -1,0 +1,1 @@
+{"idea": 67, "task": "minilm/WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.16155672117465286, "acc": 0.9473684210526315, "tag": "C=0.1 Cc=1 T=1.5 a=0.003 floor (8 levels)", "val_bits": 0.12585001063457452, "seconds": 58.15850353240967, "device": "cuda"}

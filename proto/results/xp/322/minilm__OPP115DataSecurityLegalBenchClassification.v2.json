@@ -1,0 +1,1 @@
+{"task": "OPP115DataSecurityLegalBenchClassification.v2", "val_bits": 0.3811742961406708, "test_bits": 0.3171704113483429, "acc": 0.9254843592643738, "epochs": 2}

@@ -1,0 +1,1 @@
+{"idea": 410, "task": "ml_bgem3/MLTenKGnad_de", "split": 0, "bits": 0.8433098490417693, "acc": 0.792, "tag": "C=10 Cc=1 T=1.25 a=0.001 +m3 colbert", "val_bits": 0.587445231363618, "seconds": 90.86211824417114, "device": "cuda"}

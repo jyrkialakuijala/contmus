@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.0008145337478709832,
+ "forget_bits_removed": 0.004563199739248005,
+ "forget_bits_retrained": 0.22027230666167133,
+ "test_bits_full": 0.1409383465180738,
+ "test_bits_removed": 0.14464316810811362,
+ "test_bits_retrained": 0.15057210808567373,
+ "task": "WikipediaChemistryTopicsClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.25
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "ml_bgeen/MLSIB200_ar", "split": 0, "bits": 3.577360596028979, "acc": 0.19804741980474197, "tag": "LR C=5.62341", "val_bits": 3.5477950225679415, "seconds": 25.694207668304443, "device": "cuda"}

@@ -1,0 +1,15 @@
+{
+ "task": "CUADChangeOfControlLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.8774583945028728,
+ "llm_bits_cal": 0.5771954949051925,
+ "T": 2.6820566901153593,
+ "llm_acc": 0.8133333333333334,
+ "ref_bits": 0.35669392347335815,
+ "lr_bits": 0.34516870975494385,
+ "names": [
+  "0",
+  "1"
+ ]
+}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mrl/SCDBPAccountabilityLegalBenchClassification", "split": 0, "bits": 0.47951791358552426, "acc": 0.8711340206185567, "tag": "LR C=5.62341", "val_bits": 0.602462556626901, "seconds": 19.104718923568726, "device": "cpu"}

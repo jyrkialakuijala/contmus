@@ -1,0 +1,13 @@
+{
+ "random": 0.5851471372459819,
+ "lr_margin": 0.6437048319264129,
+ "reading_entropy": 0.5802408685239457,
+ "n_labelled": 39,
+ "task": "LearnedHandsCrimeLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  1.0,
+  1.5
+ ]
+}

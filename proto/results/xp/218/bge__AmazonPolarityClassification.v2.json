@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 3.2097661197985583,
+ "forget_bits_removed": 0.17826002912878686,
+ "forget_bits_retrained": 0.1919728965489977,
+ "test_bits_full": 0.17757921287480788,
+ "test_bits_removed": 0.176704134869793,
+ "test_bits_retrained": 0.17629742757915642,
+ "task": "AmazonPolarityClassification.v2",
+ "a": 0.003,
+ "setting": [
+  0.3,
+  1.0,
+  1.25
+ ]
+}

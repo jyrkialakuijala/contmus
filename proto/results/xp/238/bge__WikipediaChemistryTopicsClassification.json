@@ -1,0 +1,13 @@
+{
+ "random": 0.2890325360734357,
+ "lr_margin": 0.2185242221957531,
+ "reading_entropy": 0.3063409447852458,
+ "n_labelled": 178,
+ "task": "WikipediaChemistryTopicsClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.25
+ ]
+}

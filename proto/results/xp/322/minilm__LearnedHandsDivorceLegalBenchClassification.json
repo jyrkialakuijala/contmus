@@ -1,0 +1,1 @@
+{"task": "LearnedHandsDivorceLegalBenchClassification", "val_bits": 0.4884783923625946, "test_bits": 0.637260913848877, "acc": 0.8205128312110901, "epochs": 4}

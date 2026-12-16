@@ -1,0 +1,10 @@
+{
+ "skipped": "K < 4",
+ "task": "OPP115PolicyChangeLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  10.0,
+  0.03,
+  1.25
+ ]
+}

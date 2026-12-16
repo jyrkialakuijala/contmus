@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/ArxivClassification.v2", "split": 0, "bits": 1.2333517107459542, "acc": 0.727, "tag": "C=10 Cc=0.03 T=1.25 a=0.003 reads mrl128", "val_bits": 1.449274254940581, "seconds": 1581.7973959445953, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "mrl/CUADMinimumCommitmentLegalBenchClassification", "split": 0, "bits": 0.30091814108031684, "acc": 0.9305912596401028, "tag": "C=3 Cc=1 T=1.5 a=0.001", "val_bits": 0.2803380439956856, "seconds": 168.6797251701355, "device": "cpu"}

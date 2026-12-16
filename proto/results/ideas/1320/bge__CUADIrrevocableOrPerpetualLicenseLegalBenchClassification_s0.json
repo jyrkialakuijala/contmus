@@ -1,0 +1,1 @@
+{"idea": 1320, "task": "CUADIrrevocableOrPerpetualLicenseLegalBenchClassification", "split": 0, "bits": 0.30541240100890826, "acc": 0.9370629370629371, "tag": "a=0.001 grid 42 refit batched on stored+val", "val_bits": 0.0, "seconds": 23.71434783935547, "device": "cpu"}

@@ -1,0 +1,18 @@
+{
+ "task": "YelpReviewFullClassification.v2",
+ "n": 150,
+ "K": 5,
+ "llm_bits": 4.050669137914246,
+ "llm_bits_cal": 1.951236022276042,
+ "T": 3.674927863893152,
+ "llm_acc": 0.49333333333333335,
+ "ref_bits": 1.434188723564148,
+ "lr_bits": 1.477660059928894,
+ "names": [
+  "1 star",
+  "2 star",
+  "3 stars",
+  "4 stars",
+  "5 stars"
+ ]
+}

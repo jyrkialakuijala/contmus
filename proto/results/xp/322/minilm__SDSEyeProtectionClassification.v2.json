@@ -1,0 +1,1 @@
+{"task": "SDSEyeProtectionClassification.v2", "val_bits": 0.0008486950537189841, "test_bits": 0.0008557260152883828, "acc": 1.0, "epochs": 4}

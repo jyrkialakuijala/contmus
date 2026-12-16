@@ -1,0 +1,1 @@
+{"idea": 224, "task": "minilm/OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "split": 0, "bits": 0.3174911619039158, "acc": 0.9129554655870445, "tag": "C=10 Cc=0.03 T=1.25 a=0.003 example weights (min 0.07)", "val_bits": 0.24030745845822696, "seconds": 27.774158477783203, "device": "cuda"}

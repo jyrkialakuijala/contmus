@@ -1,0 +1,1 @@
+{"idea": 103, "task": "minilm/TweetTopicSingleClassification.v2", "split": 0, "bits": 0.6594515221158811, "acc": 0.842, "tag": "C=10 Cc=1 T=1.5 a=0.001 backoff→LR", "val_bits": 0.503839318715492, "seconds": 58.73691987991333, "device": "cuda"}

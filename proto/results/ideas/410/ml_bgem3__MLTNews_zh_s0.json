@@ -1,0 +1,1 @@
+{"idea": 410, "task": "ml_bgem3/MLTNews_zh", "split": 0, "bits": 2.0460428504490094, "acc": 0.523, "tag": "C=0.3 Cc=1 T=1.5 a=0.001 +m3 colbert", "val_bits": 2.186404255053498, "seconds": 92.6700370311737, "device": "cuda"}

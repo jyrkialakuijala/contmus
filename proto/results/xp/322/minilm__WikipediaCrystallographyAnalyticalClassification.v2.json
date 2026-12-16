@@ -1,0 +1,1 @@
+{"task": "WikipediaCrystallographyAnalyticalClassification.v2", "val_bits": 0.038141265511512756, "test_bits": 0.08884900063276291, "acc": 0.9820690155029297, "epochs": 4}

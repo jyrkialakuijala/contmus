@@ -1,0 +1,1 @@
+{"idea": 269, "task": "minilm/LearnedHandsHousingLegalBenchClassification", "split": 0, "bits": 0.29887482002310634, "acc": 0.9380000000000001, "tag": "C=10 Cc=1 T=1.5 a=0.003 +bge bank, concat LR", "val_bits": 0.16194739727625687, "seconds": 23.756120920181274, "device": "cuda"}

@@ -1,0 +1,20 @@
+{
+ "task": "FunctionOfDecisionSectionLegalBenchClassification",
+ "n": 150,
+ "K": 7,
+ "llm_bits": 4.904148160184507,
+ "llm_bits_cal": 2.230107859712304,
+ "T": 5.035350242443014,
+ "llm_acc": 0.5066666666666667,
+ "ref_bits": 2.3445653915405273,
+ "lr_bits": 2.362133026123047,
+ "names": [
+  "Analysis",
+  "Conclusion",
+  "Decree",
+  "Facts",
+  "Issue",
+  "Procedural History",
+  "Rule"
+ ]
+}

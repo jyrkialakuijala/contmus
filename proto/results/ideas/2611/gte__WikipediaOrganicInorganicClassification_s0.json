@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "gte/WikipediaOrganicInorganicClassification", "split": 0, "bits": 0.2861973140004425, "acc": 0.926829268292683, "tag": "LR C=562.341", "val_bits": 0.09975367229586943, "seconds": 28.023435354232788, "device": "cpu"}

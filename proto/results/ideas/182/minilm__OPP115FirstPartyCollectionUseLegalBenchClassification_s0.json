@@ -1,0 +1,1 @@
+{"idea": 182, "task": "minilm/OPP115FirstPartyCollectionUseLegalBenchClassification", "split": 0, "bits": 0.5181410063584071, "acc": 0.846, "tag": "C=1 Cc=1 T=1.25 a=0.001", "val_bits": 0.5540953198935509, "seconds": 22.237927675247192, "device": "cuda"}

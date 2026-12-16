@@ -1,0 +1,1 @@
+{"task": "ToxicConversationsClassification.v2", "val_bits": 0.39120814204216003, "test_bits": 0.41236159205436707, "acc": 0.9110000729560852, "epochs": 1}

@@ -1,0 +1,1 @@
+{"task": "WikipediaBioMetChemClassification.v2", "val_bits": 0.007152191363275051, "test_bits": 0.019062647596001625, "acc": 0.9960000514984131, "epochs": 4}

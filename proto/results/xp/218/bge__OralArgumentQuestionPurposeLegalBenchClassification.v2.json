@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.007356720091548036,
+ "forget_bits_removed": 1.8175711382330586,
+ "forget_bits_retrained": 2.235449088263843,
+ "test_bits_full": 2.3689404100335523,
+ "test_bits_removed": 2.3934950936347446,
+ "test_bits_retrained": 2.425240999313711,
+ "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  0.03,
+  1.25
+ ]
+}

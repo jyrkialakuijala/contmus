@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.39144251061338403, "acc": 0.9138755980861244, "tag": "LR C=3162.28", "val_bits": 0.0891201223592976, "seconds": 38.78142237663269, "device": "cpu"}

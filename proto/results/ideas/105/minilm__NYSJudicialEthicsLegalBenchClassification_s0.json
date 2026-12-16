@@ -1,0 +1,1 @@
+{"idea": 105, "task": "minilm/NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.1852550358547829, "acc": 0.5133333333333334, "tag": "C=1 Cc=1 T=1.5 a=0.001 density gate", "val_bits": 0.9914367846481189, "seconds": 35.94464826583862, "device": "cuda"}

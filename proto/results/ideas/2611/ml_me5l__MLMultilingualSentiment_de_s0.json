@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "ml_me5l/MLMultilingualSentiment_de", "split": 0, "bits": 0.30821417885831104, "acc": 0.913, "tag": "LR C=17.7828", "val_bits": 0.2623332721103324, "seconds": 30.45193862915039, "device": "cuda"}

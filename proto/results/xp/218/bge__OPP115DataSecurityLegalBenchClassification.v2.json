@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.03183701020869028,
+ "forget_bits_removed": 0.23966271192673594,
+ "forget_bits_retrained": 0.35210910656280936,
+ "test_bits_full": 0.31180543172370595,
+ "test_bits_removed": 0.31888517837024527,
+ "test_bits_retrained": 0.329909445925041,
+ "task": "OPP115DataSecurityLegalBenchClassification.v2",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  0.1,
+  1.25
+ ]
+}

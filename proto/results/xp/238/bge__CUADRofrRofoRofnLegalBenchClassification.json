@@ -1,0 +1,13 @@
+{
+ "random": 0.46507460121450545,
+ "lr_margin": 0.4970841407298786,
+ "reading_entropy": 0.5208077763676571,
+ "n_labelled": 39,
+ "task": "CUADRofrRofoRofnLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  100.0,
+  1.0,
+  1.5
+ ]
+}

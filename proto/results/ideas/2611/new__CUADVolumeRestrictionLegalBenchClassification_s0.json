@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "new/CUADVolumeRestrictionLegalBenchClassification", "split": 0, "bits": 0.3015719785290989, "acc": 0.9390243902439024, "tag": "LR C=31.6228", "val_bits": 0.46618230630253554, "seconds": 16.991525173187256, "device": "cpu"}

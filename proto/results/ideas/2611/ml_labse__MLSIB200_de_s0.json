@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "ml_labse/MLSIB200_de", "split": 0, "bits": 1.637916621145843, "acc": 0.6317991631799162, "tag": "LR C=56.2341", "val_bits": 1.5098129424083218, "seconds": 30.25061583518982, "device": "cuda"}

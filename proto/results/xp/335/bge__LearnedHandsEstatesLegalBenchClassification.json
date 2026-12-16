@@ -1,0 +1,15 @@
+{
+ "task": "LearnedHandsEstatesLegalBenchClassification",
+ "n": 92,
+ "K": 2,
+ "llm_bits": 5.6281980475494064,
+ "llm_bits_cal": 1.0509061309460412,
+ "T": 14.386856177985113,
+ "llm_acc": 0.45652173913043476,
+ "ref_bits": 0.23843689262866974,
+ "lr_bits": 0.26130276918411255,
+ "names": [
+  "0",
+  "1"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "random": 1.2232950754804441,
+ "lr_margin": 1.58663440503191,
+ "reading_entropy": 1.769848149576464,
+ "n_labelled": 34,
+ "task": "Diversity4LegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  100.0,
+  0.03,
+  1.25
+ ]
+}

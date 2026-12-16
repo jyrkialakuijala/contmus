@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "legalbert/ArxivClassification.v2", "split": 0, "bits": 1.4480241949772144, "acc": 0.677, "tag": "C=100 Cc=0.03 T=1.5 a=0.001", "val_bits": 1.6023296463016248, "seconds": 349.9189987182617, "device": "cpu"}

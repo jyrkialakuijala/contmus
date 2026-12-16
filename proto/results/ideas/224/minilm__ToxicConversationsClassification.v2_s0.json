@@ -1,0 +1,1 @@
+{"idea": 224, "task": "minilm/ToxicConversationsClassification.v2", "split": 0, "bits": 0.38528216803135923, "acc": 0.913, "tag": "C=1 Cc=0.1 T=1.25 a=0.003 example weights (min 0.36)", "val_bits": 0.3576176979843014, "seconds": 26.85580277442932, "device": "cuda"}

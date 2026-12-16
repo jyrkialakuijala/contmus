@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 3.806373734376195e-05,
+ "forget_bits_removed": 0.005321893717879184,
+ "forget_bits_retrained": 0.28486476204940675,
+ "test_bits_full": 0.37009459822780544,
+ "test_bits_removed": 0.38353854358533745,
+ "test_bits_retrained": 0.4145641859239623,
+ "task": "WikipediaChemEngSpecialtiesClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.5
+ ]
+}

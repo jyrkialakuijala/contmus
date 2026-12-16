@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.006437401167933391,
+ "forget_bits_removed": 0.025712128419006556,
+ "forget_bits_retrained": 0.31523284049677935,
+ "test_bits_full": 0.2868838390290158,
+ "test_bits_removed": 0.2905319745858597,
+ "test_bits_retrained": 0.28867007888159846,
+ "task": "FinancialPhrasebankClassification.v2",
+ "a": 0.003,
+ "setting": [
+  100.0,
+  1.0,
+  1.25
+ ]
+}

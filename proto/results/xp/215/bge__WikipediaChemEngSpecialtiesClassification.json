@@ -1,0 +1,25 @@
+{
+ "K": 4,
+ "held_out": [
+  2,
+  0
+ ],
+ "n_in": 183,
+ "n_out": 63,
+ "auroc": {
+  "ref_maxprob": 0.7761297597363171,
+  "lr_maxprob": 0.7681498829039812,
+  "density": 0.857229594934513,
+  "nn_cos": 0.8804753230982739
+ },
+ "open_bits_density": 0.7759880738027783,
+ "open_bits_lr_maxprob": 0.9672282850775699,
+ "open_bits_ref_maxprob": 0.9404626155184285,
+ "task": "WikipediaChemEngSpecialtiesClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.5
+ ]
+}

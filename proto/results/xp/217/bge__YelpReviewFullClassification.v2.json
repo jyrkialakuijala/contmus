@@ -1,0 +1,15 @@
+{
+ "half": 1.5147033596866912,
+ "half_plus_memory": 1.4809793497915262,
+ "refit_all": 1.4471720223124365,
+ "lr_half": 1.5571542831398972,
+ "lr_all": 1.4713253328938478,
+ "share_of_refit_gain": 0.4993831191031874,
+ "task": "YelpReviewFullClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  0.03,
+  1.25
+ ]
+}

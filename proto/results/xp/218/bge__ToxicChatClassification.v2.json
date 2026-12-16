@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.002902272824406658,
+ "forget_bits_removed": 0.16634648741476366,
+ "forget_bits_retrained": 0.25598221036594443,
+ "test_bits_full": 0.25555015286346483,
+ "test_bits_removed": 0.2585234081356182,
+ "test_bits_retrained": 0.2558147945166882,
+ "task": "ToxicChatClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  0.03,
+  1.25
+ ]
+}

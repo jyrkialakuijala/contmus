@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm/FrenkEnClassification.v2", "split": 2, "bits": 0.8137471768515345, "acc": 0.69, "tag": "LR C=1", "val_bits": 0.8464464002656898, "seconds": 19.150719165802002, "device": "cpu"}

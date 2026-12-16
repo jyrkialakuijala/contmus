@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 2.9513322695966008e-05,
+ "forget_bits_removed": 0.002998464967961611,
+ "forget_bits_retrained": 0.22401590308688307,
+ "test_bits_full": 0.17598504783667537,
+ "test_bits_removed": 0.19562116657666884,
+ "test_bits_retrained": 0.3159507695147978,
+ "task": "WikipediaSaltsSemiconductorsClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.5
+ ]
+}

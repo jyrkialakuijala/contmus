@@ -1,0 +1,13 @@
+{
+ "random": 0.3684491211693682,
+ "lr_margin": 0.5330062320473414,
+ "reading_entropy": 0.32620286408910965,
+ "n_labelled": 39,
+ "task": "WikipediaOrganicInorganicClassification",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

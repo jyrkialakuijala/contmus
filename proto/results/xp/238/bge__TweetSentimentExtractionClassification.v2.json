@@ -1,0 +1,13 @@
+{
+ "random": 1.288227140102135,
+ "lr_margin": 1.4775700500465276,
+ "reading_entropy": 1.3406659667994976,
+ "n_labelled": 56,
+ "task": "TweetSentimentExtractionClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  0.1,
+  1.5
+ ]
+}

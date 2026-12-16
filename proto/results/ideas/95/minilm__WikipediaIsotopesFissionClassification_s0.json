@@ -1,0 +1,1 @@
+{"idea": 95, "task": "minilm/WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.16026522803167978, "acc": 0.9521531100478469, "tag": "C=0.03 Cc=1 T=1.5 a=0.001 +char", "val_bits": 0.12611025533682446, "seconds": 52.00570321083069, "device": "cuda"}

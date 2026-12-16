@@ -1,0 +1,1 @@
+{"idea": 94, "task": "WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.12405572336918205, "acc": 0.9665071770334929, "tag": "C=1000 Cc=0.03 T=1.25 a=0.003 +tfidf", "val_bits": 0.07463837024277674, "seconds": 76.24408268928528, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"task": "YelpReviewFullClassification.v2", "val_bits": 1.6188923120498657, "test_bits": 1.6332273483276367, "acc": 0.5220000147819519, "epochs": 4}

@@ -1,0 +1,1 @@
+{"idea": 128, "task": "minilm/SDSGlovesClassification.v2", "split": 0, "bits": 0.04358543084346623, "acc": 0.995, "tag": "C=1 Cc=0.03 T=1.25 a=0.003 per-class c", "val_bits": 0.09598425285228135, "seconds": 19.90689253807068, "device": "cuda"}

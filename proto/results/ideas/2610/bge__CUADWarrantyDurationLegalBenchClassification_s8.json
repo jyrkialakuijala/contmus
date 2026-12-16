@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "CUADWarrantyDurationLegalBenchClassification", "split": 8, "bits": 0.10121300495402902, "acc": 0.9754601226993865, "tag": "C=1000 Cc=0.03 T=1.25 a=0.001", "val_bits": 0.013533827095811407, "seconds": 39.67379903793335, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "new_minilm/CorporateLobbyingLegalBenchClassification", "split": 0, "bits": 0.6571558342501873, "acc": 0.788, "tag": "LR C=1", "val_bits": 0.7108473386889071, "seconds": 20.635281085968018, "device": "cpu"}

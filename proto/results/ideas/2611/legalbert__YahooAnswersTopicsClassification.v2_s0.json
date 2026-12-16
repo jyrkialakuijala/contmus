@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/YahooAnswersTopicsClassification.v2", "split": 0, "bits": 2.2719527446713164, "acc": 0.486, "tag": "LR C=31.6228", "val_bits": 2.4023179797360426, "seconds": 92.26700496673584, "device": "cpu"}

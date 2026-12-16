@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_setfit_mt/NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.0130236210380215, "acc": 0.5, "tag": "LR C=0.0316228", "val_bits": 1.0291940806957958, "seconds": 5.370437383651733, "device": "cpu"}

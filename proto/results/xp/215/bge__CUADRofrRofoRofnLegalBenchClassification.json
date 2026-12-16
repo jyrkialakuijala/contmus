@@ -1,0 +1,10 @@
+{
+ "skipped": "K < 4",
+ "task": "CUADRofrRofoRofnLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  100.0,
+  1.0,
+  1.5
+ ]
+}

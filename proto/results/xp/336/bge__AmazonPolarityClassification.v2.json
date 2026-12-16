@@ -1,0 +1,15 @@
+{
+ "task": "AmazonPolarityClassification.v2",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 1.2160027149248012,
+ "llm_bits_cal": 0.728398365422845,
+ "T": 6.899387689534283,
+ "llm_acc": 0.74,
+ "ref_bits": 0.22391754388809204,
+ "lr_bits": 0.2316078394651413,
+ "names": [
+  "negative",
+  "positive"
+ ]
+}

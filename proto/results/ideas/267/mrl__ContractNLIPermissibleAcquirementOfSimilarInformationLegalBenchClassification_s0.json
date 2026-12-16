@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/ContractNLIPermissibleAcquirementOfSimilarInformationLegalBenchClassification", "split": 0, "bits": 0.2801771112579677, "acc": 0.9354838709677419, "tag": "C=1000 Cc=1 T=1.5 a=0.003 reads mrl128", "val_bits": 0.16611794575817393, "seconds": 79.80633807182312, "device": "cpu"}

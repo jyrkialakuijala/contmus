@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "legalbert/ToxicConversationsClassification.v2", "split": 0, "bits": 0.42284766373851096, "acc": 0.911, "tag": "C=3 Cc=0.03 T=1.5 a=0.003", "val_bits": 0.3753901065157153, "seconds": 120.11468148231506, "device": "cpu"}

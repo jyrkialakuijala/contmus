@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_instr/SCDBPTrainingLegalBenchClassification", "split": 0, "bits": 0.7952794486654521, "acc": 0.7525773195876289, "tag": "LR C=17.7828", "val_bits": 0.8123582059399554, "seconds": 14.379471778869629, "device": "cpu"}

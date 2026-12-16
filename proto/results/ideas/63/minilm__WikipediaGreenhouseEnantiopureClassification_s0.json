@@ -1,0 +1,1 @@
+{"idea": 63, "task": "minilm/WikipediaGreenhouseEnantiopureClassification", "split": 0, "bits": 0.020712915807962418, "acc": null, "tag": "C=1000 Cc=1 T=1.5 a=0.003 (1-NN 0.99 vs LR 0.99)", "val_bits": 0.025814542546868324, "seconds": 56.35374665260315, "device": "cuda"}

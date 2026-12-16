@@ -1,0 +1,1 @@
+{"idea": 123, "task": "minilm/NewsClassification.v2", "split": 0, "bits": 0.4922358866058601, "acc": 0.891, "tag": "C=0.527606 Cc=0.568862 T=1.22961 a=0.001 random", "val_bits": 0.554856014044163, "seconds": 47.613479137420654, "device": "cuda"}

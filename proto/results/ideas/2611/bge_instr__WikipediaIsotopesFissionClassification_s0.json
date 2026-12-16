@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_instr/WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.11736172785863096, "acc": 0.9665071770334929, "tag": "LR C=1000", "val_bits": 0.059947548893040215, "seconds": 16.179053783416748, "device": "cpu"}

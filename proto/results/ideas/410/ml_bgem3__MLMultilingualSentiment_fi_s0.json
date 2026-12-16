@@ -1,0 +1,1 @@
+{"idea": 410, "task": "ml_bgem3/MLMultilingualSentiment_fi", "split": 0, "bits": 0.2628526656145705, "acc": 0.929, "tag": "C=1 Cc=1 T=1.5 a=0.001 +m3 colbert", "val_bits": 0.3340260609410271, "seconds": 63.91803002357483, "device": "cuda"}

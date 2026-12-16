@@ -1,0 +1,1 @@
+{"idea": 3210, "task": "CUADAuditRightsLegalBenchClassification", "split": 0, "bits": 0.056069671658666644, "acc": 0.9885433715220949, "tag": "LR C=562.341", "val_bits": 0.05780444156554392, "seconds": 50.14594292640686, "device": "cpu"}

@@ -1,0 +1,22 @@
+{
+ "task": "WikipediaChemistryTopicsClassification",
+ "n": 150,
+ "K": 9,
+ "llm_bits": 0.3941597381354611,
+ "llm_bits_cal": 0.4304556664093,
+ "T": 0.845158402135698,
+ "llm_acc": 0.9333333333333333,
+ "ref_bits": 0.12453311681747437,
+ "lr_bits": 0.21966204047203064,
+ "names": [
+  "Luminescence",
+  "Cryobiology",
+  "Tissue Engineering",
+  "Nuclear Fusion",
+  "Acids + Bases",
+  "Separation Processes",
+  "Carbohydrates",
+  "Magnetic Ordering",
+  "Ultraviolet Radiation"
+ ]
+}

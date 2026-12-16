@@ -1,0 +1,15 @@
+{
+ "task": "ContractNLINoLicensingLegalBenchClassification",
+ "n": 85,
+ "K": 2,
+ "llm_bits": 6.536632194794629,
+ "llm_bits_cal": 1.0267386732215737,
+ "T": 30.000000000000004,
+ "llm_acc": 0.4823529411764706,
+ "ref_bits": 0.21019291877746582,
+ "lr_bits": 0.1407225877046585,
+ "names": [
+  "0",
+  "1"
+ ]
+}

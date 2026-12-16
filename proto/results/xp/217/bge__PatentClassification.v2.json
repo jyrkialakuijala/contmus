@@ -1,0 +1,15 @@
+{
+ "half": 1.938168998617352,
+ "half_plus_memory": 1.8425103358939938,
+ "refit_all": 1.7725941434664523,
+ "lr_half": 2.47470335249567,
+ "lr_all": 2.049232389566583,
+ "share_of_refit_gain": 0.5777366535285681,
+ "task": "PatentClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  1.0,
+  1.5
+ ]
+}

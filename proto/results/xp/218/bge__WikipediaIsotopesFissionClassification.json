@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 9.725108792040542e-05,
+ "forget_bits_removed": 0.002725949822762064,
+ "forget_bits_retrained": 0.03175524370652104,
+ "test_bits_full": 0.11262287327477005,
+ "test_bits_removed": 0.11214721170421023,
+ "test_bits_retrained": 0.12171437562757534,
+ "task": "WikipediaIsotopesFissionClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

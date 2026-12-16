@@ -1,0 +1,13 @@
+{
+ "random": 0.38911075912126986,
+ "lr_margin": 0.3859561601068721,
+ "reading_entropy": 0.3882733015748272,
+ "n_labelled": 39,
+ "task": "OPP115PolicyChangeLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  10.0,
+  0.03,
+  1.25
+ ]
+}

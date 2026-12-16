@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/ContractNLINoticeOnCompelledDisclosureLegalBenchClassification", "split": 0, "bits": 0.10912023566650596, "acc": 0.9733333333333334, "tag": "LR C=3162.28", "val_bits": 0.0990394313910667, "seconds": 6.849807262420654, "device": "cpu"}

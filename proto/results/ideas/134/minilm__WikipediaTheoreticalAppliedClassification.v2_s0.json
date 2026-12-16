@@ -1,0 +1,1 @@
+{"idea": 134, "task": "minilm/WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.6045207963497868, "acc": 0.803, "tag": "C=0.1 Cc=1 T=1.5 a=0.001 family topic: Wikipedia chemistry ×4", "val_bits": 0.6523807158946734, "seconds": 65.11545538902283, "device": "cuda"}

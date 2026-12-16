@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "e5/MAUDLegalBenchClassification.v2", "split": 0, "bits": 1.2494074926420573, "acc": 0.6336336336336337, "tag": "C=10 Cc=0.03 T=1.5 a=0.003", "val_bits": 1.309619093055077, "seconds": 206.318683385849, "device": "cpu"}

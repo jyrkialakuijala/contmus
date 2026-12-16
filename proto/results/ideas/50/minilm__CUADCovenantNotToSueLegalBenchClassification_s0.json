@@ -1,0 +1,1 @@
+{"idea": 50, "task": "minilm/CUADCovenantNotToSueLegalBenchClassification", "split": 0, "bits": 0.3400099878662952, "acc": 0.9171974522292994, "tag": "C=1000 Cc=1 T=1.25 a=0.003 box kernel", "val_bits": 0.13564729910441836, "seconds": 18.264080286026, "device": "cuda"}

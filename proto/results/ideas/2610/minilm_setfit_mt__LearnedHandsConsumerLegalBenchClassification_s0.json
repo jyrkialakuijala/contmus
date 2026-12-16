@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm_setfit_mt/LearnedHandsConsumerLegalBenchClassification", "split": 0, "bits": 0.6348572587486064, "acc": 0.8129032258064516, "tag": "C=0.03 Cc=1 T=1.5 a=0.001", "val_bits": 0.6816292479255698, "seconds": 23.722836017608643, "device": "cpu"}

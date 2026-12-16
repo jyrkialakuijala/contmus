@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_simcse/PoemSentimentClassification.v2", "split": 0, "bits": 0.9210102583878105, "acc": 0.7623400365630713, "tag": "LR C=5.62341", "val_bits": 1.0866850469729, "seconds": 19.365295886993408, "device": "cpu"}

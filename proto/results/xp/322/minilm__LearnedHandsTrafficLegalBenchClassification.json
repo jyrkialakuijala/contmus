@@ -1,0 +1,1 @@
+{"task": "LearnedHandsTrafficLegalBenchClassification", "val_bits": 0.21359294652938843, "test_bits": 0.25184065103530884, "acc": 0.9501779079437256, "epochs": 3}

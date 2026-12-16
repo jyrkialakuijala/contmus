@@ -1,0 +1,15 @@
+{
+ "task": "OPP115FirstPartyCollectionUseLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 4.4300417140352675,
+ "llm_bits_cal": 1.0234405061021354,
+ "T": 17.74815225417543,
+ "llm_acc": 0.5466666666666666,
+ "ref_bits": 0.437434583902359,
+ "lr_bits": 0.46053019165992737,
+ "names": [
+  "0",
+  "1"
+ ]
+}

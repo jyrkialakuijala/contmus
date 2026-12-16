@@ -1,0 +1,1 @@
+{"idea": 60, "task": "minilm/ContractNLINoLicensingLegalBenchClassification", "split": 0, "bits": 0.27470988297638915, "acc": 0.9647058823529412, "tag": "C=10 Cc=0.03 T=1.5 a=0.001 class×level extra", "val_bits": 0.4698961453038306, "seconds": 91.96031856536865, "device": "cuda"}

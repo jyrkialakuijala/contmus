@@ -1,0 +1,1 @@
+{"idea": 95, "task": "TweetTopicSingleClassification.v2", "split": 0, "bits": 0.5660764591511785, "acc": 0.86, "tag": "C=3 Cc=1 T=1.25 a=0.003 +char", "val_bits": 0.4444473942467933, "seconds": 414.42466259002686, "device": "cpu"}

@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.0002489778080727013,
+ "forget_bits_removed": 0.2500842941006285,
+ "forget_bits_retrained": 0.7878028060692023,
+ "test_bits_full": 0.7239489133026392,
+ "test_bits_removed": 0.7271338675864992,
+ "test_bits_retrained": 0.752025623379519,
+ "task": "PoemSentimentClassification.v2",
+ "a": 0.001,
+ "setting": [
+  10.0,
+  0.1,
+  1.25
+ ]
+}

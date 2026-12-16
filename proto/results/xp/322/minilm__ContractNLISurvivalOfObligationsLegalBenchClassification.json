@@ -1,0 +1,1 @@
+{"task": "ContractNLISurvivalOfObligationsLegalBenchClassification", "val_bits": 0.2581411600112915, "test_bits": 0.4735313057899475, "acc": 0.867469847202301, "epochs": 4}

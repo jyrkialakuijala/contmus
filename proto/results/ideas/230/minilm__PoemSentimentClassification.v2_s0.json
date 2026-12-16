@@ -1,0 +1,1 @@
+{"idea": 230, "task": "minilm/PoemSentimentClassification.v2", "split": 0, "bits": 0.8894159920716705, "acc": 0.7842778793418647, "tag": "C=3 Cc=0.03 T=1.25 a=0.003", "val_bits": 1.0570496786167511, "seconds": 60.07965850830078, "device": "cuda"}

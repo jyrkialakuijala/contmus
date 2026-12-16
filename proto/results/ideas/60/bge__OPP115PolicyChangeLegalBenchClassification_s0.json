@@ -1,0 +1,1 @@
+{"idea": 60, "task": "OPP115PolicyChangeLegalBenchClassification", "split": 0, "bits": 0.32845793911840143, "acc": 0.9090909090909091, "tag": "C=10 Cc=0.03 T=1.25 a=0.001 class×level extra", "val_bits": 0.306096975910511, "seconds": 27.63420033454895, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "ml_bgem3/MLMTOPIntent_en", "split": 0, "bits": 0.5693410643291191, "acc": 0.8771573604060914, "tag": "LR C=3162.28", "val_bits": 0.5432755472210935, "seconds": 39.42773199081421, "device": "cuda"}

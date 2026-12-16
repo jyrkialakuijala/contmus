@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/PatentClassification.v2", "split": 0, "bits": 2.0621594942303596, "acc": 0.488, "tag": "LR C=31.6228", "val_bits": 1.9035974995861003, "seconds": 105.79698872566223, "device": "cpu"}

@@ -1,0 +1,25 @@
+{
+ "K": 9,
+ "held_out": [
+  2,
+  0
+ ],
+ "n_in": 610,
+ "n_out": 278,
+ "auroc": {
+  "ref_maxprob": 0.4469512914258757,
+  "lr_maxprob": 0.41767307465503006,
+  "density": 0.661493100601486,
+  "nn_cos": 0.648230923457955
+ },
+ "open_bits_density": 1.5121973113873977,
+ "open_bits_lr_maxprob": 1.8197575486799742,
+ "open_bits_ref_maxprob": 1.7120880368477314,
+ "task": "MAUDLegalBenchClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  0.1,
+  1.25
+ ]
+}

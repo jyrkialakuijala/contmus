@@ -1,0 +1,1 @@
+{"idea": 230, "task": "ToxicChatClassification.v2", "split": 0, "bits": 0.2695109543459235, "acc": 0.94, "tag": "C=3 Cc=0.03 T=1.25 a=0.003", "val_bits": 0.26499086332245586, "seconds": 86.57193374633789, "device": "cpu"}

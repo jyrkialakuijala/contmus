@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 7.739809677162171e-05,
+ "forget_bits_removed": 1.713505084661677,
+ "forget_bits_retrained": 2.0098934700474396,
+ "test_bits_full": 1.7317252351764523,
+ "test_bits_removed": 1.7491997105338357,
+ "test_bits_retrained": 1.7607110921261315,
+ "task": "YahooAnswersTopicsClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  1.0,
+  1.25
+ ]
+}

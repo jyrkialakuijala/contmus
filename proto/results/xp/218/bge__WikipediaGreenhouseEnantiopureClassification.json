@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 9.209025472646092e-06,
+ "forget_bits_removed": 0.0006927769388117683,
+ "forget_bits_retrained": 0.005907850384236528,
+ "test_bits_full": 0.018254670258652714,
+ "test_bits_removed": 0.018215333694019693,
+ "test_bits_retrained": 0.01988923523158985,
+ "task": "WikipediaGreenhouseEnantiopureClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

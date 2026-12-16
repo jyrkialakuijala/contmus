@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mpnet/ArxivClassification.v2", "split": 0, "bits": 0.8535686838629802, "acc": 0.811, "tag": "LR C=10", "val_bits": 0.9573595949499597, "seconds": 82.47502374649048, "device": "cpu"}

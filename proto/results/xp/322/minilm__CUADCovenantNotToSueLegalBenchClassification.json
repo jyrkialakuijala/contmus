@@ -1,0 +1,1 @@
+{"task": "CUADCovenantNotToSueLegalBenchClassification", "val_bits": 0.24989807605743408, "test_bits": 0.2783627212047577, "acc": 0.9617834687232971, "epochs": 4}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/AmazonPolarityClassification.v2", "split": 0, "bits": 0.6122564238243099, "acc": 0.806, "tag": "LR C=56.2341", "val_bits": 0.645672703389675, "seconds": 20.47548508644104, "device": "cpu"}

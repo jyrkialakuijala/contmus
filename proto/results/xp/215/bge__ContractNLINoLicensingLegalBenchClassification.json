@@ -1,0 +1,10 @@
+{
+ "skipped": "K < 4",
+ "task": "ContractNLINoLicensingLegalBenchClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.5
+ ]
+}

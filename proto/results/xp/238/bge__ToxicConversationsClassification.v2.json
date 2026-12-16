@@ -1,0 +1,13 @@
+{
+ "random": 0.4272729850960737,
+ "lr_margin": 0.42733957199967654,
+ "reading_entropy": 0.4359746282349358,
+ "n_labelled": 39,
+ "task": "ToxicConversationsClassification.v2",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  0.03,
+  1.5
+ ]
+}

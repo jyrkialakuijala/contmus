@@ -1,0 +1,1 @@
+{"idea": 112, "task": "minilm/WikipediaLuminescenceClassification", "split": 0, "bits": 0.1633308405759178, "acc": 0.9658536585365853, "tag": "C=1000 Cc=0.03 T=1.25 a=0.003 backoff chain", "val_bits": 0.032167272052251755, "seconds": 55.09682369232178, "device": "cuda"}

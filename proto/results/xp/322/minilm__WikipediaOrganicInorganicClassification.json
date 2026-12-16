@@ -1,0 +1,1 @@
+{"task": "WikipediaOrganicInorganicClassification", "val_bits": 0.2287590652704239, "test_bits": 0.34236636757850647, "acc": 0.9100609421730042, "epochs": 3}

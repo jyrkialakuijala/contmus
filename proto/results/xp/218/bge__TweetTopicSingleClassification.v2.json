@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.0006297887867207114,
+ "forget_bits_removed": 0.3680983105866764,
+ "forget_bits_retrained": 0.8779453916747771,
+ "test_bits_full": 0.5685854958912203,
+ "test_bits_removed": 0.5740413436238521,
+ "test_bits_retrained": 0.5911835619135902,
+ "task": "TweetTopicSingleClassification.v2",
+ "a": 0.003,
+ "setting": [
+  10.0,
+  1.0,
+  1.5
+ ]
+}

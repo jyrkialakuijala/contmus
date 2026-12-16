@@ -1,0 +1,1 @@
+{"task": "ArxivClassification.v2", "val_bits": 1.213192105293274, "test_bits": 1.1001052856445312, "acc": 0.7790000438690186, "epochs": 4}

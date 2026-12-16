@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.43655373404096576,
+ "forget_bits_removed": 1.4193043494888329,
+ "forget_bits_retrained": 1.6190953109728425,
+ "test_bits_full": 1.7725941434664523,
+ "test_bits_removed": 1.820900037225549,
+ "test_bits_retrained": 1.837508960540572,
+ "task": "PatentClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  1.0,
+  1.5
+ ]
+}

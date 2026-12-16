@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 1.2168838883754254,
+ "forget_bits_removed": 0.7052571741780767,
+ "forget_bits_retrained": 1.12628598633349,
+ "test_bits_full": 1.932188871669818,
+ "test_bits_removed": 1.8816117088535744,
+ "test_bits_retrained": 1.8942678821896166,
+ "task": "InsurancePolicyInterpretationLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  0.03,
+  1.5
+ ]
+}

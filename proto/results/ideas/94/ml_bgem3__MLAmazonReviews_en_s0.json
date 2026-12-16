@@ -1,0 +1,1 @@
+{"idea": 94, "task": "ml_bgem3/MLAmazonReviews_en", "split": 0, "bits": 1.4513446611907777, "acc": 0.5640000000000001, "tag": "C=1 Cc=0.1 T=1.5 a=0.003 +tfidf", "val_bits": 1.4442424419922446, "seconds": 55.81064748764038, "device": "cuda"}

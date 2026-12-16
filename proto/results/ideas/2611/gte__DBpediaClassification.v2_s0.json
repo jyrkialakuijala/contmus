@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "gte/DBpediaClassification.v2", "split": 0, "bits": 0.3335510356345418, "acc": 0.934, "tag": "LR C=3162.28", "val_bits": 0.28997238816730536, "seconds": 51.04381465911865, "device": "cpu"}

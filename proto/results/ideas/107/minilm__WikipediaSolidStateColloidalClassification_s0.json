@@ -1,0 +1,1 @@
+{"idea": 107, "task": "minilm/WikipediaSolidStateColloidalClassification", "split": 0, "bits": 0.18712571435907877, "acc": 0.9560000000000001, "tag": "C=0.1 Cc=1 T=1.5 a=0.001 soft labels", "val_bits": 0.19450409111068304, "seconds": 88.99617314338684, "device": "cuda"}

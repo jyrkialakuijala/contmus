@@ -1,0 +1,15 @@
+{
+ "half": 2.1981977696960455,
+ "half_plus_memory": 1.8835972373751084,
+ "refit_all": 1.932188871669818,
+ "lr_half": 2.286183985489799,
+ "lr_all": 2.1117424307470007,
+ "share_of_refit_gain": 1.1826692063884212,
+ "task": "InsurancePolicyInterpretationLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  0.03,
+  1.5
+ ]
+}

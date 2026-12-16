@@ -1,0 +1,13 @@
+{
+ "random": 2.120718683442399,
+ "lr_margin": 1.998481036214543,
+ "reading_entropy": 2.1354685791596655,
+ "n_labelled": 200,
+ "task": "YahooAnswersTopicsClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  1.0,
+  1.25
+ ]
+}

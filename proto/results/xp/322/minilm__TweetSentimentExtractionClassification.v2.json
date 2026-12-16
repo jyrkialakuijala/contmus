@@ -1,0 +1,1 @@
+{"task": "TweetSentimentExtractionClassification.v2", "val_bits": 1.0814177989959717, "test_bits": 1.0130846500396729, "acc": 0.6760000586509705, "epochs": 2}

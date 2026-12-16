@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.3472101573915616, "acc": 0.535, "tag": "LR C=5.62341", "val_bits": 1.3810053213145088, "seconds": 45.17082214355469, "device": "cpu"}

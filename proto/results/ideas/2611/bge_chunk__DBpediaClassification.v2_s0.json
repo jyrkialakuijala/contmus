@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/DBpediaClassification.v2", "split": 0, "bits": 0.2878112474704997, "acc": 0.951, "tag": "LR C=3162.28", "val_bits": 0.2615895176411466, "seconds": 74.02484202384949, "device": "cpu"}

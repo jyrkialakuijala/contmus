@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "gte/CUADRevenueProfitSharingLegalBenchClassification", "split": 0, "bits": 0.14363522846357937, "acc": 0.9641025641025641, "tag": "C=1000 Cc=0.03 T=1.25 a=0.001", "val_bits": 0.14312181186669373, "seconds": 25.599757194519043, "device": "cpu"}

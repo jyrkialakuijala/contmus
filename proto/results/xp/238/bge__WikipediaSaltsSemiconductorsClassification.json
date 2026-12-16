@@ -1,0 +1,13 @@
+{
+ "random": 0.3713903128303652,
+ "lr_margin": 0.34603101990937424,
+ "reading_entropy": 0.3390641261733336,
+ "n_labelled": 39,
+ "task": "WikipediaSaltsSemiconductorsClassification",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.5
+ ]
+}

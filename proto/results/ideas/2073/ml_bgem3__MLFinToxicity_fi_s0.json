@@ -1,0 +1,1 @@
+{"idea": 2073, "task": "ml_bgem3/MLFinToxicity_fi", "split": 0, "bits": 0.6525118407173023, "acc": 0.801, "tag": "LR C=31.6228", "val_bits": 0.5966534271930735, "seconds": 22.452897310256958, "device": "cuda"}

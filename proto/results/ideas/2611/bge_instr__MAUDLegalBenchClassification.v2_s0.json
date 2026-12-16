@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_instr/MAUDLegalBenchClassification.v2", "split": 0, "bits": 2.0676175424061207, "acc": 0.4624624624624625, "tag": "LR C=0.562341", "val_bits": 1.959189842823483, "seconds": 62.03735685348511, "device": "cpu"}

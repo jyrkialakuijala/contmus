@@ -1,0 +1,1 @@
+{"idea": 186, "task": "minilm/OPP115PolicyChangeLegalBenchClassification", "split": 0, "bits": 0.3735384773991454, "acc": 0.9045454545454545, "tag": "C=1 Cc=0.03 T=1.25 a=0.003 disagreement gate", "val_bits": 0.35506960254929243, "seconds": 68.84320783615112, "device": "cuda"}

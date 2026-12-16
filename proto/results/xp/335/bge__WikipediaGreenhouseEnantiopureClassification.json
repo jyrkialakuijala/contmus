@@ -1,0 +1,15 @@
+{
+ "task": "WikipediaGreenhouseEnantiopureClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.14919773786550816,
+ "llm_bits_cal": 0.14415960988453094,
+ "T": 1.4285854494011325,
+ "llm_acc": 0.9666666666666667,
+ "ref_bits": 0.010280732065439224,
+ "lr_bits": 0.005949587095528841,
+ "names": [
+  "Greenhouse Gases",
+  "Enantiopure drugs"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "K": 7,
+ "held_out": [
+  5,
+  0
+ ],
+ "n_in": 100,
+ "n_out": 29,
+ "auroc": {
+  "ref_maxprob": 0.6248275862068966,
+  "lr_maxprob": 0.5420689655172414,
+  "density": 0.6075862068965517,
+  "nn_cos": 0.6579310344827586
+ },
+ "open_bits_density": 2.323045842796105,
+ "open_bits_lr_maxprob": 2.4096463140456086,
+ "open_bits_ref_maxprob": 2.350734367004378,
+ "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  0.03,
+  1.25
+ ]
+}

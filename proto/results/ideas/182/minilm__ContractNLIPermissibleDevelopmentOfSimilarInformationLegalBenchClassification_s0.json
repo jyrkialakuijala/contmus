@@ -1,0 +1,1 @@
+{"idea": 182, "task": "minilm/ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification", "split": 0, "bits": 0.487642273976285, "acc": 0.861111111111111, "tag": "C=1000 Cc=0.03 T=1.25 a=0.003", "val_bits": 0.5077021108364959, "seconds": 21.817164421081543, "device": "cuda"}

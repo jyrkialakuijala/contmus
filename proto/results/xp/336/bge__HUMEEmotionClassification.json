@@ -1,0 +1,19 @@
+{
+ "task": "HUMEEmotionClassification",
+ "n": 150,
+ "K": 6,
+ "llm_bits": 2.57325195613378,
+ "llm_bits_cal": 1.6624965879083102,
+ "T": 2.6820566901153593,
+ "llm_acc": 0.58,
+ "ref_bits": 1.1452107429504395,
+ "lr_bits": 1.2199207544326782,
+ "names": [
+  "sadness",
+  "joy",
+  "love",
+  "anger",
+  "fear",
+  "surprise"
+ ]
+}

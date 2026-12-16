@@ -1,0 +1,1 @@
+{"idea": 183, "task": "FunctionOfDecisionSectionLegalBenchClassification", "split": 0, "bits": 2.3215953798180866, "acc": 0.36363636363636365, "tag": "C=3 Cc=0.03 T=1.5 a=0.001 +diff span", "val_bits": 2.2473655104490953, "seconds": 186.28333473205566, "device": "cpu"}

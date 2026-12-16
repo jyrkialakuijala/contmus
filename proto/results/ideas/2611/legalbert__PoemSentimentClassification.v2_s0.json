@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/PoemSentimentClassification.v2", "split": 0, "bits": 1.120512707222787, "acc": 0.7111517367458866, "tag": "LR C=17.7828", "val_bits": 1.2678838676537854, "seconds": 51.2765371799469, "device": "cpu"}

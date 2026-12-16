@@ -1,0 +1,13 @@
+{
+ "random": 0.11921251039263281,
+ "lr_margin": 0.14529630619096595,
+ "reading_entropy": 0.27023398374385355,
+ "n_labelled": 39,
+ "task": "WikipediaIsotopesFissionClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

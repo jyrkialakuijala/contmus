@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "bge_instr/LearnedHandsEmploymentLegalBenchClassification", "split": 0, "bits": 0.15843879749534975, "acc": 0.9553072625698324, "tag": "C=1000 Cc=0.1 T=1.5 a=0.001", "val_bits": 0.21641021649073477, "seconds": 41.52047944068909, "device": "cpu"}

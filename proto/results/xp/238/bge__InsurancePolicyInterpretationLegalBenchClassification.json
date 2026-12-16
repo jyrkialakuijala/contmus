@@ -1,0 +1,13 @@
+{
+ "random": 1.8730668046230838,
+ "lr_margin": 1.846120046874019,
+ "reading_entropy": 1.8223239026183777,
+ "n_labelled": 16,
+ "task": "InsurancePolicyInterpretationLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  0.03,
+  1.5
+ ]
+}

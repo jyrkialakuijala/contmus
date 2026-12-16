@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/PoemSentimentClassification.v2", "split": 0, "bits": 0.7535278837348748, "acc": 0.8135283363802559, "tag": "LR C=10", "val_bits": 0.8149893500171207, "seconds": 19.327121257781982, "device": "cpu"}

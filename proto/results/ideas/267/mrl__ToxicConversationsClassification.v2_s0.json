@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/ToxicConversationsClassification.v2", "split": 0, "bits": 0.34418402526903424, "acc": 0.913, "tag": "C=1 Cc=0.03 T=1.25 a=0.001 reads mrl256", "val_bits": 0.3173960853307855, "seconds": 135.59320855140686, "device": "cpu"}

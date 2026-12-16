@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.28103679077446037, "acc": 0.935, "tag": "LR C=56.2341", "val_bits": 0.2013998043795261, "seconds": 26.450436115264893, "device": "cpu"}

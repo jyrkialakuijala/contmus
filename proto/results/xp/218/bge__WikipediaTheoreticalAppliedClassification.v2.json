@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.009558922452444258,
+ "forget_bits_removed": 0.5213888173508245,
+ "forget_bits_retrained": 0.6206247012958499,
+ "test_bits_full": 0.6264722943446764,
+ "test_bits_removed": 0.6266592004259715,
+ "test_bits_retrained": 0.6271171757858989,
+ "task": "WikipediaTheoreticalAppliedClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  0.03,
+  1.5
+ ]
+}

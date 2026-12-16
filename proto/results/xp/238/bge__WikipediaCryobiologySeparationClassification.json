@@ -1,0 +1,13 @@
+{
+ "random": 0.17715457031435689,
+ "lr_margin": 0.16539502136288337,
+ "reading_entropy": 0.23342531654030724,
+ "n_labelled": 100,
+ "task": "WikipediaCryobiologySeparationClassification",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  1.0,
+  1.5
+ ]
+}

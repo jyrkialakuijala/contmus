@@ -1,0 +1,17 @@
+{
+ "task": "NewsClassification.v2",
+ "n": 150,
+ "K": 4,
+ "llm_bits": 0.7686057670178454,
+ "llm_bits_cal": 0.52406616596612,
+ "T": 2.4147619914603387,
+ "llm_acc": 0.8933333333333333,
+ "ref_bits": 0.3911565840244293,
+ "lr_bits": 0.43895456194877625,
+ "names": [
+  "World",
+  "Sports",
+  "Business",
+  "Sci/Tech"
+ ]
+}

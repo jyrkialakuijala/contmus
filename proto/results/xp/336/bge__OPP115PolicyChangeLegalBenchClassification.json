@@ -1,0 +1,15 @@
+{
+ "task": "OPP115PolicyChangeLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.8048692845195667,
+ "llm_bits_cal": 0.4713186058871537,
+ "T": 3.674927863893152,
+ "llm_acc": 0.86,
+ "ref_bits": 0.3279002010822296,
+ "lr_bits": 0.3503502607345581,
+ "names": [
+  "0",
+  "1"
+ ]
+}

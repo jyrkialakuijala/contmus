@@ -1,0 +1,1 @@
+{"task": "WikipediaLuminescenceClassification", "val_bits": 0.044602762907743454, "test_bits": 0.2538328170776367, "acc": 0.9414634108543396, "epochs": 4}

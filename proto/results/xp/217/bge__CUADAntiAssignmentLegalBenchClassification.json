@@ -1,0 +1,15 @@
+{
+ "half": 0.327026881816769,
+ "half_plus_memory": 0.3190941208236668,
+ "refit_all": 0.32699880997568237,
+ "lr_half": 0.3261951726642159,
+ "lr_all": 0.3409708483595357,
+ "share_of_refit_gain": 282.5878419811485,
+ "task": "CUADAntiAssignmentLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  1.0,
+  1.5
+ ]
+}

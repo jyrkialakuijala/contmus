@@ -1,0 +1,1 @@
+{"task": "OPP115ThirdPartySharingCollectionLegalBenchClassification", "val_bits": 0.4027405381202698, "test_bits": 0.4470597803592682, "acc": 0.8735920190811157, "epochs": 3}

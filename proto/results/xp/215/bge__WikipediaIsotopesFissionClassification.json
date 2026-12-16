@@ -1,0 +1,10 @@
+{
+ "skipped": "K < 4",
+ "task": "WikipediaIsotopesFissionClassification",
+ "a": 0.003,
+ "setting": [
+  1000.0,
+  0.03,
+  1.25
+ ]
+}

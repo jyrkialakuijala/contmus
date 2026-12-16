@@ -1,0 +1,1 @@
+{"idea": 182, "task": "CUADChangeOfControlLegalBenchClassification", "split": 0, "bits": 0.33956295756426846, "acc": 0.8909952606635071, "tag": "C=10 Cc=1 T=1.5 a=0.001", "val_bits": 0.36907305476863284, "seconds": 92.02999186515808, "device": "cpu"}

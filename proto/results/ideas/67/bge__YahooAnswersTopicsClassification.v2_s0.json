@@ -1,0 +1,1 @@
+{"idea": 67, "task": "YahooAnswersTopicsClassification.v2", "split": 0, "bits": 1.7261586741900843, "acc": 0.624, "tag": "C=0.3 Cc=1 T=1.25 a=0.001 floor (8 levels)", "val_bits": 1.6892213380003878, "seconds": 326.51294326782227, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "ml_bgeen/MLWaimai_zh", "split": 0, "bits": 0.7779962605692654, "acc": 0.725, "tag": "C=3 Cc=0.03 T=1.25 a=0.003", "val_bits": 0.8432867116750585, "seconds": 60.7753369808197, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "gte/ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.5846245752593836, "acc": 0.8554216867469879, "tag": "LR C=3162.28", "val_bits": 0.05970260665709611, "seconds": 4.188427686691284, "device": "cpu"}

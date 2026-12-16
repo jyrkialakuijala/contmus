@@ -1,0 +1,1 @@
+{"idea": 2, "task": "InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 1.9345464347215373, "acc": 0.4057971014492754, "tag": "C=1 Cc=0.03 T=1.25 a=0.003", "val_bits": 1.6904106629047324, "seconds": 220.54967641830444, "device": "cpu"}

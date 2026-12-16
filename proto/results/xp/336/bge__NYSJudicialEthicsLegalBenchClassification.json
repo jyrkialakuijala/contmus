@@ -1,0 +1,15 @@
+{
+ "task": "NYSJudicialEthicsLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 2.9005749463773647,
+ "llm_bits_cal": 0.9981603148100123,
+ "T": 30.000000000000004,
+ "llm_acc": 0.5066666666666667,
+ "ref_bits": 1.144710898399353,
+ "lr_bits": 1.0984485149383545,
+ "names": [
+  "0",
+  "1"
+ ]
+}

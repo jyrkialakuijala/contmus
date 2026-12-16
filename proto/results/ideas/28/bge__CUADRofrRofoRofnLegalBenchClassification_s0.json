@@ -1,0 +1,1 @@
+{"idea": 28, "task": "CUADRofrRofoRofnLegalBenchClassification", "split": 0, "bits": 0.28688078142758144, "acc": 0.9195402298850575, "tag": "C=100 Cc=1 T=1.25 a=0.001 per-class δ", "val_bits": 0.2614056176867614, "seconds": 274.42921924591064, "device": "cpu"}

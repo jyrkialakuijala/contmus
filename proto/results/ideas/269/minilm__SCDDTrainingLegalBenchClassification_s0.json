@@ -1,0 +1,1 @@
+{"idea": 269, "task": "minilm/SCDDTrainingLegalBenchClassification", "split": 0, "bits": 0.49002622412803526, "acc": 0.8814432989690721, "tag": "C=1 Cc=1 T=1.25 a=0.001 +bge bank, concat LR", "val_bits": 0.5949181950924933, "seconds": 21.536499738693237, "device": "cuda"}

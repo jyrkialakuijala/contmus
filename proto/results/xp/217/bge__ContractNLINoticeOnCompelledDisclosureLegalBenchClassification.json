@@ -1,0 +1,15 @@
+{
+ "half": 0.38301910803396705,
+ "half_plus_memory": 0.3093280681685285,
+ "refit_all": 0.26032451546720803,
+ "lr_half": 0.6158914507698965,
+ "lr_all": 0.44184920946210837,
+ "share_of_refit_gain": 0.6006054409068007,
+ "task": "ContractNLINoticeOnCompelledDisclosureLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  0.1,
+  1.25
+ ]
+}

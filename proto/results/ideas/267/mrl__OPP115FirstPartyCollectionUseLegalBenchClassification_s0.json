@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/OPP115FirstPartyCollectionUseLegalBenchClassification", "split": 0, "bits": 0.5019532453127828, "acc": 0.862, "tag": "C=1 Cc=0.03 T=1.25 a=0.003 reads mrl256", "val_bits": 0.5370325094299616, "seconds": 140.35232877731323, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3100, "task": "Diversity3LegalBenchClassification", "split": 0, "bits": 1.0119278198645345, "acc": 0.5686274509803921, "tag": "C=0.03 Cc=0.03 T=1.25 a=0.003", "val_bits": 1.005494402769143, "seconds": 18.388664960861206, "device": "cpu"}

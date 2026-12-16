@@ -1,0 +1,1 @@
+{"idea": 233, "task": "minilm/CUADTerminationForConvenienceLegalBenchClassification", "split": 0, "bits": 0.28592646618768786, "acc": 0.926605504587156, "tag": "C=10 Cc=0.03 T=1.25 a=0.001 self-trained (197 added)", "val_bits": 0.31883954057060865, "seconds": 41.424784421920776, "device": "cuda"}

@@ -1,0 +1,15 @@
+{
+ "task": "CUADIPOwnershipAssignmentLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.5181017359612939,
+ "llm_bits_cal": 0.40909825373115455,
+ "T": 1.5867183496832409,
+ "llm_acc": 0.9,
+ "ref_bits": 0.1823766529560089,
+ "lr_bits": 0.19011437892913818,
+ "names": [
+  "0",
+  "1"
+ ]
+}

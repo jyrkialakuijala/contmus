@@ -1,0 +1,15 @@
+{
+ "task": "SCDBPAccountabilityLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.7766603000256815,
+ "llm_bits_cal": 0.5171325643965643,
+ "T": 4.081712772481271,
+ "llm_acc": 0.8733333333333333,
+ "ref_bits": 0.39948806166648865,
+ "lr_bits": 0.3992724120616913,
+ "names": [
+  "0",
+  "1"
+ ]
+}

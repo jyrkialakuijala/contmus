@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "img/cifar100_coarse", "split": 0, "bits": 0.822049991756481, "acc": 0.817, "tag": "C=3 Cc=0.1 T=1.5 a=0.001", "val_bits": 0.8254635986159797, "seconds": 532.1883902549744, "device": "cpu"}

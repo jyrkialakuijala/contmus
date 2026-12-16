@@ -1,0 +1,1 @@
+{"idea": 267, "task": "mrl/OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.3235891974538254, "acc": 0.4050632911392405, "tag": "C=1 Cc=0.03 T=1.25 a=0.003 reads mrl64", "val_bits": 2.395377488697143, "seconds": 264.4187180995941, "device": "cpu"}

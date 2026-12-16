@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mrl/EmotionClassification.v2", "split": 0, "bits": 1.493948200875011, "acc": 0.622, "tag": "LR C=1.77828", "val_bits": 1.5453659218292741, "seconds": 40.721638441085815, "device": "cpu"}

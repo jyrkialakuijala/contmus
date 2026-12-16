@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "gte/SCDDTrainingLegalBenchClassification", "split": 0, "bits": 0.505026574560364, "acc": 0.8814432989690721, "tag": "C=1 Cc=0.03 T=1.25 a=0.001", "val_bits": 0.6137046067815124, "seconds": 243.67617750167847, "device": "cpu"}

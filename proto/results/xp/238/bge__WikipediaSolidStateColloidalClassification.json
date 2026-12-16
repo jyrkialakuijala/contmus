@@ -1,0 +1,13 @@
+{
+ "random": 0.46436811784796,
+ "lr_margin": 0.6008165138014583,
+ "reading_entropy": 0.524586862266133,
+ "n_labelled": 39,
+ "task": "WikipediaSolidStateColloidalClassification",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

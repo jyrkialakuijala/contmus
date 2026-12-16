@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_simcse/CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.4612734303971753, "acc": 0.88, "tag": "LR C=10", "val_bits": 0.770750040673737, "seconds": 9.697853565216064, "device": "cpu"}

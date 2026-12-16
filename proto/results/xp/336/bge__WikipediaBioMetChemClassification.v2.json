@@ -1,0 +1,15 @@
+{
+ "task": "WikipediaBioMetChemClassification.v2",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.04440146670389536,
+ "llm_bits_cal": 0.077838053067255,
+ "T": 1.9574338205844317,
+ "llm_acc": 0.9933333333333333,
+ "ref_bits": 0.004910562187433243,
+ "lr_bits": 0.004799957852810621,
+ "names": [
+  "Metallurgy",
+  "Gene expression + Signal Transduction"
+ ]
+}

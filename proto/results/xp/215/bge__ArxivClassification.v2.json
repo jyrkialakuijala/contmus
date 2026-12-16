@@ -1,0 +1,25 @@
+{
+ "K": 11,
+ "held_out": [
+  2,
+  1
+ ],
+ "n_in": 808,
+ "n_out": 96,
+ "auroc": {
+  "ref_maxprob": 0.7162747524752475,
+  "lr_maxprob": 0.7183245668316832,
+  "density": 0.8364145008250825,
+  "nn_cos": 0.764271349009901
+ },
+ "open_bits_density": 1.0284800809025623,
+ "open_bits_lr_maxprob": 1.3435462384078674,
+ "open_bits_ref_maxprob": 1.1097824481405536,
+ "task": "ArxivClassification.v2",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  0.1,
+  1.5
+ ]
+}

@@ -1,0 +1,1 @@
+{"task": "WikipediaGreenhouseEnantiopureClassification", "val_bits": 0.07678157091140747, "test_bits": 0.03147417679429054, "acc": 0.9964788556098938, "epochs": 2}

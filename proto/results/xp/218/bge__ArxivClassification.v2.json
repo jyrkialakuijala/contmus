@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.9026769946538142,
+ "forget_bits_removed": 0.72400819163755,
+ "forget_bits_retrained": 1.038402583663375,
+ "test_bits_full": 0.8094632334679078,
+ "test_bits_removed": 0.8267595445643425,
+ "test_bits_retrained": 0.8315735151886043,
+ "task": "ArxivClassification.v2",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  0.1,
+  1.5
+ ]
+}

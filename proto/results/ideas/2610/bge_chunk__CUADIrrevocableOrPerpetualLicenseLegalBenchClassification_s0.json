@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "bge_chunk/CUADIrrevocableOrPerpetualLicenseLegalBenchClassification", "split": 0, "bits": 0.2946166043084014, "acc": 0.9230769230769231, "tag": "C=1000 Cc=0.03 T=1.25 a=0.003", "val_bits": 0.07770201798051864, "seconds": 77.88846755027771, "device": "cpu"}

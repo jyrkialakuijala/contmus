@@ -1,0 +1,13 @@
+{
+ "random": 0.2785002217670866,
+ "lr_margin": 0.3479825481460262,
+ "reading_entropy": 0.3473606958790874,
+ "n_labelled": 24,
+ "task": "CUADJointIPOwnershipLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  10.0,
+  1.0,
+  1.25
+ ]
+}

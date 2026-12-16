@@ -1,0 +1,25 @@
+{
+ "K": 9,
+ "held_out": [
+  0,
+  6
+ ],
+ "n_in": 649,
+ "n_out": 199,
+ "auroc": {
+  "ref_maxprob": 0.45367825258805583,
+  "lr_maxprob": 0.375513933302878,
+  "density": 0.5821015710292603,
+  "nn_cos": 0.6021091590463875
+ },
+ "open_bits_density": 1.9271200562362385,
+ "open_bits_lr_maxprob": 2.2731373659262237,
+ "open_bits_ref_maxprob": 2.0232199867740372,
+ "task": "PatentClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  1.0,
+  1.5
+ ]
+}

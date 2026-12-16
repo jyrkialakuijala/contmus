@@ -1,0 +1,15 @@
+{
+ "task": "CUADGoverningLawLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.26863473143135724,
+ "llm_bits_cal": 0.22984801552018885,
+ "T": 1.9574338205844317,
+ "llm_acc": 0.94,
+ "ref_bits": 0.007929181680083275,
+ "lr_bits": 0.0036143327597528696,
+ "names": [
+  "0",
+  "1"
+ ]
+}

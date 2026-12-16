@@ -1,0 +1,15 @@
+{
+ "task": "OPP115InternationalAndSpecificAudiencesLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 3.526909260299811,
+ "llm_bits_cal": 0.9574089277243252,
+ "T": 30.000000000000004,
+ "llm_acc": 0.5666666666666667,
+ "ref_bits": 0.25964605808258057,
+ "lr_bits": 0.2592977285385132,
+ "names": [
+  "0",
+  "1"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "task": "LearnedHandsCrimeLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 2.141237646480951,
+ "llm_bits_cal": 0.9834653655470046,
+ "T": 6.211792322823781,
+ "llm_acc": 0.5333333333333333,
+ "ref_bits": 0.4021676778793335,
+ "lr_bits": 0.42390939593315125,
+ "names": [
+  "0",
+  "1"
+ ]
+}

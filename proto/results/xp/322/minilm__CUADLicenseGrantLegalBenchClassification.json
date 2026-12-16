@@ -1,0 +1,1 @@
+{"task": "CUADLicenseGrantLegalBenchClassification", "val_bits": 0.3620840907096863, "test_bits": 0.2722938656806946, "acc": 0.9229671955108643, "epochs": 1}

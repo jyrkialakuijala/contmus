@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.0002917706563122814,
+ "forget_bits_removed": 0.005015171238525368,
+ "forget_bits_retrained": 0.22513726203043097,
+ "test_bits_full": 0.26960132957492305,
+ "test_bits_removed": 0.2657322158330178,
+ "test_bits_retrained": 0.2795712117172029,
+ "task": "DBpediaClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.5
+ ]
+}

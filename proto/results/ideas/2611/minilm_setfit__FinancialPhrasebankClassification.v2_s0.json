@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_setfit/FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.2521890346527618, "acc": 0.932, "tag": "LR C=5.62341", "val_bits": 0.27253600321055865, "seconds": 11.044900178909302, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm/InsurancePolicyInterpretationLegalBenchClassification", "split": 3, "bits": 1.7008914565408475, "acc": 0.30434782608695654, "tag": "LR C=1.77828", "val_bits": 1.4247971319002215, "seconds": 9.2525634765625, "device": "cpu"}

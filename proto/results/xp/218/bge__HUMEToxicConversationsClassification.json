@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 7.0188994207416534e-06,
+ "forget_bits_removed": 0.235716932308161,
+ "forget_bits_retrained": 0.3567454133700434,
+ "test_bits_full": 0.30426711439149823,
+ "test_bits_removed": 0.30440516469353246,
+ "test_bits_retrained": 0.312053641032879,
+ "task": "HUMEToxicConversationsClassification",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.5
+ ]
+}

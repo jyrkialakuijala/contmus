@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "gte/FrenkEnClassification.v2", "split": 0, "bits": 0.8046022965102989, "acc": 0.705, "tag": "LR C=1.77828", "val_bits": 0.8359906148440374, "seconds": 25.925896644592285, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 130, "task": "ToxicConversationsClassification.v2", "split": 0, "bits": 0.35002487726288384, "acc": 0.916, "tag": "C=3 Cc=0.03 T=1.5 a=0.001 class gain", "val_bits": 0.34624381456721676, "seconds": 146.60219383239746, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mpnet/NewsClassification.v2", "split": 0, "bits": 0.5077741318959583, "acc": 0.891, "tag": "LR C=17.7828", "val_bits": 0.48713903689485777, "seconds": 58.08717679977417, "device": "cpu"}

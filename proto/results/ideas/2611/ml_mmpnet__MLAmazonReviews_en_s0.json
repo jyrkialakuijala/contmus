@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "ml_mmpnet/MLAmazonReviews_en", "split": 0, "bits": 1.5966756480630935, "acc": 0.535, "tag": "LR C=1.77828", "val_bits": 1.6974702918046674, "seconds": 25.224852561950684, "device": "cuda"}

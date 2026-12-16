@@ -1,0 +1,13 @@
+{
+ "random": 0.7090864395556705,
+ "lr_margin": 0.7061598367613994,
+ "reading_entropy": 0.655008924483555,
+ "n_labelled": 78,
+ "task": "NewsClassification.v2",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

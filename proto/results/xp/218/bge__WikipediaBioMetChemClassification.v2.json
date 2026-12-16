@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 5.945979130045745e-06,
+ "forget_bits_removed": 0.0005474157036736337,
+ "forget_bits_retrained": 0.043029666946824474,
+ "test_bits_full": 0.011707548445927838,
+ "test_bits_removed": 0.011863878221001089,
+ "test_bits_retrained": 0.015586604989733197,
+ "task": "WikipediaBioMetChemClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  0.03,
+  1.5
+ ]
+}

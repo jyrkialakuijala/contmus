@@ -1,0 +1,19 @@
+{
+ "task": "TweetTopicSingleClassification.v2",
+ "n": 150,
+ "K": 6,
+ "llm_bits": 0.6574808099926145,
+ "llm_bits_cal": 0.4992916350935454,
+ "T": 2.174105975049579,
+ "llm_acc": 0.9333333333333333,
+ "ref_bits": 0.4973991811275482,
+ "lr_bits": 0.5496969819068909,
+ "names": [
+  "arts_&_culture",
+  "business_&_entrepreneurs",
+  "pop_culture",
+  "daily_life",
+  "sports_&_gaming",
+  "science_&_technology"
+ ]
+}

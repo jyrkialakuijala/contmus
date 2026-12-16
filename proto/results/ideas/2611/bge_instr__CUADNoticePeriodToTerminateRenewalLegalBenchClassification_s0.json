@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_instr/CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.2688536363094689, "acc": 0.9298245614035088, "tag": "LR C=56.2341", "val_bits": 0.36092168461343305, "seconds": 13.602194547653198, "device": "cpu"}

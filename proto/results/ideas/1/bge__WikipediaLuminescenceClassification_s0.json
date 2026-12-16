@@ -1,0 +1,1 @@
+{"idea": 1, "task": "WikipediaLuminescenceClassification", "split": 0, "bits": 0.19384579785067857, "acc": 0.9609756097560975, "tag": "C=1000 Cc=0.03 T=1.25 a=0.001 d₁=0.386", "val_bits": 0.03257451107451672, "seconds": 93.15271735191345, "device": "cpu"}

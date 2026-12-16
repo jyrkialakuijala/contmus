@@ -1,0 +1,1 @@
+{"idea": 130, "task": "minilm/LearnedHandsTrafficLegalBenchClassification", "split": 0, "bits": 0.26661764069466515, "acc": 0.9359430604982206, "tag": "C=10 Cc=0.03 T=1.25 a=0.001 class gain", "val_bits": 0.2325552248835719, "seconds": 73.55323004722595, "device": "cuda"}

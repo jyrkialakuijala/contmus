@@ -1,0 +1,1 @@
+{"idea": 134, "task": "minilm/AmazonPolarityClassification.v2", "split": 0, "bits": 0.6007887007532534, "acc": 0.8210000000000001, "tag": "C=0.3 Cc=1 T=1.5 a=0.003 family sentiment/emotion ×2", "val_bits": 0.6429177887804725, "seconds": 148.85686492919922, "device": "cuda"}

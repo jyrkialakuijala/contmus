@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mpnet/FunctionOfDecisionSectionLegalBenchClassification", "split": 0, "bits": 2.4173627135817095, "acc": 0.40106951871657753, "tag": "LR C=5.62341", "val_bits": 2.2167787891664346, "seconds": 61.556745529174805, "device": "cpu"}

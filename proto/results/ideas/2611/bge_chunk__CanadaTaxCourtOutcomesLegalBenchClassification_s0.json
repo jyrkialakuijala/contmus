@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_chunk/CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.2545335145063274, "acc": 0.92, "tag": "LR C=100", "val_bits": 0.44641043099232486, "seconds": 12.899983406066895, "device": "cpu"}

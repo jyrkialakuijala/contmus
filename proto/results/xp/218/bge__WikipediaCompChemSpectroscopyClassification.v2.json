@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.04621786148196877,
+ "forget_bits_removed": 0.15278324791025757,
+ "forget_bits_retrained": 0.37241945079196204,
+ "test_bits_full": 0.2985410007969894,
+ "test_bits_removed": 0.31450307821407036,
+ "test_bits_retrained": 0.33792887038651637,
+ "task": "WikipediaCompChemSpectroscopyClassification.v2",
+ "a": 0.001,
+ "setting": [
+  10.0,
+  1.0,
+  1.5
+ ]
+}

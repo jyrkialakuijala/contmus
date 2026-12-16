@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "bge_chunk/ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification", "split": 0, "bits": 0.6539706282713837, "acc": 0.8648648648648649, "tag": "C=1 Cc=0.03 T=1.25 a=0.001", "val_bits": 0.692938225612571, "seconds": 66.80898070335388, "device": "cpu"}

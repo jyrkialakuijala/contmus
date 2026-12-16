@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm_int8/NewsClassification.v2", "split": 0, "bits": 0.4913756987814025, "acc": 0.888, "tag": "C=1 Cc=1 T=1.25 a=0.001", "val_bits": 0.5547172717479247, "seconds": 123.30484652519226, "device": "cpu"}

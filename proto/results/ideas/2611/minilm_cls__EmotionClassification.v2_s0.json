@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_cls/EmotionClassification.v2", "split": 0, "bits": 1.8570447310250207, "acc": 0.521, "tag": "LR C=5.62341", "val_bits": 1.8682409636779493, "seconds": 26.7025887966156, "device": "cpu"}

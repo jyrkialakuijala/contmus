@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 4.283613007677298,
+ "forget_bits_removed": 0.9235358874433568,
+ "forget_bits_retrained": 1.1114119788357746,
+ "test_bits_full": 0.9869941576532133,
+ "test_bits_removed": 0.9912190879778298,
+ "test_bits_retrained": 0.9885277072289439,
+ "task": "HUMETweetSentimentExtractionClassification",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  1.0,
+  1.25
+ ]
+}

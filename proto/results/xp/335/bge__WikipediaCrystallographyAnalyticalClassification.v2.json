@@ -1,0 +1,15 @@
+{
+ "task": "WikipediaCrystallographyAnalyticalClassification.v2",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.2659731194910697,
+ "llm_bits_cal": 0.2192263314435516,
+ "T": 1.762355288076695,
+ "llm_acc": 0.9466666666666667,
+ "ref_bits": 0.029372818768024445,
+ "lr_bits": 0.04182064160704613,
+ "names": [
+  "Chromatography + Titration + pH indicators",
+  "Crystallography"
+ ]
+}

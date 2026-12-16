@@ -1,0 +1,1 @@
+{"idea": 3110, "task": "TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.2096359917553507, "acc": 0.63, "tag": "C=0.03 Cc=1 T=1.5 a=0.001 c≥0", "val_bits": 1.188950180149634, "seconds": 12.574124574661255, "device": "cpu"}

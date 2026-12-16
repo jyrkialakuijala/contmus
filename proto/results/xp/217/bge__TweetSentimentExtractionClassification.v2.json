@@ -1,0 +1,15 @@
+{
+ "half": 1.1151541175326707,
+ "half_plus_memory": 1.1001220680000212,
+ "refit_all": 1.0716532951644975,
+ "lr_half": 1.1702176745028063,
+ "lr_all": 1.1058603484404914,
+ "share_of_refit_gain": 0.34555782429638543,
+ "task": "TweetSentimentExtractionClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1.0,
+  0.1,
+  1.5
+ ]
+}

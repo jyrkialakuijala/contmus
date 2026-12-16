@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "legalbert/ImdbClassification.v2", "split": 0, "bits": 0.650945272047311, "acc": 0.794, "tag": "LR C=56.2341", "val_bits": 0.6171091581743228, "seconds": 28.059918880462646, "device": "cpu"}

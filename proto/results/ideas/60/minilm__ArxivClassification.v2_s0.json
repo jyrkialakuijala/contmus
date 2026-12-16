@@ -1,0 +1,1 @@
+{"idea": 60, "task": "minilm/ArxivClassification.v2", "split": 0, "bits": 0.8833295982645832, "acc": 0.795, "tag": "C=1 Cc=1 T=1.25 a=0.001 class×level extra", "val_bits": 0.9737471589164644, "seconds": 118.09124064445496, "device": "cuda"}

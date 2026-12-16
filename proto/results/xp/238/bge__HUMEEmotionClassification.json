@@ -1,0 +1,13 @@
+{
+ "random": 1.4991386396091329,
+ "lr_margin": 1.5992294595288967,
+ "reading_entropy": 1.839336488423495,
+ "n_labelled": 117,
+ "task": "HUMEEmotionClassification",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  1.0,
+  1.5
+ ]
+}

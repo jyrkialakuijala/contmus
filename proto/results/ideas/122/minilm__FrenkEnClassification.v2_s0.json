@@ -1,0 +1,1 @@
+{"idea": 122, "task": "minilm/FrenkEnClassification.v2", "split": 0, "bits": 0.8157023237821259, "acc": 0.712, "tag": "C=0.424264 Cc=0.03 T=1.5 a=0.003 finer C", "val_bits": 0.8766179841786355, "seconds": 28.447803497314453, "device": "cuda"}

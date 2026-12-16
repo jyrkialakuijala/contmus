@@ -1,0 +1,15 @@
+{
+ "task": "UCCVCommonLawLegalBenchClassification",
+ "n": 50,
+ "K": 2,
+ "llm_bits": 4.309297615760153,
+ "llm_bits_cal": 1.013868444503344,
+ "T": 30.000000000000004,
+ "llm_acc": 0.38,
+ "ref_bits": 0.7519168257713318,
+ "lr_bits": 0.7356173992156982,
+ "names": [
+  "0",
+  "1"
+ ]
+}

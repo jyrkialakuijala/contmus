@@ -1,0 +1,15 @@
+{
+ "half": 0.5137265148362773,
+ "half_plus_memory": 0.47116809828077816,
+ "refit_all": 0.45827936115288165,
+ "lr_half": 0.5453725385957334,
+ "lr_all": 0.4922614933363447,
+ "share_of_refit_gain": 0.7675491657968332,
+ "task": "OPP115ThirdPartySharingCollectionLegalBenchClassification",
+ "a": 0.003,
+ "setting": [
+  10.0,
+  1.0,
+  1.5
+ ]
+}

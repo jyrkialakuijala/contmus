@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "legalbert/NewsClassification.v2", "split": 0, "bits": 0.6174445758769695, "acc": 0.867, "tag": "C=10 Cc=1 T=1.25 a=0.001", "val_bits": 0.6837977077589931, "seconds": 233.4772253036499, "device": "cpu"}

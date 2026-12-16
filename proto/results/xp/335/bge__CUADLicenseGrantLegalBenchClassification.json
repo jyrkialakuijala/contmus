@@ -1,0 +1,15 @@
+{
+ "task": "CUADLicenseGrantLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 6.687585043182286,
+ "llm_bits_cal": 1.0299064927095414,
+ "T": 30.000000000000004,
+ "llm_acc": 0.4533333333333333,
+ "ref_bits": 0.22729374468326569,
+ "lr_bits": 0.24323534965515137,
+ "names": [
+  "0",
+  "1"
+ ]
+}

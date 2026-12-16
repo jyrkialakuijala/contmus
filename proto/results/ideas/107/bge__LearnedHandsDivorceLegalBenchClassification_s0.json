@@ -1,0 +1,1 @@
+{"idea": 107, "task": "LearnedHandsDivorceLegalBenchClassification", "split": 0, "bits": 0.4466079902860136, "acc": 0.9102564102564102, "tag": "C=1000 Cc=0.03 T=1.25 a=0.003 soft labels", "val_bits": 0.22714765464226494, "seconds": 78.2835144996643, "device": "cpu"}

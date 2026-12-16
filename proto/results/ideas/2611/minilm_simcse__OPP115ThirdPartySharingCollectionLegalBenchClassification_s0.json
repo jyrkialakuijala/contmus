@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_simcse/OPP115ThirdPartySharingCollectionLegalBenchClassification", "split": 0, "bits": 0.5307042649352833, "acc": 0.8498122653316645, "tag": "LR C=3.16228", "val_bits": 0.4745992733438656, "seconds": 12.224755048751831, "device": "cpu"}

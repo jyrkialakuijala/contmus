@@ -1,0 +1,1 @@
+{"idea": 105, "task": "minilm/CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.2493005070296997, "acc": 0.967741935483871, "tag": "C=0.03 Cc=1 T=1.5 a=0.001 density gate", "val_bits": 0.4496731830473799, "seconds": 29.850069999694824, "device": "cuda"}

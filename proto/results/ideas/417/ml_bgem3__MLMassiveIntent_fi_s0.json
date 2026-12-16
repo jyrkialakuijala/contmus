@@ -1,0 +1,1 @@
+{"idea": 417, "task": "ml_bgem3/MLMassiveIntent_fi", "split": 0, "bits": 1.2410876213615107, "acc": 0.7630522088353413, "tag": "C=10 Cc=0.1 T=1.5 a=0.003 γ=2", "val_bits": 1.1056954436212865, "seconds": 644.5049848556519, "device": "cuda"}

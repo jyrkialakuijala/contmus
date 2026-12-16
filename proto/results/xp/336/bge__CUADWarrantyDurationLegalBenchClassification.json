@@ -1,0 +1,15 @@
+{
+ "task": "CUADWarrantyDurationLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.7326516959842356,
+ "llm_bits_cal": 0.49781710270624413,
+ "T": 2.174105975049579,
+ "llm_acc": 0.8733333333333333,
+ "ref_bits": 0.1760789304971695,
+ "lr_bits": 0.1642300933599472,
+ "names": [
+  "0",
+  "1"
+ ]
+}

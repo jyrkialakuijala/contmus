@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm_simcse/CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.2922188761710344, "acc": 0.9298245614035088, "tag": "C=10 Cc=1 T=1.25 a=0.003", "val_bits": 0.13820756219076277, "seconds": 8.588170528411865, "device": "cpu"}

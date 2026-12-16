@@ -1,0 +1,13 @@
+{
+ "random": 0.49413704582859963,
+ "lr_margin": 0.443463756989145,
+ "reading_entropy": 0.4283599904467098,
+ "n_labelled": 248,
+ "task": "DBpediaClassification.v2",
+ "a": 0.001,
+ "setting": [
+  1000.0,
+  1.0,
+  1.5
+ ]
+}

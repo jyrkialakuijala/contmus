@@ -1,0 +1,1 @@
+{"idea": 95, "task": "ml_bgem3/MLIFlyTek_zh", "split": 0, "bits": 2.6143304813867783, "acc": 0.5486910994764398, "tag": "C=0.3 Cc=0.1 T=1.25 a=0.003 +char", "val_bits": 2.53411001381583, "seconds": 163.1580731868744, "device": "cuda"}

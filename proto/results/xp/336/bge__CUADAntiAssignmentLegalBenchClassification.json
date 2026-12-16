@@ -1,0 +1,15 @@
+{
+ "task": "CUADAntiAssignmentLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 0.754340366722728,
+ "llm_bits_cal": 0.4726297073751942,
+ "T": 2.174105975049579,
+ "llm_acc": 0.8666666666666667,
+ "ref_bits": 0.3416611850261688,
+ "lr_bits": 0.4355352818965912,
+ "names": [
+  "0",
+  "1"
+ ]
+}

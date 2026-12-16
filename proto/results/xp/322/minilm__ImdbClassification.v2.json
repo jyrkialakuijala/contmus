@@ -1,0 +1,1 @@
+{"task": "ImdbClassification.v2", "val_bits": 0.4981265962123871, "test_bits": 0.5740694403648376, "acc": 0.8510000109672546, "epochs": 3}

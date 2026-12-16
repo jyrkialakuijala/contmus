@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "legalbert/HUMEEmotionClassification", "split": 0, "bits": 1.9686566043562483, "acc": 0.479, "tag": "C=10 Cc=1 T=1.5 a=0.003", "val_bits": 1.9230815171699025, "seconds": 319.0243217945099, "device": "cpu"}

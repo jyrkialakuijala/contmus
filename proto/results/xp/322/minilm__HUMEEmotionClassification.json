@@ -1,0 +1,1 @@
+{"task": "HUMEEmotionClassification", "val_bits": 1.1006181240081787, "test_bits": 1.1125292778015137, "acc": 0.7470000386238098, "epochs": 4}

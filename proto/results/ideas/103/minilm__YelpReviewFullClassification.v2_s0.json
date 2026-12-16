@@ -1,0 +1,1 @@
+{"idea": 103, "task": "minilm/YelpReviewFullClassification.v2", "split": 0, "bits": 1.8095258324145052, "acc": 0.452, "tag": "C=0.1 Cc=1 T=1.5 a=0.03 backoff→LR", "val_bits": 1.8162168835810562, "seconds": 65.27201533317566, "device": "cuda"}

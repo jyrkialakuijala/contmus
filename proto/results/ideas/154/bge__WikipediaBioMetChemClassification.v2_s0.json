@@ -1,0 +1,1 @@
+{"idea": 154, "task": "WikipediaBioMetChemClassification.v2", "split": 0, "bits": 0.013674058020114899, "acc": null, "tag": "C=1000 Cc=0.03 T=1.5 a=0.001 [reference]", "val_bits": 0.007569306530058384, "seconds": 0.5970816612243652, "device": "cpu"}

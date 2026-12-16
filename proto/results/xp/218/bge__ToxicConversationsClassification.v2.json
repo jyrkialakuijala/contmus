@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.012595232443068868,
+ "forget_bits_removed": 0.21867576895179505,
+ "forget_bits_retrained": 0.38865441484428453,
+ "test_bits_full": 0.3480070239905166,
+ "test_bits_removed": 0.3511261367965895,
+ "test_bits_retrained": 0.3726315662463691,
+ "task": "ToxicConversationsClassification.v2",
+ "a": 0.003,
+ "setting": [
+  3.0,
+  0.03,
+  1.5
+ ]
+}

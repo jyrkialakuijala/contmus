@@ -1,0 +1,15 @@
+{
+ "forget_bits_in_memory": 0.74272607803727,
+ "forget_bits_removed": 0.1256320829302223,
+ "forget_bits_retrained": 0.2002998110964171,
+ "test_bits_full": 0.13354209417295387,
+ "test_bits_removed": 0.14468112681310896,
+ "test_bits_retrained": 0.14981696773977138,
+ "task": "WikipediaSolidStateColloidalClassification",
+ "a": 0.001,
+ "setting": [
+  3.0,
+  1.0,
+  1.25
+ ]
+}

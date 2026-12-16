@@ -1,0 +1,1 @@
+{"idea": 90000, "task": "minilm/HUMEToxicConversationsClassification", "split": 0, "bits": 0.39561063928181434, "acc": 0.914, "tag": "C=10 Cc=0.03 T=1.25 a=0.003 [analysis dump]", "val_bits": 0.3318956796848887, "seconds": 205.35028648376465, "device": "cuda"}

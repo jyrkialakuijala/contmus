@@ -1,0 +1,15 @@
+{
+ "half": 0.6581147160310433,
+ "half_plus_memory": 0.62147100254536,
+ "refit_all": 0.5685854958912203,
+ "lr_half": 0.7235847816323769,
+ "lr_all": 0.6400318344935034,
+ "share_of_refit_gain": 0.4092933394086832,
+ "task": "TweetTopicSingleClassification.v2",
+ "a": 0.003,
+ "setting": [
+  10.0,
+  1.0,
+  1.5
+ ]
+}

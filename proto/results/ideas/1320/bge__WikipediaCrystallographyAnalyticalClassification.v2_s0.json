@@ -1,0 +1,1 @@
+{"idea": 1320, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.026731365568406062, "acc": 0.9944827586206897, "tag": "a=0.001 grid 43 refit batched on stored+val", "val_bits": 0.0, "seconds": 63.42848229408264, "device": "cpu"}

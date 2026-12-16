@@ -1,0 +1,1 @@
+{"idea": 1320, "task": "CUADTerminationForConvenienceLegalBenchClassification", "split": 0, "bits": 0.17288913256981306, "acc": 0.963302752293578, "tag": "a=0.001 grid 46 refit batched on stored+val", "val_bits": 0.0, "seconds": 17.04684329032898, "device": "cpu"}

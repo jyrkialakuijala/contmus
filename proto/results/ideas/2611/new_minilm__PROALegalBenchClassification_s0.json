@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "new_minilm/PROALegalBenchClassification", "split": 0, "bits": 0.6697971346591061, "acc": 0.78, "tag": "LR C=5.62341", "val_bits": 0.7449245301487789, "seconds": 6.772530555725098, "device": "cpu"}

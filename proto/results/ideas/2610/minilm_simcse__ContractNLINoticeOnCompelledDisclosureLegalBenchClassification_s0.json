@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "minilm_simcse/ContractNLINoticeOnCompelledDisclosureLegalBenchClassification", "split": 0, "bits": 0.08606814939013152, "acc": 1.0, "tag": "C=1000 Cc=0.03 T=1.5 a=0.001", "val_bits": 0.06356828831478661, "seconds": 22.321654319763184, "device": "cpu"}

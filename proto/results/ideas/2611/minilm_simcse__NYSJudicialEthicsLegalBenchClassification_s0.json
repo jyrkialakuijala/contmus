@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_simcse/NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.0131732157698612, "acc": 0.5, "tag": "LR C=0.0316228", "val_bits": 1.0284217090050425, "seconds": 8.718737840652466, "device": "cpu"}

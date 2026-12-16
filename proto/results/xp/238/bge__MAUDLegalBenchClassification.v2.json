@@ -1,0 +1,13 @@
+{
+ "random": 1.4694843576592773,
+ "lr_margin": 1.6543866310793705,
+ "reading_entropy": 1.6951645117480219,
+ "n_labelled": 178,
+ "task": "MAUDLegalBenchClassification.v2",
+ "a": 0.003,
+ "setting": [
+  1.0,
+  0.1,
+  1.25
+ ]
+}

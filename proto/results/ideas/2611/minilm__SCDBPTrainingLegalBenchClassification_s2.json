@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm/SCDBPTrainingLegalBenchClassification", "split": 2, "bits": 0.8726906409618865, "acc": 0.7061855670103093, "tag": "LR C=0.0316228", "val_bits": 0.8432462733860806, "seconds": 6.842926502227783, "device": "cpu"}

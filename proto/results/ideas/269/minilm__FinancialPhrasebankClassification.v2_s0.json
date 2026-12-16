@@ -1,0 +1,1 @@
+{"idea": 269, "task": "minilm/FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.2641244586868627, "acc": 0.933, "tag": "C=100 Cc=0.1 T=1.25 a=0.003 +bge bank, concat LR", "val_bits": 0.1913475580572865, "seconds": 20.610172748565674, "device": "cuda"}

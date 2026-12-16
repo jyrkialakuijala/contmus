@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "minilm_cls/ContractNLISharingWithThirdPartiesLegalBenchClassification", "split": 0, "bits": 0.518315345973937, "acc": 0.851063829787234, "tag": "LR C=31.6228", "val_bits": 0.5351544127705774, "seconds": 9.110525608062744, "device": "cpu"}

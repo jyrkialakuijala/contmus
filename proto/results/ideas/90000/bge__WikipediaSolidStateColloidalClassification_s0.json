@@ -1,0 +1,1 @@
+{"idea": 90000, "task": "WikipediaSolidStateColloidalClassification", "split": 0, "bits": 0.1348359681171496, "acc": 0.965, "tag": "C=3 Cc=1 T=1.25 a=0.001 [analysis dump]", "val_bits": 0.13911101888365277, "seconds": 224.88286018371582, "device": "cpu"}

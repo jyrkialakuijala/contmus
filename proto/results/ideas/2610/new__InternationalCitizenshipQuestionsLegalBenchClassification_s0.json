@@ -1,0 +1,1 @@
+{"idea": 2610, "task": "new/InternationalCitizenshipQuestionsLegalBenchClassification", "split": 0, "bits": 0.736562730336863, "acc": 0.758, "tag": "C=3 Cc=0.03 T=1.5 a=0.003", "val_bits": 0.8357068764567187, "seconds": 128.63545966148376, "device": "cpu"}

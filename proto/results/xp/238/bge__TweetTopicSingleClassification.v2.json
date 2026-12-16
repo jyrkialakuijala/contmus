@@ -1,0 +1,13 @@
+{
+ "random": 0.9238184129835081,
+ "lr_margin": 0.9275242152461792,
+ "reading_entropy": 1.035704490215438,
+ "n_labelled": 117,
+ "task": "TweetTopicSingleClassification.v2",
+ "a": 0.003,
+ "setting": [
+  10.0,
+  1.0,
+  1.5
+ ]
+}

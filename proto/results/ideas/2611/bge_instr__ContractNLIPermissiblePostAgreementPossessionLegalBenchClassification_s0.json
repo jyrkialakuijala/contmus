@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "bge_instr/ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification", "split": 0, "bits": 0.6924519500733981, "acc": 0.7666666666666667, "tag": "LR C=3162.28", "val_bits": 0.20229834724959153, "seconds": 10.625254392623901, "device": "cpu"}

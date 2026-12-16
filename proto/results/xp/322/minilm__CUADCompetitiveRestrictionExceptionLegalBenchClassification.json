@@ -1,0 +1,1 @@
+{"task": "CUADCompetitiveRestrictionExceptionLegalBenchClassification", "val_bits": 0.791057825088501, "test_bits": 0.7152230143547058, "acc": 0.7964601516723633, "epochs": 3}

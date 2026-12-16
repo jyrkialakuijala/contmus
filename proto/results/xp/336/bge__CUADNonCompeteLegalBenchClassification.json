@@ -1,0 +1,15 @@
+{
+ "task": "CUADNonCompeteLegalBenchClassification",
+ "n": 150,
+ "K": 2,
+ "llm_bits": 1.3260724404632898,
+ "llm_bits_cal": 0.7108180254111399,
+ "T": 2.978938758532595,
+ "llm_acc": 0.7866666666666666,
+ "ref_bits": 0.36835977435112,
+ "lr_bits": 0.4361070692539215,
+ "names": [
+  "0",
+  "1"
+ ]
+}

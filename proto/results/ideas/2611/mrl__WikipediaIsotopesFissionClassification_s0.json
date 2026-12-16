@@ -1,0 +1,1 @@
+{"idea": 2611, "task": "mrl/WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.262394303144372, "acc": 0.9186602870813397, "tag": "LR C=31.6228", "val_bits": 0.16324040884014698, "seconds": 10.115482568740845, "device": "cpu"}

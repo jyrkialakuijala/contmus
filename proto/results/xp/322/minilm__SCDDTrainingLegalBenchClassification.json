@@ -1,0 +1,1 @@
+{"task": "SCDDTrainingLegalBenchClassification", "val_bits": 0.635412871837616, "test_bits": 0.5396834015846252, "acc": 0.876288652420044, "epochs": 4}

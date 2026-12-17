@@ -518,3 +518,85 @@ All six have 100 MiniLM runs and fail the screen (MiniLM Δ − 2·SE > 0); BGE 
 
 ### Idea 31: margin gate (different c where the LR margin is large and where it is small), 99 of 100 runs per encoder at the stop
 - **Result:** worse. BGE +0.0060 ± 0.0042 (40/99), MiniLM +0.0018 ± 0.0038 (52/99); overall about +0.004. The eighth gate on c, and the eighth to lose.
+
+### Idea 325: kNN–LR probability mixture (Track D external baseline: `(1 − λ) p_LR + λ p_kernel(0.17·d₁)`, `λ ∈ {0.0, …, 0.9}` and `a ∈ {0.001, 0.003}` chosen on validation) (2026-12-16)
+- **Result:** far behind the SSLR reference on both encoders. BGE +0.0145 ± 0.0102 cSE (25/99, sign p = 8.5e-7; −0.0004 vs plain LR), MiniLM +0.0307 ± 0.0105 cSE (26/99, p = 2.5e-6; −0.0026 vs LR); paired +0.0226 ± 0.0098 cSE (26/99), and +0.0335 behind `720` full-grid BMA (46/198).
+- **Per family:** gains over single-setting ref only where LR itself beats ref (Diversity −0.068, SCDBP/SCDD −0.017, LearnedHands −0.006), while losing heavily everywhere readings matter (other topics +0.076, 1/12; Wikipedia chemistry +0.067, 1/30; legal: other +0.030; CUAD +0.026; sentiment +0.020).
+- **Lesson:** linearly blending LR and a single-scale kernel at the optimal `0.17·d₁` barely improves on plain LR (−0.0015 bits/label) and recovers almost none of SSLR's gain. Jointly fitting LR on top of log-space multi-scale readings (product of experts with learned residual `W x`) is qualitatively stronger than post-hoc probability mixing.
+
+### Idea 3250: kNN–LR probability mixture full-grid BMA (Track D fairness control for `325` vs `720`: exact validation-likelihood BMA across all 22 `(λ, a)` mixture candidates) (2026-12-16)
+- **Result:** BMA improves `325` on MiniLM by −0.0102 (+0.0307 → +0.0205) and barely moves BGE (+0.0145 → +0.0140), leaving it far behind both SSLR ref and `720` BMA. BGE +0.0140 ± 0.0099 cSE (20/99, p = 1.8e-9; +0.0257 vs `720`), MiniLM +0.0205 ± 0.0114 cSE (24/99, p = 2.8e-7; +0.0306 vs `720`); paired +0.0172 ± 0.0100 cSE (20/99) vs ref and +0.0281 vs `720`.
+- **Per family:** same pattern as `325` — beats single-setting ref on Diversity (−0.075), SCDBP/SCDD (−0.022), and ContractNLI (−0.012), while losing heavily on topics (+0.075 other topics, +0.061 Wikipedia chemistry), CUAD (+0.023), and sentiment (+0.020).
+- **Lesson:** giving the kNN–LR probability mixture the exact same BMA treatment as `720` still leaves it ~0.028 bits/label behind `720`, confirming that SSLR's advantage is structural (joint log-space multi-scale readings + residual LR), not a hyperparameter-averaging artifact.
+
+### Idea 327 & 3270: RBF SVM with Platt scaling & full-grid BMA (Track D external baseline: sklearn `SVC(probability=True)` over `γ = 1/(2·0.17·d₁)·{0.5, 1, 2}`, `C ∈ {1, 10}` — val-best `327` and BMA `3270`) (2026-12-16)
+- **Result (`327`, val-best):** the strongest single external baseline tested so far, clearly beating plain LR on MiniLM (−0.0257 vs LR), yet still losing to SSLR on both encoders. Against SSLR ref: BGE +0.0138 ± 0.0106 cSE (43/99, p = 0.23), MiniLM +0.0077 ± 0.0060 cSE (44/99, p = 0.31), paired +0.0108 ± 0.0068 cSE (SVM beats ref on only 35/99 paired tasks, p = 0.0046).
+- **Result (`3270`, BMA fairness control):** BMA slightly hurts Platt-scaled SVC (+0.0183 BGE, +0.0098 MiniLM, paired +0.0141 ± 0.0074 cSE, 34/99, p = 0.0024). Against `720` (full-grid SSLR+LR BMA), SSLR+BMA leads `327` by −0.0255 BGE / −0.0178 MiniLM and leads `3270` by −0.0300 BGE / −0.0199 MiniLM.
+- **Per family (`327` vs ref):** RBF SVM wins on SCDBP/SCDD (−0.018, 6/8), OPP115 (−0.016, 9/10), LearnedHands (−0.009, 9/20), and toxicity (−0.008, 6/8), but loses badly on Diversity (+0.093, 4/10), other topics (+0.037, 4/12), and Wikipedia chemistry (+0.034, 3/30).
+- **Lesson:** RBF SVM is a strong nonlinear baseline on frozen embeddings (especially MiniLM), yet SSLR outperforms it on both encoders, beats it decisively on multi-class topic tasks (where Platt calibration over one-vs-one SVMs struggles) and Diversity, and `720` BMA widens the lead to ~0.022–0.025 bits/label.
+
+### Idea 332 & 3320: MLP with dropout 0.5 & full-grid BMA (Track D external baseline: 1 hidden layer of 256 ReLU units, dropout 0.5, weight decay ∈ {1e-4, 1e-3, 1e-2, 1e-1}, AdamW checkpoints ep ∈ {50, 100, 200, 400} — val-best `332` and BMA `3320`) (2026-12-16)
+- **Result:** decisively worse than SSLR across every single task family on both encoders, and BMA over the 16 `(wd, ep)` checkpoints barely moves it.
+  - `332` (val-best): BGE +0.0943 ± 0.0202 cSE (10/99, p = 5.5e-17), MiniLM +0.1497 ± 0.0354 cSE (7/99, p = 5.1e-20), paired +0.1220 ± 0.0275 cSE (11/99, p = 4.5e-16).
+  - `3320` (BMA): BGE +0.0942 ± 0.0213 cSE (10/99), MiniLM +0.1470 ± 0.0361 cSE (10/99), paired +0.1206 ± 0.0285 cSE (10/99, p = 5.5e-17) — and +0.1315 behind `720` BMA.
+- **Per family:** loses on 12/12 families, most severely on legal: other (+0.38), Diversity (+0.19), ContractNLI (+0.12–0.14), LearnedHands (+0.13–0.15), and Wikipedia chemistry (+0.10, 0/30).
+- **Lesson:** at `n ≤ 750` on 384–768D frozen embeddings, even a heavily regularized dropout MLP overfits probabilities dramatically compared to SSLR's zero-dual memory readings + L2 linear head.
+
+### Idea 338: Laplace-approximated Bayesian LR (Track D external baseline: diagonal-Hessian probit correction `z / √(1 + π s² / 8)` over fine C grid) (2026-12-16)
+- **Result:** severely worse than both SSLR and plain LR on both encoders. BGE +0.1642 ± 0.0330 cSE (7/99, p = 5.1e-20), MiniLM +0.0995 ± 0.0306 cSE (14/99, p = 1.4e-13), paired +0.1318 ± 0.0315 cSE (9/99, p = 6.1e-18; +0.1427 behind `720` BMA).
+- **Per family:** beats single-setting ref only on Diversity (−0.032, 5/10), while losing catastrophically on confident multi-class tasks (other topics +0.428, 0/12; Wikipedia chemistry +0.256, 0/30; ContractNLI +0.160; CUAD +0.139, 0/46).
+- **Lesson:** on unit-normalized 384–768D embeddings, diagonal precision per coordinate is `O(n / d) + 1/C`, ignoring strong off-diagonal Hessian correlations; the diagonal Laplace variance `s² = (x²)ᵀ h⁻¹` therefore vastly overestimates logit uncertainty and over-damps sharp predictions (worst on 768D BGE than 384D MiniLM, confirming the dimensionality mechanism). Full-grid BMA over `C` (`721`, −0.0122 vs LR) calibrates uncertainty cleanly without diagonal-Hessian bias.
+
+### Idea 3380: Laplace-approximated Bayesian LR full-grid BMA (Track D fairness control for `338` vs `720`) (2026-12-16)
+- **Result:** BMA worsens diagonal Laplace LR slightly (+0.012 on both encoders) as higher-`C` candidates with larger diagonal variance receive weight. BGE +0.1769 ± 0.0324 cSE (6/99, p = 3.8e-21), MiniLM +0.1114 ± 0.0298 cSE (12/99, p = 3.4e-15), paired +0.1441 ± 0.0309 cSE (8/99, p = 5.9e-19; +0.1550 behind `720` BMA).
+
+### Idea 340: Bagged LR (Track D variance-reduction control: 20 bootstrap LRs averaged in probability, fine C grid) (2026-12-16)
+- **Result:** bootstrap bagging improves plain LR by −0.0027 on BGE (+0.0148 → +0.0121) and −0.0082 on MiniLM (+0.0334 → +0.0252), yet stays far behind both SSLR ref and `720` BMA. Against SSLR ref: BGE +0.0121 ± 0.0075 cSE (33/99, p = 0.0012), MiniLM +0.0252 ± 0.0103 cSE (27/99, p = 6.9e-6), paired +0.0186 ± 0.0088 cSE (30/99, p = 0.00011; +0.0295 behind `720` BMA).
+- **Per family:** gains over single-setting ref only where LR wins (Diversity −0.024, 9/10; ContractNLI −0.014, 9/16; SCDBP/SCDD −0.012, 5/8), while losing heavily on topics (+0.067 other topics, 0/12; +0.063 Wikipedia chemistry, 1/30), OPP115 (+0.021), legal: other (+0.019), sentiment (+0.018), and CUAD (+0.011).
+- **Lesson:** 20× bootstrap variance reduction over linear hyperplanes captures less than a quarter of SSLR's gain over LR (and doesn't even beat zero-cost `721` LR-BMA at +0.0119), directly confirming that SSLR's improvement comes from local nonlinear memory structure rather than ensembling variance reduction.
+
+### Idea 3400: Bagged LR full-grid BMA (Track D fairness control for `340` vs `720`: exact BMA over 21 `C` settings of 20-bootstrap LR) (2026-12-16)
+- **Result:** BMA improves `340` on MiniLM by −0.0099 (+0.0252 → +0.0153) and on BGE by −0.0018 (+0.0121 → +0.0103), still leaving it well behind both SSLR ref and `720` BMA. Against SSLR ref: BGE +0.0103 ± 0.0078 cSE (32/99, p = 0.00056), MiniLM +0.0153 ± 0.0118 cSE (33/99, p = 0.0012), paired +0.0128 ± 0.0097 cSE (30/99, p = 0.00011; +0.0237 behind `720` BMA).
+- **Lesson:** even combining 20× bootstrap bagging with exact full-grid BMA over `C` (`3400`, +0.0128) barely edges out zero-cost single-fit `721` LR-BMA (+0.0119) and remains ~0.024 bits/label behind `720` SSLR+LR BMA — sealing the variance-reduction control.
+
+### Idea 321 & 3211: HistGradientBoostingClassifier (GBDT) on top-64 PCs & full-grid BMA (Track D external baseline: sklearn `HistGradientBoostingClassifier` over lr ∈ {0.03, 0.05, 0.1}, depth ∈ {3, 6} — val-best `321` and BMA `3211`) (2026-12-16)
+- **Result:** decisively worse than SSLR across every single task family on both encoders, even with full-grid BMA.
+  - `321` (val-best): BGE +0.1545 ± 0.0202 cSE (5/99, p = 2.4e-22), MiniLM +0.1592 ± 0.0247 cSE (6/99, p = 3.8e-21), paired +0.1569 ± 0.0220 cSE (3/99, p = 5.1e-25).
+  - `3211` (BMA): BGE +0.1334 ± 0.0188 cSE (4/99, p = 1.2e-23), MiniLM +0.1292 ± 0.0225 cSE (8/99, p = 5.9e-19), paired +0.1313 ± 0.0202 cSE (4/99, p = 1.2e-23; +0.1422 behind `720` BMA).
+- **Per family:** loses on 12/12 families, worst on topics (+0.29 other topics, +0.16–0.19 Wikipedia chemistry), legal: other (+0.24–0.25), ContractNLI (+0.16–0.23), sentiment (+0.16), and CUAD (+0.12–0.18).
+- **Lesson:** axis-aligned trees over dense embedding PCs suffer severe bias and poor probability calibration at `n ≤ 750` compared to cosine-metric memory readings + L2 logistic regression. Completes the Track D external baseline & BMA-parity suite: **`720` beats every single-encoder baseline tested** (`LR`, `LR-BMA`, `kNN-LR`/`BMA`, `RBF SVM`/`BMA`, `Bagged LR`/`BMA`, `MLP`/`BMA`, `HistGBT`/`BMA`, `Laplace LR`/`BMA`).
+
+### Idea 128: Full class × level matrix (unshared per-class `c` with strong regularization) (2026-12-16)
+- **Result:** slightly worse / neutral overall. BGE +0.0034 ± 0.0063 cSE (39/99, p = 0.044), MiniLM +0.0014 ± 0.0022 cSE (50/99, p = 1.0), paired +0.0024 ± 0.0039 cSE (40/99, p = 0.07; macro −0.0014).
+- **Per family:** helps Diversity (−0.042, 8/10), LearnedHands (−0.005, 14/20), and OPP115 (−0.004, 7/10), while losing on CUAD (+0.014, 16/46), legal: other (+0.010), and Wikipedia chemistry (+0.007, 8/30).
+- **Lesson:** confirms the shared-`c` design — even with strong regularization, unsharing `c` across classes costs slightly on average at `n ≤ 750`.
+
+### Idea 159: Grid density vs overfit (coarser C grid on small tasks) (2026-12-16)
+- **Result:** slightly worse on both encoders. BGE +0.0027 ± 0.0023 cSE (37/96, p = 0.032), MiniLM +0.0014 ± 0.0009 cSE (50/95, p = 0.68), paired +0.0020 ± 0.0012 cSE (40/98, p = 0.085; macro +0.0030).
+- **Lesson:** coarsening the `C` grid gives up slightly more fit quality than it saves in selection noise; exact full-grid BMA (`720`, −0.0109) handles selection noise cleanly without coarsening the grid.
+
+
+### Idea 600: Exact hyperplane + convex Sobolev smooth `c` (`‖θ‖² + γ₂‖D₂c‖²`) (Track A Wave 1A, BGE 100/100) (2026-12-16)
+- **Result (BGE 100/100, 0 failures):** matches ref `0` within noise under argmin val-select: BGE +0.0029 ± 0.0050 cSE (macro +0.0011, 50/99 wins, p = 1.0); +0.0146 vs `720` BMA (no BMA yet on `600`); beats `721` LR-BMA by −0.0037 (64/100).
+- **Per family:** large wins on Diversity (−0.0635, 4/5; `Diversity4` −0.1483, `Diversity5` −0.1318), LearnedHands (−0.0130, 5/10; `LearnedHandsCourts` −0.2857), and Sentiment (−0.0029, 4/6); losses on ContractNLI (+0.0282, 2/8), SCDBP (+0.0300, 1/3), Social (+0.0111, 1/5), and CUAD (+0.0079, 11/23) — worst losses occur when argmin selects `C=1000, Cc=0.03, γ₂=20`.
+- **Lesson:** removing the non-convex `L1`/`relu` kink and constraining `c = (1/L)1 + Qθ` strictly convexly preserves SSLR accuracy at 50/100 parity with `0` (and improves Diversity dramatically) while giving a smooth positive-definite Hessian required for exact ALO (`605`) and BMA.
+
+### Idea 601: LR-backed hierarchical Dirichlet / continuous PPM (zero gate parameters) (Track A Wave 1A, BGE 100/100) (2026-12-16)
+- **Result (BGE 100/100, 0 failures, median 10s/task — 5.5× faster than SSLR):** ties SSLR-argmin overall and **beats `0` on macro-family mean**: BGE +0.0013 ± 0.0089 cSE (macro −0.0033 / −0.0045 across 12 families, 33/99 wins); beats `721` LR-BMA by −0.0053 (65/100 wins); +0.0131 behind `720` SSLR-BMA.
+- **Per family:** sweeps Diversity (−0.1229, 5/5), beats ref on LearnedHands (−0.0238, 6/10; `LearnedHandsCourts` −0.2816), SCDBP (−0.0169, 2/3), and ContractNLI (−0.0148, 5/8); loses on Wikipedia chemistry (+0.0261, 3/15), Other topics (+0.0233, 2/15; `YahooAnswers` +0.0752), HUME (+0.0212, 0/3), and OPP115 (+0.0179, 0/5).
+- **Diagnostics:** exact BMA posterior puts dominant weight on `Dir-1scale` (closed-form single-scale density-normalized Dirichlet update) and `LR-BMA`, and near-zero weight on hierarchical `Dir-PPM` on most tasks (notable exception: `LearnedHandsCourts` with `[LR-BMA:0.23, Dir-1scale:0.43, Dir-PPM:0.35]` → −0.2816).
+- **Lesson:** a completely closed-form, zero-gate-parameter Dirichlet kernel density update running in 10s beats LR-BMA on 65/100 tasks and matches SSLR-argmin on average, while the +0.0131 gap to `720` isolates the exact value of SSLR's multi-scale linear combination `c` (including negative difference-of-Gaussians weights) on topic/chemistry tasks.
+
+
+### Idea 602: Active-subspace fractional total + shrunk within-class (`Σ_W`) whitening (Track A Wave 1A, BGE 100/100) (2026-12-16)
+- **Result (BGE 100/100, 0 failures, median 309s/task):** beats ref `0` on both mean and macro-family average under single-setting argmin: BGE −0.0037 ± 0.0142 cSE (**macro −0.0147**, 45/100 wins); beats `721` LR-BMA by −0.0103 (66/100); +0.0080 behind `720` BMA (no BMA yet on `602`).
+- **Massive breakthrough on Diversity (5/5 wins, −0.2522 mean — >2× better than `720` BMA at −0.1248, >4× better than full ZCA `270` at −0.0598, strictly inductive):**
+  - `Diversity4`: −0.4078 (`lda(ε=0.3,γ=0.5)`), `Diversity5`: −0.2885 (`lda(ε=0.1,γ=0.5)`), `Diversity3`: −0.2367 (`tot(ε=0.1,γ=0.25)`), `Diversity1`: −0.1712 (`lda(ε=0.1,γ=0.5)`), `Diversity6`: −0.1569 (`tot(ε=0.1,γ=0.5)`).
+- **Selected-transform breakdown:** whitening was selected on 17/100 tasks (`tot(0.1,0.25)`: 7, `lda(0.1,0.5)`: 5, `lda(0.3,0.5)`: 3, `tot(0.1,0.5)`: 2), yielding **−0.0597 vs `0`** and **−0.0081 vs `720` BMA** on that subset, while staying safely `unwhitened` on all 15 Wikipedia chemistry tasks. On the 83 `unwhitened` tasks, `602` paid a +0.008 tax vs pre-fix `0` solely because commit `a1b4c300`'s exact per-`C` L-BFGS convergence removes implicit early stopping on `C=1000` (worst losses on small `CUAD`/`ContractNLI` splits all chose `C=1000 unwhitened`).
+- **Lesson:** thin-SVD active-subspace whitening with bounded nullspace gain (`lbar^-γ`) and within-class `Σ_W` completely solves `278`'s `n < d` nullspace blowup and creates the strongest strictly inductive whitening bank yet; wrapping `602`'s transforms in full-grid BMA (eliminating argmin selection noise and the `C=1000` convergence tax) is a prime Track A Wave 2 candidate.
+
+
+### Idea 603: Out-of-fold `W`-subspace memory bank (Track A Wave 1A, BGE 100/100) (2026-12-17)
+- **Result (BGE 100/100, 0 failures, median 157s/task) — Kill:** decisively worse than ref `0`, `720` BMA, and `721` LR-BMA. BGE +0.0320 ± 0.0093 cSE (macro +0.0203, 30/100 wins); +0.0437 vs `720` BMA; +0.0253 vs `721` LR-BMA.
+- **Per family:** wins only on Diversity (−0.0397, 4/5) and loses on 11/12 families, worst on ContractNLI (+0.0684, 4/8), CUAD (+0.0609, 3/23), Other (+0.0505, 5/15), SCDBP (+0.0331, 0/3), and Wikipedia chemistry (+0.0214, 4/15). Worst single tasks lose +0.23 to +0.40 bits (`ContractNLIPermissiblePostAgreementPossession`, `CUADNoticePeriodToTerminateRenewal`, `CUADNonCompete`, `UCCVCommonLaw`).
+- **Lesson:** building a 16-level kernel bank on 5-fold OOF LR logits double-dips on the linear head's own label predictions during training and suffers OOF-vs-full-fit logit distribution shift on val/test; unlike unsupervised/within-class embedding whitening (`602`), supervised logit-space kNN degrades calibration sharply on small splits.

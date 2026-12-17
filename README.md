@@ -42,7 +42,9 @@ New here? Start with **[STORY.md](STORY.md)**—it begins with a gentle, zero-ja
 | [STORY.md](STORY.md) | **Starting here:** plain-language intro, softmax vs. LR subtleties, how the project pivoted, and an honest explainability check |
 | [research/paper.md](research/paper.md) | **The full scientific draft:** method, derivations, ablations, 100-task MTEB, multilingual, images, tabular, and LM results |
 | [research/synthesis_2026-12-15.md](research/synthesis_2026-12-15.md) | **Latest breakthroughs:** exact full-grid BMA (`idea 720`), bank complementarity, fairness controls, and the $0.17$ derivation |
-| [research/idea_trials.md](research/idea_trials.md) | **Watching hypotheses live or die:** pre-registered predictions vs. measured bits across 78 ideas |
+| [research/experiment_roadmap.md](research/experiment_roadmap.md) | **Holistic prioritized roadmap:** deduplicated priority ladder, Waves 0–4 dependency flow, go/kill gates, and experiment-generation rules |
+| [FurtherImprovementThoughts.md](FurtherImprovementThoughts.md) | **Six-perspective deep dive:** ML Scientist, Senior Data Scientist, Linear Algebra, Creative Math, Differential Geometry, and 19 Axes of Scale |
+| [research/idea_trials.md](research/idea_trials.md) | **Watching hypotheses live or die:** pre-registered predictions vs. measured bits across 78+ ideas |
 | [DESIGN.md](DESIGN.md) | **The original vision ("the formalizer"):** bits as the one objective, DSL predictors, trusted kernel, and proof tiers |
 | [ContrastiveSoftmax.md](ContrastiveSoftmax.md) | **The lab notebook:** early synthetic Bayes-floor runs, Banking77, NLU++, and the birth of SSLR |
 | [RulesToCode.md](RulesToCode.md) | **Fuzzy rules & case law:** defaults, exceptions, precedent tables, and turning opaque behavior into auditable rules |

@@ -889,5 +889,5 @@ def main():
 
 if __name__ == "__main__":
     import ideas                     # the registry lives in the module, not in __main__
-    import ideas_s4, ideas_s5, ideas_s6, ideas_s7, ideas_s8, ideas_b, ideas_x, ideas_a, ideas_e2, ideas_x2, ideas_ml, ideas_combo, ideas_next, ideas_wave1b  # noqa: F401,E401
+    import ideas_s4, ideas_s5, ideas_s6, ideas_s7, ideas_s8, ideas_b, ideas_x, ideas_a, ideas_e2, ideas_x2, ideas_ml, ideas_combo, ideas_next, ideas_wave1b, ideas_wave2  # noqa: F401,E401
     ideas.main()

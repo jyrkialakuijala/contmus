@@ -70,7 +70,7 @@ TRACK_D = {"299", "321", "3210", "3211", "324", "325", "3250", "326", "327", "32
 # Annotations for methodological transparency.
 NESTS_REF = {"54", "61", "62", "68", "71", "72", "78", "80", "278", "720", "722", "723",
              "325", "3250", "505", "506", "508", "601", "602", "605", "606", "607",
-             "608", "610", "611", "612", "613"}
+             "608", "610", "611", "612", "613", "6020", "6050", "615", "6151", "6152"}
 ZERO_FIT_CACHE = {"68", "71", "72", "78", "80", "143", "720", "721", "722", "723"}
 
 # Post-hoc, combo, and BMA ideas not listed in the original 1..400 idea_priors.tsv.
@@ -99,6 +99,11 @@ EXTRA_TITLES = {
     "612": "Tempered q-Logarithm (α-geodesic / Tsallis ln_q) Readings",
     "613": "Poincaré Hyperbolic Bank (ℍ^d_c) + Gromov δ-hyperbolicity",
     "614": "Unsupervised 2-step Forman–Ricci Flow Inductive Diffusion Bank",
+    "615": "Track A Champion: CV5 full-data 4-family BMA (Dense+LR+Σ_W+Total-Σ)",
+    "6151": "Track A: CV5 full-data 4-family BMA w/ per-level scale-dep whitening + whitened W",
+    "6152": "Track A: 615 w/ Pseudo-BMA+ Bayesian Bootstrap + M-open Dirichlet Stacking",
+    "6020": "Active-subspace Σ/Σ_W whitening + LR exact full-grid BMA",
+    "6050": "Exact stratified 5-fold CV full-data Sobolev SSLR + LR BMA",
     "720": "Exact full-grid BMA (96 SSLR + 21 LR, τ=1)",
     "721": "Full-grid LR-BMA (21 LR candidates, fairness control)",
     "722": "Exact half-grid BMA (48 SSLR a=0.003 + 21 LR)",

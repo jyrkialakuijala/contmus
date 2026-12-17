@@ -600,3 +600,66 @@ All six have 100 MiniLM runs and fail the screen (MiniLM Δ − 2·SE > 0); BGE 
 - **Result (BGE 100/100, 0 failures, median 157s/task) — Kill:** decisively worse than ref `0`, `720` BMA, and `721` LR-BMA. BGE +0.0320 ± 0.0093 cSE (macro +0.0203, 30/100 wins); +0.0437 vs `720` BMA; +0.0253 vs `721` LR-BMA.
 - **Per family:** wins only on Diversity (−0.0397, 4/5) and loses on 11/12 families, worst on ContractNLI (+0.0684, 4/8), CUAD (+0.0609, 3/23), Other (+0.0505, 5/15), SCDBP (+0.0331, 0/3), and Wikipedia chemistry (+0.0214, 4/15). Worst single tasks lose +0.23 to +0.40 bits (`ContractNLIPermissiblePostAgreementPossession`, `CUADNoticePeriodToTerminateRenewal`, `CUADNonCompete`, `UCCVCommonLaw`).
 - **Lesson:** building a 16-level kernel bank on 5-fold OOF LR logits double-dips on the linear head's own label predictions during training and suffers OOF-vs-full-fit logit distribution shift on val/test; unlike unsupervised/within-class embedding whitening (`602`), supervised logit-space kNN degrades calibration sharply on small splits.
+
+
+### Idea 604: Strictly inductive Nyström resolvent / multi-hop diffusion bank (Track A Wave 1A, BGE 100/100) (2026-12-17)
+- **Result (BGE 100/100, 0 failures, median 208s/task):** neutral overall under argmin val-select: BGE +0.0046 ± 0.0081 cSE (**macro −0.0015**, 50/100 wins); beats `721` LR-BMA by −0.0020 (60/100); +0.0163 vs `720` BMA.
+- **Per family:** wins strongly on **Wikipedia chemistry (−0.0079, 11/15 wins)**, **Diversity (−0.0926, 4/5)**, **LearnedHands (−0.0203, 4/10; `LearnedHandsCourts` −0.2757)**, and **Sentiment (−0.0014, 4/6)**; loses on CUAD (+0.0235, 10/23), ContractNLI (+0.0240, 3/8), and Other (+0.0261) — again dominated by `C=1000, Cc=0.03` exact-convergence losses on small legal splits (`TextualismToolPlain` +0.187, `CUADEffectiveDate` +0.152, `CUADAntiAssignment` +0.140).
+- **Lesson:** strictly inductive Nyström diffusion recovers `234`'s Wikipedia chemistry topic gain (11/15 wins, −0.0079) without touching test embeddings; as an always-on concatenated bank under argmin it suffers small-split variance on legal clauses, making it a complementary specialist candidate for exact BMA rather than an unconditional replacement.
+
+
+### Idea 605: Full-data convex Sobolev SSLR + LR exact ALO full-grid BMA (Track A Wave 1A, BGE 100/100) (2026-12-17)
+- **Result (BGE 100/100, 0 failures, median 70s/task) — NEW ALL-TIME SINGLE-ENCODER TRACK A RECORD ON BGE:**
+  - **vs ref `0`:** **−0.0218 ± 0.0098 cSE** (**macro −0.0263**, 67/100 wins).
+  - **vs `720` full-grid BMA:** **−0.0101 ± 0.0063 cSE** (66/100 wins).
+  - **vs `721` LR-BMA:** **−0.0285** (75/100 wins).
+- **Per family (wins 9/12 families, plus 9/15 tasks in `Other`):** Diversity (−0.1703, 4/5; `Diversity4` −0.4323, `Diversity5` −0.2068, `Diversity1` −0.1846), ContractNLI (−0.0536, 6/8), Sentiment (−0.0206, 5/6), Wikipedia chemistry (−0.0200, 10/15), CUAD (−0.0180, 18/23), OPP115 (−0.0161, 4/5), SCDBP (−0.0151, 2/3), Social (−0.0145, 4/5), LearnedHands (−0.0118, 4/10; `LearnedHandsCourts` −0.3319).
+- **Exact failure-mode diagnosis (motivation for `6050`):** Every major loss comes from 1-step quadratic Newton ALO breaking down under near-linear separation at `C=1000` ($V = P(1-P) \to 0$, causing ALO to underestimate LOO loss dramatically and assign ~100% BMA weight to overfit `C=1000`): `InsurancePolicyInterpretation` (+0.7219, `alo=1.052` vs `test=2.639`), `LearnedHandsDivorce` (+0.0838, `alo=0.282` vs `test=0.522`), `LearnedHandsHealth` (+0.0668, `alo=0.276` vs `test=0.482`). Excluding just `InsurancePolicyInterpretation`, `605` is **−0.0293 vs `0`** and **−0.0174 vs `720` BMA** across 99 tasks.
+- **Lesson:** reclaiming the 25% held-out validation split (`stored + val` = 100% labelled data for both memory and linear head) combined with full-data two-family BMA is the single highest-leverage Track A improvement in the entire study; replacing 1-step Newton ALO with exact stratified 5-fold CV (`6050`, queued) eliminates the `C=1000` separation artifact cleanly.
+
+
+### Idea 606: Scale-dependent whitening SSLR — total `Σ` (`ε_j = max(ε_peak·(τ_j/τ*)², 1e-3)`) (Track A Wave 1A, BGE 100/100) (2026-12-17)
+- **Result (BGE 100/100, 0 failures, median 208s/task):** neutral overall and macro-positive under argmin val-select: BGE +0.0008 ± 0.0072 cSE (**macro −0.0056**, 45/100 wins); beats `721` LR-BMA by −0.0058 (66/100); +0.0126 behind `720` BMA.
+- **Per family:** sweeps all 5 Diversity tasks (**−0.1174, 5/5**; `Diversity4` −0.2278, `Diversity5` −0.1502, `Diversity1` −0.0933, `Diversity3` −0.0804), wins LearnedHands (−0.0141, 5/10), OPP115 (−0.0009, 4/5), and Sentiment (−0.0006, 3/6); stayed unwhitened (`ε=∞`) on all Wikipedia chemistry tasks (+0.0093 from exact-convergence `C=1000` argmin variance).
+- **Controlled comparison vs `602`:** `606` selected scale-dependent whitening on 24/100 tasks (`ε*=1`: 13, `ε*=0.3`: 11; subset mean −0.0016 vs `0`, +0.0253 vs `720`), whereas `602` achieved **−0.0597 vs `0`** (−0.0081 vs `720`, `Diversity` −0.2522) on its 17 whitened tasks. The key mechanism: `606` whitened only the kernel readings `F` while leaving the linear head `W` on raw embeddings, whereas `602` whitened both `F` and `W` (removing high-variance boilerplate from L2 regularization on `W`).
+
+
+### Idea 607: Scale-dependent whitening SSLR — within-class `Σ_W` (`ε_j = max(ε_peak·(τ_j/τ*)², 1e-3)`) (Track A Wave 1A, BGE 100/100) (2026-12-17)
+- **Result (BGE 100/100, 0 failures, median 221s/task):** neutral overall and slightly macro-positive under argmin val-select: BGE +0.0022 ± 0.0075 cSE (**macro −0.0033**, 42/100 wins); beats `721` LR-BMA by −0.0044 (64/100); +0.0139 behind `720` BMA.
+- **Per family:** wins Diversity (−0.1148, 4/5; `Diversity4` −0.2496, `Diversity5` −0.1690, `Diversity1` −0.1293), LearnedHands (−0.0209, 6/10), and OPP115 (−0.0001, 4/5); selected scale-dependent `Σ_W` whitening on 24/100 tasks (`ε*=0.3`: 14, `ε*=1`: 10) and stayed `ε=∞` on 76/100 (including all Wikipedia chemistry tasks).
+- **Lesson:** confirms `606`'s controlled finding — scale-dependent whitening applied only to the kernel readings `F` captures roughly half of `602`'s Diversity win (−0.115 vs −0.252) because leaving the linear head `W` on raw embeddings keeps boilerplate variance in `W`'s L2 penalty. Completes Wave 1A (`600`–`607`, 800/800 BGE runs, 0 failures).
+
+
+### Idea 507: Inductive multi-bank `93 + 95 + 270` with own-LR + simplex-safe per-bank penalty (Track C, 200/200 complete) (2026-12-17)
+- **Result (200/200 complete after fixing `per_bank_penalty` negative-sum flat direction in `ideas_combo.py` and `maxsim_d` `chunk=16` VRAM in `ideas_x2.py`):**
+  - **BGE (100/100):** −0.0117 vs `0` (tied 0.0000 vs `720` BMA under single-setting argmin).
+  - **MiniLM (100/100):** **−0.0529 vs `0`** (74/100 wins) and **−0.0428 vs `720` BMA** (75/100 wins) — massive gain on the weaker 384D encoder from adding the second encoder (`93`), char n-grams (`95`), and MaxSim tokens (`270`) strictly inductively without transductive diffusion `234`.
+- **Lesson:** fixing the simplex constraint (`s_b ≥ 0`) eliminated the +533-bit blowup completely; inductive multi-bank combination shines especially strongly on weaker encoders (`−0.0529` on MiniLM), while on BGE exact portfolio BMA (`508`, −0.0265) beats single-setting joint concat (`507`, −0.0117) by another −0.0148 bits.
+
+
+### Idea 6050: Exact stratified 5-fold CV full-data Sobolev SSLR + LR BMA (Track A Wave 2A, BGE 100/100) (2026-12-17)
+- **Result (BGE 100/100, 0 failures, median 258s/task) — NEW ALL-TIME BGE RECORD ACROSS ALL TRACKS (A, B, C) ON A SINGLE FROZEN ENCODER:**
+  - **vs ref `0`:** **−0.0415 ± 0.0110 cSE** (**macro −0.0448**, **83/100 wins**).
+  - **vs `720` full-grid BMA:** **−0.0298 ± 0.0059 cSE** (5.05σ, **79/100 wins**).
+  - **vs `721` LR-BMA:** **−0.0481** (**88/100 wins**).
+  - **vs `605` ALO full-data BMA:** **−0.0197** (**73/100 wins**).
+  - **vs multi-encoder portfolios:** beats inductive 4-bank `508` (−0.0265) by **−0.0150** (66/100 wins) and beats the previous all-time transductive multi-encoder record `506` (−0.0358) by **−0.0056** (52/100 wins) using only plain BGE embeddings!
+- **Per family (wins 11/12 families; worst single task across all 100 is just +0.0371 bits):** Diversity (−0.2250, 5/5; `Diversity4` −0.4351, `Diversity5` −0.2839, `Diversity1` −0.2197, `Diversity3` −0.1759), ContractNLI (−0.0602, 6/8), Other (−0.0541, 12/15), SCDBP (−0.0347, 3/3), LearnedHands (−0.0333, 8/10; `LearnedHandsCourts` −0.3198), OPP115 (−0.0282, 5/5), CUAD (−0.0238, 22/23), Social (−0.0221, 5/5), Sentiment (−0.0217, 5/6), Wikipedia chemistry (−0.0216, 10/15), HUME (−0.0147, 2/3); only 2-task SDS is +0.0013 (0/2, `SDSEyeProtection` is `K=1` 0.0000).
+- **ALO separation fix verified:** `InsurancePolicyInterpretation` swung by **−0.8271 bits** from `605`'s 2.6390 ALO blowup down to **1.8119** (−0.1052 vs `0`, `[dense:0.06, LR:0.94]`), and `Diversity3`/`5` received accurate LR weights (`0.90–0.94`) instead of ALO's erroneous `w_sslr=0.998`.
+- **Lesson:** exact stratified 5-fold CV full-data BMA over strictly convex Sobolev SSLR + LR delivers the largest single-encoder gain in the entire project (−0.0415 vs `0`, −0.0298 vs `720`) by combining +33% more labelled data (`stored + val`), exact leak-free out-of-fold log-evidence for `(W, c, memory)`, and zero-variance active-setting full-data refitting.
+
+
+### Idea 6020: Active-subspace `Σ`/`Σ_W` whitening + LR exact full-grid BMA (Track A Wave 2A, BGE 100/100) (2026-12-17)
+- **Result (BGE 100/100, 0 failures, median 330s/task):** improves argmin `602` (−0.0037 mean, −0.0147 macro) by −0.0071 bits to **−0.0108 ± 0.0135 cSE** (**macro −0.0210**, 37/100 wins); beats `721` LR-BMA by −0.0174 (66/100); tied +0.0009 vs `720` BMA on mean while beating `720` cleanly on macro.
+- **Per family:** sweeps Diversity (**−0.2554, 5/5**; `Diversity4` −0.3774, `Diversity5` −0.3772, `Diversity3` −0.2214, `Diversity1` −0.1642, `Diversity6` −0.1370), beats ref on LearnedHands (−0.0165), SCDBP (−0.0076), Sentiment (−0.0023), OPP115 (−0.0010), HUME (−0.0009); exact BMA automatically puts 0.00 weight on whitening across Wikipedia chemistry (+0.0081 from post-`a1b4c300` exact `C=1000` convergence at `a=0.003` only) and 85–99% weight on whitening across Diversity.
+- **Lesson:** validates hierarchical BMA over active-subspace `Σ`/`Σ_W` whitening as a zero-risk, massive-reward specialist family — directly enabling `615` (`cv5_full_data_whitened_bma`).
+
+
+### Idea 615: Single-Encoder Track A Champion — Exact stratified 5-fold CV full-data 4-family BMA (`Dense + LR + Σ_W + Total-Σ`) (Track A Wave 2A, BGE 100/100) (2026-12-17)
+- **Result (BGE 100/100, 0 failures) — NEW ALL-TIME BGE LEADER ACROSS ALL TRACKS (A, B, C, D) ON A SINGLE FROZEN ENCODER:**
+  - **vs ref `0`:** **−0.0478 ± 0.0174 cSE** (**macro −0.0557**, **82/100 wins**).
+  - **vs `720` full-grid BMA:** **−0.0361 ± 0.0116 cSE** (**80/100 wins**).
+  - **vs `6050` (2-family CV5 full-data BMA):** **−0.0063** (32/100 wins; exact CV5 BMA keeps `6050` untouched on non-whitening tasks while unlocking huge whitening gains on Diversity).
+  - **vs multi-encoder portfolios:** beats inductive 4-bank `508` (−0.0265) by **−0.0213** and beats the previous all-time transductive multi-encoder record `506` (−0.0358) by **−0.0119** (54/100 wins) using strictly inductive plain BGE embeddings!
+- **Per family (wins 11/12 families; worst single task across all 100 is just +0.0371 bits):** Diversity (**−0.3611, 5/5**; `Diversity5` −0.4539, `Diversity4` −0.4499, `Diversity3` −0.3720, `Diversity1` −0.3155, `Diversity6` −0.2141), ContractNLI (−0.0560, 6/8), Other (−0.0541, 12/15), SCDBP (−0.0331, 3/3), LearnedHands (−0.0314, 7/10), OPP115 (−0.0287, 5/5), CUAD (−0.0234, 22/23), Sentiment (−0.0232, 5/6), Social (−0.0221, 5/5), Wikipedia chemistry (−0.0216, 10/15), HUME (−0.0148, 2/3); only 2-task SDS is +0.0014 (0/2).
+- **Mechanism:** stacks four compounding, zero-tuning-parameter advances: (1) reclaiming the 25% held-out validation split (`stored + val` = +33% more labelled data for both memory and linear head), (2) exact stratified 5-fold CV out-of-fold log-evidence (eliminating both 25%-split noise and `605`'s 1-step Newton ALO linear-separation blowup), (3) strictly convex Sobolev hyperplane parameterization (`600`) for smooth, reproducible full-data active-setting refits, and (4) nullspace-safe thin-SVD active-subspace `Σ_W` and total-`Σ` whitening (`602`) gated cleanly by exact hierarchical τ=1 BMA (93–100% weight on Diversity, ~0% on WikiChem/CUAD).

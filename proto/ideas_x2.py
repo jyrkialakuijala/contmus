@@ -27,7 +27,7 @@ def rows3(t, arr):
     return tuple(torch.as_tensor(np.asarray(arr[idx], dtype=np.float64)) for idx in split_index(t))
 
 
-def maxsim_d(Q, S, chunk=64, reduce="mean"):
+def maxsim_d(Q, S, chunk=16, reduce="mean"):
     """2 − 2·score; score = mean over query vectors of the max cosine to the stored vectors
     (ColBERT MaxSim, normalized), or the max over both (reduce = "max")."""
     out = torch.empty(len(Q), len(S))

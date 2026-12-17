@@ -86,7 +86,7 @@ def _eval_zero_and_bma(t):
 def run_task(pool_label, task_name, split, models, device, threads):
     import torch
     import ideas
-    import ideas_b, ideas_combo, ideas_e2, ideas_s4, ideas_s5, ideas_x, ideas_x2  # noqa: F401,E401
+    import ideas_b, ideas_combo, ideas_e2, ideas_next, ideas_s4, ideas_s5, ideas_wave1b, ideas_x, ideas_x2  # noqa: F401,E401
 
     torch.set_num_threads(threads)
     torch.set_default_device(device)

@@ -61,10 +61,10 @@ def label_prop_cols(t):
 
 
 def per_bank_penalty(sizes):
-    """Per-bank excess-surround penalty: keeps R·(Σc − 1)² globally, and penalizes each bank
-    b's contrast (Σ_{j∈b}|c_j| − T·|Σ_{j∈b} c_j|)² separately so an unused bank shrinks to
-    zero while an active bank keeps full surround capacity (exact reference limit when one
-    bank dominates)."""
+    """Per-bank excess-surround penalty: keeps R·(Σc − 1)² globally, keeps each bank's net
+    sum s_b ≥ 0 via R·Σ_b max(−s_b, 0)² (preventing inter-bank +M/−M cancellation), and
+    penalizes each multi-column bank's contrast (Σ_{j∈b}|c_j| − T·|s_b|)² separately so an
+    unused bank shrinks to zero while active banks share full surround capacity."""
     def pen(self, target):
         if self.c is None or self.fixed:
             return 0.0
@@ -74,13 +74,14 @@ def per_bank_penalty(sizes):
         for L in sizes:
             cb = c[:, :, i:i + L]
             i += L
+            sb = cb.sum(-1)
+            out = out + sslr.SUM_RATIO * (torch.relu(-sb) ** 2).sum(1)
             to_zero = (cb * cb).sum((1, 2))
             if L == 1:
                 # A 1-column bank (e.g. 234) cannot have negative surround (|c| == |Σc|);
                 # only apply the T = 0 shrinkage-to-zero term.
                 out = out + torch.where(target > 0, torch.zeros_like(to_zero), to_zero)
                 continue
-            sb = cb.sum(-1)
             abs_s = torch.sqrt(sb * sb + 1e-6)
             ab = torch.sqrt(cb * cb + 1e-6).sum(-1)
             to_size = ((ab - target[:, None] * abs_s) ** 2).sum(1)

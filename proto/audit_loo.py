@@ -53,11 +53,25 @@ def bank_x(Ys):
     return bank(task(Ys), (D, D[:5], D[:5]), a, LADDER)[0]
 
 
+def aniso_cl_1b(Ys):
+    from ideas_wave1b import _aniso_readings
+    D = dist(x, x)
+    return _aniso_readings(task(Ys), D, D[:5], D[:5], a, "cl", 1.0)[0]
+
+
+def neff_1b(Ys):
+    from ideas_wave1b import _neff_readings
+    D = dist(x, x)
+    return _neff_readings(task(Ys), D, D[:5], D[:5], 0.01)[0]
+
+
 HELPERS = {
     "sslr.readings(self_loo=True)": lambda Ys: sslr.readings(x, x, Ys, LADDER, a, False, self_loo=True),
     "ideas.readings_d(loo=True)": lambda Ys: readings_d(dist(x, x), Ys, LADDER, a, loo=True),
     "ideas_s5.kernel_readings": kernel_readings_s5,
     "ideas_x.bank": bank_x,
+    "ideas_wave1b._aniso_readings(cl)": aniso_cl_1b,
+    "ideas_wave1b._neff_readings": neff_1b,
     "sslr_tau.TauSSLR.read(loo=True)": lambda Ys: sslr_tau.TauSSLR(1, d, K, list(LADDER[:4])).read(
         dist(x, x), Ys, Ys.mean(0), a, True)[0].permute(1, 2, 0),
 }

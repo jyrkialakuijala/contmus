@@ -69,7 +69,8 @@ TRACK_D = {"299", "321", "3210", "3211", "324", "325", "3250", "326", "327", "32
 
 # Annotations for methodological transparency.
 NESTS_REF = {"54", "61", "62", "68", "71", "72", "78", "80", "278", "720", "722", "723",
-             "325", "3250", "505", "506", "508"}
+             "325", "3250", "505", "506", "508", "601", "602", "605", "606", "607",
+             "608", "610", "611", "612", "613"}
 ZERO_FIT_CACHE = {"68", "71", "72", "78", "80", "143", "720", "721", "722", "723"}
 
 # Post-hoc, combo, and BMA ideas not listed in the original 1..400 idea_priors.tsv.
@@ -83,6 +84,21 @@ EXTRA_TITLES = {
     "506": "Combo: full-grid all-BMA (504 own/cat + LR + 278)",
     "507": "Combo: inductive 93 + 95 + 270 (per-bank penalty)",
     "508": "Combo: inductive full-grid portfolio BMA (no 234)",
+    "600": "Exact hyperplane + convex Sobolev smooth c (‖θ‖² + γ₂‖D₂c‖²)",
+    "601": "LR-backed hierarchical Dirichlet / continuous PPM (zero gate params)",
+    "602": "Active-subspace fractional + shrunk within-class (Σ_W) whitening",
+    "603": "Out-of-fold W-subspace memory bank (zero extra metric params)",
+    "604": "Strictly inductive Nyström resolvent / multi-hop diffusion bank",
+    "605": "Full-data convex Sobolev SSLR + LR exact ALO full-grid BMA",
+    "606": "Scale-dependent whitening SSLR (total Σ, ε_j ∝ (τ_j/τ*)²)",
+    "607": "Scale-dependent whitening SSLR (within-class Σ_W, ε_j ∝ (τ_j/τ*)²)",
+    "608": "Coifman–Lafon α-anisotropic normalization + Sinkhorn bistochastic kernel",
+    "609": "Entropy-Matched (N_eff) Universal Scale-Space Ladder (0 learned params)",
+    "610": "Pullback Fisher–Rao Metric Bank (5-fold OOF LR arc-length)",
+    "611": "Tweedie Denoising Residual Bank (x - x̂(τ) local manifold deviations)",
+    "612": "Tempered q-Logarithm (α-geodesic / Tsallis ln_q) Readings",
+    "613": "Poincaré Hyperbolic Bank (ℍ^d_c) + Gromov δ-hyperbolicity",
+    "614": "Unsupervised 2-step Forman–Ricci Flow Inductive Diffusion Bank",
     "720": "Exact full-grid BMA (96 SSLR + 21 LR, τ=1)",
     "721": "Full-grid LR-BMA (21 LR candidates, fairness control)",
     "722": "Exact half-grid BMA (48 SSLR a=0.003 + 21 LR)",

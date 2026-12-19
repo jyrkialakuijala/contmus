@@ -1,0 +1,1 @@
+{"idea": 617, "task": "WikipediaChemFieldsClassification.v2", "split": 0, "bits": 1.143435508080305, "acc": 0.742, "tag": "CV5-Union [ricci:1.00]", "val_bits": 1.1653579476076539, "seconds": 971.458594083786, "device": "cpu"}

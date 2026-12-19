@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.28013854432302293, "acc": 0.935, "tag": "Bagged-LR-BMA (G=21, neff=7.0)", "val_bits": 0.1948525312699945, "seconds": 422.6216514110565, "device": "cpu"}

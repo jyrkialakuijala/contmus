@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification", "split": 0, "bits": 0.5771629151073624, "acc": 0.8378378378378378, "tag": "CV5-ScaleDep-Champ [dense:0.23,LR:0.55,sdep-lda:0.14,sdep-tot:0.08]", "val_bits": 0.5092266672512923, "seconds": 618.1782269477844, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification", "split": 0, "bits": 0.43312736816016323, "acc": 0.85, "tag": "CV5-ScaleDep-Champ [dense:0.80,LR:0.12,sdep-lda:0.08,sdep-tot:0.00]", "val_bits": 0.403176942819691, "seconds": 769.5410392284393, "device": "cpu"}

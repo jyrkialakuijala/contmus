@@ -1,0 +1,1 @@
+{"idea": 601, "task": "ArxivClassification.v2", "split": 0, "bits": 0.8665198954643246, "acc": 0.805, "tag": "Dirichlet-PPM [LR-BMA:0.52,Dir-1scale:0.48,Dir-PPM:0.00]", "val_bits": 0.9804843087495968, "seconds": 28.899166584014893, "device": "cpu"}

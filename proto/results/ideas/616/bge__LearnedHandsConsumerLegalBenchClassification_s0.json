@@ -1,0 +1,1 @@
+{"idea": 616, "task": "LearnedHandsConsumerLegalBenchClassification", "split": 0, "bits": 0.4646954211083464, "acc": 0.8709677419354839, "tag": "CV5-8020-Prod [char95:0.98,q85:0.02]", "val_bits": 0.5195646884564891, "seconds": 511.22647976875305, "device": "cpu"}

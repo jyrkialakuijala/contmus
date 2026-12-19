@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "WikipediaGreenhouseEnantiopureClassification", "split": 0, "bits": 0.029967799186564278, "acc": 0.9911971830985915, "tag": "SVM-BMA (G=15, neff=4.2)", "val_bits": 0.0354187555987867, "seconds": 1.986438274383545, "device": "cpu"}

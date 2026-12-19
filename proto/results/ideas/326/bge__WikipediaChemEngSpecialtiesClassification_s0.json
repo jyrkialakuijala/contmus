@@ -1,0 +1,1 @@
+{"idea": 326, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.6726116260868553, "acc": 0.8673139158576052, "tag": "GPC RBF (32 PCs)", "val_bits": 0.6440395667789822, "seconds": 5.498152494430542, "device": "cpu"}

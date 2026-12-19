@@ -1,0 +1,1 @@
+{"idea": 601, "task": "CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.2302949867594295, "acc": 0.9516129032258065, "tag": "Dirichlet-PPM [LR-BMA:0.26,Dir-1scale:0.50,Dir-PPM:0.24]", "val_bits": 0.3446994392932074, "seconds": 6.685486793518066, "device": "cpu"}

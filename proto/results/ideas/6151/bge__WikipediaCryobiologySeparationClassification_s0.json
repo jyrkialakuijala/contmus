@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "WikipediaCryobiologySeparationClassification", "split": 0, "bits": 0.08313160177136464, "acc": 0.9828178694158075, "tag": "CV5-ScaleDep-Champ [dense:1.00,LR:0.00,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 0.15107058776562615, "seconds": 779.0336170196533, "device": "cpu"}

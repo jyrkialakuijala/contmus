@@ -1,0 +1,1 @@
+{"idea": 601, "task": "PoemSentimentClassification.v2", "split": 0, "bits": 0.7463183958965854, "acc": 0.8208409506398537, "tag": "Dirichlet-PPM [LR-BMA:0.86,Dir-1scale:0.14,Dir-PPM:0.00]", "val_bits": 0.8114556378520055, "seconds": 12.98756718635559, "device": "cpu"}

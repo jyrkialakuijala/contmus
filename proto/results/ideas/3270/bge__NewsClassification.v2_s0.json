@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "NewsClassification.v2", "split": 0, "bits": 0.40262361718783746, "acc": 0.909, "tag": "SVM-BMA (G=15, neff=2.6)", "val_bits": 0.4811559074627839, "seconds": 7.39151406288147, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 506, "task": "CUADJointIPOwnershipLegalBenchClassification", "split": 0, "bits": 0.1783230223109896, "acc": 0.9595959595959596, "tag": "all-BMA [504-cat:0.42,504-own:0.33,LR:0.25]", "val_bits": 0.21596895043135098, "seconds": 435.9364125728607, "device": "cpu"}

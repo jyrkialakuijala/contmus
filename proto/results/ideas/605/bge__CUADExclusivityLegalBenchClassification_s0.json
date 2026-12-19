@@ -1,0 +1,1 @@
+{"idea": 605, "task": "CUADExclusivityLegalBenchClassification", "split": 0, "bits": 0.47162964842710614, "acc": 0.8776041666666666, "tag": "ALO-BMA w_sslr=0.741", "val_bits": 0.501051222428848, "seconds": 73.85400104522705, "device": "cpu"}

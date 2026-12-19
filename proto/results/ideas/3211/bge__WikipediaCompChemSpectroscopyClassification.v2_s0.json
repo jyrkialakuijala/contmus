@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "WikipediaCompChemSpectroscopyClassification.v2", "split": 0, "bits": 0.5104875140343852, "acc": 0.8290909090909091, "tag": "GBT-BMA (G=12, neff=2.0)", "val_bits": 0.4603222471214313, "seconds": 2.046846628189087, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/PatentClassification.v2", "split": 0, "bits": 2.0026798047184164, "acc": 0.506, "tag": "kNN-LR-mix-BMA (G=22, neff=5.1)", "val_bits": 1.891229177424178, "seconds": 12.664450645446777, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.242962683857777, "acc": 0.43670886075949367, "tag": "CV5-ScaleDep-Champ [dense:0.95,LR:0.05,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 2.105678570007789, "seconds": 684.4769344329834, "device": "cpu"}

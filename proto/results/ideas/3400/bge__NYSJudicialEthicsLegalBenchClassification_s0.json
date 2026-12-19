@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.028235417146882, "acc": 0.47333333333333333, "tag": "Bagged-LR-BMA (G=21, neff=14.3)", "val_bits": 1.0128104812708056, "seconds": 197.84111094474792, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "OPP115PolicyChangeLegalBenchClassification", "split": 0, "bits": 0.29382017228786145, "acc": 0.9227272727272727, "tag": "CV5-TrackA-v2 [dense:0.34,ricci:0.33,q85:0.29,LR:0.03]", "val_bits": 0.19758786916090423, "seconds": 2904.3921372890472, "device": "cpu"}

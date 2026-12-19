@@ -1,0 +1,1 @@
+{"idea": 299, "task": "LearnedHandsFamilyLegalBenchClassification", "split": 0, "bits": 0.8971248605859766, "acc": 0.668, "tag": "hashed context model", "val_bits": 0.8984796483237696, "seconds": 0.10530257225036621, "device": "cpu"}

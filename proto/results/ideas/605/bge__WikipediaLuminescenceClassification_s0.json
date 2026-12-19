@@ -1,0 +1,1 @@
+{"idea": 605, "task": "WikipediaLuminescenceClassification", "split": 0, "bits": 0.13621206860081816, "acc": 0.9560975609756097, "tag": "ALO-BMA w_sslr=0.643", "val_bits": 0.05831643935670265, "seconds": 78.37545013427734, "device": "cpu"}

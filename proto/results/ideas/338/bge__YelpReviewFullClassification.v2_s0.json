@@ -1,0 +1,1 @@
+{"idea": 338, "task": "YelpReviewFullClassification.v2", "split": 0, "bits": 1.5299608673458989, "acc": 0.535, "tag": "Bayesian LR C=5.62341", "val_bits": 1.5642676029564786, "seconds": 21.5861394405365, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 601, "task": "HUMEEmotionClassification", "split": 0, "bits": 1.28645313894248, "acc": 0.66, "tag": "Dirichlet-PPM [LR-BMA:0.99,Dir-1scale:0.01,Dir-PPM:0.00]", "val_bits": 1.2118883140427241, "seconds": 23.88820481300354, "device": "cpu"}

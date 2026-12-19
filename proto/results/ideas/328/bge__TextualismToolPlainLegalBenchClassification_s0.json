@@ -1,0 +1,1 @@
+{"idea": 328, "task": "TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 0.9960506919431867, "acc": 0.38823529411764707, "tag": "NW τ=0.0566 a=0.001", "val_bits": 1.0040508876809238, "seconds": 0.014556407928466797, "device": "cpu"}

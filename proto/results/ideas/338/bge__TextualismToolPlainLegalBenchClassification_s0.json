@@ -1,0 +1,1 @@
+{"idea": 338, "task": "TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 0.8826229812359917, "acc": 0.7176470588235294, "tag": "Bayesian LR C=17.7828", "val_bits": 0.6900213813051409, "seconds": 3.498905658721924, "device": "cpu"}

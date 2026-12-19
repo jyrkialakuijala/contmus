@@ -1,0 +1,1 @@
+{"idea": 601, "task": "WikipediaBiolumNeurochemClassification", "split": 0, "bits": 0.06823663946398219, "acc": 0.9876543209876543, "tag": "Dirichlet-PPM [LR-BMA:0.31,Dir-1scale:0.65,Dir-PPM:0.04]", "val_bits": 0.044913556866465136, "seconds": 8.486021995544434, "device": "cpu"}

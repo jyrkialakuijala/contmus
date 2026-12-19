@@ -1,0 +1,1 @@
+{"idea": 327, "task": "minilm/WikipediaChemFieldsClassification.v2", "split": 0, "bits": 1.396150942837012, "acc": 0.695, "tag": "SVM γ×0.5 C=10", "val_bits": 1.2622930459138835, "seconds": 9.105199337005615, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 605, "task": "OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "split": 0, "bits": 0.2653081792457215, "acc": 0.9392712550607287, "tag": "ALO-BMA w_sslr=1", "val_bits": 0.26104958062691436, "seconds": 107.65132117271423, "device": "cpu"}

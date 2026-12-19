@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.026466462320441572, "acc": 0.9958620689655172, "tag": "CV5-TrackA-v2 [ricci:0.66,dense:0.18,q85:0.16]", "val_bits": 0.047359980269385635, "seconds": 836.1393485069275, "device": "cpu"}

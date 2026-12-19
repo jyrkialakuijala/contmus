@@ -1,0 +1,1 @@
+{"idea": 604, "task": "FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.27397434288804673, "acc": 0.932, "tag": "C=10 Cc=1 T=1.5 a=0.003 +ind-diffusion", "val_bits": 0.23720080244701808, "seconds": 271.63922786712646, "device": "cpu"}

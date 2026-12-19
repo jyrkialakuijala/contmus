@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "CUADTerminationForConvenienceLegalBenchClassification", "split": 0, "bits": 0.24495856249085726, "acc": 0.9495412844036697, "tag": "MLP-BMA (G=16, neff=12.5)", "val_bits": 0.16748842297603084, "seconds": 4.886020183563232, "device": "cpu"}

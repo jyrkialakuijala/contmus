@@ -1,0 +1,1 @@
+{"idea": 299, "task": "OPP115DataSecurityLegalBenchClassification.v2", "split": 0, "bits": 1.0041326728811366, "acc": 0.6154992548435171, "tag": "hashed context model", "val_bits": 0.9944218409346075, "seconds": 0.10311388969421387, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 508, "task": "minilm/DBpediaClassification.v2", "split": 0, "bits": 0.19775463918730946, "acc": 0.962, "tag": "portfolio-BMA-inductive [269:1.00]", "val_bits": 0.21211952879536314, "seconds": 8280.223681926727, "device": "cuda"}

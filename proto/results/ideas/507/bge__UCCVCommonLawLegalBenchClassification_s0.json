@@ -1,0 +1,1 @@
+{"idea": 507, "task": "UCCVCommonLawLegalBenchClassification", "split": 0, "bits": 0.7131800175596232, "acc": 0.8, "tag": "C=10 Cc=0.03 T=1.25 a=0.003 93+95+270 inductive per-bank", "val_bits": 1.1482915457142788, "seconds": 189.46000957489014, "device": "cpu"}

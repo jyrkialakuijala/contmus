@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "TweetTopicSingleClassification.v2", "split": 0, "bits": 0.5256794751621973, "acc": 0.864, "tag": "CV5-Stacking-Champ [dense:0.90,LR:0.09,lda:0.01,tot:0.01]", "val_bits": 0.5955082694822413, "seconds": 820.6366407871246, "device": "cpu"}

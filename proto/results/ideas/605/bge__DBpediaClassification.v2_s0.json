@@ -1,0 +1,1 @@
+{"idea": 605, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.2794515907599561, "acc": 0.948, "tag": "ALO-BMA w_sslr=1", "val_bits": 0.18407936747775466, "seconds": 256.12909626960754, "device": "cpu"}

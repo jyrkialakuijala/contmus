@@ -1,0 +1,1 @@
+{"idea": 605, "task": "AmazonPolarityClassification.v2", "split": 0, "bits": 0.17410388973116928, "acc": 0.954, "tag": "ALO-BMA w_sslr=1", "val_bits": 0.17483950065963805, "seconds": 96.31915020942688, "device": "cpu"}

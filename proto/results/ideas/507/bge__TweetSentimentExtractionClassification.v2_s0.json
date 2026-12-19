@@ -1,0 +1,1 @@
+{"idea": 507, "task": "TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.0608308519648602, "acc": 0.657, "tag": "C=1 Cc=0.1 T=1.25 a=0.001 93+95+270 inductive per-bank", "val_bits": 1.0488859327811841, "seconds": 262.97112798690796, "device": "cpu"}

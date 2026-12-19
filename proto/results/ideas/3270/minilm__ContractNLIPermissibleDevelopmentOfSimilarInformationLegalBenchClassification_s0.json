@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "minilm/ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification", "split": 0, "bits": 0.5633186115892437, "acc": 0.8611111111111112, "tag": "SVM-BMA (G=15, neff=4.6)", "val_bits": 0.670635139715692, "seconds": 1.223015308380127, "device": "cuda"}

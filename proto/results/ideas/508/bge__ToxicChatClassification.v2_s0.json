@@ -1,0 +1,1 @@
+{"idea": 508, "task": "ToxicChatClassification.v2", "split": 0, "bits": 0.2678434932816605, "acc": 0.93, "tag": "portfolio-BMA-inductive [LR:0.82,93:0.06,270:0.04]", "val_bits": 0.2489570753258436, "seconds": 605.4378039836884, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 601, "task": "WikipediaCryobiologySeparationClassification", "split": 0, "bits": 0.10615417303019381, "acc": 0.9828178694158075, "tag": "Dirichlet-PPM [LR-BMA:0.53,Dir-1scale:0.47,Dir-PPM:0.00]", "val_bits": 0.2038269340302072, "seconds": 16.17113709449768, "device": "cpu"}

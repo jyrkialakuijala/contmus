@@ -1,0 +1,1 @@
+{"idea": 506, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.018153798091339796, "acc": 0.9986206896551724, "tag": "all-BMA [504-cat:0.54,504-own:0.46]", "val_bits": 0.011886113030764225, "seconds": 514.8759531974792, "device": "cpu"}

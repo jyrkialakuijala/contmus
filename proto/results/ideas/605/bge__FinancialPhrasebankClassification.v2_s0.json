@@ -1,0 +1,1 @@
+{"idea": 605, "task": "FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.2540877644559824, "acc": 0.932, "tag": "ALO-BMA w_sslr=0.81", "val_bits": 0.28711321199206613, "seconds": 82.67610740661621, "device": "cpu"}

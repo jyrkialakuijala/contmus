@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "Diversity1LegalBenchClassification", "split": 0, "bits": 0.2702753867963071, "acc": 0.934640522875817, "tag": "CV5-ScaleDep-Champ [dense:0.00,LR:0.00,sdep-lda:0.51,sdep-tot:0.49]", "val_bits": 0.36873186779481315, "seconds": 974.5243632793427, "device": "cpu"}

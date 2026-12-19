@@ -1,0 +1,1 @@
+{"idea": 504, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.013337726143149027, "acc": 0.9986206896551724, "tag": "C=1000 Cc=1 T=1.25 a=0.001 93+95+270+234 per-bank", "val_bits": 0.008444307950294149, "seconds": 250.4411952495575, "device": "cpu"}

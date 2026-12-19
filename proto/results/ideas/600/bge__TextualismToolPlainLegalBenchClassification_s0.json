@@ -1,0 +1,1 @@
+{"idea": 600, "task": "TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 1.1416387389188012, "acc": 0.7058823529411765, "tag": "C=1000 Cc=0.03 γ₂=20 a=0.003 sobolev", "val_bits": 0.199921968214018, "seconds": 98.41657137870789, "device": "cpu"}

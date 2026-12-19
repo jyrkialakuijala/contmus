@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "CUADRofrRofoRofnLegalBenchClassification", "split": 0, "bits": 0.28218335871941075, "acc": 0.9252873563218391, "tag": "CV5-TrackA-v2 [dense:0.60,q85:0.35,ricci:0.03,LR:0.03]", "val_bits": 0.2704749617665115, "seconds": 495.82997822761536, "device": "cpu"}

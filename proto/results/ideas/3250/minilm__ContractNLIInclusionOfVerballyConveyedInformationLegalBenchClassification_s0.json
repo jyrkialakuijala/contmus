@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification", "split": 0, "bits": 0.6013921999813522, "acc": 0.8513513513513513, "tag": "kNN-LR-mix-BMA (G=22, neff=6.3)", "val_bits": 0.6461132956824711, "seconds": 11.562238454818726, "device": "cuda"}

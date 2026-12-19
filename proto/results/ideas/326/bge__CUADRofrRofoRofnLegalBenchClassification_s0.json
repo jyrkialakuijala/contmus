@@ -1,0 +1,1 @@
+{"idea": 326, "task": "CUADRofrRofoRofnLegalBenchClassification", "split": 0, "bits": 0.3455775244845507, "acc": 0.9137931034482759, "tag": "GPC RBF (64 PCs)", "val_bits": 0.3182355718682744, "seconds": 1.1272823810577393, "device": "cpu"}

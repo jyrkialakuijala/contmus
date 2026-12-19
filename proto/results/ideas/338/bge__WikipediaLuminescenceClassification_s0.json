@@ -1,0 +1,1 @@
+{"idea": 338, "task": "WikipediaLuminescenceClassification", "split": 0, "bits": 0.36907179078951236, "acc": 0.9512195121951219, "tag": "Bayesian LR C=5.62341", "val_bits": 0.32030579746731813, "seconds": 10.204686880111694, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "minilm/CUADExpirationDateLegalBenchClassification", "split": 0, "bits": 0.3758301959569345, "acc": 0.9251700680272109, "tag": "MLP-BMA (G=16, neff=6.3)", "val_bits": 0.2886791897826115, "seconds": 3.802278757095337, "device": "cuda"}

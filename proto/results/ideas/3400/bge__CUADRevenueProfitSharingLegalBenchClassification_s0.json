@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "CUADRevenueProfitSharingLegalBenchClassification", "split": 0, "bits": 0.1609249009450699, "acc": 0.9615384615384616, "tag": "Bagged-LR-BMA (G=21, neff=9.6)", "val_bits": 0.1889908705063869, "seconds": 136.99204897880554, "device": "cpu"}

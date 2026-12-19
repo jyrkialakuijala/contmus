@@ -1,0 +1,1 @@
+{"idea": 338, "task": "CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.3922635453392781, "acc": 0.9298245614035088, "tag": "Bayesian LR C=5.62341", "val_bits": 0.36298343690015916, "seconds": 5.914049386978149, "device": "cpu"}

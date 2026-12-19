@@ -1,0 +1,1 @@
+{"idea": 601, "task": "SDSGlovesClassification.v2", "split": 0, "bits": 0.04509271668441772, "acc": 0.995, "tag": "Dirichlet-PPM [LR-BMA:0.78,Dir-1scale:0.21,Dir-PPM:0.01]", "val_bits": 0.09779600074732, "seconds": 13.842591047286987, "device": "cpu"}

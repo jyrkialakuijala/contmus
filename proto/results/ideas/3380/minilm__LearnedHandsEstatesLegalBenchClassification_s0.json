@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/LearnedHandsEstatesLegalBenchClassification", "split": 0, "bits": 0.4400333035901252, "acc": 0.9456521739130435, "tag": "Bayesian-LR-BMA (G=21, neff=7.0)", "val_bits": 0.5125613179255403, "seconds": 9.481277465820312, "device": "cuda"}

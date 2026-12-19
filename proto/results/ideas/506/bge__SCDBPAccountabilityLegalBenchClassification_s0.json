@@ -1,0 +1,1 @@
+{"idea": 506, "task": "SCDBPAccountabilityLegalBenchClassification", "split": 0, "bits": 0.448910665966859, "acc": 0.8865979381443299, "tag": "all-BMA [504-cat:0.39,504-own:0.37,LR:0.20]", "val_bits": 0.572792098359763, "seconds": 348.1518681049347, "device": "cpu"}

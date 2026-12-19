@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.27599649781498614, "acc": 0.9288025889967637, "tag": "CV5-Full-BMA [dense:1.00,LR:0.00]", "val_bits": 0.3547461746456575, "seconds": 403.12033200263977, "device": "cpu"}

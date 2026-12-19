@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.1929569519704457, "acc": 0.9512195121951219, "tag": "kNN-LR-mix-BMA (G=22, neff=4.0)", "val_bits": 0.022479609702333505, "seconds": 16.615910053253174, "device": "cuda"}

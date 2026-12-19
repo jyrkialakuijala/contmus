@@ -1,0 +1,1 @@
+{"idea": 508, "task": "SDSEyeProtectionClassification.v2", "split": 0, "bits": -6.406853007629837e-16, "acc": 1.0, "tag": "portfolio-BMA-inductive [ref:0.14,LR:0.14,95:0.14]", "val_bits": -6.406853007629836e-16, "seconds": 26.63878035545349, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 601, "task": "UCCVCommonLawLegalBenchClassification", "split": 0, "bits": 0.8128989023578055, "acc": 0.84, "tag": "Dirichlet-PPM [LR-BMA:0.43,Dir-1scale:0.28,Dir-PPM:0.29]", "val_bits": 0.9556133234308627, "seconds": 5.812185764312744, "device": "cpu"}

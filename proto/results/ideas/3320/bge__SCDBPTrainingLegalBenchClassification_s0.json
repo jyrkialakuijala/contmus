@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "SCDBPTrainingLegalBenchClassification", "split": 0, "bits": 0.9055479665256537, "acc": 0.7422680412371134, "tag": "MLP-BMA (G=16, neff=4.0)", "val_bits": 0.8885960663785871, "seconds": 6.183907508850098, "device": "cpu"}

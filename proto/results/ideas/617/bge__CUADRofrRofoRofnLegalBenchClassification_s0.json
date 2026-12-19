@@ -1,0 +1,1 @@
+{"idea": 617, "task": "CUADRofrRofoRofnLegalBenchClassification", "split": 0, "bits": 0.26728126389946427, "acc": 0.9195402298850575, "tag": "CV5-Union [char95:0.84,dense:0.10,q85:0.06,LR:0.01]", "val_bits": 0.26498632221678886, "seconds": 557.9350697994232, "device": "cpu"}

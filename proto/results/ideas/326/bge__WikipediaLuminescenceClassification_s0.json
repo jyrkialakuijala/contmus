@@ -1,0 +1,1 @@
+{"idea": 326, "task": "WikipediaLuminescenceClassification", "split": 0, "bits": 0.28887684263723457, "acc": 0.9512195121951219, "tag": "GPC RBF (32 PCs)", "val_bits": 0.19754939270415725, "seconds": 1.2740695476531982, "device": "cpu"}

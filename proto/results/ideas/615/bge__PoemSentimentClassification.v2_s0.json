@@ -1,0 +1,1 @@
+{"idea": 615, "task": "PoemSentimentClassification.v2", "split": 0, "bits": 0.7188960327051843, "acc": 0.8062157221206582, "tag": "CV5-TrackA-Champ [dense:1.00,LR:0.00,lda:0.00,tot:0.00]", "val_bits": 0.7895402947604425, "seconds": 562.3179116249084, "device": "cpu"}

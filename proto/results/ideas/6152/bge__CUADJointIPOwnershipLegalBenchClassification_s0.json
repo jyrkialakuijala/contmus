@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "CUADJointIPOwnershipLegalBenchClassification", "split": 0, "bits": 0.2033085436741999, "acc": 0.9393939393939394, "tag": "CV5-Stacking-Champ [dense:0.43,LR:0.48,lda:0.03,tot:0.06]", "val_bits": 0.11028127273629781, "seconds": 387.32646226882935, "device": "cpu"}

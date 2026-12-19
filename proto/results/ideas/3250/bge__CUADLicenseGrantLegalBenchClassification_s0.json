@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "CUADLicenseGrantLegalBenchClassification", "split": 0, "bits": 0.2570279887193256, "acc": 0.9358059914407989, "tag": "kNN-LR-mix-BMA (G=22, neff=3.1)", "val_bits": 0.3303015480683562, "seconds": 9.112764120101929, "device": "cpu"}

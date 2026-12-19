@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.0715558614715501, "acc": 0.661, "tag": "Active-LDA-BMA [dense:0.98,LR:0.02,tot(.1,.25):0.00]", "val_bits": 1.062887077059813, "seconds": 491.64234924316406, "device": "cpu"}

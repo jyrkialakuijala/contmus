@@ -1,0 +1,1 @@
+{"idea": 601, "task": "WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.12031274997264932, "acc": 0.9712918660287081, "tag": "Dirichlet-PPM [LR-BMA:0.60,Dir-1scale:0.39,Dir-PPM:0.01]", "val_bits": 0.08077919986347668, "seconds": 9.955781936645508, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "CUADLiquidatedDamagesLegalBenchClassification", "split": 0, "bits": 0.2108543907103343, "acc": 0.9557522123893806, "tag": "CV5-LR-BMA neff=6.2", "val_bits": 0.28243761642394005, "seconds": 18.793659925460815, "device": "cpu"}

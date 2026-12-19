@@ -1,0 +1,1 @@
+{"idea": 338, "task": "ArxivClassification.v2", "split": 0, "bits": 1.4157435101885498, "acc": 0.807, "tag": "Bayesian LR C=5.62341", "val_bits": 1.491228954878808, "seconds": 26.263877868652344, "device": "cpu"}

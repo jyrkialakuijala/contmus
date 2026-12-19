@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "PoemSentimentClassification.v2", "split": 0, "bits": 0.9440233164883188, "acc": 0.8025594149908593, "tag": "Bayesian-LR-BMA (G=21, neff=2.6)", "val_bits": 1.0144534519731858, "seconds": 15.81561827659607, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "FrenkEnClassification.v2", "split": 0, "bits": 0.7638214578006687, "acc": 0.743, "tag": "CV5-TrackA-v2 [q85:0.53,dense:0.44,ricci:0.03]", "val_bits": 0.7944652307459803, "seconds": 1406.5621421337128, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 505, "task": "ArxivClassification.v2", "split": 0, "bits": 0.7494146488632497, "acc": 0.832, "tag": "portfolio-BMA [95:0.69,234:0.13,93:0.11]", "val_bits": 0.8880592565752754, "seconds": 1330.1585235595703, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 338, "task": "minilm/LearnedHandsTrafficLegalBenchClassification", "split": 0, "bits": 0.3431086333484488, "acc": 0.9395017793594306, "tag": "Bayesian LR C=3.16228", "val_bits": 0.3313054309829775, "seconds": 13.218762159347534, "device": "cuda"}

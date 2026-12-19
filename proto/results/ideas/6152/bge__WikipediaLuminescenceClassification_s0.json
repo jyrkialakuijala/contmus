@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "WikipediaLuminescenceClassification", "split": 0, "bits": 0.17864672565055756, "acc": 0.9463414634146341, "tag": "CV5-Stacking-Champ [dense:0.34,LR:0.39,lda:0.16,tot:0.11]", "val_bits": 0.040374150909143175, "seconds": 854.7810263633728, "device": "cpu"}

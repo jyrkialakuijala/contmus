@@ -1,0 +1,1 @@
+{"idea": 506, "task": "ContractNLINoLicensingLegalBenchClassification", "split": 0, "bits": 0.1994056090785042, "acc": 0.9529411764705882, "tag": "all-BMA [504-own:0.44,504-cat:0.29,LR:0.25]", "val_bits": 0.3463284605490757, "seconds": 612.256603717804, "device": "cpu"}

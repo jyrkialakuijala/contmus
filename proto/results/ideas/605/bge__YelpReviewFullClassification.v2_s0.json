@@ -1,0 +1,1 @@
+{"idea": 605, "task": "YelpReviewFullClassification.v2", "split": 0, "bits": 1.4182550127246705, "acc": 0.557, "tag": "ALO-BMA w_sslr=0.357", "val_bits": 1.4647242666531735, "seconds": 120.68021512031555, "device": "cpu"}

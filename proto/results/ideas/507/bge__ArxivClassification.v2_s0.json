@@ -1,0 +1,1 @@
+{"idea": 507, "task": "ArxivClassification.v2", "split": 0, "bits": 0.7020299070378566, "acc": 0.845, "tag": "C=10 Cc=1 T=1.5 a=0.001 93+95+270 inductive per-bank", "val_bits": 0.8514743387676782, "seconds": 603.571860074997, "device": "cpu"}

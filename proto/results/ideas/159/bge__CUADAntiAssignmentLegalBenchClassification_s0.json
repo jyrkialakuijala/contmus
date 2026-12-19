@@ -1,0 +1,1 @@
+{"idea": 159, "task": "CUADAntiAssignmentLegalBenchClassification", "split": 0, "bits": 0.27300187945365906, "acc": null, "tag": "C=1000 Cc=1 T=1.5 a=0.003 [reference]", "val_bits": 0.061557456851005554, "seconds": 0.038918495178222656, "device": "cpu"}

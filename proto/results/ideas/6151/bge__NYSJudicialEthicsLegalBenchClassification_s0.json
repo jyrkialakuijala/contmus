@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.060558437584691, "acc": 0.52, "tag": "CV5-ScaleDep-Champ [dense:1.00,LR:0.00,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 0.9398247772873831, "seconds": 579.7743241786957, "device": "cpu"}

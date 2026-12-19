@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.1574045033819865, "acc": 0.9715447154471545, "tag": "Active-LDA-BMA [dense:0.90,tot(.1,.25):0.04,lda(.3,.5):0.02]", "val_bits": 0.14343232295186772, "seconds": 348.907009601593, "device": "cpu"}

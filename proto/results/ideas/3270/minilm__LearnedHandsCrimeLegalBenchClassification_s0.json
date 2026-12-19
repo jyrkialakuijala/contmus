@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "minilm/LearnedHandsCrimeLegalBenchClassification", "split": 0, "bits": 0.5292760147487213, "acc": 0.8242074927953891, "tag": "SVM-BMA (G=15, neff=4.6)", "val_bits": 0.376187975559296, "seconds": 1.3724219799041748, "device": "cuda"}

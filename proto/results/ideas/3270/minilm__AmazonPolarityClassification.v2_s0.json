@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "minilm/AmazonPolarityClassification.v2", "split": 0, "bits": 0.6085944976941328, "acc": 0.807, "tag": "SVM-BMA (G=15, neff=5.5)", "val_bits": 0.6281591858851068, "seconds": 6.440397500991821, "device": "cuda"}

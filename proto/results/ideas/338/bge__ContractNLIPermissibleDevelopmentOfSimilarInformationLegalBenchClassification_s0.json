@@ -1,0 +1,1 @@
+{"idea": 338, "task": "ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification", "split": 0, "bits": 0.5614254020823618, "acc": 0.8888888888888888, "tag": "Bayesian LR C=5.62341", "val_bits": 0.5268189123054032, "seconds": 5.942312002182007, "device": "cpu"}

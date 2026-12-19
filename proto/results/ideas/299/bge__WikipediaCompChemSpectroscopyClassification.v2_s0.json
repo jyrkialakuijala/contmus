@@ -1,0 +1,1 @@
+{"idea": 299, "task": "WikipediaCompChemSpectroscopyClassification.v2", "split": 0, "bits": 1.0044938042998395, "acc": 0.6163636363636363, "tag": "hashed context model", "val_bits": 0.9733933996984214, "seconds": 0.06396293640136719, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 601, "task": "WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.691085021585757, "acc": 0.785, "tag": "Dirichlet-PPM [LR-BMA:0.87,Dir-1scale:0.13,Dir-PPM:0.00]", "val_bits": 0.6855911360227459, "seconds": 12.72996187210083, "device": "cpu"}

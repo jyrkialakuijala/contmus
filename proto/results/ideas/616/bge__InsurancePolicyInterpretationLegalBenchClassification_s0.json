@@ -1,0 +1,1 @@
+{"idea": 616, "task": "InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 1.807432023133795, "acc": 0.391304347826087, "tag": "CV5-8020-Prod [LR:0.85,char95:0.07,q85:0.04,dense:0.02]", "val_bits": 1.4403363982785926, "seconds": 447.3572449684143, "device": "cpu"}

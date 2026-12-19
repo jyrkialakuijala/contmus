@@ -1,0 +1,1 @@
+{"idea": 601, "task": "WikipediaLuminescenceClassification", "split": 0, "bits": 0.20761793912152943, "acc": 0.9512195121951219, "tag": "Dirichlet-PPM [LR-BMA:0.64,Dir-1scale:0.36,Dir-PPM:0.00]", "val_bits": 0.027175776011316523, "seconds": 7.785030364990234, "device": "cpu"}

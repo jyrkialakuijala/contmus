@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "ToxicConversationsClassification.v2", "split": 0, "bits": 0.4081254164921562, "acc": 0.911, "tag": "GBT-BMA (G=12, neff=1.1)", "val_bits": 0.3957160500804836, "seconds": 2.5669970512390137, "device": "cpu"}

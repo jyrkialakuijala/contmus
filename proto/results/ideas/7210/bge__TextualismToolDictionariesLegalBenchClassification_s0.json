@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.3322813621144779, "acc": 0.9107142857142857, "tag": "CV5-LR-BMA neff=8.2", "val_bits": 0.40061999680929034, "seconds": 48.26589775085449, "device": "cpu"}

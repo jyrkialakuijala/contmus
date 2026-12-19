@@ -1,0 +1,1 @@
+{"idea": 506, "task": "FunctionOfDecisionSectionLegalBenchClassification", "split": 0, "bits": 2.360349425603721, "acc": 0.37433155080213903, "tag": "all-BMA [504-own:0.61,504-cat:0.31,LR:0.08]", "val_bits": 2.2581682688365228, "seconds": 766.3580391407013, "device": "cpu"}

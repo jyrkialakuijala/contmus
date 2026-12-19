@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "PatentClassification.v2", "split": 0, "bits": 1.7257840539955926, "acc": 0.588, "tag": "CV5-TrackA-v2 [ricci:1.00]", "val_bits": 1.5384050076679348, "seconds": 2553.881453514099, "device": "cpu"}

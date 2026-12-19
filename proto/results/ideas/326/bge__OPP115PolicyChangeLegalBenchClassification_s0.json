@@ -1,0 +1,1 @@
+{"idea": 326, "task": "OPP115PolicyChangeLegalBenchClassification", "split": 0, "bits": 0.3982115859108294, "acc": 0.9, "tag": "GPC RBF (32 PCs)", "val_bits": 0.3103000266995791, "seconds": 1.2775907516479492, "device": "cpu"}

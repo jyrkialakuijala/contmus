@@ -1,0 +1,1 @@
+{"idea": 605, "task": "SCDBPAccountabilityLegalBenchClassification", "split": 0, "bits": 0.45583063257370066, "acc": 0.8814432989690721, "tag": "ALO-BMA w_sslr=0.861", "val_bits": 0.5903626657944003, "seconds": 25.533801555633545, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 601, "task": "ToxicChatClassification.v2", "split": 0, "bits": 0.2744825559077306, "acc": 0.928, "tag": "Dirichlet-PPM [LR-BMA:1.00,Dir-1scale:0.00,Dir-PPM:0.00]", "val_bits": 0.2524211780259718, "seconds": 12.210350275039673, "device": "cpu"}

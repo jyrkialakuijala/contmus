@@ -1,0 +1,1 @@
+{"idea": 338, "task": "minilm/EmotionClassification.v2", "split": 0, "bits": 1.607811476386099, "acc": 0.593, "tag": "Bayesian LR C=5.62341", "val_bits": 1.654222078397217, "seconds": 15.30229377746582, "device": "cuda"}

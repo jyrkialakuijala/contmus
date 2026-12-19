@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "SDSEyeProtectionClassification.v2", "split": 0, "bits": -0.0, "acc": 1.0, "tag": "Bayesian-LR-BMA (G=21, neff=21.0)", "val_bits": -0.0, "seconds": 1.1058375835418701, "device": "cpu"}

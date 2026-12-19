@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.13081857940755767, "acc": 0.9715447154471545, "tag": "CV5-Stacking-Champ [dense:0.88,LR:0.08,lda:0.02,tot:0.02]", "val_bits": 0.10717001690729289, "seconds": 798.2542884349823, "device": "cpu"}

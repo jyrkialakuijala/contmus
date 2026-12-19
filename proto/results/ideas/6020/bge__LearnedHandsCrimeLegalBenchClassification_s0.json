@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "LearnedHandsCrimeLegalBenchClassification", "split": 0, "bits": 0.4836111304727815, "acc": 0.8760806916426513, "tag": "Active-LDA-BMA [dense:1.00,LR:0.00,tot(.1,.25):0.00]", "val_bits": 0.33375765650002814, "seconds": 253.09204268455505, "device": "cpu"}

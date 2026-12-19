@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "YelpReviewFullClassification.v2", "split": 0, "bits": 1.4349808245207363, "acc": 0.541, "tag": "SVM-BMA (G=15, neff=2.6)", "val_bits": 1.4481889771128436, "seconds": 8.558514833450317, "device": "cpu"}

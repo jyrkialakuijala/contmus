@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "LearnedHandsHousingLegalBenchClassification", "split": 0, "bits": 0.2609596667385423, "acc": 0.941, "tag": "CV5-ScaleDep-Champ [dense:1.00,LR:0.00,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 0.2245461617072818, "seconds": 1343.6811738014221, "device": "cpu"}

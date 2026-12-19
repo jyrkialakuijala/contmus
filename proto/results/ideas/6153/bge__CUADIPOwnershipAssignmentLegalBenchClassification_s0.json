@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "CUADIPOwnershipAssignmentLegalBenchClassification", "split": 0, "bits": 0.22982794644129514, "acc": 0.9450171821305842, "tag": "CV5-TrackA-v2 [ricci:0.38,q85:0.28,dense:0.25,LR:0.08]", "val_bits": 0.2131346275547116, "seconds": 706.2139399051666, "device": "cpu"}

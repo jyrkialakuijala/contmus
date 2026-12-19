@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.24090843710222995, "acc": 0.944, "tag": "CV5-ScaleDep-Champ [dense:0.74,LR:0.16,sdep-lda:0.09,sdep-tot:0.00]", "val_bits": 0.4707030944305505, "seconds": 569.2223057746887, "device": "cpu"}

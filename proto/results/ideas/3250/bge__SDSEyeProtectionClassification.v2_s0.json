@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "SDSEyeProtectionClassification.v2", "split": 0, "bits": 6.7610006613179184e-18, "acc": 1.0, "tag": "kNN-LR-mix-BMA (G=22, neff=22.0)", "val_bits": 1.281370601525967e-18, "seconds": 0.5682196617126465, "device": "cpu"}

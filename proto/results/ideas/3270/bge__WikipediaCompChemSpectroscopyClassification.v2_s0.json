@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "WikipediaCompChemSpectroscopyClassification.v2", "split": 0, "bits": 0.3104463539760905, "acc": 0.9090909090909091, "tag": "SVM-BMA (G=15, neff=2.0)", "val_bits": 0.30947019354385347, "seconds": 1.9262630939483643, "device": "cpu"}

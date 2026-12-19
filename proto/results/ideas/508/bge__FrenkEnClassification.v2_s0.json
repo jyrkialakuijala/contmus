@@ -1,0 +1,1 @@
+{"idea": 508, "task": "FrenkEnClassification.v2", "split": 0, "bits": 0.7982295408702551, "acc": 0.725, "tag": "portfolio-BMA-inductive [270:0.34,ref:0.33,95:0.32]", "val_bits": 0.8201328936530934, "seconds": 521.4611215591431, "device": "cpu"}

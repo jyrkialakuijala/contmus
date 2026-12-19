@@ -1,0 +1,1 @@
+{"idea": 507, "task": "minilm/ArxivClassification.v2", "split": 0, "bits": 0.6921679015248051, "acc": 0.847, "tag": "C=1 Cc=1 T=1.5 a=0.001 93+95+270 inductive per-bank", "val_bits": 0.8663401438745307, "seconds": 1567.9754157066345, "device": "cuda"}

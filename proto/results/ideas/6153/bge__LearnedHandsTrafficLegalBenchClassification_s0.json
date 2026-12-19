@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "LearnedHandsTrafficLegalBenchClassification", "split": 0, "bits": 0.17966931061894828, "acc": 0.9608540925266904, "tag": "CV5-TrackA-v2 [dense:0.35,q85:0.31,LR:0.26,ricci:0.06]", "val_bits": 0.12891614390830042, "seconds": 1645.3517980575562, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 605, "task": "CUADRofrRofoRofnLegalBenchClassification", "split": 0, "bits": 0.2814458439032582, "acc": 0.9137931034482759, "tag": "ALO-BMA w_sslr=0.998", "val_bits": 0.2961031757028448, "seconds": 113.1550600528717, "device": "cpu"}

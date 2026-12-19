@@ -1,0 +1,1 @@
+{"idea": 505, "task": "CUADWarrantyDurationLegalBenchClassification", "split": 0, "bits": 0.15927768366853157, "acc": 0.9693251533742331, "tag": "portfolio-BMA [269:0.38,234:0.21,93:0.16]", "val_bits": 0.14447285644149893, "seconds": 378.2883150577545, "device": "cpu"}

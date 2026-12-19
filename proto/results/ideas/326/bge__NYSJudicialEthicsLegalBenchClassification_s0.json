@@ -1,0 +1,1 @@
+{"idea": 326, "task": "NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.00317253403704, "acc": 0.5, "tag": "GPC RBF (32 PCs)", "val_bits": 1.010932933297539, "seconds": 0.5390126705169678, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "OPP115PolicyChangeLegalBenchClassification", "split": 0, "bits": 0.5882210431986031, "acc": 0.9045454545454545, "tag": "MLP-BMA (G=16, neff=5.4)", "val_bits": 0.39042323801009454, "seconds": 5.960292100906372, "device": "cpu"}

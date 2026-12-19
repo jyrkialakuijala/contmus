@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "HUMETweetSentimentExtractionClassification", "split": 0, "bits": 0.9844299764301754, "acc": 0.694, "tag": "Active-LDA-BMA [dense:0.83,LR:0.17,tot(.1,.25):0.00]", "val_bits": 1.0124192058427461, "seconds": 416.41383838653564, "device": "cpu"}

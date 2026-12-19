@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "WikipediaChemFieldsClassification.v2", "split": 0, "bits": 1.3082891711287221, "acc": 0.711, "tag": "SVM-BMA (G=15, neff=2.0)", "val_bits": 1.1735384354400067, "seconds": 9.967304468154907, "device": "cpu"}

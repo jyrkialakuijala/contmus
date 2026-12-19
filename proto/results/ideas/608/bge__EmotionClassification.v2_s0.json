@@ -1,0 +1,1 @@
+{"idea": 608, "task": "EmotionClassification.v2", "split": 0, "bits": 1.3084916866484528, "acc": 0.658, "tag": "C=3 Cc=1 T=1.25 a=0.003 CL(α=1)", "val_bits": 1.337988852617856, "seconds": 626.4107463359833, "device": "cpu"}

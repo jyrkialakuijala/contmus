@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "NewsClassification.v2", "split": 0, "bits": 0.4139802059758413, "acc": 0.914, "tag": "CV5-Full-BMA [dense:1.00,LR:0.00]", "val_bits": 0.4737917937588721, "seconds": 398.7430293560028, "device": "cpu"}

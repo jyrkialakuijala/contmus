@@ -1,0 +1,1 @@
+{"idea": 299, "task": "CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.9270591387535695, "acc": 0.6754385964912281, "tag": "hashed context model", "val_bits": 0.7727610533200995, "seconds": 0.018224000930786133, "device": "cpu"}

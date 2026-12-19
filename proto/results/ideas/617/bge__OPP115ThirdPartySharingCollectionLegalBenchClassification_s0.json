@@ -1,0 +1,1 @@
+{"idea": 617, "task": "OPP115ThirdPartySharingCollectionLegalBenchClassification", "split": 0, "bits": 0.4125828480154147, "acc": 0.8848560700876095, "tag": "CV5-Union [char95:0.60,q85:0.30,ricci:0.06,dense:0.03,LR:0.01]", "val_bits": 0.4853284397202371, "seconds": 607.885448217392, "device": "cpu"}

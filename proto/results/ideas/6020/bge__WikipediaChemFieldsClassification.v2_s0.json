@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "WikipediaChemFieldsClassification.v2", "split": 0, "bits": 1.2497646959981603, "acc": 0.72, "tag": "Active-LDA-BMA [dense:1.00,tot(.1,.25):0.00,LR:0.00]", "val_bits": 1.0742293921135202, "seconds": 921.8951799869537, "device": "cpu"}

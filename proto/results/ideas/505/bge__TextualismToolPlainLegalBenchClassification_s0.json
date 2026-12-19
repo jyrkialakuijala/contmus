@@ -1,0 +1,1 @@
+{"idea": 505, "task": "TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 0.9732359767294495, "acc": 0.7058823529411765, "tag": "portfolio-BMA [LR:0.25,93:0.18,270:0.16]", "val_bits": 0.24640610957331416, "seconds": 491.49178171157837, "device": "cpu"}

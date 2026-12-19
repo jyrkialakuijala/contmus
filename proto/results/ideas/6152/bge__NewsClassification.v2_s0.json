@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "NewsClassification.v2", "split": 0, "bits": 0.4080103053575176, "acc": 0.909, "tag": "CV5-Stacking-Champ [dense:0.70,LR:0.20,lda:0.08,tot:0.02]", "val_bits": 0.46094952377563164, "seconds": 651.4693851470947, "device": "cpu"}

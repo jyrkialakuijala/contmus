@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "OPP115FirstPartyCollectionUseLegalBenchClassification", "split": 0, "bits": 0.48800782012492677, "acc": 0.863, "tag": "Active-LDA-BMA [dense:0.99,LR:0.01,tot(.1,.25):0.00]", "val_bits": 0.5533183053994526, "seconds": 359.8786015510559, "device": "cpu"}

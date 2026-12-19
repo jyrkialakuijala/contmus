@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.22928407941312656, "acc": 0.953, "tag": "CV5-ScaleDep-Champ [dense:0.98,LR:0.02,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 0.20067297335976753, "seconds": 1403.4788949489594, "device": "cpu"}

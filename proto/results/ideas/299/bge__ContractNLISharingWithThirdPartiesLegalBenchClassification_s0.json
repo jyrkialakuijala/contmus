@@ -1,0 +1,1 @@
+{"idea": 299, "task": "ContractNLISharingWithThirdPartiesLegalBenchClassification", "split": 0, "bits": 1.082413881666124, "acc": 0.5319148936170213, "tag": "hashed context model", "val_bits": 0.8828991875857348, "seconds": 0.017095327377319336, "device": "cpu"}

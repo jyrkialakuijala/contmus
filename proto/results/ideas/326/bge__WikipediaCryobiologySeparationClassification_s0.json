@@ -1,0 +1,1 @@
+{"idea": 326, "task": "WikipediaCryobiologySeparationClassification", "split": 0, "bits": 0.4412040855992892, "acc": 0.9725085910652921, "tag": "GPC RBF (32 PCs)", "val_bits": 0.46852049831162895, "seconds": 17.59409236907959, "device": "cpu"}

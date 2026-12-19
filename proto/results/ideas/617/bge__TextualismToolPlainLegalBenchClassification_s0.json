@@ -1,0 +1,1 @@
+{"idea": 617, "task": "TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 0.8236570944330145, "acc": 0.7411764705882353, "tag": "CV5-Union [LR:0.48,char95:0.24,dense:0.10,q85:0.09,ricci:0.09]", "val_bits": 0.7011318969048225, "seconds": 838.9669196605682, "device": "cpu"}

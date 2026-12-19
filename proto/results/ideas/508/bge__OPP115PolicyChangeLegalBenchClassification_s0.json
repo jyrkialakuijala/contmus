@@ -1,0 +1,1 @@
+{"idea": 508, "task": "OPP115PolicyChangeLegalBenchClassification", "split": 0, "bits": 0.32085556400887794, "acc": 0.9136363636363637, "tag": "portfolio-BMA-inductive [270:0.23,95:0.21,269:0.17]", "val_bits": 0.30408097429914244, "seconds": 461.6991217136383, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 299, "task": "ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification", "split": 0, "bits": 1.070585867469368, "acc": 0.5675675675675675, "tag": "hashed context model", "val_bits": 1.1142158857111033, "seconds": 0.013958930969238281, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 508, "task": "OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "split": 0, "bits": 0.26225837292183196, "acc": 0.9433198380566802, "tag": "portfolio-BMA-inductive [270:0.33,ref:0.17,95:0.16]", "val_bits": 0.17031731932376246, "seconds": 427.2238435745239, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 601, "task": "WikipediaCompChemSpectroscopyClassification.v2", "split": 0, "bits": 0.3424992772858421, "acc": 0.9018181818181819, "tag": "Dirichlet-PPM [LR-BMA:0.51,Dir-1scale:0.49,Dir-PPM:0.00]", "val_bits": 0.33026296804616745, "seconds": 12.975430250167847, "device": "cpu"}

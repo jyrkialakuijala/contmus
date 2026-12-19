@@ -1,0 +1,1 @@
+{"idea": 605, "task": "LearnedHandsEmploymentLegalBenchClassification", "split": 0, "bits": 0.15019545044399565, "acc": 0.9692737430167597, "tag": "ALO-BMA w_sslr=0.999", "val_bits": 0.1952074348180542, "seconds": 46.189079999923706, "device": "cpu"}

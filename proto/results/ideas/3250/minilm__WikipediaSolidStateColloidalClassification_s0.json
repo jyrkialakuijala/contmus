@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/WikipediaSolidStateColloidalClassification", "split": 0, "bits": 0.312037928926517, "acc": 0.933, "tag": "kNN-LR-mix-BMA (G=22, neff=7.4)", "val_bits": 0.30037506376950895, "seconds": 14.647275924682617, "device": "cuda"}

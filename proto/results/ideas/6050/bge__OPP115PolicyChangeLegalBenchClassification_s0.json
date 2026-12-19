@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "OPP115PolicyChangeLegalBenchClassification", "split": 0, "bits": 0.29743369349602355, "acc": 0.9090909090909091, "tag": "CV5-Full-BMA [dense:0.94,LR:0.06]", "val_bits": 0.19814972632312214, "seconds": 236.24077558517456, "device": "cpu"}

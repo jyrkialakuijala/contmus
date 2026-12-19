@@ -1,0 +1,1 @@
+{"idea": 508, "task": "minilm/CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.379380898511143, "acc": 0.896, "tag": "portfolio-BMA-inductive [269:0.66,93:0.33]", "val_bits": 0.4528914800230361, "seconds": 5490.8405685424805, "device": "cuda"}

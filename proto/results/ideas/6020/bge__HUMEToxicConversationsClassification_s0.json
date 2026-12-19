@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "HUMEToxicConversationsClassification", "split": 0, "bits": 0.3061486359359555, "acc": 0.922, "tag": "Active-LDA-BMA [dense:0.67,LR:0.30,tot(.1,.25):0.03]", "val_bits": 0.32522769319724604, "seconds": 469.6401436328888, "device": "cpu"}

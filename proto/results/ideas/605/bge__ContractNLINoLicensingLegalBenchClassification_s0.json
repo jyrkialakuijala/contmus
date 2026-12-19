@@ -1,0 +1,1 @@
+{"idea": 605, "task": "ContractNLINoLicensingLegalBenchClassification", "split": 0, "bits": 0.17805356070310324, "acc": 0.9294117647058824, "tag": "ALO-BMA w_sslr=0.993", "val_bits": 0.2858615376259564, "seconds": 45.33069109916687, "device": "cpu"}

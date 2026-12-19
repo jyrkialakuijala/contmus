@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.03479238679481909, "acc": 0.9917241379310345, "tag": "MLP-BMA (G=16, neff=15.5)", "val_bits": 0.05124016900991821, "seconds": 13.93781590461731, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 333, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.031471296195073786, "acc": 0.9917241379310345, "tag": "LR+poly C=1778.28", "val_bits": 0.028655037988727195, "seconds": 15.913882732391357, "device": "cpu"}

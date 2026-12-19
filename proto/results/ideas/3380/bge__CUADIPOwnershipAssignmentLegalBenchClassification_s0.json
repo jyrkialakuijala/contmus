@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "CUADIPOwnershipAssignmentLegalBenchClassification", "split": 0, "bits": 0.44151935333638387, "acc": 0.9484536082474226, "tag": "Bayesian-LR-BMA (G=21, neff=4.3)", "val_bits": 0.44867370727539657, "seconds": 5.80766749382019, "device": "cpu"}

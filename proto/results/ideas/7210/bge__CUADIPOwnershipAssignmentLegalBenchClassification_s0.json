@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "CUADIPOwnershipAssignmentLegalBenchClassification", "split": 0, "bits": 0.2631433218994496, "acc": 0.9553264604810997, "tag": "CV5-LR-BMA neff=4.7", "val_bits": 0.2187537687499173, "seconds": 21.895747184753418, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "Diversity6LegalBenchClassification", "split": 0, "bits": 0.9984343380426121, "acc": 0.5359477124183006, "tag": "SVM-BMA (G=15, neff=13.2)", "val_bits": 1.0064655513288294, "seconds": 0.33616209030151367, "device": "cpu"}

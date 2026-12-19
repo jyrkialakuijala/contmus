@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "SDSEyeProtectionClassification.v2", "split": 0, "bits": 0.0, "acc": 1.0, "tag": "SVM-BMA (single class)", "val_bits": 0.0, "seconds": 0.027720928192138672, "device": "cpu"}

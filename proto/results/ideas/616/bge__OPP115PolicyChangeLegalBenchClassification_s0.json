@@ -1,0 +1,1 @@
+{"idea": 616, "task": "OPP115PolicyChangeLegalBenchClassification", "split": 0, "bits": 0.275141756511264, "acc": 0.9227272727272727, "tag": "CV5-8020-Prod [char95:0.99]", "val_bits": 0.17120954659576204, "seconds": 539.8686017990112, "device": "cpu"}

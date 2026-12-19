@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "minilm/CUADWarrantyDurationLegalBenchClassification", "split": 0, "bits": 0.25671928602721544, "acc": 0.9570552147239264, "tag": "MLP-BMA (G=16, neff=13.7)", "val_bits": 0.04299371504900957, "seconds": 2.9042038917541504, "device": "cuda"}

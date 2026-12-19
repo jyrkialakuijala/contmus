@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "CUADGoverningLawLegalBenchClassification", "split": 0, "bits": 0.013846660229642037, "acc": 1.0, "tag": "Active-LDA-BMA [LR:0.36,dense:0.30,lda(.3,.5):0.16]", "val_bits": 0.011964896074917295, "seconds": 246.57334446907043, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "OPP115ThirdPartySharingCollectionLegalBenchClassification", "split": 0, "bits": 0.41509516679232733, "acc": 0.8848560700876095, "tag": "CV5-TrackA-v2 [q85:0.76,ricci:0.15,dense:0.08,LR:0.01]", "val_bits": 0.4860689247244816, "seconds": 2836.0655732154846, "device": "cpu"}

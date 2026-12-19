@@ -1,0 +1,1 @@
+{"idea": 505, "task": "ContractNLINoLicensingLegalBenchClassification", "split": 0, "bits": 0.19635508982265618, "acc": 0.9411764705882353, "tag": "portfolio-BMA [234:0.20,ref:0.18,270:0.17]", "val_bits": 0.3244960815861009, "seconds": 416.1557605266571, "device": "cpu"}

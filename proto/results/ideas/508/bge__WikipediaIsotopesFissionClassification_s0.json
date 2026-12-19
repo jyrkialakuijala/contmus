@@ -1,0 +1,1 @@
+{"idea": 508, "task": "WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.12000357489079559, "acc": 0.9665071770334929, "tag": "portfolio-BMA-inductive [270:0.20,95:0.20,ref:0.19]", "val_bits": 0.08213097121693534, "seconds": 326.1722764968872, "device": "cpu"}

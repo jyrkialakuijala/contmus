@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "PoemSentimentClassification.v2", "split": 0, "bits": 0.7188960327051843, "acc": 0.8062157221206582, "tag": "CV5-Full-BMA [dense:1.00,LR:0.00]", "val_bits": 0.7877087929289407, "seconds": 322.8528480529785, "device": "cpu"}

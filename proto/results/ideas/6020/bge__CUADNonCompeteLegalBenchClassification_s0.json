@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "CUADNonCompeteLegalBenchClassification", "split": 0, "bits": 0.3800781993049557, "acc": 0.9017857142857143, "tag": "Active-LDA-BMA [dense:0.69,LR:0.28,tot(.1,.25):0.02]", "val_bits": 0.1661159632777379, "seconds": 263.6198728084564, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.1195976153674781, "acc": 0.9712918660287081, "tag": "Active-LDA-BMA [dense:0.46,LR:0.37,tot(.1,.25):0.07]", "val_bits": 0.08596946257835542, "seconds": 327.74443459510803, "device": "cpu"}

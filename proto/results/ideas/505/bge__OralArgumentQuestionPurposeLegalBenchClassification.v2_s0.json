@@ -1,0 +1,1 @@
+{"idea": 505, "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.3465721534539443, "acc": 0.3924050632911392, "tag": "portfolio-BMA [269:0.45,93:0.21,270:0.19]", "val_bits": 2.2592599526753836, "seconds": 886.9899005889893, "device": "cpu"}

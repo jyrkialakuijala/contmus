@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/WikipediaBiolumNeurochemClassification", "split": 0, "bits": 0.23640870657839436, "acc": 0.9794238683127572, "tag": "Bayesian-LR-BMA (G=21, neff=4.8)", "val_bits": 0.22435696228043678, "seconds": 12.246310949325562, "device": "cuda"}

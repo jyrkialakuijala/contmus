@@ -1,0 +1,1 @@
+{"idea": 506, "task": "WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.10482669291395003, "acc": 0.975609756097561, "tag": "all-BMA [504-cat:0.84,504-own:0.16]", "val_bits": 0.03573811260183968, "seconds": 401.5777657032013, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "FunctionOfDecisionSectionLegalBenchClassification", "split": 0, "bits": 2.207667626979877, "acc": 0.42780748663101603, "tag": "CV5-TrackA-v2 [q85:0.36,LR:0.35,dense:0.17,ricci:0.13]", "val_bits": 2.363087741959998, "seconds": 914.7222559452057, "device": "cpu"}

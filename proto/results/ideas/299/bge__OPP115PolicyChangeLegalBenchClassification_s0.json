@@ -1,0 +1,1 @@
+{"idea": 299, "task": "OPP115PolicyChangeLegalBenchClassification", "split": 0, "bits": 0.983082936574184, "acc": 0.6636363636363637, "tag": "hashed context model", "val_bits": 1.0137274699077718, "seconds": 0.035489559173583984, "device": "cpu"}

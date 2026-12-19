@@ -1,0 +1,1 @@
+{"idea": 605, "task": "PoemSentimentClassification.v2", "split": 0, "bits": 0.7148532144324402, "acc": 0.8244972577696527, "tag": "ALO-BMA w_sslr=0.984", "val_bits": 0.8300973616493899, "seconds": 92.73052906990051, "device": "cpu"}

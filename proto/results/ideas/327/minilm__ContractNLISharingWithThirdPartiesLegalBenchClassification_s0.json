@@ -1,0 +1,1 @@
+{"idea": 327, "task": "minilm/ContractNLISharingWithThirdPartiesLegalBenchClassification", "split": 0, "bits": 0.4940475138948965, "acc": 0.8829787234042553, "tag": "SVM γ×0.5 C=1", "val_bits": 0.3813213777886488, "seconds": 0.8151895999908447, "device": "cuda"}

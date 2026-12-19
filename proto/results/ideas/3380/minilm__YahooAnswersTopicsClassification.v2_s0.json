@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/YahooAnswersTopicsClassification.v2", "split": 0, "bits": 2.0908344257166327, "acc": 0.596, "tag": "Bayesian-LR-BMA (G=21, neff=2.0)", "val_bits": 2.1521745222231012, "seconds": 10.527490854263306, "device": "cuda"}

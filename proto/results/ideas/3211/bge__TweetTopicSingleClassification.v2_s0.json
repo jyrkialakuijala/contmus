@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "TweetTopicSingleClassification.v2", "split": 0, "bits": 0.776574258134018, "acc": 0.81, "tag": "GBT-BMA (G=12, neff=1.2)", "val_bits": 0.5962062470400156, "seconds": 9.188383340835571, "device": "cpu"}

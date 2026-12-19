@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.33312859335024403, "acc": 0.9285714285714286, "tag": "Active-LDA-BMA [LR:0.27,dense:0.20,lda(.3,.5):0.17]", "val_bits": 0.18477107381226934, "seconds": 251.77804470062256, "device": "cpu"}

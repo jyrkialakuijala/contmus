@@ -1,0 +1,1 @@
+{"idea": 601, "task": "CUADTerminationForConvenienceLegalBenchClassification", "split": 0, "bits": 0.2040213421849275, "acc": 0.9541284403669725, "tag": "Dirichlet-PPM [LR-BMA:0.33,Dir-1scale:0.67,Dir-PPM:0.00]", "val_bits": 0.12875489636953374, "seconds": 6.449318885803223, "device": "cpu"}

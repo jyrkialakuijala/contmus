@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 0.8246654346785981, "acc": 0.7411764705882353, "tag": "CV5-Full-BMA [dense:0.27,LR:0.73]", "val_bits": 0.6965670137273134, "seconds": 229.3170928955078, "device": "cpu"}

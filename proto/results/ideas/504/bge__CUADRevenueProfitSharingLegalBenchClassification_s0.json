@@ -1,0 +1,1 @@
+{"idea": 504, "task": "CUADRevenueProfitSharingLegalBenchClassification", "split": 0, "bits": 0.15323824440535533, "acc": 0.958974358974359, "tag": "C=1 Cc=1 T=1.5 a=0.003 93+95+270+234 per-bank", "val_bits": 0.15982214942794712, "seconds": 206.66882395744324, "device": "cpu"}

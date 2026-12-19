@@ -1,0 +1,1 @@
+{"idea": 615, "task": "FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.2608536017157537, "acc": 0.936, "tag": "CV5-TrackA-Champ [dense:0.47,LR:0.53,lda:0.00,tot:0.00]", "val_bits": 0.2787886412083143, "seconds": 662.3761177062988, "device": "cpu"}

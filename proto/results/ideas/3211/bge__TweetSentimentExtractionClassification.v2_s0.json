@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.1334621529804692, "acc": 0.649, "tag": "GBT-BMA (G=12, neff=1.3)", "val_bits": 1.0633191495477259, "seconds": 5.549286603927612, "device": "cpu"}

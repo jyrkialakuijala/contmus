@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "SCDDTrainingLegalBenchClassification", "split": 0, "bits": 0.4680035292416727, "acc": 0.8814432989690721, "tag": "CV5-Stacking-Champ [dense:0.45,LR:0.42,lda:0.06,tot:0.07]", "val_bits": 0.5766709793050485, "seconds": 493.9014286994934, "device": "cpu"}

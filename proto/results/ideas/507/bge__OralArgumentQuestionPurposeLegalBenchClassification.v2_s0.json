@@ -1,0 +1,1 @@
+{"idea": 507, "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.3397247027928247, "acc": 0.41139240506329117, "tag": "C=0.3 Cc=1 T=1.25 a=0.003 93+95+270 inductive per-bank", "val_bits": 2.224349904923073, "seconds": 301.99404430389404, "device": "cpu"}

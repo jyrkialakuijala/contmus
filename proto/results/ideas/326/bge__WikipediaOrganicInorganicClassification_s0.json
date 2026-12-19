@@ -1,0 +1,1 @@
+{"idea": 326, "task": "WikipediaOrganicInorganicClassification", "split": 0, "bits": 0.20125597112044905, "acc": 0.9634146341463414, "tag": "GPC RBF (32 PCs)", "val_bits": 0.20507645816911646, "seconds": 4.8830952644348145, "device": "cpu"}

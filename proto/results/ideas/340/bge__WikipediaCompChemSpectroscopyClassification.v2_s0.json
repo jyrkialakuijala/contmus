@@ -1,0 +1,1 @@
+{"idea": 340, "task": "WikipediaCompChemSpectroscopyClassification.v2", "split": 0, "bits": 0.3542455207480752, "acc": 0.889090909090909, "tag": "bagged LR C=316.228", "val_bits": 0.3227890949385372, "seconds": 260.8951668739319, "device": "cpu"}

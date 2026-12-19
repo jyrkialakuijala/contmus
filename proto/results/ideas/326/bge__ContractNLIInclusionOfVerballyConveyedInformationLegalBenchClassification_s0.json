@@ -1,0 +1,1 @@
+{"idea": 326, "task": "ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification", "split": 0, "bits": 0.6301769001662406, "acc": 0.8243243243243243, "tag": "GPC RBF (55 PCs)", "val_bits": 0.7303408467471421, "seconds": 0.3855769634246826, "device": "cpu"}

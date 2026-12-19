@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/DBpediaClassification.v2", "split": 0, "bits": 1.1279514370924957, "acc": 0.946, "tag": "Bayesian-LR-BMA (G=21, neff=1.0)", "val_bits": 1.2099083893969924, "seconds": 14.193228244781494, "device": "cuda"}

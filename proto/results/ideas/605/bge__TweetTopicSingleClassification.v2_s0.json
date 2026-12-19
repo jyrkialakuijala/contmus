@@ -1,0 +1,1 @@
+{"idea": 605, "task": "TweetTopicSingleClassification.v2", "split": 0, "bits": 0.538300563423181, "acc": 0.868, "tag": "ALO-BMA w_sslr=1", "val_bits": 0.6200755594722938, "seconds": 87.54550337791443, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 506, "task": "TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.30659143511317705, "acc": 0.9285714285714286, "tag": "all-BMA [504-cat:0.38,504-own:0.32,LR:0.27]", "val_bits": 0.12336967859251163, "seconds": 331.39862608909607, "device": "cpu"}

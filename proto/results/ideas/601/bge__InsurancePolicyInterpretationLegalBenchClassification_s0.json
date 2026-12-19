@@ -1,0 +1,1 @@
+{"idea": 601, "task": "InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 1.9855819784494702, "acc": 0.2898550724637681, "tag": "Dirichlet-PPM [LR-BMA:0.95,Dir-1scale:0.05,Dir-PPM:0.00]", "val_bits": 1.704937369031806, "seconds": 10.38985300064087, "device": "cpu"}

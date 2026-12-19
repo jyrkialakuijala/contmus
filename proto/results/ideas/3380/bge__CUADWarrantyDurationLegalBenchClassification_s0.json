@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "CUADWarrantyDurationLegalBenchClassification", "split": 0, "bits": 0.40751830303429304, "acc": 0.9693251533742331, "tag": "Bayesian-LR-BMA (G=21, neff=5.1)", "val_bits": 0.41137237090268386, "seconds": 4.29077410697937, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "minilm/WikipediaChemFieldsClassification.v2", "split": 0, "bits": 1.6558254092174653, "acc": 0.656, "tag": "MLP-BMA (G=16, neff=2.9)", "val_bits": 1.5584747414851823, "seconds": 4.022954940795898, "device": "cuda"}

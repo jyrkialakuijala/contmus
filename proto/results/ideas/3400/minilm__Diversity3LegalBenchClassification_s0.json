@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "minilm/Diversity3LegalBenchClassification", "split": 0, "bits": 0.9980799115929664, "acc": 0.5947712418300654, "tag": "Bagged-LR-BMA (G=21, neff=7.8)", "val_bits": 0.850999732657593, "seconds": 218.25233149528503, "device": "cuda"}

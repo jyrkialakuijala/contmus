@@ -1,0 +1,1 @@
+{"idea": 617, "task": "OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "split": 0, "bits": 0.24633389027635938, "acc": 0.9433198380566802, "tag": "CV5-Union [q85:0.41,dense:0.30,char95:0.17,LR:0.08,ricci:0.04]", "val_bits": 0.2669070859037878, "seconds": 586.0908803939819, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "OPP115DataSecurityLegalBenchClassification.v2", "split": 0, "bits": 0.30464840014575345, "acc": 0.9269746646795827, "tag": "CV5-LR-BMA neff=1.9", "val_bits": 0.38376474671137184, "seconds": 70.79205322265625, "device": "cpu"}

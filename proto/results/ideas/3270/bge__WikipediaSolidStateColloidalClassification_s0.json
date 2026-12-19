@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "WikipediaSolidStateColloidalClassification", "split": 0, "bits": 0.16387851263527323, "acc": 0.96, "tag": "SVM-BMA (G=15, neff=2.1)", "val_bits": 0.17859356400727228, "seconds": 5.894826173782349, "device": "cpu"}

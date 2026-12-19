@@ -1,0 +1,1 @@
+{"idea": 615, "task": "ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification", "split": 0, "bits": 0.24066436237679734, "acc": 0.9166666666666666, "tag": "CV5-TrackA-Champ [dense:0.03,LR:0.09,lda:0.36,tot:0.51]", "val_bits": 0.3227391882162102, "seconds": 314.2254145145416, "device": "cpu"}

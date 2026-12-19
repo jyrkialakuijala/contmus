@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "minilm/YahooAnswersTopicsClassification.v2", "split": 0, "bits": 1.9320324406417826, "acc": 0.596, "tag": "Bagged-LR-BMA (G=21, neff=1.9)", "val_bits": 2.0221466508889074, "seconds": 240.27973318099976, "device": "cuda"}

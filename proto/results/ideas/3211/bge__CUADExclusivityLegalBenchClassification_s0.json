@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "CUADExclusivityLegalBenchClassification", "split": 0, "bits": 0.6232508156539914, "acc": 0.8203125, "tag": "GBT-BMA (G=12, neff=2.1)", "val_bits": 0.47742838633369994, "seconds": 1.816192388534546, "device": "cpu"}

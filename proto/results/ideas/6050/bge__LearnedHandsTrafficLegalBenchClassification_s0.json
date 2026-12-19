@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "LearnedHandsTrafficLegalBenchClassification", "split": 0, "bits": 0.18011946854522282, "acc": 0.9608540925266904, "tag": "CV5-Full-BMA [dense:0.63,LR:0.37]", "val_bits": 0.1271870249030765, "seconds": 257.1729850769043, "device": "cpu"}

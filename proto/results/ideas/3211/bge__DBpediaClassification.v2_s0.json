@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.7509712210593313, "acc": 0.833, "tag": "GBT-BMA (G=12, neff=1.1)", "val_bits": 0.8508994398286812, "seconds": 18.672349214553833, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 616, "task": "CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.24760733958209225, "acc": 0.928, "tag": "CV5-8020-Prod [char95:0.54,dense:0.20,q85:0.17,LR:0.08]", "val_bits": 0.46309796368525696, "seconds": 423.9917240142822, "device": "cpu"}

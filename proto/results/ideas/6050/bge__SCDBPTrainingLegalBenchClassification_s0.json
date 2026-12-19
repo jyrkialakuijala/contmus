@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "SCDBPTrainingLegalBenchClassification", "split": 0, "bits": 0.7874106641267522, "acc": 0.7422680412371134, "tag": "CV5-Full-BMA [dense:0.61,LR:0.39]", "val_bits": 0.8529389910703922, "seconds": 291.8131914138794, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 508, "task": "minilm/HUMEEmotionClassification", "split": 0, "bits": 1.251026025687925, "acc": 0.678, "tag": "portfolio-BMA-inductive [269:1.00]", "val_bits": 1.188710851220973, "seconds": 12306.58818244934, "device": "cuda"}

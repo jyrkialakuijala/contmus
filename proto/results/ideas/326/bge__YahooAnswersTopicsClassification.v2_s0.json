@@ -1,0 +1,1 @@
+{"idea": 326, "task": "YahooAnswersTopicsClassification.v2", "split": 0, "bits": 1.8684448287645643, "acc": 0.613, "tag": "GPC RBF (64 PCs)", "val_bits": 1.861591232898369, "seconds": 37.19725275039673, "device": "cpu"}

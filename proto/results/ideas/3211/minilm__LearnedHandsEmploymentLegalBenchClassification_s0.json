@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/LearnedHandsEmploymentLegalBenchClassification", "split": 0, "bits": 0.3024356597094195, "acc": 0.9162011173184358, "tag": "GBT-BMA (G=12, neff=3.6)", "val_bits": 0.31774743606793565, "seconds": 2.856363296508789, "device": "cuda"}

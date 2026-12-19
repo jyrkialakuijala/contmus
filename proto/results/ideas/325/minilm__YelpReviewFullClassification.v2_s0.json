@@ -1,0 +1,1 @@
+{"idea": 325, "task": "minilm/YelpReviewFullClassification.v2", "split": 0, "bits": 1.8206111558161417, "acc": 0.448, "tag": "mix λ=0.0 a=0.001", "val_bits": 1.8262552783659236, "seconds": 14.428769588470459, "device": "cuda"}

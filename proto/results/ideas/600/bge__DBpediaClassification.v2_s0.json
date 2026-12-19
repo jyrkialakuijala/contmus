@@ -1,0 +1,1 @@
+{"idea": 600, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.2529671200494604, "acc": 0.948, "tag": "C=100 Cc=1 γ₂=4 a=0.001 sobolev", "val_bits": 0.25763319004406365, "seconds": 307.6909918785095, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "minilm/OPP115DataSecurityLegalBenchClassification.v2", "split": 0, "bits": 0.3907270867710413, "acc": 0.8912071535022354, "tag": "MLP-BMA (G=16, neff=3.5)", "val_bits": 0.42966309958275606, "seconds": 3.236821174621582, "device": "cuda"}

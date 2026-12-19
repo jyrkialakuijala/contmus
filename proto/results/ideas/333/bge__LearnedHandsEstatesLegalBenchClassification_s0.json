@@ -1,0 +1,1 @@
+{"idea": 333, "task": "LearnedHandsEstatesLegalBenchClassification", "split": 0, "bits": 0.24478560318691575, "acc": 0.9456521739130435, "tag": "LR+poly C=3162.28", "val_bits": 0.16120578743823002, "seconds": 7.668584585189819, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 505, "task": "WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.6099287289724276, "acc": 0.806, "tag": "portfolio-BMA [234:0.94,269:0.03,93:0.02]", "val_bits": 0.6324275424730765, "seconds": 728.1398828029633, "device": "cpu"}

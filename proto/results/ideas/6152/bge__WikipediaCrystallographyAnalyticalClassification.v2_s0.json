@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.03333461923398938, "acc": 0.993103448275862, "tag": "CV5-Stacking-Champ [dense:0.59,LR:0.28,lda:0.06,tot:0.07]", "val_bits": 0.04579270081306099, "seconds": 820.5078988075256, "device": "cpu"}

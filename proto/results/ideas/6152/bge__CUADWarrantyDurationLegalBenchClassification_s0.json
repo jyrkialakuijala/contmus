@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "CUADWarrantyDurationLegalBenchClassification", "split": 0, "bits": 0.1539723935942238, "acc": 0.9631901840490797, "tag": "CV5-Stacking-Champ [dense:0.53,LR:0.34,lda:0.07,tot:0.07]", "val_bits": 0.11006951213846278, "seconds": 499.39511799812317, "device": "cpu"}

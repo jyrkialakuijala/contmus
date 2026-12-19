@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "HUMEEmotionClassification", "split": 0, "bits": 1.285584844352312, "acc": 0.663, "tag": "kNN-LR-mix-BMA (G=22, neff=2.3)", "val_bits": 1.213106037834813, "seconds": 25.356760263442993, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 334, "task": "OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "split": 0, "bits": 0.2995951543805269, "acc": 0.9331983805668016, "tag": "2-LR mixture C=100", "val_bits": 0.18668058566000864, "seconds": 1.0874943733215332, "device": "cpu"}

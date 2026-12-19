@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "EmotionClassification.v2", "split": 0, "bits": 1.2546527509049377, "acc": 0.673, "tag": "CV5-ScaleDep-Champ [dense:1.00,LR:0.00,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 1.2657495978906814, "seconds": 938.8586909770966, "device": "cpu"}

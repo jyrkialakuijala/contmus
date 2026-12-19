@@ -1,0 +1,1 @@
+{"idea": 508, "task": "WikipediaOrganicInorganicClassification", "split": 0, "bits": 0.1433347524039733, "acc": 0.961890243902439, "tag": "portfolio-BMA-inductive [95:0.24,ref:0.24,270:0.24]", "val_bits": 0.11987410011961878, "seconds": 481.88039469718933, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.2604534789035966, "acc": 0.967741935483871, "tag": "Active-LDA-BMA [dense:0.42,lda(.3,.5):0.16,LR:0.15]", "val_bits": 0.41959844743049574, "seconds": 300.3149404525757, "device": "cpu"}

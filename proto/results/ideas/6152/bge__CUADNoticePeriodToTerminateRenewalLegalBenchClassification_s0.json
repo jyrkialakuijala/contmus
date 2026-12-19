@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.13350440259844648, "acc": 0.9736842105263158, "tag": "CV5-Stacking-Champ [dense:0.66,LR:0.28,lda:0.03,tot:0.04]", "val_bits": 0.13220658606101157, "seconds": 416.5807321071625, "device": "cpu"}

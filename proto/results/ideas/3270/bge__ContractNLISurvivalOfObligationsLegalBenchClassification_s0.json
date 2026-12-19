@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.2948105897538542, "acc": 0.927710843373494, "tag": "SVM-BMA (G=15, neff=4.0)", "val_bits": 0.11051559386454632, "seconds": 0.24635100364685059, "device": "cpu"}

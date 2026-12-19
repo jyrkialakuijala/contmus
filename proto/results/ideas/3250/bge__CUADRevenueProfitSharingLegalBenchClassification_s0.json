@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "CUADRevenueProfitSharingLegalBenchClassification", "split": 0, "bits": 0.16358155037799255, "acc": 0.9641025641025641, "tag": "kNN-LR-mix-BMA (G=22, neff=4.0)", "val_bits": 0.20771403962927695, "seconds": 8.541800498962402, "device": "cpu"}

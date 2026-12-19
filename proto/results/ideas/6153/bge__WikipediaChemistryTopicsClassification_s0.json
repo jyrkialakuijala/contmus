@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "WikipediaChemistryTopicsClassification", "split": 0, "bits": 0.09665512188940815, "acc": 0.976, "tag": "CV5-TrackA-v2 [ricci:0.77,dense:0.19,q85:0.04]", "val_bits": 0.12269994260354075, "seconds": 932.8460037708282, "device": "cpu"}

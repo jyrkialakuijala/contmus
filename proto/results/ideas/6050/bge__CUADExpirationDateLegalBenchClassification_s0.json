@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "CUADExpirationDateLegalBenchClassification", "split": 0, "bits": 0.213551448994095, "acc": 0.9478458049886621, "tag": "CV5-Full-BMA [dense:0.38,LR:0.62]", "val_bits": 0.15642466681016579, "seconds": 249.8099615573883, "device": "cpu"}

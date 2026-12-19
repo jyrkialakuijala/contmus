@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "YelpReviewFullClassification.v2", "split": 0, "bits": 1.4050301711605786, "acc": 0.555, "tag": "CV5-Stacking-Champ [dense:0.81,LR:0.16,lda:0.02,tot:0.01]", "val_bits": 1.4171964587861716, "seconds": 881.2998971939087, "device": "cpu"}

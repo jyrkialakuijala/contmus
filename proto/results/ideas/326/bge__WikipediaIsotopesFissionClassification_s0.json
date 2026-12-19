@@ -1,0 +1,1 @@
+{"idea": 326, "task": "WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.24025336584648288, "acc": 0.9473684210526315, "tag": "GPC RBF (32 PCs)", "val_bits": 0.17839978340521884, "seconds": 1.3342347145080566, "device": "cpu"}

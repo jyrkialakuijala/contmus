@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "WikipediaChemFieldsClassification.v2", "split": 0, "bits": 1.1580360726086978, "acc": 0.74, "tag": "CV5-Stacking-Champ [dense:0.88,LR:0.10,lda:0.01,tot:0.02]", "val_bits": 1.1665438641338237, "seconds": 1342.9628748893738, "device": "cpu"}

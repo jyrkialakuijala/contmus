@@ -1,0 +1,1 @@
+{"idea": 615, "task": "CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.15461675762287433, "acc": 0.967741935483871, "tag": "CV5-TrackA-Champ [dense:0.55,LR:0.39,lda:0.01,tot:0.05]", "val_bits": 0.3073957792359082, "seconds": 336.38807463645935, "device": "cpu"}

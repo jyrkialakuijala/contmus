@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.1284944914886031, "acc": 0.9736842105263158, "tag": "CV5-LR-BMA neff=8.4", "val_bits": 0.15231548210567383, "seconds": 19.197495698928833, "device": "cpu"}

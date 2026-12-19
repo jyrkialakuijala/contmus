@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "minilm/WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.2360017306717259, "acc": 0.9512195121951219, "tag": "MLP-BMA (G=16, neff=15.5)", "val_bits": 0.0070423156947803725, "seconds": 4.421192646026611, "device": "cuda"}

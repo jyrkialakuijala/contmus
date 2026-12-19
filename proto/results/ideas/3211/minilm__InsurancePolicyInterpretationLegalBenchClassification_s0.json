@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 2.46224147698673, "acc": 0.3188405797101449, "tag": "GBT-BMA (G=12, neff=2.1)", "val_bits": 2.2926254472729393, "seconds": 1.53094482421875, "device": "cuda"}

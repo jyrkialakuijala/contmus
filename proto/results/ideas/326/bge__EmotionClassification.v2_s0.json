@@ -1,0 +1,1 @@
+{"idea": 326, "task": "EmotionClassification.v2", "split": 0, "bits": 1.4489961075781879, "acc": 0.627, "tag": "GPC RBF (64 PCs)", "val_bits": 1.4208489901317671, "seconds": 32.594353437423706, "device": "cpu"}

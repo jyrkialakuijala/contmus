@@ -1,0 +1,1 @@
+{"idea": 601, "task": "TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.33305208043436857, "acc": 0.9285714285714286, "tag": "Dirichlet-PPM [LR-BMA:0.54,Dir-1scale:0.31,Dir-PPM:0.16]", "val_bits": 0.15995561403116476, "seconds": 7.346025705337524, "device": "cpu"}

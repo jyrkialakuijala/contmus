@@ -1,0 +1,1 @@
+{"idea": 601, "task": "CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.24647154845383248, "acc": 0.936, "tag": "Dirichlet-PPM [LR-BMA:0.78,Dir-1scale:0.21,Dir-PPM:0.01]", "val_bits": 0.44427472327458334, "seconds": 8.42418885231018, "device": "cpu"}

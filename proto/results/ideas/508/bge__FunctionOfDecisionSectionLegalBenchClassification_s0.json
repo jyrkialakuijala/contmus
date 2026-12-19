@@ -1,0 +1,1 @@
+{"idea": 508, "task": "FunctionOfDecisionSectionLegalBenchClassification", "split": 0, "bits": 2.3481404869016806, "acc": 0.3582887700534759, "tag": "portfolio-BMA-inductive [93:0.23,270:0.21,95:0.20]", "val_bits": 2.254790796207502, "seconds": 1239.1987273693085, "device": "cpu"}

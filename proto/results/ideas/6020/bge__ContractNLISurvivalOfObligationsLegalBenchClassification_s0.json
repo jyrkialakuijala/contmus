@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.2812500967048655, "acc": 0.9156626506024096, "tag": "Active-LDA-BMA [LR:0.25,dense:0.24,lda(.1,.5):0.16]", "val_bits": 0.068170233452069, "seconds": 290.90088534355164, "device": "cpu"}

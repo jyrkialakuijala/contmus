@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "Diversity5LegalBenchClassification", "split": 0, "bits": 0.33674235073162206, "acc": 0.9150326797385621, "tag": "CV5-Stacking-Champ [dense:0.03,LR:0.04,lda:0.16,tot:0.78]", "val_bits": 0.5464532705392754, "seconds": 845.3411405086517, "device": "cpu"}

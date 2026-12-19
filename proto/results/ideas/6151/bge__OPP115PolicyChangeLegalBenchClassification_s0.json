@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "OPP115PolicyChangeLegalBenchClassification", "split": 0, "bits": 0.2937255052921109, "acc": 0.9090909090909091, "tag": "CV5-ScaleDep-Champ [dense:0.87,LR:0.06,sdep-lda:0.02,sdep-tot:0.06]", "val_bits": 0.20219658441560076, "seconds": 580.1090221405029, "device": "cpu"}

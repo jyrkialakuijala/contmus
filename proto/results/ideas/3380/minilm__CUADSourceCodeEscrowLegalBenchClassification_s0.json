@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.5953941608846758, "acc": 0.9516129032258065, "tag": "Bayesian-LR-BMA (G=21, neff=12.6)", "val_bits": 0.7233339486676748, "seconds": 12.239804983139038, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 326, "task": "UCCVCommonLawLegalBenchClassification", "split": 0, "bits": 0.9999999965376474, "acc": 0.62, "tag": "GPC RBF (32 PCs)", "val_bits": 0.9999999975955886, "seconds": 0.581592321395874, "device": "cpu"}

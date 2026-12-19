@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "CUADTerminationForConvenienceLegalBenchClassification", "split": 0, "bits": 0.3865136106891373, "acc": 0.9495412844036697, "tag": "Bayesian-LR-BMA (G=21, neff=4.7)", "val_bits": 0.3848834224158263, "seconds": 5.777027368545532, "device": "cpu"}

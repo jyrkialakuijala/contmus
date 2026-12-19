@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.2939354497721707, "acc": 0.9156626506024096, "tag": "CV5-ScaleDep-Champ [dense:0.38,LR:0.59,sdep-lda:0.01,sdep-tot:0.02]", "val_bits": 0.3056467695484671, "seconds": 765.702531337738, "device": "cpu"}

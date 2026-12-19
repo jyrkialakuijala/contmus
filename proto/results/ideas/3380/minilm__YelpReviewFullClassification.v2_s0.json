@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/YelpReviewFullClassification.v2", "split": 0, "bits": 1.8346789797754781, "acc": 0.458, "tag": "Bayesian-LR-BMA (G=21, neff=2.1)", "val_bits": 1.8439256212952162, "seconds": 15.01338505744934, "device": "cuda"}

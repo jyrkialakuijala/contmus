@@ -1,0 +1,1 @@
+{"idea": 299, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.8112885842057526, "acc": 0.7268965517241379, "tag": "hashed context model", "val_bits": 0.7122999739026394, "seconds": 0.07989192008972168, "device": "cpu"}

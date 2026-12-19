@@ -1,0 +1,1 @@
+{"idea": 326, "task": "CUADWarrantyDurationLegalBenchClassification", "split": 0, "bits": 0.2466170818316944, "acc": 0.9631901840490797, "tag": "GPC RBF (32 PCs)", "val_bits": 0.23956288663880665, "seconds": 0.388655424118042, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 505, "task": "CUADExpirationDateLegalBenchClassification", "split": 0, "bits": 0.22124792779577956, "acc": 0.9455782312925171, "tag": "portfolio-BMA [234:0.67,93:0.10,269:0.09]", "val_bits": 0.15820949801065728, "seconds": 411.8794779777527, "device": "cpu"}

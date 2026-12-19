@@ -1,0 +1,1 @@
+{"idea": 505, "task": "YelpReviewFullClassification.v2", "split": 0, "bits": 1.4400410721992194, "acc": 0.545, "tag": "portfolio-BMA [ref:0.22,234:0.22,95:0.21]", "val_bits": 1.462566858877345, "seconds": 966.5987823009491, "device": "cpu"}

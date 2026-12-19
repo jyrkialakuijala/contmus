@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "WikipediaBioMetChemClassification.v2", "split": 0, "bits": 0.017828281178186123, "acc": 0.995, "tag": "Bagged-LR-BMA (G=21, neff=7.4)", "val_bits": 0.009681947818150082, "seconds": 322.00235962867737, "device": "cpu"}

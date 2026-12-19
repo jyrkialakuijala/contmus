@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/CUADIrrevocableOrPerpetualLicenseLegalBenchClassification", "split": 0, "bits": 0.3558635432689617, "acc": 0.9020979020979021, "tag": "kNN-LR-mix-BMA (G=22, neff=7.8)", "val_bits": 0.22203692187081567, "seconds": 12.984519720077515, "device": "cuda"}

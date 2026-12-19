@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/WikipediaGreenhouseEnantiopureClassification", "split": 0, "bits": 0.13867338592947343, "acc": 0.9947183098591549, "tag": "Bayesian-LR-BMA (G=21, neff=3.2)", "val_bits": 0.15035374928736378, "seconds": 14.057308197021484, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "FrenkEnClassification.v2", "split": 0, "bits": 0.7981120237181898, "acc": 0.726, "tag": "Active-LDA-BMA [dense:0.97,LR:0.02,tot(.1,.25):0.01]", "val_bits": 0.8200903485622199, "seconds": 529.8482992649078, "device": "cpu"}

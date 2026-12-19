@@ -1,0 +1,1 @@
+{"idea": 614, "task": "CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.29026777644858104, "acc": 0.928, "tag": "C=10 Cc=1 T=1.5 a=0.003 +ricci-flow", "val_bits": 0.3758430757826673, "seconds": 126.54902911186218, "device": "cpu"}

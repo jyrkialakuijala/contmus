@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.1144902897046778, "acc": 0.656, "tag": "Bayesian-LR-BMA (G=21, neff=2.7)", "val_bits": 1.11030447621751, "seconds": 14.801760911941528, "device": "cpu"}

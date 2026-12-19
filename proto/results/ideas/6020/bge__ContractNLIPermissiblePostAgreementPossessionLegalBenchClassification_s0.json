@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification", "split": 0, "bits": 0.5515754008731051, "acc": 0.8, "tag": "Active-LDA-BMA [LR:0.26,dense:0.20,lda(.3,.5):0.19]", "val_bits": 0.21900744412774395, "seconds": 245.28497290611267, "device": "cpu"}

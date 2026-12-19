@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "CUADGoverningLawLegalBenchClassification", "split": 0, "bits": 0.057220245202625544, "acc": 0.9886621315192744, "tag": "GBT-BMA (G=12, neff=9.6)", "val_bits": 0.014261274172870101, "seconds": 1.9362773895263672, "device": "cpu"}

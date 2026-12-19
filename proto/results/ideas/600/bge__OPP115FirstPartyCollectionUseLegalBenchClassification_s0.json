@@ -1,0 +1,1 @@
+{"idea": 600, "task": "OPP115FirstPartyCollectionUseLegalBenchClassification", "split": 0, "bits": 0.49390639433773026, "acc": 0.858, "tag": "C=3 Cc=0.1 γ₂=4 a=0.003 sobolev", "val_bits": 0.5549686484595099, "seconds": 92.38480520248413, "device": "cpu"}

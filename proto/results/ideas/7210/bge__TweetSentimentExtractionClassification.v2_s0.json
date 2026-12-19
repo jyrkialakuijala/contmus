@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.0708836063171394, "acc": 0.659, "tag": "CV5-LR-BMA neff=1.4", "val_bits": 1.0750697670728935, "seconds": 84.17958617210388, "device": "cpu"}

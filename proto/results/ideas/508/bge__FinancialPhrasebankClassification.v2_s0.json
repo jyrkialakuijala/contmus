@@ -1,0 +1,1 @@
+{"idea": 508, "task": "FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.24811322215161222, "acc": 0.936, "tag": "portfolio-BMA-inductive [269:0.55,93:0.14,95:0.11]", "val_bits": 0.18020898493183973, "seconds": 966.0033175945282, "device": "cpu"}

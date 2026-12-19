@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "PatentClassification.v2", "split": 0, "bits": 1.9214388421839856, "acc": 0.533, "tag": "MLP-BMA (G=16, neff=2.8)", "val_bits": 1.7575399238047251, "seconds": 17.7411789894104, "device": "cpu"}

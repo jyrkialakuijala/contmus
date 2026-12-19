@@ -1,0 +1,1 @@
+{"idea": 605, "task": "UCCVCommonLawLegalBenchClassification", "split": 0, "bits": 0.8006471506435545, "acc": 0.84, "tag": "ALO-BMA w_sslr=0.662", "val_bits": 0.9890688623980228, "seconds": 38.36567997932434, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "WikipediaSolidStateColloidalClassification", "split": 0, "bits": 0.12683194230838618, "acc": 0.973, "tag": "CV5-Stacking-Champ [dense:0.93,LR:0.03,lda:0.01,tot:0.03]", "val_bits": 0.16789293206696712, "seconds": 876.2604734897614, "device": "cpu"}

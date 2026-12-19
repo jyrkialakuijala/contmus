@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.2666197985944859, "acc": 0.944, "tag": "Active-LDA-BMA [dense:0.57,LR:0.22,lda(.3,.5):0.09]", "val_bits": 0.42120134797820363, "seconds": 264.5947721004486, "device": "cpu"}

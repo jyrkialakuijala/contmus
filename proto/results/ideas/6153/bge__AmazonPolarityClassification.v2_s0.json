@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "AmazonPolarityClassification.v2", "split": 0, "bits": 0.1732858535963599, "acc": 0.954, "tag": "CV5-TrackA-v2 [ricci:0.40,q85:0.32,dense:0.27]", "val_bits": 0.1704786630002472, "seconds": 925.2661356925964, "device": "cpu"}

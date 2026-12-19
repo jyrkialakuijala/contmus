@@ -1,0 +1,1 @@
+{"idea": 338, "task": "CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.741707277765029, "acc": 0.928, "tag": "Bayesian LR C=5.62341", "val_bits": 0.8282235953968525, "seconds": 9.398179292678833, "device": "cpu"}

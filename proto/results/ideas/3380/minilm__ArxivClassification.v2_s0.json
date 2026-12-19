@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/ArxivClassification.v2", "split": 0, "bits": 1.3121694875005272, "acc": 0.799, "tag": "Bayesian-LR-BMA (G=21, neff=1.1)", "val_bits": 1.375283601104255, "seconds": 13.994338750839233, "device": "cuda"}

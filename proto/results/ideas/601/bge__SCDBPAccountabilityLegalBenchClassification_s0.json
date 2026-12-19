@@ -1,0 +1,1 @@
+{"idea": 601, "task": "SCDBPAccountabilityLegalBenchClassification", "split": 0, "bits": 0.4555086619122972, "acc": 0.8814432989690721, "tag": "Dirichlet-PPM [LR-BMA:0.53,Dir-1scale:0.29,Dir-PPM:0.18]", "val_bits": 0.5798471269587359, "seconds": 9.9482741355896, "device": "cpu"}

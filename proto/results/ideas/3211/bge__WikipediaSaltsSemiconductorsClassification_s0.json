@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.36132874152571764, "acc": 0.8861788617886179, "tag": "GBT-BMA (G=12, neff=5.6)", "val_bits": 0.2657256104305315, "seconds": 1.2028844356536865, "device": "cpu"}

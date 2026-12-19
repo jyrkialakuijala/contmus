@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "TweetTopicSingleClassification.v2", "split": 0, "bits": 0.6072310523900744, "acc": 0.845, "tag": "CV5-LR-BMA neff=1", "val_bits": 0.6677528403637099, "seconds": 165.66362690925598, "device": "cpu"}

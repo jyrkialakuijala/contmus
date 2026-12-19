@@ -1,0 +1,1 @@
+{"idea": 327, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.3988822623184086, "acc": 0.934, "tag": "SVM γ×1.0 C=10", "val_bits": 0.43372243074398475, "seconds": 7.734533786773682, "device": "cpu"}

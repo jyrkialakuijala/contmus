@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "WikipediaLuminescenceClassification", "split": 0, "bits": 0.13687900629553476, "acc": 0.9560975609756097, "tag": "SVM-BMA (G=15, neff=4.3)", "val_bits": 0.06653738803226715, "seconds": 0.4075791835784912, "device": "cpu"}

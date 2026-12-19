@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "WikipediaBiolumNeurochemClassification", "split": 0, "bits": 0.06090466700946912, "acc": 0.9876543209876543, "tag": "CV5-Stacking-Champ [dense:0.37,LR:0.35,lda:0.13,tot:0.15]", "val_bits": 0.03788132824982034, "seconds": 703.5759580135345, "device": "cpu"}

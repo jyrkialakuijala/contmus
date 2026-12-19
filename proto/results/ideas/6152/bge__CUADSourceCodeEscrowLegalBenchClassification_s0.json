@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.1596412546041503, "acc": 0.967741935483871, "tag": "CV5-Stacking-Champ [dense:0.54,LR:0.33,lda:0.06,tot:0.08]", "val_bits": 0.25986578313429687, "seconds": 432.74389243125916, "device": "cpu"}

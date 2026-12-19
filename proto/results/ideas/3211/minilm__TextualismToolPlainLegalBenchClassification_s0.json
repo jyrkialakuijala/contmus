@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 1.0100847607233914, "acc": 0.6, "tag": "GBT-BMA (G=12, neff=5.5)", "val_bits": 0.9372021585740107, "seconds": 1.149979591369629, "device": "cuda"}

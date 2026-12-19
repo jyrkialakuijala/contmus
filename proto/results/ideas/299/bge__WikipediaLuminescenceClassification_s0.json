@@ -1,0 +1,1 @@
+{"idea": 299, "task": "WikipediaLuminescenceClassification", "split": 0, "bits": 1.0737186283921585, "acc": 0.5707317073170731, "tag": "hashed context model", "val_bits": 1.0377616375837044, "seconds": 0.024199247360229492, "device": "cpu"}

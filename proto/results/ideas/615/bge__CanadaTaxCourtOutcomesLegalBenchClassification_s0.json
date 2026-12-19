@@ -1,0 +1,1 @@
+{"idea": 615, "task": "CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.2430106350792078, "acc": 0.944, "tag": "CV5-TrackA-Champ [dense:0.69,LR:0.15,lda:0.15,tot:0.00]", "val_bits": 0.4698841000155545, "seconds": 403.7606747150421, "device": "cpu"}

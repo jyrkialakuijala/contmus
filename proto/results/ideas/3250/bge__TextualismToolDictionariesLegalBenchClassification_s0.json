@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.34042102390114376, "acc": 0.9285714285714286, "tag": "kNN-LR-mix-BMA (G=22, neff=16.3)", "val_bits": 0.12844987758386736, "seconds": 4.741710662841797, "device": "cpu"}

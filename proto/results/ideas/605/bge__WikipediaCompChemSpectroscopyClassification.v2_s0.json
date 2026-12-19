@@ -1,0 +1,1 @@
+{"idea": 605, "task": "WikipediaCompChemSpectroscopyClassification.v2", "split": 0, "bits": 0.29306442613408545, "acc": 0.9145454545454546, "tag": "ALO-BMA w_sslr=1", "val_bits": 0.3832689498994773, "seconds": 96.11542320251465, "device": "cpu"}

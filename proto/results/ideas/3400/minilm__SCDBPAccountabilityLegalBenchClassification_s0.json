@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "minilm/SCDBPAccountabilityLegalBenchClassification", "split": 0, "bits": 0.5272248183660269, "acc": 0.8814432989690721, "tag": "Bagged-LR-BMA (G=21, neff=10.5)", "val_bits": 0.6250021290167781, "seconds": 233.46569657325745, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.03270722874955418, "acc": 0.9917241379310345, "tag": "CV5-LR-BMA neff=5.7", "val_bits": 0.05809696642053548, "seconds": 117.92919588088989, "device": "cpu"}

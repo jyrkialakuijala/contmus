@@ -1,0 +1,1 @@
+{"idea": 600, "task": "NewsClassification.v2", "split": 0, "bits": 0.42158125841157296, "acc": 0.906, "tag": "C=10 Cc=0.1 γ₂=4 a=0.001 sobolev", "val_bits": 0.4971809848712812, "seconds": 97.89472341537476, "device": "cpu"}

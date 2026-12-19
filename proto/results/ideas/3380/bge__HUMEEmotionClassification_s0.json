@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "HUMEEmotionClassification", "split": 0, "bits": 1.4455736604679617, "acc": 0.656, "tag": "Bayesian-LR-BMA (G=21, neff=2.4)", "val_bits": 1.3814292913979858, "seconds": 23.529667377471924, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.24502746648379528, "acc": 0.9516129032258065, "tag": "Bagged-LR-BMA (G=21, neff=11.7)", "val_bits": 0.4066067104596692, "seconds": 54.19348955154419, "device": "cpu"}

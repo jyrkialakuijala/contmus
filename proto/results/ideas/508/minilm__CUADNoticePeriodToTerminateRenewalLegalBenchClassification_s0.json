@@ -1,0 +1,1 @@
+{"idea": 508, "task": "minilm/CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.2761364644225043, "acc": 0.9298245614035088, "tag": "portfolio-BMA-inductive [LR:0.23,ref:0.21,269:0.20]", "val_bits": 0.11703645830161465, "seconds": 3425.235321998596, "device": "cuda"}

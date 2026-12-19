@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "ArxivClassification.v2", "split": 0, "bits": 0.8694552797082374, "acc": 0.803, "tag": "MLP-BMA (G=16, neff=1.6)", "val_bits": 1.0099473683461107, "seconds": 14.000983476638794, "device": "cpu"}

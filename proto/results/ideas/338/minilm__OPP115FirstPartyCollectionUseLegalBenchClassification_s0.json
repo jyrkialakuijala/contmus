@@ -1,0 +1,1 @@
+{"idea": 338, "task": "minilm/OPP115FirstPartyCollectionUseLegalBenchClassification", "split": 0, "bits": 0.5769229864431257, "acc": 0.832, "tag": "Bayesian LR C=5.62341", "val_bits": 0.5837663675247796, "seconds": 7.080044746398926, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 338, "task": "TweetTopicSingleClassification.v2", "split": 0, "bits": 0.8968889250313019, "acc": 0.843, "tag": "Bayesian LR C=5.62341", "val_bits": 0.8141439225430345, "seconds": 17.739205837249756, "device": "cpu"}

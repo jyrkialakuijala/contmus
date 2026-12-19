@@ -1,0 +1,1 @@
+{"idea": 505, "task": "PatentClassification.v2", "split": 0, "bits": 1.7361328513208065, "acc": 0.591, "tag": "portfolio-BMA [95:0.51,234:0.39,270:0.04]", "val_bits": 1.5597033097210906, "seconds": 1346.6232559680939, "device": "cpu"}

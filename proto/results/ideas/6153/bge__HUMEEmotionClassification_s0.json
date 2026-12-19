@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "HUMEEmotionClassification", "split": 0, "bits": 1.1817088911320912, "acc": 0.702, "tag": "CV5-TrackA-v2 [ricci:0.99]", "val_bits": 1.2518933348488925, "seconds": 1056.2405831813812, "device": "cpu"}

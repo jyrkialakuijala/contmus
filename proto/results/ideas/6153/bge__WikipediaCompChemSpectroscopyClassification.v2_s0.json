@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "WikipediaCompChemSpectroscopyClassification.v2", "split": 0, "bits": 0.26735233719040646, "acc": 0.9290909090909091, "tag": "CV5-TrackA-v2 [ricci:0.96,dense:0.02,q85:0.02]", "val_bits": 0.34673876115291147, "seconds": 857.56893491745, "device": "cpu"}

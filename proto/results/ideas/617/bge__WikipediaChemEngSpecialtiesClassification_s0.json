@@ -1,0 +1,1 @@
+{"idea": 617, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.2484448378531963, "acc": 0.9385113268608414, "tag": "CV5-Union [ricci:0.77,char95:0.21,dense:0.01]", "val_bits": 0.3430422425809008, "seconds": 587.5942151546478, "device": "cpu"}

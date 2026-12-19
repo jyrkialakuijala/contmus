@@ -1,0 +1,1 @@
+{"idea": 605, "task": "CUADIrrevocableOrPerpetualLicenseLegalBenchClassification", "split": 0, "bits": 0.25435288540197437, "acc": 0.9300699300699301, "tag": "ALO-BMA w_sslr=0.79", "val_bits": 0.203914168383701, "seconds": 65.16096472740173, "device": "cpu"}

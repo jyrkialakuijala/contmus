@@ -1,0 +1,1 @@
+{"idea": 340, "task": "minilm/YahooAnswersTopicsClassification.v2", "split": 0, "bits": 1.940691640645772, "acc": 0.597, "tag": "bagged LR C=3.16228", "val_bits": 2.0247808512315286, "seconds": 235.8201403617859, "device": "cuda"}

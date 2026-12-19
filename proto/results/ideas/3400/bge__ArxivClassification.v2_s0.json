@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "ArxivClassification.v2", "split": 0, "bits": 0.8508954978916483, "acc": 0.801, "tag": "Bagged-LR-BMA (G=21, neff=2.7)", "val_bits": 0.9766821165309583, "seconds": 608.5573153495789, "device": "cpu"}

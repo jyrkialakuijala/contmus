@@ -1,0 +1,1 @@
+{"idea": 508, "task": "HUMETweetSentimentExtractionClassification", "split": 0, "bits": 0.983174295264713, "acc": 0.69, "tag": "portfolio-BMA-inductive [269:0.95,93:0.01,95:0.01]", "val_bits": 0.9891274458966596, "seconds": 799.9006900787354, "device": "cpu"}

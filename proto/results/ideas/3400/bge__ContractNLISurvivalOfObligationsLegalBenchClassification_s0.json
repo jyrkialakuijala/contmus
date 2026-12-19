@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.2995913859553205, "acc": 0.927710843373494, "tag": "Bagged-LR-BMA (G=21, neff=8.9)", "val_bits": 0.07263579159016563, "seconds": 177.4124310016632, "device": "cpu"}

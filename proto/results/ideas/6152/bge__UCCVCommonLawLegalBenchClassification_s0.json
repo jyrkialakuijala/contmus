@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "UCCVCommonLawLegalBenchClassification", "split": 0, "bits": 0.7061960450986837, "acc": 0.84, "tag": "CV5-Stacking-Champ [dense:0.32,LR:0.43,lda:0.12,tot:0.13]", "val_bits": 0.8947179711449116, "seconds": 589.9027054309845, "device": "cpu"}

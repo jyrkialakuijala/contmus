@@ -1,0 +1,1 @@
+{"idea": 159, "task": "SDSEyeProtectionClassification.v2", "split": 0, "bits": -0.0, "acc": null, "tag": "C=0.1 Cc=0.1 T=1.5 a=0.001 [reference]", "val_bits": -0.0, "seconds": 0.04267430305480957, "device": "cpu"}

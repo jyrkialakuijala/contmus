@@ -1,0 +1,1 @@
+{"idea": 338, "task": "NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.0471768141719482, "acc": 0.5066666666666667, "tag": "Bayesian LR C=562.341", "val_bits": 0.9465578582097178, "seconds": 10.21651029586792, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 506, "task": "CUADIrrevocableOrPerpetualLicenseLegalBenchClassification", "split": 0, "bits": 0.24650189519710186, "acc": 0.9440559440559441, "tag": "all-BMA [504-own:0.41,LR:0.30,504-cat:0.27]", "val_bits": 0.115514537467948, "seconds": 346.7439475059509, "device": "cpu"}

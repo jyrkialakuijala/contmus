@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "HUMETweetSentimentExtractionClassification", "split": 0, "bits": 0.9932330197353608, "acc": 0.683, "tag": "CV5-Stacking-Champ [dense:0.79,LR:0.10,lda:0.02,tot:0.08]", "val_bits": 1.009716903580748, "seconds": 805.8473041057587, "device": "cpu"}

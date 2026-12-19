@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "PatentClassification.v2", "split": 0, "bits": 1.8123673210661, "acc": 0.556, "tag": "CV5-LR-BMA neff=1.1", "val_bits": 1.6356528767609895, "seconds": 159.7783555984497, "device": "cpu"}

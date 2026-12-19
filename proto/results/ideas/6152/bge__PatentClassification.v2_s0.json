@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "PatentClassification.v2", "split": 0, "bits": 1.7288758082241575, "acc": 0.586, "tag": "CV5-Stacking-Champ [dense:0.92,LR:0.06,lda:0.01,tot:0.01]", "val_bits": 1.5422826910174194, "seconds": 1027.56160902977, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 326, "task": "WikipediaSolidStateColloidalClassification", "split": 0, "bits": 0.25940939290708787, "acc": 0.937, "tag": "GPC RBF (32 PCs)", "val_bits": 0.23262125736421507, "seconds": 10.181325197219849, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "ToxicChatClassification.v2", "split": 0, "bits": 0.23809150126565276, "acc": 0.939, "tag": "CV5-ScaleDep-Champ [dense:1.00,LR:0.00,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 0.22591803440859565, "seconds": 578.6985530853271, "device": "cpu"}

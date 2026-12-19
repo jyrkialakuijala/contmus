@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.494850110711874, "acc": 0.379746835443038, "tag": "MLP-BMA (G=16, neff=3.5)", "val_bits": 2.670059122819531, "seconds": 5.10979700088501, "device": "cpu"}

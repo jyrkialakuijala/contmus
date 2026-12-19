@@ -1,0 +1,1 @@
+{"idea": 508, "task": "minilm/HUMEToxicConversationsClassification", "split": 0, "bits": 0.32186345117192294, "acc": 0.917, "tag": "portfolio-BMA-inductive [269:0.62,93:0.19,270:0.05]", "val_bits": 0.3189809910110059, "seconds": 11210.086820602417, "device": "cuda"}

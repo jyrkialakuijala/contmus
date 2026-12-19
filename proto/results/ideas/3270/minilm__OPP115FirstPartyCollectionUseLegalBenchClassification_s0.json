@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "minilm/OPP115FirstPartyCollectionUseLegalBenchClassification", "split": 0, "bits": 0.5213648199645885, "acc": 0.848, "tag": "SVM-BMA (G=15, neff=2.6)", "val_bits": 0.5793284263903189, "seconds": 6.167504787445068, "device": "cuda"}

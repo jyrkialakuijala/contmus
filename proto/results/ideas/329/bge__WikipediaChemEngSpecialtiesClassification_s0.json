@@ -1,0 +1,1 @@
+{"idea": 329, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.6480727112131136, "acc": 0.8381877022653722, "tag": "prototypes τ=0.02", "val_bits": 0.6656747480459283, "seconds": 0.01537466049194336, "device": "cpu"}

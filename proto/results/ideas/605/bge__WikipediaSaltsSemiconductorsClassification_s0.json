@@ -1,0 +1,1 @@
+{"idea": 605, "task": "WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.12085273172979467, "acc": 0.967479674796748, "tag": "ALO-BMA w_sslr=1", "val_bits": 0.11151170747033781, "seconds": 76.23531723022461, "device": "cpu"}

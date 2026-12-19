@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "WikipediaBioMetChemClassification.v2", "split": 0, "bits": 0.021122890746393348, "acc": 0.993, "tag": "MLP-BMA (G=16, neff=14.3)", "val_bits": 0.004162136410496384, "seconds": 17.666258096694946, "device": "cpu"}

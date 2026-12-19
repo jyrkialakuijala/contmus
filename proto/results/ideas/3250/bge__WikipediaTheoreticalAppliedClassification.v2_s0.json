@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.6979066136528581, "acc": 0.782, "tag": "kNN-LR-mix-BMA (G=22, neff=6.1)", "val_bits": 0.6916685546567973, "seconds": 12.354342222213745, "device": "cpu"}

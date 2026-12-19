@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.2428210290434505, "acc": 0.92, "tag": "CV5-Full-BMA [dense:0.82,LR:0.18]", "val_bits": 0.4638691953078248, "seconds": 249.27314734458923, "device": "cpu"}

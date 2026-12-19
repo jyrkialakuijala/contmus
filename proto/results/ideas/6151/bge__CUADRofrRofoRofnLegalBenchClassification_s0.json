@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "CUADRofrRofoRofnLegalBenchClassification", "split": 0, "bits": 0.28059442264486806, "acc": 0.9195402298850575, "tag": "CV5-ScaleDep-Champ [dense:0.95,LR:0.05,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 0.2729571192714915, "seconds": 391.11536049842834, "device": "cpu"}

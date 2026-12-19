@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.6323267432455123, "acc": 0.805, "tag": "Active-LDA-BMA [dense:0.98,LR:0.02,tot(.1,.25):0.00]", "val_bits": 0.669481871243521, "seconds": 476.5793797969818, "device": "cpu"}

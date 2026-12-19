@@ -1,0 +1,1 @@
+{"idea": 617, "task": "WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.09586677865218461, "acc": 0.9715447154471545, "tag": "CV5-Union [ricci:0.99,char95:0.01]", "val_bits": 0.0877521567933576, "seconds": 551.4957692623138, "device": "cpu"}

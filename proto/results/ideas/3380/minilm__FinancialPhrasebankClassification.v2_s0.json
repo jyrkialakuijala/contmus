@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.5229363075484212, "acc": 0.885, "tag": "Bayesian-LR-BMA (G=21, neff=2.9)", "val_bits": 0.4563453594386257, "seconds": 15.073205947875977, "device": "cuda"}

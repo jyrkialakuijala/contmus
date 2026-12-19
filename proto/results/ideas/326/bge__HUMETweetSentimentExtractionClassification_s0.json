@@ -1,0 +1,1 @@
+{"idea": 326, "task": "HUMETweetSentimentExtractionClassification", "split": 0, "bits": 1.0327186804869093, "acc": 0.675, "tag": "GPC RBF (32 PCs)", "val_bits": 1.041609062476879, "seconds": 10.540647745132446, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/SDSGlovesClassification.v2", "split": 0, "bits": 0.045203364541805825, "acc": 0.995, "tag": "kNN-LR-mix-BMA (G=22, neff=14.1)", "val_bits": 0.09857271810673822, "seconds": 10.21902871131897, "device": "cuda"}

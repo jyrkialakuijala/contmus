@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "ArxivClassification.v2", "split": 0, "bits": 0.8472294268156425, "acc": 0.814, "tag": "CV5-LR-BMA neff=1", "val_bits": 0.9874478868023897, "seconds": 59.579694509506226, "device": "cpu"}

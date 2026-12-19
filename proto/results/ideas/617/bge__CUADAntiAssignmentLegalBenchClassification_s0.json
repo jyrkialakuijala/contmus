@@ -1,0 +1,1 @@
+{"idea": 617, "task": "CUADAntiAssignmentLegalBenchClassification", "split": 0, "bits": 0.22134965953338798, "acc": 0.9456706281833617, "tag": "CV5-Union [q85:0.44,char95:0.33,ricci:0.18,dense:0.04,LR:0.01]", "val_bits": 0.16717760810040738, "seconds": 2438.7294356822968, "device": "cpu"}

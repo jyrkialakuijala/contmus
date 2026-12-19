@@ -1,0 +1,1 @@
+{"idea": 338, "task": "CUADRofrRofoRofnLegalBenchClassification", "split": 0, "bits": 0.4749444682490541, "acc": 0.9195402298850575, "tag": "Bayesian LR C=10", "val_bits": 0.4575852529613115, "seconds": 6.119262933731079, "device": "cpu"}

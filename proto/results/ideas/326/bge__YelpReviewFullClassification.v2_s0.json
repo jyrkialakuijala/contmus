@@ -1,0 +1,1 @@
+{"idea": 326, "task": "YelpReviewFullClassification.v2", "split": 0, "bits": 1.4745053133219304, "acc": 0.532, "tag": "GPC RBF (32 PCs)", "val_bits": 1.4807918850423976, "seconds": 23.24079918861389, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "WikipediaSolidStateColloidalClassification", "split": 0, "bits": 0.3215346259669102, "acc": 0.95, "tag": "Bayesian-LR-BMA (G=21, neff=3.2)", "val_bits": 0.3103766478308313, "seconds": 7.187607765197754, "device": "cpu"}

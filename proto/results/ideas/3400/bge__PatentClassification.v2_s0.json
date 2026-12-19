@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "PatentClassification.v2", "split": 0, "bits": 1.8424146189606099, "acc": 0.569, "tag": "Bagged-LR-BMA (G=21, neff=1.5)", "val_bits": 1.6921483448852326, "seconds": 442.7990736961365, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "TweetTopicSingleClassification.v2", "split": 0, "bits": 0.8977160665114763, "acc": 0.843, "tag": "Bayesian-LR-BMA (G=21, neff=1.8)", "val_bits": 0.8155923614593686, "seconds": 14.990569829940796, "device": "cpu"}

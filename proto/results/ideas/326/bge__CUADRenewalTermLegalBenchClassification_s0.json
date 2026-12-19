@@ -1,0 +1,1 @@
+{"idea": 326, "task": "CUADRenewalTermLegalBenchClassification", "split": 0, "bits": 0.2597616291743032, "acc": 0.9540816326530612, "tag": "GPC RBF (32 PCs)", "val_bits": 0.20270841762218209, "seconds": 0.5599048137664795, "device": "cpu"}

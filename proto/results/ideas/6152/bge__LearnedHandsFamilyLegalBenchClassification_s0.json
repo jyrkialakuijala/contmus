@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "LearnedHandsFamilyLegalBenchClassification", "split": 0, "bits": 0.1820144991126246, "acc": 0.957, "tag": "CV5-Stacking-Champ [dense:0.81,LR:0.17,lda:0.01,tot:0.01]", "val_bits": 0.2489575563249221, "seconds": 532.0951535701752, "device": "cpu"}

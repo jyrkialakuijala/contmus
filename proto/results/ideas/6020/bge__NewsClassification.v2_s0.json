@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "NewsClassification.v2", "split": 0, "bits": 0.4060926492993618, "acc": 0.91, "tag": "Active-LDA-BMA [dense:1.00,LR:0.00,tot(.1,.25):0.00]", "val_bits": 0.4785681474884949, "seconds": 546.9905204772949, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 299, "task": "DBpediaClassification.v2", "split": 0, "bits": 3.7741155575513274, "acc": 0.14, "tag": "hashed context model", "val_bits": 3.8010789184364975, "seconds": 0.13508081436157227, "device": "cpu"}

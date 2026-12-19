@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "FrenkEnClassification.v2", "split": 0, "bits": 0.7973498266928679, "acc": 0.716, "tag": "Bagged-LR-BMA (G=21, neff=3.0)", "val_bits": 0.8357428784394675, "seconds": 322.9479613304138, "device": "cpu"}

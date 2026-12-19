@@ -1,0 +1,1 @@
+{"idea": 331, "task": "CUADLicenseGrantLegalBenchClassification", "split": 0, "bits": 0.42418913425385024, "acc": 0.927246790299572, "tag": "RF (0.1,1) eps=0.001", "val_bits": 0.46489806553988255, "seconds": 5.902933597564697, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "ContractNLIPermissibleAcquirementOfSimilarInformationLegalBenchClassification", "split": 0, "bits": 0.27122596832537904, "acc": 0.9247311827956989, "tag": "CV5-LR-BMA neff=5.9", "val_bits": 0.4241592188179275, "seconds": 75.3844633102417, "device": "cpu"}

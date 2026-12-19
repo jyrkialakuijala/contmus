@@ -1,0 +1,1 @@
+{"idea": 605, "task": "ArxivClassification.v2", "split": 0, "bits": 0.7765375738931773, "acc": 0.818, "tag": "ALO-BMA w_sslr=1", "val_bits": 0.9246798475240283, "seconds": 207.72972059249878, "device": "cpu"}

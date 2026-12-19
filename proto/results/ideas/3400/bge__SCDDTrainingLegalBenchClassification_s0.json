@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "SCDDTrainingLegalBenchClassification", "split": 0, "bits": 0.49317199518555355, "acc": 0.8814432989690721, "tag": "Bagged-LR-BMA (G=21, neff=10.7)", "val_bits": 0.6267445533972514, "seconds": 160.49498391151428, "device": "cpu"}

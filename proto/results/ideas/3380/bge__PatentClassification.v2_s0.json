@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "PatentClassification.v2", "split": 0, "bits": 1.9966752830378551, "acc": 0.565, "tag": "Bayesian-LR-BMA (G=21, neff=1.8)", "val_bits": 1.864339096822926, "seconds": 18.416664123535156, "device": "cpu"}

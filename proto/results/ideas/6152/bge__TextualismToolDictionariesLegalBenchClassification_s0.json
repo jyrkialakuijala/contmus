@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.33536123661229367, "acc": 0.9107142857142857, "tag": "CV5-Stacking-Champ [dense:0.30,LR:0.28,lda:0.35,tot:0.06]", "val_bits": 0.36187447102525205, "seconds": 487.61160826683044, "device": "cpu"}

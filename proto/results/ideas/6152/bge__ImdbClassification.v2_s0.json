@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "ImdbClassification.v2", "split": 0, "bits": 0.3007379964137359, "acc": 0.914, "tag": "CV5-Stacking-Champ [dense:0.56,LR:0.33,lda:0.01,tot:0.10]", "val_bits": 0.27550221249984863, "seconds": 805.0713012218475, "device": "cpu"}

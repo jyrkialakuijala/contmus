@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "UCCVCommonLawLegalBenchClassification", "split": 0, "bits": 0.7534386494365767, "acc": 0.82, "tag": "Active-LDA-BMA [lda(.1,.5):0.19,lda(.3,.5):0.17,tot(.1,.5):0.15]", "val_bits": 0.916817082626915, "seconds": 292.80367732048035, "device": "cpu"}

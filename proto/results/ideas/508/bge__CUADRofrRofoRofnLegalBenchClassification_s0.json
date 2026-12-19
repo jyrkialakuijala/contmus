@@ -1,0 +1,1 @@
+{"idea": 508, "task": "CUADRofrRofoRofnLegalBenchClassification", "split": 0, "bits": 0.26376972692488343, "acc": 0.9339080459770115, "tag": "portfolio-BMA-inductive [269:0.25,93:0.19,ref:0.15]", "val_bits": 0.24663759375385394, "seconds": 382.70360136032104, "device": "cpu"}

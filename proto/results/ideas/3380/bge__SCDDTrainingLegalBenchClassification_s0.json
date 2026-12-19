@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "SCDDTrainingLegalBenchClassification", "split": 0, "bits": 0.5298902163594734, "acc": 0.8814432989690721, "tag": "Bayesian-LR-BMA (G=21, neff=11.6)", "val_bits": 0.6321256949292224, "seconds": 5.364334583282471, "device": "cpu"}

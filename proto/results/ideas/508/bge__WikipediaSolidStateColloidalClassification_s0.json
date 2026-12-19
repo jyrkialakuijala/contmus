@@ -1,0 +1,1 @@
+{"idea": 508, "task": "WikipediaSolidStateColloidalClassification", "split": 0, "bits": 0.13378135420490647, "acc": 0.972, "tag": "portfolio-BMA-inductive [93:0.60,269:0.11,95:0.10]", "val_bits": 0.14364790160691318, "seconds": 671.6863186359406, "device": "cpu"}

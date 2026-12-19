@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "WikipediaLuminescenceClassification", "split": 0, "bits": 0.198208470052727, "acc": 0.9512195121951219, "tag": "kNN-LR-mix-BMA (G=22, neff=3.9)", "val_bits": 0.027795252302467866, "seconds": 8.02558946609497, "device": "cpu"}

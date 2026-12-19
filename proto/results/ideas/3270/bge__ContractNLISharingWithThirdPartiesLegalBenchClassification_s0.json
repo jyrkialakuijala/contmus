@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "ContractNLISharingWithThirdPartiesLegalBenchClassification", "split": 0, "bits": 0.4566486898912337, "acc": 0.9042553191489362, "tag": "SVM-BMA (G=15, neff=5.3)", "val_bits": 0.44023966828288896, "seconds": 0.2606959342956543, "device": "cpu"}

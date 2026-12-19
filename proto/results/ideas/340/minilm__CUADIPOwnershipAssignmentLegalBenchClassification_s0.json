@@ -1,0 +1,1 @@
+{"idea": 340, "task": "minilm/CUADIPOwnershipAssignmentLegalBenchClassification", "split": 0, "bits": 0.34767281904775643, "acc": 0.9175257731958762, "tag": "bagged LR C=56.2341", "val_bits": 0.3623112323979899, "seconds": 246.89379358291626, "device": "cuda"}

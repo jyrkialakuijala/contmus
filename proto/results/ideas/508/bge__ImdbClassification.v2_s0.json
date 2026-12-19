@@ -1,0 +1,1 @@
+{"idea": 508, "task": "ImdbClassification.v2", "split": 0, "bits": 0.2956535952694775, "acc": 0.917, "tag": "portfolio-BMA-inductive [95:0.23,ref:0.22,270:0.22]", "val_bits": 0.23305837029623716, "seconds": 650.2414374351501, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.47144596540023453, "acc": 0.8867313915857605, "tag": "MLP-BMA (G=16, neff=6.9)", "val_bits": 0.468205521837968, "seconds": 9.514517307281494, "device": "cpu"}

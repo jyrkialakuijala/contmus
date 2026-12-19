@@ -1,0 +1,1 @@
+{"idea": 601, "task": "ToxicConversationsClassification.v2", "split": 0, "bits": 0.3600791558088258, "acc": 0.913, "tag": "Dirichlet-PPM [LR-BMA:0.89,Dir-1scale:0.09,Dir-PPM:0.02]", "val_bits": 0.3475727325421924, "seconds": 8.268459796905518, "device": "cpu"}

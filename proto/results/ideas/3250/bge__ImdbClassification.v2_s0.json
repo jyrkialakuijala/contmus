@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "ImdbClassification.v2", "split": 0, "bits": 0.3049973141784547, "acc": 0.919, "tag": "kNN-LR-mix-BMA (G=22, neff=5.8)", "val_bits": 0.2376713252506861, "seconds": 13.071035623550415, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/NewsClassification.v2", "split": 0, "bits": 0.6992819806920315, "acc": 0.869, "tag": "Bayesian-LR-BMA (G=21, neff=1.9)", "val_bits": 0.7372501340028609, "seconds": 12.67703127861023, "device": "cuda"}

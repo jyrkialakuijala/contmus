@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "minilm/WikipediaLuminescenceClassification", "split": 0, "bits": 0.20456766171168542, "acc": 0.9512195121951219, "tag": "Bagged-LR-BMA (G=21, neff=8.7)", "val_bits": 0.04392786982397243, "seconds": 231.35557651519775, "device": "cuda"}

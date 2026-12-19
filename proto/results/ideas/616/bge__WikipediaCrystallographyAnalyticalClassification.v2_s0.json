@@ -1,0 +1,1 @@
+{"idea": 616, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.031586285821093, "acc": 0.9958620689655172, "tag": "CV5-8020-Prod [char95:0.68,dense:0.17,q85:0.15]", "val_bits": 0.04782292003762241, "seconds": 526.9234597682953, "device": "cpu"}

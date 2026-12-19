@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/OPP115DataSecurityLegalBenchClassification.v2", "split": 0, "bits": 0.4430054703957632, "acc": 0.8956780923994039, "tag": "Bayesian-LR-BMA (G=21, neff=5.9)", "val_bits": 0.4291751817978353, "seconds": 8.884936571121216, "device": "cuda"}

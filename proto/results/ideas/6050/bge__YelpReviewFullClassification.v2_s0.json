@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "YelpReviewFullClassification.v2", "split": 0, "bits": 1.4027058328698403, "acc": 0.557, "tag": "CV5-Full-BMA [dense:1.00,LR:0.00]", "val_bits": 1.4232002916095825, "seconds": 491.6261887550354, "device": "cpu"}

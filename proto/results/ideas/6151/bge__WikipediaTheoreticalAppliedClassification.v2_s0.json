@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.5793451024701456, "acc": 0.821, "tag": "CV5-ScaleDep-Champ [dense:1.00,LR:0.00,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 0.5872285609866941, "seconds": 728.3020617961884, "device": "cpu"}

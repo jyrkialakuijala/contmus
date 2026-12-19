@@ -1,0 +1,1 @@
+{"idea": 616, "task": "CUADChangeOfControlLegalBenchClassification", "split": 0, "bits": 0.3404473116900408, "acc": 0.9004739336492891, "tag": "CV5-8020-Prod [char95:0.65,LR:0.22,dense:0.06,q85:0.06]", "val_bits": 0.37233166506704996, "seconds": 539.8991365432739, "device": "cpu"}

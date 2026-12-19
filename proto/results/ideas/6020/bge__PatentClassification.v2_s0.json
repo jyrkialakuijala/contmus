@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "PatentClassification.v2", "split": 0, "bits": 1.7693762178561312, "acc": 0.582, "tag": "Active-LDA-BMA [dense:1.00,tot(.1,.25):0.00,LR:0.00]", "val_bits": 1.5777462478735276, "seconds": 691.9884157180786, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 601, "task": "WikipediaOrganicInorganicClassification", "split": 0, "bits": 0.13488459596418428, "acc": 0.961890243902439, "tag": "Dirichlet-PPM [LR-BMA:0.00,Dir-1scale:1.00,Dir-PPM:0.00]", "val_bits": 0.1102849551606838, "seconds": 11.924417495727539, "device": "cpu"}

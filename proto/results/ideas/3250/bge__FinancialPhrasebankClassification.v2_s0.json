@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.28070542342226906, "acc": 0.935, "tag": "kNN-LR-mix-BMA (G=22, neff=2.0)", "val_bits": 0.20160919679330896, "seconds": 22.68170404434204, "device": "cpu"}

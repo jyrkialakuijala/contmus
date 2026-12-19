@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "LearnedHandsHealthLegalBenchClassification", "split": 0, "bits": 0.4183891967041731, "acc": 0.896551724137931, "tag": "CV5-TrackA-v2 [LR:0.57,q85:0.15,dense:0.10,tot:0.08]", "val_bits": 0.2621701808784499, "seconds": 1346.459634065628, "device": "cpu"}

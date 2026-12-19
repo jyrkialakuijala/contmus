@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.2608536017157537, "acc": 0.936, "tag": "CV5-Full-BMA [dense:0.47,LR:0.53]", "val_bits": 0.27778864305487583, "seconds": 482.1473066806793, "device": "cpu"}

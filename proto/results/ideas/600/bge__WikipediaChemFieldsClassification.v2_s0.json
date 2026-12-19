@@ -1,0 +1,1 @@
+{"idea": 600, "task": "WikipediaChemFieldsClassification.v2", "split": 0, "bits": 1.253378399162032, "acc": 0.716, "tag": "C=3 Cc=1 γ₂=4 a=0.001 sobolev", "val_bits": 1.0678452935977112, "seconds": 205.92156982421875, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.0741411595918975, "acc": 0.4533333333333333, "tag": "Active-LDA-BMA [lda(.1,.5):0.19,tot(.1,.25):0.18,lda(.3,.5):0.16]", "val_bits": 0.9857133936133659, "seconds": 323.8203468322754, "device": "cpu"}

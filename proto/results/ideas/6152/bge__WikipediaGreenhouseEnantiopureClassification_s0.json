@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "WikipediaGreenhouseEnantiopureClassification", "split": 0, "bits": 0.020495796649971844, "acc": 0.9947183098591549, "tag": "CV5-Stacking-Champ [dense:0.41,LR:0.43,lda:0.05,tot:0.10]", "val_bits": 0.01336932624599626, "seconds": 782.4820342063904, "device": "cpu"}

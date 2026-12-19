@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "LearnedHandsConsumerLegalBenchClassification", "split": 0, "bits": 0.47797528099920933, "acc": 0.864516129032258, "tag": "CV5-Stacking-Champ [dense:0.88,LR:0.09,lda:0.01,tot:0.02]", "val_bits": 0.5238913671372639, "seconds": 694.9906859397888, "device": "cpu"}

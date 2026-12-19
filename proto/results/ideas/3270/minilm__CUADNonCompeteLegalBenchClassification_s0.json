@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "minilm/CUADNonCompeteLegalBenchClassification", "split": 0, "bits": 0.39281967039396753, "acc": 0.8973214285714286, "tag": "SVM-BMA (G=15, neff=3.3)", "val_bits": 0.4134118622168133, "seconds": 0.8566696643829346, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.700801040041596, "acc": 0.775, "tag": "Bagged-LR-BMA (G=21, neff=2.6)", "val_bits": 0.6870519925939819, "seconds": 233.34800386428833, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "WikipediaBiolumNeurochemClassification", "split": 0, "bits": 0.0818084575526907, "acc": 0.9876543209876543, "tag": "Active-LDA-BMA [dense:0.32,tot(.1,.25):0.17,lda(.3,.5):0.17]", "val_bits": 0.059785984975211856, "seconds": 194.8160388469696, "device": "cpu"}

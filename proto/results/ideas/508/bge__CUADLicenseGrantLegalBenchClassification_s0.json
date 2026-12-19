@@ -1,0 +1,1 @@
+{"idea": 508, "task": "CUADLicenseGrantLegalBenchClassification", "split": 0, "bits": 0.2612228304304266, "acc": 0.9329529243937232, "tag": "portfolio-BMA-inductive [93:0.28,95:0.27,ref:0.25]", "val_bits": 0.26675672288889174, "seconds": 497.9134273529053, "device": "cpu"}

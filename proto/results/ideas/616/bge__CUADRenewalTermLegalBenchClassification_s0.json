@@ -1,0 +1,1 @@
+{"idea": 616, "task": "CUADRenewalTermLegalBenchClassification", "split": 0, "bits": 0.16424108268342996, "acc": 0.9642857142857143, "tag": "CV5-8020-Prod [char95:0.45,LR:0.19,dense:0.19,q85:0.15]", "val_bits": 0.20717127513253344, "seconds": 468.5910532474518, "device": "cpu"}

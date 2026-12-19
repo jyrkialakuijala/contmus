@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/DBpediaClassification.v2", "split": 0, "bits": 0.25151316438443444, "acc": 0.949, "tag": "kNN-LR-mix-BMA (G=22, neff=2.0)", "val_bits": 0.3266357160487345, "seconds": 15.121445417404175, "device": "cuda"}

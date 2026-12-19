@@ -1,0 +1,1 @@
+{"idea": 508, "task": "minilm/FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.2542957699900404, "acc": 0.935, "tag": "portfolio-BMA-inductive [269:1.00]", "val_bits": 0.18647767498603987, "seconds": 7955.590228557587, "device": "cuda"}

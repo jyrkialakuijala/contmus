@@ -1,0 +1,1 @@
+{"idea": 299, "task": "ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification", "split": 0, "bits": 0.8438463954397799, "acc": 0.7083333333333334, "tag": "hashed context model", "val_bits": 0.7593193516203637, "seconds": 0.012341022491455078, "device": "cpu"}

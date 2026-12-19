@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "ImdbClassification.v2", "split": 0, "bits": 0.3059846649892275, "acc": 0.914, "tag": "CV5-LR-BMA neff=2", "val_bits": 0.28283449131878724, "seconds": 92.18717098236084, "device": "cpu"}

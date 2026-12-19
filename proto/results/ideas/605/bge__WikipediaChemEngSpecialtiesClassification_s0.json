@@ -1,0 +1,1 @@
+{"idea": 605, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.2792688666632652, "acc": 0.9514563106796117, "tag": "ALO-BMA w_sslr=0.999", "val_bits": 0.3982786179431951, "seconds": 110.11830615997314, "device": "cpu"}

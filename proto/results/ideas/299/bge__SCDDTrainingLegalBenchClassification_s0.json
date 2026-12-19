@@ -1,0 +1,1 @@
+{"idea": 299, "task": "SCDDTrainingLegalBenchClassification", "split": 0, "bits": 0.7398848017118067, "acc": 0.7577319587628866, "tag": "hashed context model", "val_bits": 0.7253585183158092, "seconds": 0.030356168746948242, "device": "cpu"}

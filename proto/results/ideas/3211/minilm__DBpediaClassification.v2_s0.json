@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/DBpediaClassification.v2", "split": 0, "bits": 0.7154813720515096, "acc": 0.853, "tag": "GBT-BMA (G=12, neff=1.5)", "val_bits": 0.7807785417087023, "seconds": 21.632004976272583, "device": "cuda"}

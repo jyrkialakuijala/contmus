@@ -1,0 +1,1 @@
+{"idea": 326, "task": "WikipediaGreenhouseEnantiopureClassification", "split": 0, "bits": 0.15619206205342412, "acc": 0.9947183098591549, "tag": "GPC RBF (32 PCs)", "val_bits": 0.16607675490152984, "seconds": 5.515146255493164, "device": "cpu"}

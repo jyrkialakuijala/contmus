@@ -1,0 +1,1 @@
+{"idea": 508, "task": "ContractNLINoticeOnCompelledDisclosureLegalBenchClassification", "split": 0, "bits": 0.1517457625182473, "acc": 0.9733333333333334, "tag": "portfolio-BMA-inductive [LR:0.81,269:0.08,93:0.07]", "val_bits": 0.26088462103358734, "seconds": 337.39476323127747, "device": "cpu"}

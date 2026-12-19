@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "SDSGlovesClassification.v2", "split": 0, "bits": 0.045429099837528825, "acc": 0.995, "tag": "MLP-BMA (G=16, neff=7.1)", "val_bits": 0.10491294457730047, "seconds": 17.490667581558228, "device": "cpu"}

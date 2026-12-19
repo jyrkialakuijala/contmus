@@ -1,0 +1,1 @@
+{"idea": 508, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.035270016317137214, "acc": 0.993103448275862, "tag": "portfolio-BMA-inductive [269:0.45,93:0.16,ref:0.12]", "val_bits": 0.026975597539204504, "seconds": 677.5864179134369, "device": "cpu"}

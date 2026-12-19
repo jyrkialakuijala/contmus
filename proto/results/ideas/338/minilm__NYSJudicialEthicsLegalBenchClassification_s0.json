@@ -1,0 +1,1 @@
+{"idea": 338, "task": "minilm/NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.096904550903668, "acc": 0.49333333333333335, "tag": "Bayesian LR C=1778.28", "val_bits": 0.9347386688618218, "seconds": 6.464785575866699, "device": "cuda"}

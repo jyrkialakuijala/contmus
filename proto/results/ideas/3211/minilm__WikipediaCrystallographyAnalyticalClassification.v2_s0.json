@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.13597701871672432, "acc": 0.9668965517241379, "tag": "GBT-BMA (G=12, neff=5.4)", "val_bits": 0.10418103889912389, "seconds": 4.2574450969696045, "device": "cuda"}

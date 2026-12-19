@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "PatentClassification.v2", "split": 0, "bits": 1.7320727475813769, "acc": 0.588, "tag": "CV5-ScaleDep-Champ [dense:1.00,LR:0.00,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 1.5499147377274225, "seconds": 968.5389897823334, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "SCDBPCertificationLegalBenchClassification", "split": 0, "bits": 0.771836720416512, "acc": 0.772020725388601, "tag": "SVM-BMA (G=15, neff=10.5)", "val_bits": 0.8793197146651494, "seconds": 0.39846348762512207, "device": "cpu"}

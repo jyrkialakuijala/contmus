@@ -1,0 +1,1 @@
+{"idea": 334, "task": "SDSEyeProtectionClassification.v2", "split": 0, "bits": -0.0, "acc": 1.0, "tag": "2-LR mixture C=0.03", "val_bits": -0.0, "seconds": 0.4514899253845215, "device": "cpu"}

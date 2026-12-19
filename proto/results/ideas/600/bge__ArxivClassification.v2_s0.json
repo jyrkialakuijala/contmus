@@ -1,0 +1,1 @@
+{"idea": 600, "task": "ArxivClassification.v2", "split": 0, "bits": 0.8035666560984079, "acc": 0.819, "tag": "C=10 Cc=0.1 γ₂=4 a=0.001 sobolev", "val_bits": 0.9414018816859816, "seconds": 144.44117045402527, "device": "cpu"}

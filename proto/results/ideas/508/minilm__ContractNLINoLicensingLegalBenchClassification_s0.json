@@ -1,0 +1,1 @@
+{"idea": 508, "task": "minilm/ContractNLINoLicensingLegalBenchClassification", "split": 0, "bits": 0.2460598706846784, "acc": 0.9647058823529412, "tag": "portfolio-BMA-inductive [269:0.42,93:0.22,95:0.10]", "val_bits": 0.4279858970086497, "seconds": 6075.332720518112, "device": "cuda"}

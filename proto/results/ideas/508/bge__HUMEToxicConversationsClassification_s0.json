@@ -1,0 +1,1 @@
+{"idea": 508, "task": "HUMEToxicConversationsClassification", "split": 0, "bits": 0.3057942135778586, "acc": 0.92, "tag": "portfolio-BMA-inductive [269:0.38,93:0.18,270:0.14]", "val_bits": 0.31940537061395363, "seconds": 681.2802362442017, "device": "cpu"}

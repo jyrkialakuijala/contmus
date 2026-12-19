@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "minilm/YelpReviewFullClassification.v2", "split": 0, "bits": 1.8239775257896387, "acc": 0.462, "tag": "Bagged-LR-BMA (G=21, neff=2.0)", "val_bits": 1.8208421050782118, "seconds": 228.83602738380432, "device": "cuda"}

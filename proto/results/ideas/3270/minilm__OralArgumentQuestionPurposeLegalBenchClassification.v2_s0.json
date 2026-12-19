@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "minilm/OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.30610628281754, "acc": 0.4177215189873418, "tag": "SVM-BMA (G=15, neff=2.2)", "val_bits": 2.1699322879799223, "seconds": 1.165283441543579, "device": "cuda"}

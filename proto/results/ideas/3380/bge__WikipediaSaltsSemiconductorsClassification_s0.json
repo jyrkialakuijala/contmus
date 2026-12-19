@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.43274376076869464, "acc": 0.943089430894309, "tag": "Bayesian-LR-BMA (G=21, neff=4.6)", "val_bits": 0.48643232864580993, "seconds": 5.556308269500732, "device": "cpu"}

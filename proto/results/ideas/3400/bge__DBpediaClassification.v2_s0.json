@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.30076172378340504, "acc": 0.949, "tag": "Bagged-LR-BMA (G=21, neff=1.4)", "val_bits": 0.30841645703627635, "seconds": 914.028697013855, "device": "cpu"}

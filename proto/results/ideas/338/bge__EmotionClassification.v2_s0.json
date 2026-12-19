@@ -1,0 +1,1 @@
+{"idea": 338, "task": "EmotionClassification.v2", "split": 0, "bits": 1.4999003446353072, "acc": 0.651, "tag": "Bayesian LR C=5.62341", "val_bits": 1.511339161098107, "seconds": 24.5941219329834, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 615, "task": "minilm/CUADIPOwnershipAssignmentLegalBenchClassification", "split": 0, "bits": 0.32576767138337126, "acc": 0.9278350515463918, "tag": "CV5-TrackA-Champ [dense:0.99,LR:0.01,lda:0.00,tot:0.00]", "val_bits": 0.30742005496239766, "seconds": 570.8367784023285, "device": "cpu"}

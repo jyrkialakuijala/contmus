@@ -8,6 +8,8 @@ export OMP_NUM_THREADS=$TH MKL_NUM_THREADS=$TH
 O=results/ideas/$I; mkdir -p $O
 S=${SPLIT:-0}                                           # SPLIT=… for the resplit analyses (302, 303)
 TASKS=${TASKS:-}                                        # TASKS=pattern: only tasks whose name contains it
+# uutils mkdir (0.10.0, the default on this Ubuntu) is not atomic: two workers can both get the lock.
+MKDIR=$(command -v gnumkdir || echo mkdir)
 cur_lock=""
 trap '[ -n "$cur_lock" ] && rmdir "$cur_lock" 2>/dev/null; exit 130' INT TERM HUP
 # One device per encoder, the same for every idea: a validation near-tie can flip between
@@ -25,7 +27,7 @@ for enc in $ENCS; do
     [ -n "$TASKS" ] && case "$t" in *$TASKS*) ;; *) continue ;; esac
     out=$O/${enc}__${t}_s$S.json; lock=$O/${enc}__${t}_s$S.lock
     [ -e "$out" ] && continue
-    mkdir "$lock" 2>/dev/null || continue
+    "$MKDIR" "$lock" 2>/dev/null || continue
     cur_lock=$lock
     name=$t; [ "$enc" != bge ] && name=$enc/$t
     [ "$enc" != bge ] && [ ! -e cache/mteb/$enc/$t.npz ] && { rmdir "$lock"; cur_lock=""; continue; }

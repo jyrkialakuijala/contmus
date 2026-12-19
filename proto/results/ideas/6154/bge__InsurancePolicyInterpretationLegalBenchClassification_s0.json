@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 1.8078292528999378, "acc": 0.34782608695652173, "tag": "CV5-TrackA-v3 [LR:0.87,q85:0.03,tweedie:0.03,dense:0.02,tot:0.02,cl1:0.02,ricci:0.01]", "val_bits": 1.4408536948287287, "seconds": 598.9248616695404, "device": "cpu"}

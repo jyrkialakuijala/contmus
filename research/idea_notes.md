@@ -736,3 +736,43 @@ All six have 100 MiniLM runs and fail the screen (MiniLM Δ − 2·SE > 0); BGE 
 - **vs `506` (old multi-encoder transductive record):** −0.0218 ± 0.0085 (60/100) with one encoder, no test access.
 - **616 vs 6153:** −0.0047 ± 0.0048 (49/96, not significant): 616 wins sentiment (−0.040) and ContractNLI (8/8), 6153 wins Wikipedia chemistry (**15/15**, +0.014 for 616). The two specialist families are complementary → union `617` (Track C) queued, with Track A `6154` (6153 + Coifman–Lafon α=1 + Tweedie residuals).
 - **Engine:** `proto/ideas_wave2c.py` generalizes the CV5 portfolio (fold-local family builders shared by CV and final refit); it reproduces `6153` on `CUADMinimumCommitment` to 5 decimals (0.22482 bits, same family weights).
+
+
+### Idea 617: Track C union — 6153 + char 3–5-gram bank in one CV5 full-data BMA (Wave 2C, BGE 100/100) (2026-12-19)
+- **Result (BGE 100/100, 0 failures, median 677 s/task):** best mean so far: BGE **−0.0604 ± 0.0181 cSE** (**macro −0.0686**, **90/99 wins**).
+- **Paired vs `615`:** **−0.0127 ± 0.0038 cSE** (macro −0.0108, 82/99): sentiment 9/9 (−0.0434), topic: other 6/6 (−0.0326), Wikipedia chemistry 15/15 (−0.0176), CUAD 22/23 (−0.0070); worst `SCDBPTraining` +0.030.
+- **Paired vs its parents:** vs `616` −0.0028 ± 0.0018 (1.6σ by cluster SE, 67/92 wins; nearly all from Wikipedia chemistry, −0.0137, 15/15); vs `6153` −0.0075 ± 0.0040 (1.9σ, 55/93; mostly `Emotion` −0.182, `HUMEEmotion` −0.163, `Arxiv` −0.092).
+- **Lesson:** the two specialists do add up: the union keeps the Ricci gain on Wikipedia chemistry (+0.0002 vs `6153`) and the char n-gram gain on sentiment (−0.0007 vs `616`).
+- **Caveats:** the union was chosen after seeing both parents on these same 100 BGE tasks, and no Wave 2B/2C idea has MiniLM runs yet; split 0 only.
+
+
+### Idea 6154: Track A v3 — 6153 + Coifman–Lafon α=1 + Tweedie residual bank (Wave 2C, BGE 100/100) (2026-12-19)
+- **Result (BGE 100/100, 0 failures, median 955 s/task):** BGE **−0.0536 ± 0.0178 cSE** (macro −0.0619, 88/99 wins); vs `615` −0.0059 ± 0.0022 (76/99).
+- **Paired vs `6153`:** −0.0007 ± 0.0005 cSE (51/93 wins, p = 0.41): no demonstrated gain. Small gains on OPP115 (−0.0029), sentiment (−0.0027, 7/9) and ContractNLI (−0.0020, 7/8), a small loss on CUAD (+0.0008, 8/23).
+- **Lesson:** the two families take 32 % of the mean posterior weight (Tweedie 0.22, CL 0.10) yet barely change the predictions: they substitute for the existing dense-kernel families. More same-embedding kernel variants are near saturation; the char bank, a different signal, gave ten times as much (`617` vs `6153`: −0.0075 ± 0.0040). Keep `6153` as the simpler Track A model.
+
+
+### Family dumps (`proto/family_dump.py`, `proto/portfolios.py`) and a confound in the stored 615 / 6050 runs (2026-12-19)
+- **Tool:** every model family is fitted once per task and its out-of-fold evidence and test probabilities are stored; 7210, 6050, 615, 616, 617, 6153, 6154 and any new prior are then scored without refitting. One thread per task (4 threads: 5.0 s vs 5.9 s per family fit).
+- **Check (2 trial tasks, BGE split 0):** 616, 617, 6153, 6154 reproduce their stored runs within 1e-3 bits, 7210 within 1.2e-5; 615 and 6050 differ by 0.008–0.010 bits on `WikipediaLuminescence`.
+- **Cause:** 615 / 6050 were fitted with `_fit_sobolev` (`ideas_next.py`), whose penalty includes ‖b‖² (the class biases); `_fit_block_sobolev` (everything since 6153) leaves b free. They are different models (objective gap up to 8.7e-3 nats, largest at small C, identical for 1 and 4 threads). Second, at C ≥ 100 neither converges within its L-BFGS limit (1500 vs 800 iterations; gap up to 1.3e-3 nats on N = 205), so those fits depend on the limit and slightly on the thread count.
+- **Consequence:** the stored paired results of 6153 / 616 / 617 / 6154 **vs 615** mix the added families with this change of the fit. Comparisons among 616, 617, 6153, 6154 are unaffected. Use the dumps (same routine for every family) for all comparisons vs 615 and 6050.
+- **Portfolio 618** (617 + `word`, `lexlr`, `joint`) had its prior fixed before any result of those families was seen; BGE split 1 is the fresh-split test.
+
+
+### Fresh split: 617 confirmed, 618 (text families) better still (BGE split 1, 100/100, 0 failures) (2026-12-19)
+Everything fitted with one routine (`family_dump.py`). Split 1 is a new halving of the same pooled rows, so it tests for over-selection on split 0, not for transfer to new tasks.
+
+| portfolio | bits | acc % | paired | better |
+|---|---|---|---|---|
+| 7210 plain LR | 0.4811 | 86.30 | | |
+| 615 | 0.4558 | 87.25 | vs 7210 −0.0254 ± 0.0115 | 75/100 |
+| 6153 | 0.4518 | 87.37 | vs 615 −0.0040 ± 0.0007 | 68/97 |
+| 616 | 0.4475 | 87.40 | vs 615 −0.0082 ± 0.0041 | 78/97 |
+| 617 | 0.4455 | 87.50 | vs 615 −0.0103 ± 0.0039; vs 616 −0.0021 ± 0.0007 | 79/97; 62/89 |
+| **618** = 617 + `word` + `lexlr` + `joint` | **0.4305** | **87.83** | **vs 617 −0.0149 ± 0.0042** | **74/99** |
+
+- **618 vs 617 by family:** SCDBP/SCDD −0.081 (3/4), Diversity −0.038 (4/5), legal: other −0.028 (7/9), CUAD −0.016 (20/23), ContractNLI −0.015 (6/8), sentiment −0.011 (7/9); none loses more than 0.001. Its prior was fixed before any result of the new families.
+- **Ablation (exploratory, same split):** `joint` (a linear model on [embedding; TF-IDF] + dense and char readings) alone gives 0.4369, better than all seven families of 617 together. Dropping `joint` costs +0.0083 ± 0.0024 (75/99 worse); no other single family costs more than +0.0031. `lexlr` alone is poor (0.5292) but protects `SCDBP`-type tasks (worst case without it +0.111).
+- `LR`, `dense`, `q85`, `char95`, `lda`, `tot` are each worth ≤ 0.0002 inside 618. A uniform prior (0.4305) and tempering the family evidence (0.35–1: 0.4300–0.4305) make no difference: the gain is in the families, not in the weighting.
+- **619** = uniform over `joint`, `ricci`, `LR`, `lexlr`, `tot`: 0.4309 on the split it was chosen on; to be tested on MiniLM.

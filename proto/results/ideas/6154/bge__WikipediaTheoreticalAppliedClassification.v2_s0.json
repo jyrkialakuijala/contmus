@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.5756197763777016, "acc": 0.827, "tag": "CV5-TrackA-v3 [ricci:1.00]", "val_bits": 0.5685523121648973, "seconds": 777.227242231369, "device": "cpu"}

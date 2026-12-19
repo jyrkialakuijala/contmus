@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "WikipediaGreenhouseEnantiopureClassification", "split": 0, "bits": 0.015033638176274683, "acc": 0.9947183098591549, "tag": "CV5-TrackA-v3 [ricci:0.69,LR:0.14,dense:0.06,tweedie:0.04,cl1:0.04,q85:0.04]", "val_bits": 0.013525706439743346, "seconds": 1149.6430447101593, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "ArxivClassification.v2", "split": 0, "bits": 0.7566551449661122, "acc": 0.819, "tag": "CV5-TrackA-v3 [tweedie:1.00]", "val_bits": 0.9010266282036057, "seconds": 1306.7637343406677, "device": "cpu"}

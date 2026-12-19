@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "WikipediaSolidStateColloidalClassification", "split": 0, "bits": 0.10019527284150087, "acc": 0.975, "tag": "CV5-TrackA-v3 [ricci:0.86,tweedie:0.14]", "val_bits": 0.16321109812777276, "seconds": 811.3573896884918, "device": "cpu"}

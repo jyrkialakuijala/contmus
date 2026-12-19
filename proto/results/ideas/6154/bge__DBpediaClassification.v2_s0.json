@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.2224607898891821, "acc": 0.952, "tag": "CV5-TrackA-v3 [tweedie:0.99]", "val_bits": 0.19250674440856186, "seconds": 1703.573086977005, "device": "cpu"}

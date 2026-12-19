@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "WikipediaBioMetChemClassification.v2", "split": 0, "bits": 0.007430456734374452, "acc": 0.998, "tag": "CV5-TrackA-v3 [ricci:0.89,LR:0.05,cl1:0.02,q85:0.02,tweedie:0.01,dense:0.01]", "val_bits": 0.0099773387380618, "seconds": 1749.8779637813568, "device": "cpu"}

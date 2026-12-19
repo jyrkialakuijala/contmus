@@ -1,0 +1,1 @@
+{"idea": 615, "task": "minilm/AmazonPolarityClassification.v2", "split": 0, "bits": 0.5890618647098377, "acc": 0.818, "tag": "CV5-TrackA-Champ [dense:0.84,LR:0.16,lda:0.00,tot:0.00]", "val_bits": 0.5782519461619313, "seconds": 842.2935109138489, "device": "cpu"}

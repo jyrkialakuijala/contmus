@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "SCDBPCertificationLegalBenchClassification", "split": 0, "bits": 0.765290701205094, "acc": 0.7668393782383419, "tag": "CV5-TrackA-v3 [LR:0.98,q85:0.01]", "val_bits": 0.8289860096942276, "seconds": 1119.5854136943817, "device": "cpu"}

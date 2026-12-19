@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "UCCVCommonLawLegalBenchClassification", "split": 0, "bits": 0.7121720237816614, "acc": 0.84, "tag": "CV5-TrackA-v3 [LR:0.33,lda:0.16,ricci:0.11,tot:0.10,q85:0.08,dense:0.08,cl1:0.08,tweedie:0.07]", "val_bits": 0.9323350211181215, "seconds": 1475.0086376667023, "device": "cpu"}

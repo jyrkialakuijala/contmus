@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.09564395444940636, "acc": 0.9760765550239234, "tag": "CV5-TrackA-v3 [ricci:0.58,tweedie:0.13,cl1:0.08,dense:0.07,q85:0.07,LR:0.06]", "val_bits": 0.11197358643392843, "seconds": 1061.116096496582, "device": "cpu"}

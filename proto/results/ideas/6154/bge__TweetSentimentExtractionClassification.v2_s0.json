@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.0484113799273294, "acc": 0.666, "tag": "CV5-TrackA-v3 [ricci:0.47,tweedie:0.23,q85:0.15,cl1:0.10,dense:0.05,LR:0.01]", "val_bits": 1.0697452222456136, "seconds": 876.7158243656158, "device": "cpu"}

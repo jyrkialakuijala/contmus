@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.0653192347171325, "acc": 0.52, "tag": "CV5-TrackA-v3 [tweedie:0.47,dense:0.16,q85:0.14,cl1:0.13,ricci:0.09]", "val_bits": 0.9312510800322115, "seconds": 724.8337211608887, "device": "cpu"}

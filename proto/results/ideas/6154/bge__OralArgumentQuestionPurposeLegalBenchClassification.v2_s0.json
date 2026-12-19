@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.2380822694637774, "acc": 0.4430379746835443, "tag": "CV5-TrackA-v3 [tweedie:0.39,cl1:0.18,ricci:0.17,dense:0.15,q85:0.09,LR:0.02]", "val_bits": 2.0960155943000798, "seconds": 1436.5293037891388, "device": "cpu"}

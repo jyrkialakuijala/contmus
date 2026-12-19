@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "NewsClassification.v2", "split": 0, "bits": 0.39550579346282355, "acc": 0.915, "tag": "CV5-TrackA-v3 [ricci:1.00]", "val_bits": 0.4497837265495703, "seconds": 881.2776350975037, "device": "cpu"}

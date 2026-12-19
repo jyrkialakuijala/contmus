@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "WikipediaLuminescenceClassification", "split": 0, "bits": 0.1057461855945477, "acc": 0.9707317073170731, "tag": "CV5-TrackA-v3 [ricci:0.81,LR:0.07,tweedie:0.04,cl1:0.03,q85:0.02,dense:0.02,lda:0.01]", "val_bits": 0.039503738546314504, "seconds": 1029.031865119934, "device": "cpu"}

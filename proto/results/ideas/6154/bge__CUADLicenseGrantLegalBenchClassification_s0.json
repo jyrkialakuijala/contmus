@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "CUADLicenseGrantLegalBenchClassification", "split": 0, "bits": 0.24218505639601834, "acc": 0.9315263908701854, "tag": "CV5-TrackA-v3 [q85:0.36,tweedie:0.30,dense:0.17,cl1:0.14,ricci:0.03]", "val_bits": 0.24344366424048156, "seconds": 994.0950703620911, "device": "cpu"}

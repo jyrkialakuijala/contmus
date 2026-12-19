@@ -1,0 +1,1 @@
+{"idea": 6154, "task": "CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.13133389047337535, "acc": 0.9649122807017544, "tag": "CV5-TrackA-v3 [dense:0.27,LR:0.21,tweedie:0.18,cl1:0.17,q85:0.13,ricci:0.04]", "val_bits": 0.15013110654952702, "seconds": 1219.1932997703552, "device": "cpu"}

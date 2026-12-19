@@ -776,3 +776,49 @@ Everything fitted with one routine (`family_dump.py`). Split 1 is a new halving 
 - **Ablation (exploratory, same split):** `joint` (a linear model on [embedding; TF-IDF] + dense and char readings) alone gives 0.4369, better than all seven families of 617 together. Dropping `joint` costs +0.0083 ± 0.0024 (75/99 worse); no other single family costs more than +0.0031. `lexlr` alone is poor (0.5292) but protects `SCDBP`-type tasks (worst case without it +0.111).
 - `LR`, `dense`, `q85`, `char95`, `lda`, `tot` are each worth ≤ 0.0002 inside 618. A uniform prior (0.4305) and tempering the family evidence (0.35–1: 0.4300–0.4305) make no difference: the gain is in the families, not in the weighting.
 - **619** = uniform over `joint`, `ricci`, `LR`, `lexlr`, `tot`: 0.4309 on the split it was chosen on; to be tested on MiniLM.
+
+
+### Second encoder: 618 and 619 confirmed on MiniLM (split 0, 100/100, 0 failures) (2026-12-19)
+| portfolio | bits | acc % | paired | better |
+|---|---|---|---|---|
+| 7210 plain LR | 0.5711 | 83.63 | | |
+| 615 | 0.5428 | 84.46 | vs 7210 −0.0282 ± 0.0120 | 75/99 |
+| 617 | 0.5248 | 84.88 | vs 615 −0.0181 ± 0.0053; vs 616 −0.0034 ± 0.0019 | 74/97; 56/84 |
+| 618 | 0.4722 | 86.83 | vs 617 −0.0526 ± 0.0212 | 83/97 |
+| **619** (joint, ricci, LR, lexlr, tot; uniform) | **0.4710** | **86.82** | vs 617 **−0.0537 ± 0.0212**; vs 618 −0.0012 ± 0.0004 | **82/96**; 33/63 |
+| joint alone | 0.4818 | 86.78 | vs 617 −0.0430 ± 0.0179 | 77/99 |
+| lexlr alone (no embedding) | 0.5286 | 85.29 | vs 7210 −0.0425 ± 0.0291 | 65/99 |
+
+- 619 was fixed on BGE split 1 before any MiniLM result of the text families, and equals 618 with half the families: **619 is the model to keep.**
+- **By family (619 vs 617):** Diversity −0.405 (5/5), SCDBP/SCDD −0.078 (4/4), legal: other −0.075 (8/9), ContractNLI −0.072 (7/8), sentiment −0.048 (7/9), CUAD −0.043 (22/23). Without Diversity the mean is about −0.035.
+- **No leak through repeated texts:** 0.3 % of the test texts occur in the training rows (case and punctuation ignored); without them the gain is −0.053 instead of −0.054 (mean over the 99 tasks with K ≥ 2).
+- **Ablation:** only `lexlr` (+0.0098 ± 0.0042), `joint` (+0.0075 ± 0.0022) and perhaps `ricci` (+0.0019 ± 0.0014) are missed when dropped from 618. `6154` again adds nothing to `6153` (+0.0003 ± 0.0003).
+- **Lesson:** what the embedding discards (exact words) was the largest untapped signal; a weaker encoder leaves more of it (gain of 618 over 617: 0.053 on MiniLM, 0.015 on BGE split 1).
+
+
+### BGE split 0 from the dumps: clean comparison with 615 (100/100, 0 failures) (2026-12-19)
+- Bits: 7210 0.4839, 615 0.4578, 6153 0.4533, 616 0.4486, 617 0.4458, 618 0.4320, **619 0.4310** (acc 88.25 %), joint alone 0.4364.
+- **The confound was small:** with the same fit for both, 617 vs 615 is −0.0119 ± 0.0038 (78/94), against −0.0127 from the stored runs; 616 vs 615 −0.0091 ± 0.0038 (stored −0.0099); 6153 vs 615 −0.0045 ± 0.0021 (stored −0.0051).
+- **619 vs 617: −0.0149 ± 0.0040 (74/98)**; 619 vs 618 −0.0010 ± 0.0005 (50/89).
+- The dumps differ from the stored runs by up to 0.02 bits on single tasks (615, 6050: `LearnedHandsEstates`) and 0.013 (616, 617, 6153, 6154: `ContractNLIPermissibleDevelopment`), where weakly regularized fits stop at the iteration limit.
+
+### Held-out tasks: plan, written before any result (2026-12-19)
+- **Tasks:** the 30 LegalBench tasks of `new` / `new_minilm` (`prep_newpool.py`), none among the 100 development tasks and none used with 615–619. Texts recovered by `mteb_texts.py new new_minilm` (all labels match; 6 texts per task re-embedded, min cosine 1.0000).
+- **Test:** 619 vs 617 (primary), vs 615 and vs 7210, BGE and MiniLM, split 0; no change of families or priors.
+- **Limits known in advance:** all legal, so silent on topic and sentiment tasks; siblings of development tasks (CUAD, SCDBP, …), some of them new labels on similar documents.
+
+### Held-out tasks: result — 619 passes (30 LegalBench tasks × 2 encoders, 60/60, 0 failures) (2026-12-19)
+| portfolio | BGE bits (acc %) | MiniLM bits (acc %) |
+|---|---|---|
+| 7210 plain LR | 0.3859 (88.75) | 0.4380 (86.50) |
+| 615 | 0.3769 (89.15) | 0.4242 (87.17) |
+| 617 | 0.3751 (89.88) | 0.4090 (88.32) |
+| 618 | 0.3462 (90.85) | 0.3690 (89.72) |
+| **619** | **0.3444** (90.83) | **0.3681** (89.58) |
+
+- **Primary test, 619 vs 617:** BGE **−0.0307 ± 0.0108** (22/30, sign p = 0.016), MiniLM **−0.0409 ± 0.0114** (26/30, p = 5.9e-05). SE over only 7 families.
+- 619 vs 615: −0.0325 ± 0.0077 (24/30), −0.0561 ± 0.0137 (26/30). 619 vs plain LR: −0.0415 ± 0.0081 (23/30), −0.0699 ± 0.0172 (26/30).
+- Worst task for 619 vs 617: `OPP115UserAccessEditAndDeletion` (+0.019, +0.025). LearnedHands gains nothing (+0.001, +0.002). Without Diversity2: −0.031, −0.038.
+- **617 vs 615 is not confirmed on BGE here:** −0.0018 ± 0.0050 (23/30 better, but SCDBP/SCDD +0.018); on MiniLM it is −0.0152 ± 0.0065 (24/30). The Ricci and char-bank gains of the development tasks transfer less than the joint linear model.
+- `joint` alone: 0.3499 / 0.3706, close to 619; the mix mostly protects (Diversity2, LearnedHands).
+- These tasks are now seen: they can no longer serve as an untouched test for later changes.

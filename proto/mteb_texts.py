@@ -3,10 +3,12 @@ permutation as mteb_sweep.embed (rng 7, CAP 2000), saved as cache/mteb_texts/<ta
 ({"tr": [...], "te": [...]} in the npz's row order). Checked by re-embedding a few texts
 with MiniLM on the CPU and comparing to the cached MiniLM vectors.
 
-    HF_DATASETS_OFFLINE=1 python3 mteb_texts.py
+    HF_DATASETS_OFFLINE=1 python3 mteb_texts.py            # the 100 development tasks
+    HF_DATASETS_OFFLINE=1 python3 mteb_texts.py new new_minilm   # pool and its MiniLM twin
 """
 import json
 import pathlib
+import sys
 
 import numpy as np
 
@@ -37,7 +39,8 @@ def main():
     from sentence_transformers import SentenceTransformer
     enc = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2", device="cpu")
     OUT.mkdir(parents=True, exist_ok=True)
-    for name in (DIR / "tasks.txt").read_text().split():
+    pool, mini = (DIR / sys.argv[1], DIR / sys.argv[2]) if len(sys.argv) > 2 else (DIR, DIR / "minilm")
+    for name in (pool / "tasks.txt").read_text().split():
         out = OUT / f"{name}.json"
         if out.exists():
             continue
@@ -46,10 +49,10 @@ def main():
         except Exception as e:
             print(f"{name}: failed ({type(e).__name__}: {e})", flush=True)
             continue
-        d = np.load(DIR / f"{name}.npz")
+        d = np.load(pool / f"{name}.npz")
         h = len(texts) // 2
         ok_y = (y[:h] == d["ytr"]).all() and (y[h:] == d["yte"]).all() and len(d["ytr"]) == h
-        dm = np.load(DIR / "minilm" / f"{name}.npz")
+        dm = np.load(mini / f"{name}.npz")
         x = enc.encode(texts[:3] + texts[h:h + 3], normalize_embeddings=True)
         ref = np.concatenate([dm["xtr"][:3], dm["xte"][:3]])
         cos = float((x * ref).sum(1).min())

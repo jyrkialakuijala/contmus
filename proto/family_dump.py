@@ -2,6 +2,7 @@
 portfolio (615, 616, 617, 6153, 6154, ablations, new priors) is post-processing: portfolios.py.
 
     python3 family_dump.py --jobs 24 bge:0 bge:1 minilm:0      # encoder:split, 100 tasks each
+    python3 family_dump.py --jobs 8 new:0 new_minilm:0         # 30 held-out tasks (texts: mteb_texts.py)
     python3 family_dump.py --jobs 1 --tasks CUADMinimum bge:0  # only tasks whose name contains it
 
 One process per task, one thread each (4 threads are hardly faster than 1 at n ≈ 1000, and
@@ -161,8 +162,13 @@ def main():
     ap.add_argument("--jobs", type=int, default=24)
     ap.add_argument("--tasks", default="")
     args = ap.parse_args()
-    names = sorted(p.name[:-len("_s0.json")] for p in (HERE / "results/sslr/mteb_lowc/bge").glob("*_s0.json"))
-    jobs = [(e, n, int(sp)) for e, sp in (p.split(":") for p in args.pools) for n in names
+    dev = sorted(p.name[:-len("_s0.json")] for p in (HERE / "results/sslr/mteb_lowc/bge").glob("*_s0.json"))
+
+    def names(e):                                  # a held-out pool (new, new_minilm) lists its own tasks
+        own = HERE / "cache" / "mteb" / e / "tasks.txt"
+        return own.read_text().split() if own.exists() else dev
+
+    jobs = [(e, n, int(sp)) for e, sp in (p.split(":") for p in args.pools) for n in names(e)
             if args.tasks in n and not (OUT / e / f"{n}_s{sp}.npz").exists()]
     total, done, fail, t0 = len(jobs), 0, 0, time.time()
     print(f"{total} jobs, {args.jobs} processes", flush=True)

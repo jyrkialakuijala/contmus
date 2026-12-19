@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.03252278482803549, "acc": 0.9944827586206897, "tag": "Active-LDA-BMA [dense:0.68,LR:0.27,tot(.1,.25):0.05]", "val_bits": 0.034312642504808824, "seconds": 439.02294993400574, "device": "cpu"}

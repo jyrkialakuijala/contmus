@@ -1,0 +1,1 @@
+{"idea": 338, "task": "minilm/CUADRevenueProfitSharingLegalBenchClassification", "split": 0, "bits": 0.2855892317046529, "acc": 0.9538461538461539, "tag": "Bayesian LR C=5.62341", "val_bits": 0.32536782246952417, "seconds": 8.500367879867554, "device": "cuda"}

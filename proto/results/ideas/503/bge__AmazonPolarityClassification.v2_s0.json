@@ -1,0 +1,1 @@
+{"idea": 503, "task": "AmazonPolarityClassification.v2", "split": 0, "bits": 0.1741540183944879, "acc": 0.955, "tag": "C=0.3 Cc=1 T=1.5 a=0.001 93+95+270+234", "val_bits": 0.20451549763152962, "seconds": 200.06430864334106, "device": "cpu"}

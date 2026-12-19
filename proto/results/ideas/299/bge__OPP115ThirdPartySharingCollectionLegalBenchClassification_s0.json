@@ -1,0 +1,1 @@
+{"idea": 299, "task": "OPP115ThirdPartySharingCollectionLegalBenchClassification", "split": 0, "bits": 1.0355856688073384, "acc": 0.5769712140175219, "tag": "hashed context model", "val_bits": 1.046824055263421, "seconds": 0.11564946174621582, "device": "cpu"}

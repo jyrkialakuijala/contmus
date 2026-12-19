@@ -1,0 +1,1 @@
+{"idea": 601, "task": "ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification", "split": 0, "bits": 0.634806345890372, "acc": 0.8243243243243243, "tag": "Dirichlet-PPM [LR-BMA:0.86,Dir-1scale:0.12,Dir-PPM:0.02]", "val_bits": 0.7225568938306437, "seconds": 3.2551164627075195, "device": "cpu"}

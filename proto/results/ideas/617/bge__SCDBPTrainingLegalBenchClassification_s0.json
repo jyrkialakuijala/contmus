@@ -1,0 +1,1 @@
+{"idea": 617, "task": "SCDBPTrainingLegalBenchClassification", "split": 0, "bits": 0.8224641773391876, "acc": 0.7680412371134021, "tag": "CV5-Union [char95:1.00]", "val_bits": 0.7988775980234165, "seconds": 493.31127309799194, "device": "cpu"}

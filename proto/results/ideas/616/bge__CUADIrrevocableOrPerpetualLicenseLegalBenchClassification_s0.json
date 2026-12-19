@@ -1,0 +1,1 @@
+{"idea": 616, "task": "CUADIrrevocableOrPerpetualLicenseLegalBenchClassification", "split": 0, "bits": 0.25620029929905425, "acc": 0.9440559440559441, "tag": "CV5-8020-Prod [char95:0.67,LR:0.18,q85:0.09,dense:0.06]", "val_bits": 0.1926757477189429, "seconds": 563.1732409000397, "device": "cpu"}

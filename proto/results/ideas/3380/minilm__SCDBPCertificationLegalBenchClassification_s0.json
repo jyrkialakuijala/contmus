@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/SCDBPCertificationLegalBenchClassification", "split": 0, "bits": 0.7961697793505851, "acc": 0.7564766839378239, "tag": "Bayesian-LR-BMA (G=21, neff=16.4)", "val_bits": 0.8347844268869835, "seconds": 11.759223461151123, "device": "cuda"}

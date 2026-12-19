@@ -1,0 +1,1 @@
+{"idea": 601, "task": "YahooAnswersTopicsClassification.v2", "split": 0, "bits": 1.8025569775886943, "acc": 0.613, "tag": "Dirichlet-PPM [LR-BMA:0.98,Dir-1scale:0.02,Dir-PPM:0.00]", "val_bits": 1.8229865771468727, "seconds": 33.70557188987732, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 508, "task": "WikipediaBioMetChemClassification.v2", "split": 0, "bits": 0.014222493289325835, "acc": 0.997, "tag": "portfolio-BMA-inductive [LR:0.22,93:0.20,ref:0.17]", "val_bits": 0.007898553613324377, "seconds": 454.90890765190125, "device": "cpu"}

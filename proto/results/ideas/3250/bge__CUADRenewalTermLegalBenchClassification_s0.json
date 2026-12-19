@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "CUADRenewalTermLegalBenchClassification", "split": 0, "bits": 0.21411753442197415, "acc": 0.9642857142857143, "tag": "kNN-LR-mix-BMA (G=22, neff=4.5)", "val_bits": 0.07889947854560435, "seconds": 3.874112844467163, "device": "cpu"}

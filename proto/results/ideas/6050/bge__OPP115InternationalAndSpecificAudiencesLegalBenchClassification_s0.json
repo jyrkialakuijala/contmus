@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "split": 0, "bits": 0.2475992463601571, "acc": 0.9433198380566802, "tag": "CV5-Full-BMA [dense:0.88,LR:0.12]", "val_bits": 0.26606014363645925, "seconds": 225.4128701686859, "device": "cpu"}

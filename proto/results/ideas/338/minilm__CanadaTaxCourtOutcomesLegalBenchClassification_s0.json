@@ -1,0 +1,1 @@
+{"idea": 338, "task": "minilm/CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.7259476442128893, "acc": 0.872, "tag": "Bayesian LR C=3.16228", "val_bits": 0.8873141810054644, "seconds": 8.10919976234436, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 507, "task": "minilm/OPP115FirstPartyCollectionUseLegalBenchClassification", "split": 0, "bits": 0.48563325969589827, "acc": 0.87, "tag": "C=1 Cc=0.1 T=1.5 a=0.001 93+95+270 inductive per-bank", "val_bits": 0.5335676386287147, "seconds": 875.9677982330322, "device": "cuda"}

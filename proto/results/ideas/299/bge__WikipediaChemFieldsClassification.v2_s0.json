@@ -1,0 +1,1 @@
+{"idea": 299, "task": "WikipediaChemFieldsClassification.v2", "split": 0, "bits": 3.1320991951674944, "acc": 0.258, "tag": "hashed context model", "val_bits": 3.060535142885099, "seconds": 0.10382199287414551, "device": "cpu"}

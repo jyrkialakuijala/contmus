@@ -1,0 +1,1 @@
+{"idea": 601, "task": "ImdbClassification.v2", "split": 0, "bits": 0.2995561024347092, "acc": 0.916, "tag": "Dirichlet-PPM [LR-BMA:0.34,Dir-1scale:0.66,Dir-PPM:0.00]", "val_bits": 0.22491884906746965, "seconds": 15.511202335357666, "device": "cpu"}

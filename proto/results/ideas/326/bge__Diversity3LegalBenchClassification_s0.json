@@ -1,0 +1,1 @@
+{"idea": 326, "task": "Diversity3LegalBenchClassification", "split": 0, "bits": 0.9875471896811402, "acc": 0.5686274509803921, "tag": "GPC RBF (32 PCs)", "val_bits": 0.9686218171191616, "seconds": 0.59706711769104, "device": "cpu"}

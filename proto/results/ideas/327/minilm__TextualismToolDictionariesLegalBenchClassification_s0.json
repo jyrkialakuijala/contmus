@@ -1,0 +1,1 @@
+{"idea": 327, "task": "minilm/TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.43075481431276497, "acc": 0.9107142857142857, "tag": "SVM γ×0.5 C=10", "val_bits": 0.39209150298691675, "seconds": 0.9842784404754639, "device": "cuda"}

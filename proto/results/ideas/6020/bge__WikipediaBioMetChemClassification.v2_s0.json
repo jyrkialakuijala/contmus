@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "WikipediaBioMetChemClassification.v2", "split": 0, "bits": 0.015386477134987132, "acc": 0.997, "tag": "Active-LDA-BMA [LR:0.46,dense:0.36,tot(.1,.25):0.08]", "val_bits": 0.008255934318600815, "seconds": 465.4852886199951, "device": "cpu"}

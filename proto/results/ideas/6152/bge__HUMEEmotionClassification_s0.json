@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "HUMEEmotionClassification", "split": 0, "bits": 1.168200860062978, "acc": 0.71, "tag": "CV5-Stacking-Champ [dense:0.43,LR:0.08,lda:0.01,tot:0.48]", "val_bits": 1.232412890545154, "seconds": 959.3367488384247, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "LearnedHandsTrafficLegalBenchClassification", "split": 0, "bits": 0.23308809569310687, "acc": 0.9395017793594306, "tag": "GBT-BMA (G=12, neff=3.6)", "val_bits": 0.2218331074482819, "seconds": 1.6949806213378906, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.22843167303904421, "acc": 0.954, "tag": "CV5-Stacking-Champ [dense:0.47,LR:0.40,lda:0.11,tot:0.02]", "val_bits": 0.19048411287966902, "seconds": 1439.9888951778412, "device": "cpu"}

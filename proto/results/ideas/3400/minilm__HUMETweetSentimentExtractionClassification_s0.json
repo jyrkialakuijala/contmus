@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "minilm/HUMETweetSentimentExtractionClassification", "split": 0, "bits": 1.1607575928415, "acc": 0.632, "tag": "Bagged-LR-BMA (G=21, neff=2.5)", "val_bits": 1.0755705451872095, "seconds": 222.73923683166504, "device": "cuda"}

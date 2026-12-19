@@ -1,0 +1,1 @@
+{"idea": 603, "task": "CUADLiquidatedDamagesLegalBenchClassification", "split": 0, "bits": 0.2927511872506556, "acc": 0.9557522123893806, "tag": "C=0.3 Cc=0.1 T=1.25 a=0.003 +W-subspace", "val_bits": 0.6173947522511674, "seconds": 147.5283486843109, "device": "cpu"}

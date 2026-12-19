@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.32236098498337984, "acc": 0.9156626506024096, "tag": "kNN-LR-mix-BMA (G=22, neff=8.7)", "val_bits": 0.06193899193589043, "seconds": 10.060916423797607, "device": "cpu"}

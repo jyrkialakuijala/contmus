@@ -1,0 +1,1 @@
+{"idea": 617, "task": "ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.29363209529150136, "acc": 0.9156626506024096, "tag": "CV5-Union [LR:0.34,char95:0.34,ricci:0.11,dense:0.10,q85:0.10,tot:0.01]", "val_bits": 0.29609791990985795, "seconds": 637.1934385299683, "device": "cpu"}

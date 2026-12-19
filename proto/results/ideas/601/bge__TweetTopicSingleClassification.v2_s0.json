@@ -1,0 +1,1 @@
+{"idea": 601, "task": "TweetTopicSingleClassification.v2", "split": 0, "bits": 0.5998380375201556, "acc": 0.846, "tag": "Dirichlet-PPM [LR-BMA:0.03,Dir-1scale:0.97,Dir-PPM:0.00]", "val_bits": 0.4504826706390813, "seconds": 16.803217887878418, "device": "cpu"}

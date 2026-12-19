@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.4245358438102031, "acc": 0.9107142857142857, "tag": "Bayesian-LR-BMA (G=21, neff=13.5)", "val_bits": 0.3773053583760033, "seconds": 7.357142686843872, "device": "cuda"}

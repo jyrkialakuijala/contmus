@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 0.8234131722148719, "acc": 0.7411764705882353, "tag": "CV5-TrackA-v2 [LR:0.50,dense:0.17,q85:0.16,ricci:0.15]", "val_bits": 0.7019990644589947, "seconds": 674.6025173664093, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 507, "task": "minilm/WikipediaBiolumNeurochemClassification", "split": 0, "bits": 0.08190485751421496, "acc": 0.9876543209876544, "tag": "C=100 Cc=1 T=1.5 a=0.001 93+95+270 inductive per-bank", "val_bits": 0.06849441627742717, "seconds": 1142.953477859497, "device": "cuda"}

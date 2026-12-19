@@ -1,0 +1,1 @@
+{"idea": 615, "task": "CUADLiquidatedDamagesLegalBenchClassification", "split": 0, "bits": 0.2067618631953747, "acc": 0.9557522123893806, "tag": "CV5-TrackA-Champ [dense:0.53,LR:0.39,lda:0.03,tot:0.06]", "val_bits": 0.28796497034656476, "seconds": 344.97708082199097, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 326, "task": "ContractNLINoticeOnCompelledDisclosureLegalBenchClassification", "split": 0, "bits": 0.31725309781521616, "acc": 0.9733333333333334, "tag": "GPC RBF (32 PCs)", "val_bits": 0.39624333644623283, "seconds": 0.4278442859649658, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 505, "task": "EmotionClassification.v2", "split": 0, "bits": 1.1747284662831667, "acc": 0.69, "tag": "portfolio-BMA [95:1.00]", "val_bits": 1.195176400360119, "seconds": 1153.2425372600555, "device": "cpu"}

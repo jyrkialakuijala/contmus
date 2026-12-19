@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 0.8956605465189923, "acc": 0.7176470588235294, "tag": "Bayesian-LR-BMA (G=21, neff=9.6)", "val_bits": 0.7301455227068475, "seconds": 7.610507249832153, "device": "cpu"}

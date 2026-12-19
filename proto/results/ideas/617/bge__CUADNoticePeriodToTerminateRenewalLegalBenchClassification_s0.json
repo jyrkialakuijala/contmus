@@ -1,0 +1,1 @@
+{"idea": 617, "task": "CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.1310678901070996, "acc": 0.9649122807017544, "tag": "CV5-Union [char95:0.50,dense:0.21,LR:0.16,q85:0.10,ricci:0.03]", "val_bits": 0.14688573088272866, "seconds": 751.0470478534698, "device": "cpu"}

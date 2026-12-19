@@ -1,0 +1,1 @@
+{"idea": 338, "task": "WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.36750612875265604, "acc": 0.9665071770334929, "tag": "Bayesian LR C=5.62341", "val_bits": 0.31557020353381293, "seconds": 10.624564170837402, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 617, "task": "CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.14638508501362593, "acc": 0.967741935483871, "tag": "CV5-Union [char95:0.42,ricci:0.30,LR:0.13,dense:0.07,q85:0.07,tot:0.01]", "val_bits": 0.2821180760445668, "seconds": 540.4249906539917, "device": "cpu"}

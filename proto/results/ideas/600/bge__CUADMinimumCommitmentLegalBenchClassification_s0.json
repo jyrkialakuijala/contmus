@@ -1,0 +1,1 @@
+{"idea": 600, "task": "CUADMinimumCommitmentLegalBenchClassification", "split": 0, "bits": 0.28700969158491324, "acc": 0.9203084832904884, "tag": "C=100 Cc=1 γ₂=20 a=0.003 sobolev", "val_bits": 0.24273336678173738, "seconds": 77.78553628921509, "device": "cpu"}

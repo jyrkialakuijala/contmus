@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.0257333736858936, "acc": 0.5133333333333333, "tag": "CV5-Stacking-Champ [dense:0.73,LR:0.07,lda:0.02,tot:0.18]", "val_bits": 0.9185219827387728, "seconds": 477.3090205192566, "device": "cpu"}

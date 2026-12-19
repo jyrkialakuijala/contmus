@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "FrenkEnClassification.v2", "split": 0, "bits": 0.7881939219263563, "acc": 0.729, "tag": "SVM-BMA (G=15, neff=5.7)", "val_bits": 0.7871878863165207, "seconds": 5.951366662979126, "device": "cpu"}

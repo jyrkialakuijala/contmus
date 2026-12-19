@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "CUADRenewalTermLegalBenchClassification", "split": 0, "bits": 0.1746409145562556, "acc": 0.9642857142857143, "tag": "CV5-Stacking-Champ [dense:0.51,LR:0.28,lda:0.07,tot:0.14]", "val_bits": 0.18992283804997595, "seconds": 446.7990143299103, "device": "cpu"}

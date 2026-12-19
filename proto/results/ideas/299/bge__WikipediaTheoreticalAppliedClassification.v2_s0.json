@@ -1,0 +1,1 @@
+{"idea": 299, "task": "WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 1.123323648149582, "acc": 0.525, "tag": "hashed context model", "val_bits": 1.0234852488033273, "seconds": 0.105621337890625, "device": "cpu"}

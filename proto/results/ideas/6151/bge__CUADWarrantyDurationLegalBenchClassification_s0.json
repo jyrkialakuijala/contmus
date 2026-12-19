@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "CUADWarrantyDurationLegalBenchClassification", "split": 0, "bits": 0.15366865362512885, "acc": 0.9631901840490797, "tag": "CV5-ScaleDep-Champ [dense:0.57,LR:0.41,sdep-lda:0.01,sdep-tot:0.01]", "val_bits": 0.12655497697437437, "seconds": 561.1588544845581, "device": "cpu"}

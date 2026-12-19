@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.5823844451171891, "acc": 0.818, "tag": "CV5-Stacking-Champ [dense:0.93,LR:0.04,lda:0.01,tot:0.01]", "val_bits": 0.5801233094390409, "seconds": 898.4538373947144, "device": "cpu"}

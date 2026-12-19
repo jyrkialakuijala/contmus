@@ -1,0 +1,1 @@
+{"idea": 605, "task": "NewsClassification.v2", "split": 0, "bits": 0.42282928693155863, "acc": 0.914, "tag": "ALO-BMA w_sslr=1", "val_bits": 0.46541229978190723, "seconds": 169.25847673416138, "device": "cpu"}

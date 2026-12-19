@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "EmotionClassification.v2", "split": 0, "bits": 1.3041414558971829, "acc": 0.664, "tag": "Active-LDA-BMA [dense:0.98,LR:0.01,tot(.1,.25):0.01]", "val_bits": 1.333547641938384, "seconds": 903.6215577125549, "device": "cpu"}

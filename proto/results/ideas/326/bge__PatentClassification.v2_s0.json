@@ -1,0 +1,1 @@
+{"idea": 326, "task": "PatentClassification.v2", "split": 0, "bits": 1.870000159594371, "acc": 0.56, "tag": "GPC RBF (64 PCs)", "val_bits": 1.722257576287617, "seconds": 47.58239126205444, "device": "cpu"}

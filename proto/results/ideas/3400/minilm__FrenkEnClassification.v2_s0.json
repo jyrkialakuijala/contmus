@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "minilm/FrenkEnClassification.v2", "split": 0, "bits": 0.8206494786968378, "acc": 0.707, "tag": "Bagged-LR-BMA (G=21, neff=2.4)", "val_bits": 0.857757790067732, "seconds": 238.0624451637268, "device": "cuda"}

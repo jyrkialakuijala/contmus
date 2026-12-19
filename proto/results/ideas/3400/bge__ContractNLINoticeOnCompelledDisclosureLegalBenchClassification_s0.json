@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "ContractNLINoticeOnCompelledDisclosureLegalBenchClassification", "split": 0, "bits": 0.20542501268886287, "acc": 0.9466666666666667, "tag": "Bagged-LR-BMA (G=21, neff=9.5)", "val_bits": 0.3319082737830219, "seconds": 138.22437572479248, "device": "cpu"}

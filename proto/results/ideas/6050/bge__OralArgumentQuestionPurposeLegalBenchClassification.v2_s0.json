@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.242962683857777, "acc": 0.43670886075949367, "tag": "CV5-Full-BMA [dense:0.95,LR:0.05]", "val_bits": 2.0993495600250016, "seconds": 444.65669560432434, "device": "cpu"}

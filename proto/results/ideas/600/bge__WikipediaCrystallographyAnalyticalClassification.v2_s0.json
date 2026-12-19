@@ -1,0 +1,1 @@
+{"idea": 600, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.030619272103092794, "acc": 0.993103448275862, "tag": "C=1000 Cc=1 γ₂=4 a=0.001 sobolev", "val_bits": 0.03423650731677779, "seconds": 68.02517986297607, "device": "cpu"}

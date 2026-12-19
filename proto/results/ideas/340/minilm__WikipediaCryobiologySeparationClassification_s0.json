@@ -1,0 +1,1 @@
+{"idea": 340, "task": "minilm/WikipediaCryobiologySeparationClassification", "split": 0, "bits": 0.15330036474226408, "acc": 0.9690721649484536, "tag": "bagged LR C=177.828", "val_bits": 0.22911323181876805, "seconds": 223.4570872783661, "device": "cuda"}

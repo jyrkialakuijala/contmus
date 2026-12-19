@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "ArxivClassification.v2", "split": 0, "bits": 0.8620542702781937, "acc": 0.821, "tag": "SVM-BMA (G=15, neff=3.0)", "val_bits": 0.9785501427112812, "seconds": 7.489873170852661, "device": "cpu"}

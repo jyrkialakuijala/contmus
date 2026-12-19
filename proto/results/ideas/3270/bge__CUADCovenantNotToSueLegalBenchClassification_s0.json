@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "CUADCovenantNotToSueLegalBenchClassification", "split": 0, "bits": 0.3283590844470368, "acc": 0.910828025477707, "tag": "SVM-BMA (G=15, neff=6.5)", "val_bits": 0.2724890123644692, "seconds": 0.328143835067749, "device": "cpu"}

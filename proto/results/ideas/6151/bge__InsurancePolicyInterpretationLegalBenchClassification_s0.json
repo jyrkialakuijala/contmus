@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 1.8119329271841005, "acc": 0.3188405797101449, "tag": "CV5-ScaleDep-Champ [dense:0.06,LR:0.94,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 1.4425513611650556, "seconds": 668.2134778499603, "device": "cpu"}

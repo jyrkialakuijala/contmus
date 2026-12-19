@@ -1,0 +1,1 @@
+{"idea": 605, "task": "ImdbClassification.v2", "split": 0, "bits": 0.29857382109439495, "acc": 0.919, "tag": "ALO-BMA w_sslr=1", "val_bits": 0.28376278168237223, "seconds": 61.84069800376892, "device": "cpu"}

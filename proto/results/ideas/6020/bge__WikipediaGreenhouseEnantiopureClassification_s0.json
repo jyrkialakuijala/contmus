@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "WikipediaGreenhouseEnantiopureClassification", "split": 0, "bits": 0.022860529825285546, "acc": 0.9947183098591549, "tag": "Active-LDA-BMA [LR:0.50,dense:0.36,lda(.3,.5):0.07]", "val_bits": 0.017208841011537624, "seconds": 246.14343738555908, "device": "cpu"}

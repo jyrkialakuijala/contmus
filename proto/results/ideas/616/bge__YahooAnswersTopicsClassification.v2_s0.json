@@ -1,0 +1,1 @@
+{"idea": 616, "task": "YahooAnswersTopicsClassification.v2", "split": 0, "bits": 1.6781933981119497, "acc": 0.634, "tag": "CV5-8020-Prod [dense:0.71,q85:0.29]", "val_bits": 1.7531098536152265, "seconds": 641.0182871818542, "device": "cpu"}

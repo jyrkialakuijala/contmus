@@ -1,0 +1,1 @@
+{"idea": 299, "task": "CUADRofrRofoRofnLegalBenchClassification", "split": 0, "bits": 0.968243862057639, "acc": 0.6264367816091954, "tag": "hashed context model", "val_bits": 1.0806687360000085, "seconds": 0.05194544792175293, "device": "cpu"}

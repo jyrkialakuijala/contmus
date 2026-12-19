@@ -1,0 +1,1 @@
+{"idea": 508, "task": "NewsClassification.v2", "split": 0, "bits": 0.40615919683651736, "acc": 0.914, "tag": "portfolio-BMA-inductive [269:0.28,95:0.22,ref:0.20]", "val_bits": 0.4741878199382426, "seconds": 711.5099589824677, "device": "cpu"}

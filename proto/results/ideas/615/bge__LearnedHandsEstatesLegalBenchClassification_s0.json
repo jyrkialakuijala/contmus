@@ -1,0 +1,1 @@
+{"idea": 615, "task": "LearnedHandsEstatesLegalBenchClassification", "split": 0, "bits": 0.21168455726541763, "acc": 0.9456521739130435, "tag": "CV5-TrackA-Champ [dense:0.77,LR:0.21,lda:0.01,tot:0.01]", "val_bits": 0.3683120714536866, "seconds": 366.80945777893066, "device": "cpu"}

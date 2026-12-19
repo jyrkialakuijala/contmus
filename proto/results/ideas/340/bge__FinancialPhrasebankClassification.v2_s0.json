@@ -1,0 +1,1 @@
+{"idea": 340, "task": "FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.28190662538776734, "acc": 0.935, "tag": "bagged LR C=562.341", "val_bits": 0.1941916961593198, "seconds": 321.4446783065796, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "minilm/LearnedHandsDivorceLegalBenchClassification", "split": 0, "bits": 0.546627427727581, "acc": 0.8205128205128205, "tag": "SVM-BMA (G=15, neff=3.5)", "val_bits": 0.4160845451902759, "seconds": 0.9131553173065186, "device": "cuda"}

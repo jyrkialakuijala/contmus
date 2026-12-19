@@ -1,0 +1,1 @@
+{"idea": 508, "task": "TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.30977714640640713, "acc": 0.9285714285714286, "tag": "portfolio-BMA-inductive [95:0.21,269:0.18,LR:0.18]", "val_bits": 0.14948514427362303, "seconds": 360.7610499858856, "device": "cpu"}

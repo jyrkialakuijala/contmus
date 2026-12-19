@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/CUADAntiAssignmentLegalBenchClassification", "split": 0, "bits": 0.3603531721152082, "acc": 0.9117147707979627, "tag": "kNN-LR-mix-BMA (G=22, neff=2.3)", "val_bits": 0.09059735966585987, "seconds": 14.053694248199463, "device": "cuda"}

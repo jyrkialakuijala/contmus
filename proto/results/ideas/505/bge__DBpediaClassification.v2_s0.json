@@ -1,0 +1,1 @@
+{"idea": 505, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.19750429199498823, "acc": 0.96, "tag": "portfolio-BMA [269:0.78,93:0.15,270:0.05]", "val_bits": 0.20634706306697292, "seconds": 1829.7458295822144, "device": "cpu"}

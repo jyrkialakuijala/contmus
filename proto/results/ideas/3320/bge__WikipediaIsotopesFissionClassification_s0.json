@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.14024999550372771, "acc": 0.9617224880382775, "tag": "MLP-BMA (G=16, neff=15.7)", "val_bits": 0.06599259661836121, "seconds": 4.649221897125244, "device": "cpu"}

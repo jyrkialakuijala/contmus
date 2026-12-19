@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/SDSGlovesClassification.v2", "split": 0, "bits": 0.048350355634182, "acc": 0.995, "tag": "Bayesian-LR-BMA (G=21, neff=8.1)", "val_bits": 0.0942575541841291, "seconds": 8.773479700088501, "device": "cuda"}

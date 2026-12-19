@@ -1,0 +1,1 @@
+{"idea": 605, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.03259613405470111, "acc": 0.9944827586206897, "tag": "ALO-BMA w_sslr=1", "val_bits": 0.04484367868992815, "seconds": 82.38028597831726, "device": "cpu"}

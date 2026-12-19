@@ -1,0 +1,1 @@
+{"idea": 616, "task": "PatentClassification.v2", "split": 0, "bits": 1.7062358101075465, "acc": 0.598, "tag": "CV5-8020-Prod [char95:0.99]", "val_bits": 1.5402746624257466, "seconds": 1086.0152041912079, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 617, "task": "WikipediaLuminescenceClassification", "split": 0, "bits": 0.10578436102168993, "acc": 0.9707317073170731, "tag": "CV5-Union [ricci:0.81,char95:0.08,LR:0.07,q85:0.02,dense:0.02,lda:0.01]", "val_bits": 0.039430468189433965, "seconds": 569.7410469055176, "device": "cpu"}

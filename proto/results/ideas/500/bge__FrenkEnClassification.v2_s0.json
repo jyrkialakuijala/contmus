@@ -1,0 +1,1 @@
+{"idea": 500, "task": "FrenkEnClassification.v2", "split": 0, "bits": 0.7987746911314179, "acc": 0.721, "tag": "C=0.3 Cc=0.03 T=1.25 a=0.003 269+95", "val_bits": 0.839966746422913, "seconds": 205.80620789527893, "device": "cpu"}

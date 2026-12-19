@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/YelpReviewFullClassification.v2", "split": 0, "bits": 2.0172134724379536, "acc": 0.375, "tag": "GBT-BMA (G=12, neff=1.2)", "val_bits": 2.025785834328477, "seconds": 13.784152507781982, "device": "cuda"}

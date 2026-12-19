@@ -1,0 +1,1 @@
+{"idea": 508, "task": "minilm/LearnedHandsDivorceLegalBenchClassification", "split": 0, "bits": 0.46267642978363854, "acc": 0.8846153846153846, "tag": "portfolio-BMA-inductive [269:0.46,93:0.22,ref:0.09]", "val_bits": 0.3612604659774386, "seconds": 6856.198930263519, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 299, "task": "SDSEyeProtectionClassification.v2", "split": 0, "bits": 3.219524124437103e-19, "acc": 1.0, "tag": "hashed context model", "val_bits": -0.0, "seconds": 0.11135482788085938, "device": "cpu"}

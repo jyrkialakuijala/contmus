@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.27606944625828533, "acc": 0.9288025889967637, "tag": "CV5-ScaleDep-Champ [dense:1.00,LR:0.00,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 0.35797361100062647, "seconds": 650.3212797641754, "device": "cpu"}

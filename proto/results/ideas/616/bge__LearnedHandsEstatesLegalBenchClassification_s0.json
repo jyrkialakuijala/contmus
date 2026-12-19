@@ -1,0 +1,1 @@
+{"idea": 616, "task": "LearnedHandsEstatesLegalBenchClassification", "split": 0, "bits": 0.18762365385825291, "acc": 0.9565217391304348, "tag": "CV5-8020-Prod [char95:0.52,dense:0.23,q85:0.18,LR:0.07]", "val_bits": 0.3508303335922531, "seconds": 503.3298752307892, "device": "cpu"}

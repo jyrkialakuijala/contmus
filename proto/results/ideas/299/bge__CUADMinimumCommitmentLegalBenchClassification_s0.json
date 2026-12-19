@@ -1,0 +1,1 @@
+{"idea": 299, "task": "CUADMinimumCommitmentLegalBenchClassification", "split": 0, "bits": 1.0237084621969401, "acc": 0.5989717223650386, "tag": "hashed context model", "val_bits": 0.8807391984944465, "seconds": 0.05900692939758301, "device": "cpu"}

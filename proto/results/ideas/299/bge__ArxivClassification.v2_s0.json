@@ -1,0 +1,1 @@
+{"idea": 299, "task": "ArxivClassification.v2", "split": 0, "bits": 3.2079379217348123, "acc": 0.256, "tag": "hashed context model", "val_bits": 3.191843797090918, "seconds": 0.14330673217773438, "device": "cpu"}

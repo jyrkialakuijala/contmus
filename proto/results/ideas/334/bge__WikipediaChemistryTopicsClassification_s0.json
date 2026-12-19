@@ -1,0 +1,1 @@
+{"idea": 334, "task": "WikipediaChemistryTopicsClassification", "split": 0, "bits": 0.18873382631442726, "acc": 0.961, "tag": "2-LR mixture C=1000", "val_bits": 0.17450926277499101, "seconds": 3.034406900405884, "device": "cpu"}

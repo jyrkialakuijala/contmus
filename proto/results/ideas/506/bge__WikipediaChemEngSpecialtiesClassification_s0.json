@@ -1,0 +1,1 @@
+{"idea": 506, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.2508052810489572, "acc": 0.9352750809061489, "tag": "all-BMA [504-cat:0.75,504-own:0.25]", "val_bits": 0.23935025693210185, "seconds": 569.709242105484, "device": "cpu"}

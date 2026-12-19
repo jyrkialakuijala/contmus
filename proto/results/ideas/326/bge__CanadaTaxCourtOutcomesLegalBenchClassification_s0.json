@@ -1,0 +1,1 @@
+{"idea": 326, "task": "CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.4457355957167614, "acc": 0.92, "tag": "GPC RBF (32 PCs)", "val_bits": 0.5918779300744607, "seconds": 0.5362899303436279, "device": "cpu"}

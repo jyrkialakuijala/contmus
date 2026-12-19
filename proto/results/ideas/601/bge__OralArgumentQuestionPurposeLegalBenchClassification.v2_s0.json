@@ -1,0 +1,1 @@
+{"idea": 601, "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.366744681854496, "acc": 0.3670886075949367, "tag": "Dirichlet-PPM [LR-BMA:0.53,Dir-1scale:0.42,Dir-PPM:0.05]", "val_bits": 2.365164741210124, "seconds": 7.997760534286499, "device": "cpu"}

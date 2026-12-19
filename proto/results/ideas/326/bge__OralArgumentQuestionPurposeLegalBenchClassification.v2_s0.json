@@ -1,0 +1,1 @@
+{"idea": 326, "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.39594448256778, "acc": 0.3860759493670886, "tag": "GPC RBF (64 PCs)", "val_bits": 2.351755794105641, "seconds": 1.7820446491241455, "device": "cpu"}

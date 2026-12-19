@@ -1,0 +1,1 @@
+{"idea": 326, "task": "HUMEEmotionClassification", "split": 0, "bits": 1.4286251887164867, "acc": 0.631, "tag": "GPC RBF (32 PCs)", "val_bits": 1.2908395953288327, "seconds": 31.45776605606079, "device": "cpu"}

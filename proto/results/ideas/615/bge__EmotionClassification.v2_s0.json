@@ -1,0 +1,1 @@
+{"idea": 615, "task": "EmotionClassification.v2", "split": 0, "bits": 1.245519974501867, "acc": 0.677, "tag": "CV5-TrackA-Champ [dense:0.81,LR:0.00,lda:0.00,tot:0.19]", "val_bits": 1.265443411898787, "seconds": 908.2693803310394, "device": "cpu"}

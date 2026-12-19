@@ -1,0 +1,1 @@
+{"idea": 299, "task": "NewsClassification.v2", "split": 0, "bits": 1.89916427349189, "acc": 0.399, "tag": "hashed context model", "val_bits": 1.9549587536091142, "seconds": 0.10344195365905762, "device": "cpu"}

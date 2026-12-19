@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "LearnedHandsEmploymentLegalBenchClassification", "split": 0, "bits": 0.12374052760729072, "acc": 0.9776536312849162, "tag": "Active-LDA-BMA [tot(.1,.25):0.47,dense:0.25,LR:0.13]", "val_bits": 0.1473742894860624, "seconds": 308.7833619117737, "device": "cpu"}

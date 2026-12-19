@@ -1,0 +1,1 @@
+{"idea": 617, "task": "TweetTopicSingleClassification.v2", "split": 0, "bits": 0.5184870392261555, "acc": 0.872, "tag": "CV5-Union [ricci:0.97,char95:0.02,dense:0.01]", "val_bits": 0.597399654147843, "seconds": 749.2890400886536, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 600, "task": "CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.18730261061699943, "acc": 0.967741935483871, "tag": "C=0.03 Cc=1 γ₂=4 a=0.001 sobolev", "val_bits": 0.29472662659230325, "seconds": 49.223472356796265, "device": "cpu"}

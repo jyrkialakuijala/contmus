@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 1.2422134014645094, "acc": 0.7176470588235294, "tag": "MLP-BMA (G=16, neff=14.8)", "val_bits": 0.21328234984200906, "seconds": 4.035061836242676, "device": "cpu"}

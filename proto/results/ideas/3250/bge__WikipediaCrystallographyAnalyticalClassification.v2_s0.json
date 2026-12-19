@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.033807331248331234, "acc": 0.993103448275862, "tag": "kNN-LR-mix-BMA (G=22, neff=2.6)", "val_bits": 0.03964280977112442, "seconds": 15.368209838867188, "device": "cpu"}

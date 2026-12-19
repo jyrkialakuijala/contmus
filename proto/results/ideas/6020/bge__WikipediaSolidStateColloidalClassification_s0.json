@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "WikipediaSolidStateColloidalClassification", "split": 0, "bits": 0.14265351716954722, "acc": 0.965, "tag": "Active-LDA-BMA [dense:1.00,tot(.1,.25):0.00,lda(.3,.5):0.00]", "val_bits": 0.1520534733320402, "seconds": 475.0845146179199, "device": "cpu"}

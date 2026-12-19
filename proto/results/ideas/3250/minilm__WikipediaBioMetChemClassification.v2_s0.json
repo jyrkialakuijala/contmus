@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/WikipediaBioMetChemClassification.v2", "split": 0, "bits": 0.01737023838103717, "acc": 0.996, "tag": "kNN-LR-mix-BMA (G=22, neff=2.9)", "val_bits": 0.0175973691657976, "seconds": 16.764787912368774, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "split": 0, "bits": 0.354712359531036, "acc": 0.9190283400809717, "tag": "GBT-BMA (G=12, neff=3.2)", "val_bits": 0.15827191983221586, "seconds": 1.9857311248779297, "device": "cpu"}

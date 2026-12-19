@@ -1,0 +1,1 @@
+{"idea": 615, "task": "CUADWarrantyDurationLegalBenchClassification", "split": 0, "bits": 0.15375466602289312, "acc": 0.9631901840490797, "tag": "CV5-TrackA-Champ [dense:0.57,LR:0.42,lda:0.01,tot:0.01]", "val_bits": 0.12656607799742522, "seconds": 396.4065840244293, "device": "cpu"}

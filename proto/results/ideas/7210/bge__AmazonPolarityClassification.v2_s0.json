@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "AmazonPolarityClassification.v2", "split": 0, "bits": 0.19442218604032152, "acc": 0.946, "tag": "CV5-LR-BMA neff=1.6", "val_bits": 0.18561141458088448, "seconds": 18.22628688812256, "device": "cpu"}

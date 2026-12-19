@@ -1,0 +1,1 @@
+{"idea": 338, "task": "minilm/TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 0.990938250690047, "acc": 0.5529411764705883, "tag": "Bayesian LR C=10", "val_bits": 0.7722782918878321, "seconds": 15.175148725509644, "device": "cuda"}

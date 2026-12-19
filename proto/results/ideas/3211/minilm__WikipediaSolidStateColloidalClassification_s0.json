@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/WikipediaSolidStateColloidalClassification", "split": 0, "bits": 0.30477813967588624, "acc": 0.918, "tag": "GBT-BMA (G=12, neff=1.8)", "val_bits": 0.28054864543701663, "seconds": 4.731117010116577, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.3451305345986436, "acc": 0.9107142857142857, "tag": "SVM-BMA (G=15, neff=14.3)", "val_bits": 0.31335542536502115, "seconds": 0.2202448844909668, "device": "cpu"}

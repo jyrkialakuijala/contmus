@@ -1,0 +1,1 @@
+{"idea": 338, "task": "ContractNLINoLicensingLegalBenchClassification", "split": 0, "bits": 0.5144492340203666, "acc": 0.9411764705882353, "tag": "Bayesian LR C=10", "val_bits": 0.6297245924322143, "seconds": 6.4591522216796875, "device": "cpu"}

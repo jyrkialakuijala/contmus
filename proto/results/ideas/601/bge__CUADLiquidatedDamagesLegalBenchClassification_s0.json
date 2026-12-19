@@ -1,0 +1,1 @@
+{"idea": 601, "task": "CUADLiquidatedDamagesLegalBenchClassification", "split": 0, "bits": 0.3141089445003224, "acc": 0.9646017699115044, "tag": "Dirichlet-PPM [LR-BMA:0.42,Dir-1scale:0.43,Dir-PPM:0.15]", "val_bits": 0.4468603969532868, "seconds": 9.273130655288696, "device": "cpu"}

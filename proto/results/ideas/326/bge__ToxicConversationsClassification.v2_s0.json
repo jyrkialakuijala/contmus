@@ -1,0 +1,1 @@
+{"idea": 326, "task": "ToxicConversationsClassification.v2", "split": 0, "bits": 0.3638778492413169, "acc": 0.916, "tag": "GPC RBF (64 PCs)", "val_bits": 0.3489386653062999, "seconds": 11.031513214111328, "device": "cpu"}

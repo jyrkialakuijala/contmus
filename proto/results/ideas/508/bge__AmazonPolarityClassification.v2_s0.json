@@ -1,0 +1,1 @@
+{"idea": 508, "task": "AmazonPolarityClassification.v2", "split": 0, "bits": 0.17813058168791412, "acc": 0.956, "tag": "portfolio-BMA-inductive [269:0.21,93:0.21,ref:0.19]", "val_bits": 0.20366556478479853, "seconds": 600.072692155838, "device": "cpu"}

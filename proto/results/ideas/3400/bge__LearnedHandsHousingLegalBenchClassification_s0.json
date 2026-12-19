@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "LearnedHandsHousingLegalBenchClassification", "split": 0, "bits": 0.30536834429526793, "acc": 0.936, "tag": "Bagged-LR-BMA (G=21, neff=8.4)", "val_bits": 0.1664968571264775, "seconds": 185.8328151702881, "device": "cpu"}

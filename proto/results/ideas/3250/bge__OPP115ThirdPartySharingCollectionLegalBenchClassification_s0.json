@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "OPP115ThirdPartySharingCollectionLegalBenchClassification", "split": 0, "bits": 0.5101150795951116, "acc": 0.8485607008760951, "tag": "kNN-LR-mix-BMA (G=22, neff=4.5)", "val_bits": 0.38273934207471705, "seconds": 71.30876612663269, "device": "cpu"}

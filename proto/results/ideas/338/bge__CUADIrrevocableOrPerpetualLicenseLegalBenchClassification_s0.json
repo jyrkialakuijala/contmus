@@ -1,0 +1,1 @@
+{"idea": 338, "task": "CUADIrrevocableOrPerpetualLicenseLegalBenchClassification", "split": 0, "bits": 0.4160801763707464, "acc": 0.951048951048951, "tag": "Bayesian LR C=5.62341", "val_bits": 0.361563711460324, "seconds": 4.86467981338501, "device": "cpu"}

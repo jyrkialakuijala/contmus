@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "PatentClassification.v2", "split": 0, "bits": 1.7320727475813769, "acc": 0.588, "tag": "CV5-Full-BMA [dense:1.00,LR:0.00]", "val_bits": 1.5489147377274226, "seconds": 611.7558987140656, "device": "cpu"}

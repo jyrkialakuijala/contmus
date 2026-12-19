@@ -1,0 +1,1 @@
+{"idea": 615, "task": "WikipediaCryobiologySeparationClassification", "split": 0, "bits": 0.08314956934848594, "acc": 0.9828178694158075, "tag": "CV5-TrackA-Champ [dense:1.00,LR:0.00,lda:0.00,tot:0.00]", "val_bits": 0.15106885300371214, "seconds": 780.9898357391357, "device": "cpu"}

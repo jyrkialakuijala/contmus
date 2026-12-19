@@ -1,0 +1,1 @@
+{"idea": 338, "task": "Diversity3LegalBenchClassification", "split": 0, "bits": 0.7864640292044609, "acc": 0.803921568627451, "tag": "Bayesian LR C=316.228", "val_bits": 0.704076360490775, "seconds": 4.858588933944702, "device": "cpu"}

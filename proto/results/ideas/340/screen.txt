@@ -1,0 +1,1 @@
+0 not screened (Track D external baseline — always run on both encoders)

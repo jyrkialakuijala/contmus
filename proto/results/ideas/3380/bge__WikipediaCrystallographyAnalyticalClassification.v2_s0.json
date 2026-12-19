@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.1799918094819564, "acc": 0.9903448275862069, "tag": "Bayesian-LR-BMA (G=21, neff=2.8)", "val_bits": 0.20232346851291813, "seconds": 16.2151837348938, "device": "cpu"}

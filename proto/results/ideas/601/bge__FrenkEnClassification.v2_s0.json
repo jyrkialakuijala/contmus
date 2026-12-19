@@ -1,0 +1,1 @@
+{"idea": 601, "task": "FrenkEnClassification.v2", "split": 0, "bits": 0.7971396747867789, "acc": 0.724, "tag": "Dirichlet-PPM [LR-BMA:0.61,Dir-1scale:0.38,Dir-PPM:0.01]", "val_bits": 0.8311267143353934, "seconds": 17.368399620056152, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 507, "task": "CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.19143127645683802, "acc": 0.967741935483871, "tag": "C=0.03 Cc=1 T=1.5 a=0.001 93+95+270 inductive per-bank", "val_bits": 0.3061622233733189, "seconds": 178.39487028121948, "device": "cpu"}

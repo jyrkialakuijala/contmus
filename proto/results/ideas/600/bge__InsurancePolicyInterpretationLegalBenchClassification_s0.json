@@ -1,0 +1,1 @@
+{"idea": 600, "task": "InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 1.91785136634429, "acc": 0.42028985507246375, "tag": "C=1 Cc=0.03 γ₂=20 a=0.003 sobolev", "val_bits": 1.659893162863356, "seconds": 81.90692353248596, "device": "cpu"}

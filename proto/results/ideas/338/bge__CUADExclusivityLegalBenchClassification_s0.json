@@ -1,0 +1,1 @@
+{"idea": 338, "task": "CUADExclusivityLegalBenchClassification", "split": 0, "bits": 0.5743266452428576, "acc": 0.8802083333333334, "tag": "Bayesian LR C=5.62341", "val_bits": 0.5046323746871032, "seconds": 6.017014026641846, "device": "cpu"}

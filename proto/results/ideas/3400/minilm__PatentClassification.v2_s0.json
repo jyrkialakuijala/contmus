@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "minilm/PatentClassification.v2", "split": 0, "bits": 1.9970157435213185, "acc": 0.507, "tag": "Bagged-LR-BMA (G=21, neff=1.8)", "val_bits": 1.8976217739253871, "seconds": 233.90047574043274, "device": "cuda"}

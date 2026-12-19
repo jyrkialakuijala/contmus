@@ -1,0 +1,1 @@
+{"idea": 340, "task": "minilm/WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.09117906199311988, "acc": 0.9779310344827586, "tag": "bagged LR C=3162.28", "val_bits": 0.047728885741442226, "seconds": 225.98577761650085, "device": "cuda"}

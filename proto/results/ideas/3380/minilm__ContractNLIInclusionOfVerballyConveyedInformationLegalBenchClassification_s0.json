@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification", "split": 0, "bits": 0.6742729421891661, "acc": 0.8513513513513513, "tag": "Bayesian-LR-BMA (G=21, neff=10.6)", "val_bits": 0.6926769866323099, "seconds": 7.524187326431274, "device": "cuda"}

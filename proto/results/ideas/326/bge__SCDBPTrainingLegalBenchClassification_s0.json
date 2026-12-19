@@ -1,0 +1,1 @@
+{"idea": 326, "task": "SCDBPTrainingLegalBenchClassification", "split": 0, "bits": 0.7868768515081669, "acc": 0.7319587628865979, "tag": "GPC RBF (64 PCs)", "val_bits": 0.8693576111081559, "seconds": 0.6449754238128662, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 338, "task": "minilm/WikipediaGreenhouseEnantiopureClassification", "split": 0, "bits": 0.13511502630306732, "acc": 0.9929577464788732, "tag": "Bayesian LR C=3.16228", "val_bits": 0.1460004554958096, "seconds": 6.141829967498779, "device": "cuda"}

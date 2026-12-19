@@ -1,0 +1,1 @@
+{"idea": 500, "task": "ContractNLINoticeOnCompelledDisclosureLegalBenchClassification", "split": 0, "bits": 0.07734026195448852, "acc": 0.9733333333333334, "tag": "C=1000 Cc=0.03 T=1.25 a=0.003 269+95", "val_bits": 0.2542223511743231, "seconds": 143.57476210594177, "device": "cpu"}

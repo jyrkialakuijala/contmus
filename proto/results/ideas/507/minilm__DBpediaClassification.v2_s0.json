@@ -1,0 +1,1 @@
+{"idea": 507, "task": "minilm/DBpediaClassification.v2", "split": 0, "bits": 0.17573529739904695, "acc": 0.963, "tag": "C=10 Cc=1 T=1.5 a=0.001 93+95+270 inductive per-bank", "val_bits": 0.21954967065927608, "seconds": 1235.847398519516, "device": "cuda"}

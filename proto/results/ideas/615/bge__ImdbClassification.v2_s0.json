@@ -1,0 +1,1 @@
+{"idea": 615, "task": "ImdbClassification.v2", "split": 0, "bits": 0.2974855292457302, "acc": 0.915, "tag": "CV5-TrackA-Champ [dense:0.98,LR:0.02,lda:0.00,tot:0.00]", "val_bits": 0.2792939958642038, "seconds": 442.96156764030457, "device": "cpu"}

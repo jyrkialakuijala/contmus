@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "CUADCovenantNotToSueLegalBenchClassification", "split": 0, "bits": 0.2807607444402167, "acc": 0.9171974522292994, "tag": "CV5-ScaleDep-Champ [dense:0.61,LR:0.15,sdep-lda:0.18,sdep-tot:0.07]", "val_bits": 0.27030615780191525, "seconds": 459.0963523387909, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 617, "task": "LearnedHandsTrafficLegalBenchClassification", "split": 0, "bits": 0.1800449203158049, "acc": 0.9608540925266904, "tag": "CV5-Union [char95:0.45,LR:0.20,dense:0.16,q85:0.15,ricci:0.03,lda:0.01,tot:0.01]", "val_bits": 0.12762112710963885, "seconds": 619.7774345874786, "device": "cpu"}

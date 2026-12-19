@@ -1,0 +1,1 @@
+{"idea": 340, "task": "minilm/OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "split": 0, "bits": 0.35361444101063855, "acc": 0.9230769230769231, "tag": "bagged LR C=316.228", "val_bits": 0.21814312263793542, "seconds": 222.07562518119812, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 340, "task": "minilm/DBpediaClassification.v2", "split": 0, "bits": 0.2590068874472978, "acc": 0.947, "tag": "bagged LR C=3162.28", "val_bits": 0.3441865370034426, "seconds": 227.14745354652405, "device": "cuda"}

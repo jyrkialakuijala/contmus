@@ -1,0 +1,1 @@
+{"idea": 601, "task": "TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.0886201007514547, "acc": 0.657, "tag": "Dirichlet-PPM [LR-BMA:0.98,Dir-1scale:0.02,Dir-PPM:0.00]", "val_bits": 1.0841864686903724, "seconds": 13.616364240646362, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 601, "task": "WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.12605064476752012, "acc": 0.975609756097561, "tag": "Dirichlet-PPM [LR-BMA:0.03,Dir-1scale:0.97,Dir-PPM:0.01]", "val_bits": 0.11804024471343116, "seconds": 4.456571340560913, "device": "cpu"}

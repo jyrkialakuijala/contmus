@@ -1,0 +1,1 @@
+{"idea": 340, "task": "minilm/ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification", "split": 0, "bits": 0.42379771808038813, "acc": 0.8611111111111112, "tag": "bagged LR C=3162.28", "val_bits": 0.4488123690376503, "seconds": 214.2753038406372, "device": "cuda"}

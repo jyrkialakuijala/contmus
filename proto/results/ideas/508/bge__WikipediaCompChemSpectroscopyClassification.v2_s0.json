@@ -1,0 +1,1 @@
+{"idea": 508, "task": "WikipediaCompChemSpectroscopyClassification.v2", "split": 0, "bits": 0.27597527172028113, "acc": 0.9363636363636364, "tag": "portfolio-BMA-inductive [93:0.62,269:0.24,ref:0.05]", "val_bits": 0.28216224160235215, "seconds": 541.9130127429962, "device": "cpu"}

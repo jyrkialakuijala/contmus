@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 2.03012416362721, "acc": 0.2318840579710145, "tag": "Bagged-LR-BMA (G=21, neff=9.8)", "val_bits": 1.7259776474577353, "seconds": 254.5164041519165, "device": "cpu"}

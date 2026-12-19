@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.5038996609003398, "acc": 0.8709677419354839, "tag": "GBT-BMA (G=12, neff=9.9)", "val_bits": 0.6916235771838736, "seconds": 1.3378288745880127, "device": "cuda"}

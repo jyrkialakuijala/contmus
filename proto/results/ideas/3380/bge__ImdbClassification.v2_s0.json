@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "ImdbClassification.v2", "split": 0, "bits": 0.33561126511486816, "acc": 0.917, "tag": "Bayesian-LR-BMA (G=21, neff=3.0)", "val_bits": 0.2893598553112884, "seconds": 11.932748317718506, "device": "cpu"}

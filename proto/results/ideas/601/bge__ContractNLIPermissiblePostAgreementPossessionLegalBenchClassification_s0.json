@@ -1,0 +1,1 @@
+{"idea": 601, "task": "ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification", "split": 0, "bits": 0.5194774176993563, "acc": 0.85, "tag": "Dirichlet-PPM [LR-BMA:0.66,Dir-1scale:0.29,Dir-PPM:0.05]", "val_bits": 0.2058512759180242, "seconds": 6.04325008392334, "device": "cpu"}

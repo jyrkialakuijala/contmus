@@ -1,0 +1,1 @@
+{"idea": 340, "task": "minilm/LearnedHandsHealthLegalBenchClassification", "split": 0, "bits": 0.4536326738326367, "acc": 0.8620689655172413, "tag": "bagged LR C=31.6228", "val_bits": 0.3723356503324887, "seconds": 227.78748154640198, "device": "cuda"}

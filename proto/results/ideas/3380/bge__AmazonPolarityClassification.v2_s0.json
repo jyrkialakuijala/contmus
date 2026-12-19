@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "AmazonPolarityClassification.v2", "split": 0, "bits": 0.2442187060864414, "acc": 0.955, "tag": "Bayesian-LR-BMA (G=21, neff=2.7)", "val_bits": 0.2709550910182548, "seconds": 18.910988569259644, "device": "cpu"}

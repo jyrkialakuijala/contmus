@@ -1,0 +1,1 @@
+{"idea": 601, "task": "OPP115FirstPartyCollectionUseLegalBenchClassification", "split": 0, "bits": 0.5054376252325449, "acc": 0.858, "tag": "Dirichlet-PPM [LR-BMA:0.76,Dir-1scale:0.24,Dir-PPM:0.00]", "val_bits": 0.5713010046559814, "seconds": 10.225359916687012, "device": "cpu"}

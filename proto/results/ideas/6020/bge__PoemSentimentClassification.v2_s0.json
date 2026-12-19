@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "PoemSentimentClassification.v2", "split": 0, "bits": 0.7265853979218483, "acc": 0.8117001828153565, "tag": "Active-LDA-BMA [dense:0.81,LR:0.18,tot(.1,.25):0.00]", "val_bits": 0.8019536726498412, "seconds": 524.2341184616089, "device": "cpu"}

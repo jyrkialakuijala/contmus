@@ -1,0 +1,1 @@
+{"idea": 326, "task": "PoemSentimentClassification.v2", "split": 0, "bits": 0.8541006453260276, "acc": 0.8062157221206582, "tag": "GPC RBF (64 PCs)", "val_bits": 0.9362751616901893, "seconds": 7.934443950653076, "device": "cpu"}

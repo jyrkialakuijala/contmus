@@ -1,0 +1,1 @@
+{"idea": 616, "task": "CUADWarrantyDurationLegalBenchClassification", "split": 0, "bits": 0.15494699480124444, "acc": 0.9693251533742331, "tag": "CV5-8020-Prod [char95:0.50,LR:0.19,dense:0.18,q85:0.13]", "val_bits": 0.11972136812561397, "seconds": 518.033650636673, "device": "cpu"}

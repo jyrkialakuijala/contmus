@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "OPP115FirstPartyCollectionUseLegalBenchClassification", "split": 0, "bits": 0.5696032743243634, "acc": 0.827, "tag": "GBT-BMA (G=12, neff=1.1)", "val_bits": 0.6261374558945372, "seconds": 2.586519718170166, "device": "cpu"}

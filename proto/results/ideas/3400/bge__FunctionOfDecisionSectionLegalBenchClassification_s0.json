@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "FunctionOfDecisionSectionLegalBenchClassification", "split": 0, "bits": 2.3674885166800403, "acc": 0.35294117647058826, "tag": "Bagged-LR-BMA (G=21, neff=3.8)", "val_bits": 2.3137306993756472, "seconds": 447.4739291667938, "device": "cpu"}

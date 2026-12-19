@@ -1,0 +1,1 @@
+{"idea": 324, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.895002655584353, "acc": 0.875, "tag": "kNN k=10 α=0.1", "val_bits": 0.9988151481009939, "seconds": 0.07554793357849121, "device": "cpu"}

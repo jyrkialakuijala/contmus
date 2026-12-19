@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/WikipediaCompChemSpectroscopyClassification.v2", "split": 0, "bits": 0.37656130539653937, "acc": 0.9018181818181819, "tag": "kNN-LR-mix-BMA (G=22, neff=6.7)", "val_bits": 0.418079090542736, "seconds": 7.881675958633423, "device": "cuda"}

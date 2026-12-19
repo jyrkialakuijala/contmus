@@ -1,0 +1,1 @@
+{"idea": 506, "task": "LearnedHandsHealthLegalBenchClassification", "split": 0, "bits": 0.3981992327759249, "acc": 0.8620689655172413, "tag": "all-BMA [504-own:0.41,504-cat:0.37,LR:0.22]", "val_bits": 0.31771497870495236, "seconds": 311.6608374118805, "device": "cpu"}

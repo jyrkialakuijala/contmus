@@ -1,0 +1,1 @@
+{"idea": 605, "task": "InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 2.6389827736582747, "acc": 0.3333333333333333, "tag": "ALO-BMA w_sslr=1", "val_bits": 1.052091785562702, "seconds": 65.40328979492188, "device": "cpu"}

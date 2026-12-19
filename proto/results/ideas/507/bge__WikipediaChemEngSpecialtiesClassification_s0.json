@@ -1,0 +1,1 @@
+{"idea": 507, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.30031540692827813, "acc": 0.9320388349514563, "tag": "C=10 Cc=1 T=1.5 a=0.001 93+95+270 inductive per-bank", "val_bits": 0.2636804775421487, "seconds": 281.36305594444275, "device": "cpu"}

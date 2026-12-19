@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "FrenkEnClassification.v2", "split": 0, "bits": 0.8048768327137901, "acc": 0.714, "tag": "Bayesian-LR-BMA (G=21, neff=3.6)", "val_bits": 0.843313870327602, "seconds": 10.303936243057251, "device": "cpu"}

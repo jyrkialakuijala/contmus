@@ -1,0 +1,1 @@
+{"idea": 601, "task": "HUMEToxicConversationsClassification", "split": 0, "bits": 0.30453286921879896, "acc": 0.923, "tag": "Dirichlet-PPM [LR-BMA:0.97,Dir-1scale:0.03,Dir-PPM:0.00]", "val_bits": 0.3258395018013177, "seconds": 13.205631494522095, "device": "cpu"}

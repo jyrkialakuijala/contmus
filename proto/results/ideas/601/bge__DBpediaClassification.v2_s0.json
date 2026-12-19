@@ -1,0 +1,1 @@
+{"idea": 601, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.286457172218692, "acc": 0.95, "tag": "Dirichlet-PPM [LR-BMA:1.00,Dir-1scale:0.00,Dir-PPM:0.00]", "val_bits": 0.26368276934285645, "seconds": 32.767988443374634, "device": "cpu"}

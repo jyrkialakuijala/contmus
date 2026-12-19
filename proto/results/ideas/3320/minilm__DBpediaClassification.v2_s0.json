@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "minilm/DBpediaClassification.v2", "split": 0, "bits": 0.2530333701071003, "acc": 0.952, "tag": "MLP-BMA (G=16, neff=6.0)", "val_bits": 0.3096864407420752, "seconds": 3.5149340629577637, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "CUADRenewalTermLegalBenchClassification", "split": 0, "bits": 0.16641817577287066, "acc": 0.9642857142857143, "tag": "CV5-TrackA-v2 [dense:0.36,q85:0.30,LR:0.27,ricci:0.04]", "val_bits": 0.2098432868981672, "seconds": 464.61903738975525, "device": "cpu"}

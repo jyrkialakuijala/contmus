@@ -1,0 +1,1 @@
+{"idea": 299, "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.8383486710013432, "acc": 0.23417721518987342, "tag": "hashed context model", "val_bits": 3.0669622401919727, "seconds": 0.02559661865234375, "device": "cpu"}

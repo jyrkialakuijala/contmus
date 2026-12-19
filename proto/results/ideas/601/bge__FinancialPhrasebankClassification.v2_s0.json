@@ -1,0 +1,1 @@
+{"idea": 601, "task": "FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.2818086029501759, "acc": 0.935, "tag": "Dirichlet-PPM [LR-BMA:1.00,Dir-1scale:0.00,Dir-PPM:0.00]", "val_bits": 0.20242085039959679, "seconds": 14.95828890800476, "device": "cpu"}

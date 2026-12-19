@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "minilm/WikipediaBioMetChemClassification.v2", "split": 0, "bits": 0.02203662976428457, "acc": 0.996, "tag": "SVM-BMA (G=15, neff=5.6)", "val_bits": 0.01997359470264802, "seconds": 5.774006128311157, "device": "cuda"}

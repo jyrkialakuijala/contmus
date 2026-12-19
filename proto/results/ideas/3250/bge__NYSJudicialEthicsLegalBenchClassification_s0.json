@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.0974520557860534, "acc": 0.46, "tag": "kNN-LR-mix-BMA (G=22, neff=13.3)", "val_bits": 1.024657271166245, "seconds": 8.429097414016724, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 616, "task": "ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.2932508094743974, "acc": 0.9156626506024096, "tag": "CV5-8020-Prod [LR:0.37,char95:0.36,dense:0.14,q85:0.13]", "val_bits": 0.297105698052304, "seconds": 574.5316233634949, "device": "cpu"}

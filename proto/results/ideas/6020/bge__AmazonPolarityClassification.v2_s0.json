@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "AmazonPolarityClassification.v2", "split": 0, "bits": 0.1780012561807972, "acc": 0.957, "tag": "Active-LDA-BMA [dense:0.98,LR:0.02,tot(.1,.25):0.00]", "val_bits": 0.20429484748999877, "seconds": 333.8055098056793, "device": "cpu"}

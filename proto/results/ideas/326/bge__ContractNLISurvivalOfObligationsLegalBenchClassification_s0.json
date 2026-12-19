@@ -1,0 +1,1 @@
+{"idea": 326, "task": "ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.371973448838249, "acc": 0.9156626506024096, "tag": "GPC RBF (32 PCs)", "val_bits": 0.23368567784476832, "seconds": 0.36292409896850586, "device": "cpu"}

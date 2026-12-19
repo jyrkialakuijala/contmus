@@ -1,0 +1,1 @@
+{"idea": 338, "task": "CUADRenewalTermLegalBenchClassification", "split": 0, "bits": 0.3834899979911087, "acc": 0.9591836734693877, "tag": "Bayesian LR C=3.16228", "val_bits": 0.3384115810222379, "seconds": 5.690150499343872, "device": "cpu"}

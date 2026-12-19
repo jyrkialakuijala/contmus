@@ -1,0 +1,1 @@
+{"idea": 338, "task": "DBpediaClassification.v2", "split": 0, "bits": 1.4756930996731594, "acc": 0.945, "tag": "Bayesian LR C=5.62341", "val_bits": 1.502767761136638, "seconds": 32.68497824668884, "device": "cpu"}

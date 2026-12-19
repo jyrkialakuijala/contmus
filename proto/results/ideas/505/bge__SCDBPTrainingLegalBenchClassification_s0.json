@@ -1,0 +1,1 @@
+{"idea": 505, "task": "SCDBPTrainingLegalBenchClassification", "split": 0, "bits": 0.7957678840276117, "acc": 0.7422680412371134, "tag": "portfolio-BMA [95:0.71,234:0.06,93:0.05]", "val_bits": 0.7678150295684424, "seconds": 587.3792898654938, "device": "cpu"}

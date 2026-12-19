@@ -1,0 +1,1 @@
+{"idea": 615, "task": "CUADEffectiveDateLegalBenchClassification", "split": 0, "bits": 0.29339072744225886, "acc": 0.9421487603305785, "tag": "CV5-TrackA-Champ [dense:0.34,LR:0.65,lda:0.00,tot:0.01]", "val_bits": 0.11966969269449754, "seconds": 421.8535614013672, "device": "cpu"}

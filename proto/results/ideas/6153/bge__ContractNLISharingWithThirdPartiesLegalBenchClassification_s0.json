@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "ContractNLISharingWithThirdPartiesLegalBenchClassification", "split": 0, "bits": 0.4111383000416007, "acc": 0.8936170212765957, "tag": "CV5-TrackA-v2 [LR:0.32,dense:0.24,q85:0.23,ricci:0.20]", "val_bits": 0.5825979014523597, "seconds": 1291.1285331249237, "device": "cpu"}

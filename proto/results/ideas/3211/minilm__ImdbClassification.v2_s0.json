@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/ImdbClassification.v2", "split": 0, "bits": 0.7976581703625722, "acc": 0.727, "tag": "GBT-BMA (G=12, neff=2.4)", "val_bits": 0.7213966579192028, "seconds": 4.2731616497039795, "device": "cuda"}

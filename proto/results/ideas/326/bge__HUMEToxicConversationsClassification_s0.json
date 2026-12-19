@@ -1,0 +1,1 @@
+{"idea": 326, "task": "HUMEToxicConversationsClassification", "split": 0, "bits": 0.3226456763190414, "acc": 0.918, "tag": "GPC RBF (64 PCs)", "val_bits": 0.32903943523460144, "seconds": 7.8085551261901855, "device": "cpu"}

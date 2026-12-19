@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.2785427015435444, "acc": 0.934, "tag": "Active-LDA-BMA [dense:0.48,LR:0.42,tot(.1,.25):0.10]", "val_bits": 0.19634824464802159, "seconds": 448.26185727119446, "device": "cpu"}

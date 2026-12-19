@@ -1,0 +1,1 @@
+{"idea": 605, "task": "OPP115DataSecurityLegalBenchClassification.v2", "split": 0, "bits": 0.30970931485486325, "acc": 0.9269746646795827, "tag": "ALO-BMA w_sslr=1", "val_bits": 0.39187034672471444, "seconds": 114.93238806724548, "device": "cpu"}

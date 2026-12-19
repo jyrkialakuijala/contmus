@@ -1,0 +1,1 @@
+{"idea": 601, "task": "YelpReviewFullClassification.v2", "split": 0, "bits": 1.4577994539436112, "acc": 0.542, "tag": "Dirichlet-PPM [LR-BMA:1.00,Dir-1scale:0.00,Dir-PPM:0.00]", "val_bits": 1.5005917049451352, "seconds": 17.425118923187256, "device": "cpu"}

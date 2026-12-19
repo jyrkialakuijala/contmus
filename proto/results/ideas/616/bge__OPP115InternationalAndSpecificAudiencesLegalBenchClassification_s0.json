@@ -1,0 +1,1 @@
+{"idea": 616, "task": "OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "split": 0, "bits": 0.24711501952716713, "acc": 0.9433198380566802, "tag": "CV5-8020-Prod [q85:0.45,dense:0.33,char95:0.15,LR:0.07]", "val_bits": 0.26653167603758543, "seconds": 509.3033015727997, "device": "cpu"}

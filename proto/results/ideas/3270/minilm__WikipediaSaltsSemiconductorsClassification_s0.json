@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "minilm/WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.17073782490475434, "acc": 0.9552845528455285, "tag": "SVM-BMA (G=15, neff=4.0)", "val_bits": 0.10434181261161564, "seconds": 1.3666398525238037, "device": "cuda"}

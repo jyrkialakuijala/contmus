@@ -1,0 +1,1 @@
+{"idea": 605, "task": "CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.1333616166601947, "acc": 0.9736842105263158, "tag": "ALO-BMA w_sslr=0.29", "val_bits": 0.1590810947117043, "seconds": 50.007107734680176, "device": "cpu"}

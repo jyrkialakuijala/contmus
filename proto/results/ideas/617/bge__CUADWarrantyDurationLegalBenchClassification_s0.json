@@ -1,0 +1,1 @@
+{"idea": 617, "task": "CUADWarrantyDurationLegalBenchClassification", "split": 0, "bits": 0.14826715189643852, "acc": 0.9754601226993865, "tag": "CV5-Union [char95:0.42,ricci:0.21,LR:0.16,dense:0.12,q85:0.08]", "val_bits": 0.11816248041975638, "seconds": 592.6736307144165, "device": "cpu"}

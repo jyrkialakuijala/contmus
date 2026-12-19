@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "HUMETweetSentimentExtractionClassification", "split": 0, "bits": 1.001371387354255, "acc": 0.683, "tag": "CV5-Full-BMA [dense:1.00,LR:0.00]", "val_bits": 1.0146042980359227, "seconds": 331.6977300643921, "device": "cpu"}

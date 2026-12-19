@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.6974073731576497, "acc": 0.8155339805825242, "tag": "GBT-BMA (G=12, neff=1.5)", "val_bits": 0.6867653499266108, "seconds": 5.0393407344818115, "device": "cuda"}

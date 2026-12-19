@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "TweetTopicSingleClassification.v2", "split": 0, "bits": 0.5240543551198572, "acc": 0.869, "tag": "CV5-ScaleDep-Champ [dense:1.00,LR:0.00,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 0.6028382766603141, "seconds": 811.0861747264862, "device": "cpu"}

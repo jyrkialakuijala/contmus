@@ -1,0 +1,1 @@
+{"idea": 508, "task": "UCCVCommonLawLegalBenchClassification", "split": 0, "bits": 0.7641510184308544, "acc": 0.88, "tag": "portfolio-BMA-inductive [269:0.19,278:0.18,270:0.17]", "val_bits": 0.9325896766268524, "seconds": 441.15031337738037, "device": "cpu"}

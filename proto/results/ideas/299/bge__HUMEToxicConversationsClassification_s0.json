@@ -1,0 +1,1 @@
+{"idea": 299, "task": "HUMEToxicConversationsClassification", "split": 0, "bits": 0.5251603468160604, "acc": 0.888, "tag": "hashed context model", "val_bits": 0.5084337926621265, "seconds": 0.1171119213104248, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 508, "task": "WikipediaCryobiologySeparationClassification", "split": 0, "bits": 0.09426532883038324, "acc": 0.9828178694158075, "tag": "portfolio-BMA-inductive [93:0.37,269:0.34,270:0.10]", "val_bits": 0.18370557046212724, "seconds": 907.445638179779, "device": "cpu"}

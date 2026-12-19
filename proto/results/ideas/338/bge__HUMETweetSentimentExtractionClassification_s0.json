@@ -1,0 +1,1 @@
+{"idea": 338, "task": "HUMETweetSentimentExtractionClassification", "split": 0, "bits": 1.033804506335054, "acc": 0.696, "tag": "Bayesian LR C=3.16228", "val_bits": 1.0592999761202777, "seconds": 6.303130388259888, "device": "cpu"}

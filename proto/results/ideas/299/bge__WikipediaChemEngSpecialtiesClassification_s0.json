@@ -1,0 +1,1 @@
+{"idea": 299, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 2.019278847184034, "acc": 0.3592233009708738, "tag": "hashed context model", "val_bits": 2.0203738765129375, "seconds": 0.036876678466796875, "device": "cpu"}

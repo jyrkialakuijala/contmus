@@ -1,0 +1,1 @@
+{"idea": 615, "task": "WikipediaBioMetChemClassification.v2", "split": 0, "bits": 0.015511445584814642, "acc": 0.997, "tag": "CV5-TrackA-Champ [dense:0.41,LR:0.57,lda:0.00,tot:0.02]", "val_bits": 0.013425910613762011, "seconds": 670.2724719047546, "device": "cpu"}

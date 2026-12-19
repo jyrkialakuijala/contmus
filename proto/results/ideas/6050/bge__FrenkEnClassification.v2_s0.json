@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "FrenkEnClassification.v2", "split": 0, "bits": 0.7644116749109937, "acc": 0.742, "tag": "CV5-Full-BMA [dense:1.00,LR:0.00]", "val_bits": 0.7942661931907916, "seconds": 386.34757947921753, "device": "cpu"}

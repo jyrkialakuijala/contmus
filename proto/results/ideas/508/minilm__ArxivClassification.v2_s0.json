@@ -1,0 +1,1 @@
+{"idea": 508, "task": "minilm/ArxivClassification.v2", "split": 0, "bits": 0.768383133102211, "acc": 0.84, "tag": "portfolio-BMA-inductive [95:0.85,269:0.14]", "val_bits": 0.8938129086868237, "seconds": 2883.516149997711, "device": "cuda"}

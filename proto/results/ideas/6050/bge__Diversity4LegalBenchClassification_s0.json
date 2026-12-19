@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "Diversity4LegalBenchClassification", "split": 0, "bits": 0.1856728918165907, "acc": 0.9607843137254902, "tag": "CV5-Full-BMA [dense:0.00,LR:1.00]", "val_bits": 0.45539350417580626, "seconds": 146.85660076141357, "device": "cpu"}

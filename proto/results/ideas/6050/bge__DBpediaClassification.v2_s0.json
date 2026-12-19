@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.22928407941312656, "acc": 0.953, "tag": "CV5-Full-BMA [dense:0.98,LR:0.02]", "val_bits": 0.1996729733597683, "seconds": 837.7219693660736, "device": "cpu"}

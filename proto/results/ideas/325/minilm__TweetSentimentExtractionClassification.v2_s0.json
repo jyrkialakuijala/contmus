@@ -1,0 +1,1 @@
+{"idea": 325, "task": "minilm/TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.2399655824249711, "acc": 0.598, "tag": "mix λ=0.0 a=0.001", "val_bits": 1.1472032244854118, "seconds": 8.26705026626587, "device": "cuda"}

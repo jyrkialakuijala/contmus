@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/WikipediaChemistryTopicsClassification", "split": 0, "bits": 0.7727576939500563, "acc": 0.947, "tag": "Bayesian-LR-BMA (G=21, neff=1.1)", "val_bits": 0.7882500806557914, "seconds": 7.7135701179504395, "device": "cuda"}

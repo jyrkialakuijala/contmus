@@ -1,0 +1,1 @@
+{"idea": 604, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.2791018907844195, "acc": 0.949, "tag": "C=1000 Cc=0.03 T=1.25 a=0.003 +ind-diffusion", "val_bits": 0.24096381828489896, "seconds": 1113.3358235359192, "device": "cpu"}

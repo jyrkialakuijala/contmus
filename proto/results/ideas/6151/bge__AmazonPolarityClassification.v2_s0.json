@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "AmazonPolarityClassification.v2", "split": 0, "bits": 0.1739573824727659, "acc": 0.955, "tag": "CV5-ScaleDep-Champ [dense:1.00,LR:0.00,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 0.17260814432065866, "seconds": 723.7892074584961, "device": "cpu"}

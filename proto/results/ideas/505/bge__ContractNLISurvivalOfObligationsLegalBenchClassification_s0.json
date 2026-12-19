@@ -1,0 +1,1 @@
+{"idea": 505, "task": "ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.32131439860511934, "acc": 0.927710843373494, "tag": "portfolio-BMA [LR:0.17,ref:0.16,95:0.14]", "val_bits": 0.06264454944761064, "seconds": 408.26384019851685, "device": "cpu"}

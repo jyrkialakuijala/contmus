@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "AmazonPolarityClassification.v2", "split": 0, "bits": 0.18712116481596572, "acc": 0.95, "tag": "Bagged-LR-BMA (G=21, neff=4.3)", "val_bits": 0.2172542532501799, "seconds": 339.6174545288086, "device": "cpu"}

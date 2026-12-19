@@ -1,0 +1,1 @@
+{"idea": 601, "task": "EmotionClassification.v2", "split": 0, "bits": 1.3394830203640125, "acc": 0.658, "tag": "Dirichlet-PPM [LR-BMA:0.53,Dir-1scale:0.47,Dir-PPM:0.00]", "val_bits": 1.3438208889566534, "seconds": 25.62318992614746, "device": "cpu"}

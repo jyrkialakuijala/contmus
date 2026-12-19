@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.2206757678164839, "acc": 0.9521531100478469, "tag": "kNN-LR-mix-BMA (G=22, neff=12.2)", "val_bits": 0.1920902314639078, "seconds": 13.46251130104065, "device": "cuda"}

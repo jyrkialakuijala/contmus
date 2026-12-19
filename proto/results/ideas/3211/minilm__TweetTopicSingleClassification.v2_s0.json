@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/TweetTopicSingleClassification.v2", "split": 0, "bits": 0.876698794922249, "acc": 0.8, "tag": "GBT-BMA (G=12, neff=1.1)", "val_bits": 0.6562443848526971, "seconds": 18.230039358139038, "device": "cuda"}

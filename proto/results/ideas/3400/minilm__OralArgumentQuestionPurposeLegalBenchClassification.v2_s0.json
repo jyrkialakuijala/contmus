@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "minilm/OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.3621671833436144, "acc": 0.3860759493670886, "tag": "Bagged-LR-BMA (G=21, neff=5.6)", "val_bits": 2.2237483402391973, "seconds": 245.243390083313, "device": "cuda"}

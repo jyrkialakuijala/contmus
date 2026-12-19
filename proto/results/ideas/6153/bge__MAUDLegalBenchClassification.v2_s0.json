@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "MAUDLegalBenchClassification.v2", "split": 0, "bits": 1.2621247288308248, "acc": 0.6366366366366366, "tag": "CV5-TrackA-v2 [dense:0.78,ricci:0.22]", "val_bits": 1.240724827559912, "seconds": 1378.3792600631714, "device": "cpu"}

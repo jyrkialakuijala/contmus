@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "YelpReviewFullClassification.v2", "split": 0, "bits": 1.4010588885965636, "acc": 0.558, "tag": "CV5-TrackA-v2 [ricci:0.99,dense:0.01]", "val_bits": 1.4173019384040852, "seconds": 673.5510425567627, "device": "cpu"}

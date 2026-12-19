@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "SDSGlovesClassification.v2", "split": 0, "bits": 0.04429722827819214, "acc": 0.995, "tag": "CV5-ScaleDep-Champ [dense:0.59,LR:0.09,sdep-lda:0.16,sdep-tot:0.16]", "val_bits": 0.06699132953511287, "seconds": 612.2523236274719, "device": "cpu"}

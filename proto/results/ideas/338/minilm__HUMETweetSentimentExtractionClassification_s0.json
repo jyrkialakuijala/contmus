@@ -1,0 +1,1 @@
+{"idea": 338, "task": "minilm/HUMETweetSentimentExtractionClassification", "split": 0, "bits": 1.1820909427379398, "acc": 0.623, "tag": "Bayesian LR C=5.62341", "val_bits": 1.0972038748030537, "seconds": 7.293524503707886, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "FrenkEnClassification.v2", "split": 0, "bits": 0.7644116749109937, "acc": 0.742, "tag": "CV5-ScaleDep-Champ [dense:1.00,LR:0.00,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 0.7952661931907913, "seconds": 1440.5517189502716, "device": "cpu"}

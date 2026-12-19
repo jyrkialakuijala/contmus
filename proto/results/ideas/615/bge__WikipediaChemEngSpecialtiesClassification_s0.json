@@ -1,0 +1,1 @@
+{"idea": 615, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.27386740928588654, "acc": 0.9288025889967637, "tag": "CV5-TrackA-Champ [dense:0.94,LR:0.00,lda:0.00,tot:0.06]", "val_bits": 0.3577216605812237, "seconds": 486.8151476383209, "device": "cpu"}

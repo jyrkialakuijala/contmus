@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "WikipediaBioMetChemClassification.v2", "split": 0, "bits": 0.0144879501363795, "acc": 0.997, "tag": "CV5-Stacking-Champ [dense:0.38,LR:0.38,lda:0.10,tot:0.14]", "val_bits": 0.011448544102025466, "seconds": 855.1765415668488, "device": "cpu"}

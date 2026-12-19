@@ -1,0 +1,1 @@
+{"idea": 605, "task": "TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.3265656892051239, "acc": 0.9107142857142857, "tag": "ALO-BMA w_sslr=0.544", "val_bits": 0.4284668602133505, "seconds": 70.3695330619812, "device": "cpu"}

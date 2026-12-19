@@ -1,0 +1,1 @@
+{"idea": 508, "task": "WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.11661455202093506, "acc": 0.967479674796748, "tag": "portfolio-BMA-inductive [269:0.90,93:0.06,ref:0.01]", "val_bits": 0.035637077321247296, "seconds": 479.71296977996826, "device": "cpu"}

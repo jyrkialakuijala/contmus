@@ -1,0 +1,1 @@
+{"idea": 600, "task": "SDSEyeProtectionClassification.v2", "split": 0, "bits": 0.0, "acc": 1.0, "tag": "C=0.03 Cc=0.03 γ₂=4 a=0.001 sobolev", "val_bits": 0.0, "seconds": 1.2470488548278809, "device": "cpu"}

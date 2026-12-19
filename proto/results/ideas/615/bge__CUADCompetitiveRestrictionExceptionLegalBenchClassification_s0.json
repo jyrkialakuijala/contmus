@@ -1,0 +1,1 @@
+{"idea": 615, "task": "CUADCompetitiveRestrictionExceptionLegalBenchClassification", "split": 0, "bits": 0.5520014371974887, "acc": 0.8141592920353983, "tag": "CV5-TrackA-Champ [dense:0.66,LR:0.32,lda:0.00,tot:0.02]", "val_bits": 0.7358171061599664, "seconds": 429.1914486885071, "device": "cpu"}

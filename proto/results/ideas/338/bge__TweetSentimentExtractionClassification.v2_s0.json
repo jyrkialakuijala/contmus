@@ -1,0 +1,1 @@
+{"idea": 338, "task": "TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.1123909764998001, "acc": 0.658, "tag": "Bayesian LR C=3.16228", "val_bits": 1.108976152015477, "seconds": 12.763366222381592, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 615, "task": "SDSGlovesClassification.v2", "split": 0, "bits": 0.044277604996959506, "acc": 0.995, "tag": "CV5-TrackA-Champ [dense:0.59,LR:0.09,lda:0.16,tot:0.16]", "val_bits": 0.06698763832557444, "seconds": 605.4737040996552, "device": "cpu"}

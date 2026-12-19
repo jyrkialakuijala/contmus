@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.0605584375846908, "acc": 0.52, "tag": "CV5-Full-BMA [dense:1.00,LR:0.00]", "val_bits": 0.9331581564527194, "seconds": 149.6809720993042, "device": "cpu"}

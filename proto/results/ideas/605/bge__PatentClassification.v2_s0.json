@@ -1,0 +1,1 @@
+{"idea": 605, "task": "PatentClassification.v2", "split": 0, "bits": 1.7536010611588901, "acc": 0.569, "tag": "ALO-BMA w_sslr=1", "val_bits": 1.5836586411254436, "seconds": 151.99931359291077, "device": "cpu"}

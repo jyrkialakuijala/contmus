@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "WikipediaOrganicInorganicClassification", "split": 0, "bits": 0.31297793761774656, "acc": 0.9588414634146342, "tag": "Bayesian-LR-BMA (G=21, neff=3.1)", "val_bits": 0.3054290364764275, "seconds": 9.845415592193604, "device": "cpu"}

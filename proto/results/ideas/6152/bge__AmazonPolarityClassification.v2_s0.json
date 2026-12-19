@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "AmazonPolarityClassification.v2", "split": 0, "bits": 0.1775525995492595, "acc": 0.955, "tag": "CV5-Stacking-Champ [dense:0.75,LR:0.20,lda:0.02,tot:0.03]", "val_bits": 0.16966826508668875, "seconds": 821.519193649292, "device": "cpu"}

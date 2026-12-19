@@ -1,0 +1,1 @@
+{"idea": 605, "task": "SCDDTrainingLegalBenchClassification", "split": 0, "bits": 0.465580808403335, "acc": 0.8814432989690721, "tag": "ALO-BMA w_sslr=0.864", "val_bits": 0.6051027250141455, "seconds": 29.411201238632202, "device": "cpu"}

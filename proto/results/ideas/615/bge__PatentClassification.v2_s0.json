@@ -1,0 +1,1 @@
+{"idea": 615, "task": "PatentClassification.v2", "split": 0, "bits": 1.7320727475813769, "acc": 0.588, "tag": "CV5-TrackA-Champ [dense:1.00,LR:0.00,lda:0.00,tot:0.00]", "val_bits": 1.5499147377274225, "seconds": 811.2939217090607, "device": "cpu"}

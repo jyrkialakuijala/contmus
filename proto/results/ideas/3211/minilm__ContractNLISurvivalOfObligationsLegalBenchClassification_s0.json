@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.7839652779245969, "acc": 0.8313253012048193, "tag": "GBT-BMA (G=12, neff=9.1)", "val_bits": 0.04738058496485848, "seconds": 0.644556999206543, "device": "cuda"}

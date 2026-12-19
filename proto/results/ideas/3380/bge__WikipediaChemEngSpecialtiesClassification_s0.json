@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 1.0109603586632554, "acc": 0.8770226537216829, "tag": "Bayesian-LR-BMA (G=21, neff=2.6)", "val_bits": 1.032395762426558, "seconds": 15.617341756820679, "device": "cpu"}

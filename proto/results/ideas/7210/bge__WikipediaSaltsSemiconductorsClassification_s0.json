@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.20228859852135367, "acc": 0.9552845528455285, "tag": "CV5-LR-BMA neff=6", "val_bits": 0.17471687947283787, "seconds": 67.92145085334778, "device": "cpu"}

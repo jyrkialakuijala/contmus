@@ -1,0 +1,1 @@
+{"idea": 615, "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.242962683857777, "acc": 0.43670886075949367, "tag": "CV5-TrackA-Champ [dense:0.95,LR:0.05,lda:0.00,tot:0.00]", "val_bits": 2.1056785936472067, "seconds": 636.8999857902527, "device": "cpu"}

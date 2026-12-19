@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.35766747984027186, "acc": 0.9107142857142857, "tag": "Bagged-LR-BMA (G=21, neff=13.3)", "val_bits": 0.17527845912748827, "seconds": 129.07586002349854, "device": "cpu"}

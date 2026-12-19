@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.24846784995740648, "acc": 0.935, "tag": "SVM-BMA (G=15, neff=2.3)", "val_bits": 0.2027024331916519, "seconds": 6.845653533935547, "device": "cpu"}

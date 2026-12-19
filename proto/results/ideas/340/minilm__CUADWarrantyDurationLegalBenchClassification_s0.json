@@ -1,0 +1,1 @@
+{"idea": 340, "task": "minilm/CUADWarrantyDurationLegalBenchClassification", "split": 0, "bits": 0.17719841172833906, "acc": 0.950920245398773, "tag": "bagged LR C=3162.28", "val_bits": 0.051410466726669136, "seconds": 240.327130317688, "device": "cuda"}

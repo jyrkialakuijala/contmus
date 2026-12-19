@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "ArxivClassification.v2", "split": 0, "bits": 1.4170537369824556, "acc": 0.811, "tag": "Bayesian-LR-BMA (G=21, neff=1.7)", "val_bits": 1.4925376937779853, "seconds": 26.19395399093628, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 601, "task": "LearnedHandsEstatesLegalBenchClassification", "split": 0, "bits": 0.26779057927562916, "acc": 0.9239130434782609, "tag": "Dirichlet-PPM [LR-BMA:0.67,Dir-1scale:0.31,Dir-PPM:0.02]", "val_bits": 0.23241576003833508, "seconds": 8.328629732131958, "device": "cpu"}

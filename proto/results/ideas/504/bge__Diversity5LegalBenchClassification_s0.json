@@ -1,0 +1,1 @@
+{"idea": 504, "task": "Diversity5LegalBenchClassification", "split": 0, "bits": 0.6066832132418759, "acc": 0.7843137254901961, "tag": "C=100 Cc=0.03 T=1.5 a=0.001 93+95+270+234 per-bank", "val_bits": 0.5049128614266858, "seconds": 187.34402561187744, "device": "cpu"}

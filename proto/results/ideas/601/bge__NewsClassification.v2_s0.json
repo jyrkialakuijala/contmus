@@ -1,0 +1,1 @@
+{"idea": 601, "task": "NewsClassification.v2", "split": 0, "bits": 0.44693594708588563, "acc": 0.896, "tag": "Dirichlet-PPM [LR-BMA:0.95,Dir-1scale:0.05,Dir-PPM:0.00]", "val_bits": 0.5145940177301281, "seconds": 15.366609334945679, "device": "cpu"}

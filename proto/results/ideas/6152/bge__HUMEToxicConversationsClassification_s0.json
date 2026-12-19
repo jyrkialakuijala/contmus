@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "HUMEToxicConversationsClassification", "split": 0, "bits": 0.29772127862337266, "acc": 0.924, "tag": "CV5-Stacking-Champ [dense:0.39,LR:0.38,lda:0.08,tot:0.14]", "val_bits": 0.3375300438259945, "seconds": 859.3904850482941, "device": "cpu"}

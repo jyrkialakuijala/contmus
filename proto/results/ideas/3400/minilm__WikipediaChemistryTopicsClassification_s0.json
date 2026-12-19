@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "minilm/WikipediaChemistryTopicsClassification", "split": 0, "bits": 0.2890591996179137, "acc": 0.938, "tag": "Bagged-LR-BMA (G=21, neff=4.5)", "val_bits": 0.2758182451880762, "seconds": 236.22299790382385, "device": "cuda"}

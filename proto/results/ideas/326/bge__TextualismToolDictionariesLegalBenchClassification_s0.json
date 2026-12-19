@@ -1,0 +1,1 @@
+{"idea": 326, "task": "TextualismToolDictionariesLegalBenchClassification", "split": 0, "bits": 0.3266797893330858, "acc": 0.9107142857142857, "tag": "GPC RBF (32 PCs)", "val_bits": 0.2706074318862116, "seconds": 0.7451839447021484, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "minilm/SCDDTrainingLegalBenchClassification", "split": 0, "bits": 0.5640354088241142, "acc": 0.865979381443299, "tag": "MLP-BMA (G=16, neff=3.9)", "val_bits": 0.7121740550273948, "seconds": 3.233065366744995, "device": "cuda"}

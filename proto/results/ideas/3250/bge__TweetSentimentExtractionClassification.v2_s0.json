@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.0935387955636844, "acc": 0.656, "tag": "kNN-LR-mix-BMA (G=22, neff=5.3)", "val_bits": 1.0845121152794335, "seconds": 10.515780925750732, "device": "cpu"}

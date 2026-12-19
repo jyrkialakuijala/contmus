@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "Diversity3LegalBenchClassification", "split": 0, "bits": 0.8011192412657132, "acc": 0.7973856209150327, "tag": "Bayesian-LR-BMA (G=21, neff=8.3)", "val_bits": 0.7217829278571913, "seconds": 4.6821863651275635, "device": "cpu"}

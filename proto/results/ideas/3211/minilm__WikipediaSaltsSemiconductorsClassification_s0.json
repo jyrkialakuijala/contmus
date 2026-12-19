@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.3459729659148781, "acc": 0.9186991869918699, "tag": "GBT-BMA (G=12, neff=3.4)", "val_bits": 0.18088557676177777, "seconds": 1.8808143138885498, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 601, "task": "HUMETweetSentimentExtractionClassification", "split": 0, "bits": 0.9956404899974698, "acc": 0.697, "tag": "Dirichlet-PPM [LR-BMA:0.96,Dir-1scale:0.04,Dir-PPM:0.00]", "val_bits": 1.0216510420161977, "seconds": 13.990645170211792, "device": "cpu"}

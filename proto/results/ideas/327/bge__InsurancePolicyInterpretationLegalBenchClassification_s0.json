@@ -1,0 +1,1 @@
+{"idea": 327, "task": "InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 1.8498869447869, "acc": 0.391304347826087, "tag": "SVM γ×0.5 C=0.03", "val_bits": 1.6845616472952427, "seconds": 0.2199265956878662, "device": "cpu"}

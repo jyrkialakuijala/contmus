@@ -1,0 +1,1 @@
+{"idea": 338, "task": "minilm/WikipediaChemistryTopicsClassification", "split": 0, "bits": 0.7719116721701954, "acc": 0.947, "tag": "Bayesian LR C=3.16228", "val_bits": 0.7875552746927319, "seconds": 9.205819845199585, "device": "cuda"}

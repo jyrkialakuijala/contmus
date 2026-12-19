@@ -1,0 +1,1 @@
+{"idea": 508, "task": "LearnedHandsTrafficLegalBenchClassification", "split": 0, "bits": 0.1811811238061047, "acc": 0.9644128113879004, "tag": "portfolio-BMA-inductive [93:0.19,270:0.19,ref:0.19]", "val_bits": 0.17217947343229426, "seconds": 372.34691190719604, "device": "cpu"}

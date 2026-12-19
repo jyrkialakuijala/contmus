@@ -1,0 +1,1 @@
+{"idea": 333, "task": "ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification", "split": 0, "bits": 0.6538709759063334, "acc": 0.7972972972972973, "tag": "LR+poly C=5.62341", "val_bits": 0.7697967561839083, "seconds": 6.99568247795105, "device": "cpu"}

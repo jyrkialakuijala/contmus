@@ -1,0 +1,1 @@
+{"idea": 508, "task": "Diversity3LegalBenchClassification", "split": 0, "bits": 0.5917237030542344, "acc": 0.8496732026143791, "tag": "portfolio-BMA-inductive [LR:0.49,278:0.30,270:0.11]", "val_bits": 0.1936029739423919, "seconds": 349.785444021225, "device": "cpu"}

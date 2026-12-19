@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "ImdbClassification.v2", "split": 0, "bits": 0.2969250994876013, "acc": 0.917, "tag": "Active-LDA-BMA [dense:0.81,LR:0.19,tot(.1,.25):0.00]", "val_bits": 0.23279637295288114, "seconds": 386.10043263435364, "device": "cpu"}

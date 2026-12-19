@@ -1,0 +1,1 @@
+{"idea": 508, "task": "NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.0085471894535305, "acc": 0.5333333333333333, "tag": "portfolio-BMA-inductive [95:0.19,93:0.17,278:0.15]", "val_bits": 0.993471827182855, "seconds": 353.45124793052673, "device": "cpu"}

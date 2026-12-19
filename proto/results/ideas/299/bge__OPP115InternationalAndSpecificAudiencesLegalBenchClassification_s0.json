@@ -1,0 +1,1 @@
+{"idea": 299, "task": "OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "split": 0, "bits": 0.984990713684972, "acc": 0.6234817813765182, "tag": "hashed context model", "val_bits": 1.0583291413395273, "seconds": 0.05778193473815918, "device": "cpu"}

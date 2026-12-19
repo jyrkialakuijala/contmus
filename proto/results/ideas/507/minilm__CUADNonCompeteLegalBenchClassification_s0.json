@@ -1,0 +1,1 @@
+{"idea": 507, "task": "minilm/CUADNonCompeteLegalBenchClassification", "split": 0, "bits": 0.35340028964220555, "acc": 0.8973214285714285, "tag": "C=3 Cc=1 T=1.5 a=0.001 93+95+270 inductive per-bank", "val_bits": 0.2634809837578646, "seconds": 1240.567340373993, "device": "cuda"}

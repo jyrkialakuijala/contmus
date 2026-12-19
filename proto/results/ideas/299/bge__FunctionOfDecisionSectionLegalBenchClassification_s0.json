@@ -1,0 +1,1 @@
+{"idea": 299, "task": "FunctionOfDecisionSectionLegalBenchClassification", "split": 0, "bits": 2.9072929013938067, "acc": 0.16042780748663102, "tag": "hashed context model", "val_bits": 2.7916300842724193, "seconds": 0.02756810188293457, "device": "cpu"}

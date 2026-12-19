@@ -1,0 +1,1 @@
+{"idea": 338, "task": "MAUDLegalBenchClassification.v2", "split": 0, "bits": 1.4892129405309746, "acc": 0.6166166166166166, "tag": "Bayesian LR C=5.62341", "val_bits": 1.4339809301314825, "seconds": 21.199236392974854, "device": "cpu"}

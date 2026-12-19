@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "HUMETweetSentimentExtractionClassification", "split": 0, "bits": 1.0338479796281155, "acc": 0.69, "tag": "MLP-BMA (G=16, neff=3.7)", "val_bits": 1.108381502812775, "seconds": 14.846507787704468, "device": "cpu"}

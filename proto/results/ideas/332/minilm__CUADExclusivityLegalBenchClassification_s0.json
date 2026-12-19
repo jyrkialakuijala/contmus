@@ -1,0 +1,1 @@
+{"idea": 332, "task": "minilm/CUADExclusivityLegalBenchClassification", "split": 0, "bits": 0.9358010260133064, "acc": 0.8046875, "tag": "MLP wd=0.01 ep=50", "val_bits": 0.44867775454389563, "seconds": 3.4005913734436035, "device": "cuda"}

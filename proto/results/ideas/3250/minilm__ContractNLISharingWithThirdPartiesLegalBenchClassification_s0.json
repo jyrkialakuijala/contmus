@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/ContractNLISharingWithThirdPartiesLegalBenchClassification", "split": 0, "bits": 0.4743533221848909, "acc": 0.8617021276595744, "tag": "kNN-LR-mix-BMA (G=22, neff=9.4)", "val_bits": 0.45400414943968215, "seconds": 10.24451756477356, "device": "cuda"}

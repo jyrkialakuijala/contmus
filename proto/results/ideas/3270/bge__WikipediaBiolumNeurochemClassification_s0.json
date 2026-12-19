@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "WikipediaBiolumNeurochemClassification", "split": 0, "bits": 0.07435490964330982, "acc": 0.9876543209876543, "tag": "SVM-BMA (G=15, neff=4.6)", "val_bits": 0.09131437718213048, "seconds": 0.4771721363067627, "device": "cpu"}

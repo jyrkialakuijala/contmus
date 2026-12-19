@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification", "split": 0, "bits": 0.6625300948790757, "acc": 0.8513513513513513, "tag": "GBT-BMA (G=12, neff=6.1)", "val_bits": 0.7529787314100103, "seconds": 0.5532424449920654, "device": "cpu"}

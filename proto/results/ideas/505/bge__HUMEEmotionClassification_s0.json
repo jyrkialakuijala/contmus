@@ -1,0 +1,1 @@
+{"idea": 505, "task": "HUMEEmotionClassification", "split": 0, "bits": 1.086814416425892, "acc": 0.723, "tag": "portfolio-BMA [95:1.00]", "val_bits": 1.0562859082882645, "seconds": 1115.3990633487701, "device": "cpu"}

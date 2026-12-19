@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "WikipediaChemFieldsClassification.v2", "split": 0, "bits": 1.6951294602481886, "acc": 0.671, "tag": "Bayesian-LR-BMA (G=21, neff=1.4)", "val_bits": 1.6094480847656052, "seconds": 23.41023540496826, "device": "cpu"}

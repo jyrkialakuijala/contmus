@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "CUADRofrRofoRofnLegalBenchClassification", "split": 0, "bits": 0.27326222634227215, "acc": 0.9310344827586207, "tag": "Active-LDA-BMA [dense:0.56,LR:0.39,tot(.1,.25):0.02]", "val_bits": 0.25964764874524815, "seconds": 325.7476489543915, "device": "cpu"}

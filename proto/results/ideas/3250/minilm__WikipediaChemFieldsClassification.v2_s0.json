@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/WikipediaChemFieldsClassification.v2", "split": 0, "bits": 1.5128301307079344, "acc": 0.655, "tag": "kNN-LR-mix-BMA (G=22, neff=3.3)", "val_bits": 1.4225359497870071, "seconds": 15.339494466781616, "device": "cuda"}

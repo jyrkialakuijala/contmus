@@ -1,0 +1,1 @@
+{"idea": 326, "task": "FinancialPhrasebankClassification.v2", "split": 0, "bits": 0.3622710844455035, "acc": 0.936, "tag": "GPC RBF (64 PCs)", "val_bits": 0.3116243355410112, "seconds": 20.958099842071533, "device": "cpu"}

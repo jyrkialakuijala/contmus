@@ -1,0 +1,1 @@
+{"idea": 601, "task": "WikipediaChemFieldsClassification.v2", "split": 0, "bits": 1.3346731519928716, "acc": 0.688, "tag": "Dirichlet-PPM [LR-BMA:0.00,Dir-1scale:1.00,Dir-PPM:0.00]", "val_bits": 1.1811758437560977, "seconds": 26.476077795028687, "device": "cpu"}

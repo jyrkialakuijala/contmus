@@ -1,0 +1,1 @@
+{"idea": 299, "task": "ToxicConversationsClassification.v2", "split": 0, "bits": 0.5491514744771245, "acc": 0.867, "tag": "hashed context model", "val_bits": 0.5080879036338887, "seconds": 0.10042881965637207, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 327, "task": "LearnedHandsEstatesLegalBenchClassification", "split": 0, "bits": 0.2109458128830733, "acc": 0.9565217391304348, "tag": "SVM γ×0.5 C=1", "val_bits": 0.19257083762132918, "seconds": 0.25256943702697754, "device": "cpu"}

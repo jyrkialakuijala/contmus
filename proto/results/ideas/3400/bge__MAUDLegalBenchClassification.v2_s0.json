@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "MAUDLegalBenchClassification.v2", "split": 0, "bits": 1.3667105096417898, "acc": 0.6216216216216216, "tag": "Bagged-LR-BMA (G=21, neff=2.1)", "val_bits": 1.3219017463922715, "seconds": 459.5176281929016, "device": "cpu"}

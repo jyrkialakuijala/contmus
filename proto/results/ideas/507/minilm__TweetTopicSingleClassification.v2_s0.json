@@ -1,0 +1,1 @@
+{"idea": 507, "task": "minilm/TweetTopicSingleClassification.v2", "split": 0, "bits": 0.5702319646111955, "acc": 0.861, "tag": "C=3 Cc=1 T=1.25 a=0.001 93+95+270 inductive per-bank", "val_bits": 0.42988704540263134, "seconds": 1220.8277275562286, "device": "cuda"}

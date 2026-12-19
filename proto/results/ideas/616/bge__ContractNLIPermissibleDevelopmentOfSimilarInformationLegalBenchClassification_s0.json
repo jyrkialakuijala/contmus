@@ -1,0 +1,1 @@
+{"idea": 616, "task": "ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification", "split": 0, "bits": 0.2285785008446878, "acc": 0.9444444444444444, "tag": "CV5-8020-Prod [tot:0.44,lda:0.22,LR:0.17,char95:0.10]", "val_bits": 0.3352474520753494, "seconds": 557.5433146953583, "device": "cpu"}

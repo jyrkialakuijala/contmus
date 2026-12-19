@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/HUMEToxicConversationsClassification", "split": 0, "bits": 0.3478525694223316, "acc": 0.917, "tag": "kNN-LR-mix-BMA (G=22, neff=8.2)", "val_bits": 0.33163341468477403, "seconds": 17.57964515686035, "device": "cuda"}

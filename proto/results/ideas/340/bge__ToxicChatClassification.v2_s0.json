@@ -1,0 +1,1 @@
+{"idea": 340, "task": "ToxicChatClassification.v2", "split": 0, "bits": 0.2768049406946002, "acc": 0.928, "tag": "bagged LR C=10", "val_bits": 0.2536603714985648, "seconds": 252.95992469787598, "device": "cpu"}

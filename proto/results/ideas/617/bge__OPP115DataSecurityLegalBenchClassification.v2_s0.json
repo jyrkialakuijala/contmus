@@ -1,0 +1,1 @@
+{"idea": 617, "task": "OPP115DataSecurityLegalBenchClassification.v2", "split": 0, "bits": 0.2985060980153298, "acc": 0.9284649776453056, "tag": "CV5-Union [ricci:1.00]", "val_bits": 0.3611026467298976, "seconds": 594.8161337375641, "device": "cpu"}

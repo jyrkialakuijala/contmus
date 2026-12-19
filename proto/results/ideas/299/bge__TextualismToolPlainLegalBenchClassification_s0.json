@@ -1,0 +1,1 @@
+{"idea": 299, "task": "TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 1.2602190280239085, "acc": 0.4235294117647059, "tag": "hashed context model", "val_bits": 0.9487223969440163, "seconds": 0.013285636901855469, "device": "cpu"}

@@ -1,0 +1,6 @@
+minilm FinancialPhrasebankClassification.v2
+minilm FrenkEnClassification.v2
+minilm HUMEEmotionClassification
+minilm HUMEToxicConversationsClassification
+minilm HUMETweetSentimentExtractionClassification
+minilm ImdbClassification.v2

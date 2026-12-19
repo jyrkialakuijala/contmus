@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "EmotionClassification.v2", "split": 0, "bits": 1.2546527509049377, "acc": 0.673, "tag": "CV5-Full-BMA [dense:1.00,LR:0.00]", "val_bits": 1.2647495978909271, "seconds": 605.7122704982758, "device": "cpu"}

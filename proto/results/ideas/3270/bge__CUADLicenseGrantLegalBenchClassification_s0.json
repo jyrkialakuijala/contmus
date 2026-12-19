@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "CUADLicenseGrantLegalBenchClassification", "split": 0, "bits": 0.2479622238629171, "acc": 0.9400855920114123, "tag": "SVM-BMA (G=15, neff=3.0)", "val_bits": 0.4643767614456499, "seconds": 2.8607444763183594, "device": "cpu"}

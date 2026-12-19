@@ -1,0 +1,1 @@
+{"idea": 601, "task": "PatentClassification.v2", "split": 0, "bits": 1.8360008180043166, "acc": 0.579, "tag": "Dirichlet-PPM [LR-BMA:0.00,Dir-1scale:1.00,Dir-PPM:0.00]", "val_bits": 1.6450082159356714, "seconds": 22.110069036483765, "device": "cpu"}

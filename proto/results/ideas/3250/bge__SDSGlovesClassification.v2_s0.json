@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "SDSGlovesClassification.v2", "split": 0, "bits": 0.045335180261696195, "acc": 0.995, "tag": "kNN-LR-mix-BMA (G=22, neff=12.9)", "val_bits": 0.09871928449594694, "seconds": 12.351887464523315, "device": "cpu"}

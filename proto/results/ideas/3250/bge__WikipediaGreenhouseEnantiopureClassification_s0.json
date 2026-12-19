@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "WikipediaGreenhouseEnantiopureClassification", "split": 0, "bits": 0.027685430347595363, "acc": 0.9947183098591549, "tag": "kNN-LR-mix-BMA (G=22, neff=3.0)", "val_bits": 0.013892647966363534, "seconds": 8.922022342681885, "device": "cpu"}

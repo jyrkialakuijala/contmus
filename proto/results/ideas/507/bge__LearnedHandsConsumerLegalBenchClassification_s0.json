@@ -1,0 +1,1 @@
+{"idea": 507, "task": "LearnedHandsConsumerLegalBenchClassification", "split": 0, "bits": 0.4423427995360037, "acc": 0.8709677419354839, "tag": "C=1 Cc=1 T=1.5 a=0.001 93+95+270 inductive per-bank", "val_bits": 0.5015191837210803, "seconds": 205.5155611038208, "device": "cpu"}

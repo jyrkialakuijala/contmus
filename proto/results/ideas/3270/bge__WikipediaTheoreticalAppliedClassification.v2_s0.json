@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "WikipediaTheoreticalAppliedClassification.v2", "split": 0, "bits": 0.6403697104360908, "acc": 0.8, "tag": "SVM-BMA (G=15, neff=3.3)", "val_bits": 0.6494055664907135, "seconds": 6.378024339675903, "device": "cpu"}

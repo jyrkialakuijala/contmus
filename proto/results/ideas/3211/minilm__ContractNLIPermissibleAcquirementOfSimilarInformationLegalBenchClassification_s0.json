@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/ContractNLIPermissibleAcquirementOfSimilarInformationLegalBenchClassification", "split": 0, "bits": 0.608676267869091, "acc": 0.8064516129032258, "tag": "GBT-BMA (G=12, neff=8.1)", "val_bits": 0.6247866737007595, "seconds": 1.1154320240020752, "device": "cuda"}

@@ -1,0 +1,1 @@
+{"idea": 505, "task": "LearnedHandsCourtsLegalBenchClassification", "split": 0, "bits": 0.8634095515842354, "acc": 0.7777777777777778, "tag": "portfolio-BMA [269:0.55,93:0.21,270:0.06]", "val_bits": 0.48253705020314314, "seconds": 430.3152163028717, "device": "cpu"}

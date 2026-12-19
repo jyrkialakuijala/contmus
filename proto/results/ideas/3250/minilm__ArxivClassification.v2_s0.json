@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "minilm/ArxivClassification.v2", "split": 0, "bits": 0.9904894771651503, "acc": 0.781, "tag": "kNN-LR-mix-BMA (G=22, neff=2.3)", "val_bits": 1.074391064870217, "seconds": 14.6822509765625, "device": "cuda"}

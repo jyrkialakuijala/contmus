@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "WikipediaLuminescenceClassification", "split": 0, "bits": 0.2393072147779629, "acc": 0.9463414634146341, "tag": "CV5-LR-BMA neff=4.9", "val_bits": 0.04871225031954413, "seconds": 68.68937397003174, "device": "cpu"}

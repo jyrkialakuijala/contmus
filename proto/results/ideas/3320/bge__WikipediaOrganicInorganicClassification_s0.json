@@ -1,0 +1,1 @@
+{"idea": 3320, "task": "WikipediaOrganicInorganicClassification", "split": 0, "bits": 0.1644554075723266, "acc": 0.9603658536585366, "tag": "MLP-BMA (G=16, neff=3.3)", "val_bits": 0.18746132493127488, "seconds": 13.016899824142456, "device": "cpu"}

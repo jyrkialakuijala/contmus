@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 1.7158283621428596, "acc": 0.2753623188405797, "tag": "Bayesian-LR-BMA (G=21, neff=17.8)", "val_bits": 1.5667648598393518, "seconds": 8.578487634658813, "device": "cpu"}

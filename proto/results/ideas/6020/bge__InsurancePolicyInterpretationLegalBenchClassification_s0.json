@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 1.9084168072055676, "acc": 0.43478260869565216, "tag": "Active-LDA-BMA [dense:0.26,tot(.1,.25):0.20,tot(.1,.5):0.20]", "val_bits": 1.681008598447358, "seconds": 449.4117646217346, "device": "cpu"}

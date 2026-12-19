@@ -1,0 +1,1 @@
+{"idea": 338, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.17641429059660915, "acc": 0.9903448275862069, "tag": "Bayesian LR C=3.16228", "val_bits": 0.19848927057987234, "seconds": 12.33734917640686, "device": "cpu"}

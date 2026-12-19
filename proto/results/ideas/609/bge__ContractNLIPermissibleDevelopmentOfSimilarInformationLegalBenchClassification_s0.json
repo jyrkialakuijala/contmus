@@ -1,0 +1,1 @@
+{"idea": 609, "task": "ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification", "split": 0, "bits": 0.33801588724700554, "acc": 0.9027777777777778, "tag": "C=100 Cc=0.03 T=1.25 a0=0.02 N_eff-ladder", "val_bits": 0.3722695056565881, "seconds": 137.18881726264954, "device": "cpu"}

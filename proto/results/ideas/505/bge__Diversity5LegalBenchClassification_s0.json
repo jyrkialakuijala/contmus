@@ -1,0 +1,1 @@
+{"idea": 505, "task": "Diversity5LegalBenchClassification", "split": 0, "bits": 0.36520610099255063, "acc": 0.9019607843137255, "tag": "portfolio-BMA [278:0.97]", "val_bits": 0.26957982025217225, "seconds": 571.5780642032623, "device": "cpu"}

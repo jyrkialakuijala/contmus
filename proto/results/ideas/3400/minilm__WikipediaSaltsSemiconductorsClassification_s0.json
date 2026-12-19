@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "minilm/WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.20245067710950423, "acc": 0.9512195121951219, "tag": "Bagged-LR-BMA (G=21, neff=6.3)", "val_bits": 0.08463443157652813, "seconds": 219.80567049980164, "device": "cuda"}

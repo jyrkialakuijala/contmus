@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.09716602854664301, "acc": 0.9760765550239234, "tag": "CV5-Stacking-Champ [dense:0.62,LR:0.31,lda:0.03,tot:0.04]", "val_bits": 0.10495495161336138, "seconds": 722.0965850353241, "device": "cpu"}

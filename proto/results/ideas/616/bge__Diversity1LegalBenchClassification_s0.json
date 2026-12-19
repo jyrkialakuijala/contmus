@@ -1,0 +1,1 @@
+{"idea": 616, "task": "Diversity1LegalBenchClassification", "split": 0, "bits": 0.27680776575028726, "acc": 0.934640522875817, "tag": "CV5-8020-Prod [lda:0.57,tot:0.43]", "val_bits": 0.3774119391747595, "seconds": 514.3028330802917, "device": "cpu"}

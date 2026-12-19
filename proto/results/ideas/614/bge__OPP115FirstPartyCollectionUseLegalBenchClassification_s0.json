@@ -1,0 +1,1 @@
+{"idea": 614, "task": "OPP115FirstPartyCollectionUseLegalBenchClassification", "split": 0, "bits": 0.48393906776137874, "acc": 0.863, "tag": "C=3 Cc=0.03 T=1.25 a=0.003 +ricci-flow", "val_bits": 0.5546703049744319, "seconds": 147.50896000862122, "device": "cpu"}

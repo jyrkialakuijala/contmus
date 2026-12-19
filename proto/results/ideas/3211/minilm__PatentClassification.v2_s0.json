@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/PatentClassification.v2", "split": 0, "bits": 2.2056374747706924, "acc": 0.475, "tag": "GBT-BMA (G=12, neff=1.1)", "val_bits": 2.0686701052683985, "seconds": 26.792840003967285, "device": "cuda"}

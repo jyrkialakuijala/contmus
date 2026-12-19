@@ -1,0 +1,1 @@
+{"idea": 601, "task": "WikipediaSolidStateColloidalClassification", "split": 0, "bits": 0.14726630587200673, "acc": 0.964, "tag": "Dirichlet-PPM [LR-BMA:0.00,Dir-1scale:1.00,Dir-PPM:0.00]", "val_bits": 0.1559024057012682, "seconds": 17.668798685073853, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 508, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.34389537376736573, "acc": 0.9029126213592233, "tag": "portfolio-BMA-inductive [269:0.84,93:0.16]", "val_bits": 0.27374445746000664, "seconds": 723.3054480552673, "device": "cpu"}

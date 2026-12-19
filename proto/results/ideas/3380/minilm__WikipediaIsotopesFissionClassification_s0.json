@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.3517785989073795, "acc": 0.9473684210526315, "tag": "Bayesian-LR-BMA (G=21, neff=5.0)", "val_bits": 0.31424934380824016, "seconds": 11.324620962142944, "device": "cuda"}

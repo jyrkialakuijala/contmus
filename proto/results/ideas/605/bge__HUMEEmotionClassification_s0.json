@@ -1,0 +1,1 @@
+{"idea": 605, "task": "HUMEEmotionClassification", "split": 0, "bits": 1.2042333332607855, "acc": 0.693, "tag": "ALO-BMA w_sslr=1", "val_bits": 1.283734585773296, "seconds": 155.14652681350708, "device": "cpu"}

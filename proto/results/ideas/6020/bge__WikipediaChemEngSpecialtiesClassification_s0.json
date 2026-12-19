@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.3775075209092796, "acc": 0.8996763754045307, "tag": "Active-LDA-BMA [dense:0.91,LR:0.06,tot(.1,.25):0.02]", "val_bits": 0.40483457083186386, "seconds": 460.91999101638794, "device": "cpu"}

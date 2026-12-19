@@ -1,0 +1,1 @@
+{"idea": 338, "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.3951858814780054, "acc": 0.3860759493670886, "tag": "Bayesian LR C=10", "val_bits": 2.3997971868115093, "seconds": 9.298157930374146, "device": "cpu"}

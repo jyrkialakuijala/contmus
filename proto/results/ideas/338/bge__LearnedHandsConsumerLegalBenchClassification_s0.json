@@ -1,0 +1,1 @@
+{"idea": 338, "task": "LearnedHandsConsumerLegalBenchClassification", "split": 0, "bits": 0.5749931978996138, "acc": 0.8387096774193549, "tag": "Bayesian LR C=5.62341", "val_bits": 0.6199091646861495, "seconds": 9.698825597763062, "device": "cpu"}

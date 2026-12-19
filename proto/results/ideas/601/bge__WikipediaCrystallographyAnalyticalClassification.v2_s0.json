@@ -1,0 +1,1 @@
+{"idea": 601, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.031675880838233715, "acc": 0.993103448275862, "tag": "Dirichlet-PPM [LR-BMA:0.60,Dir-1scale:0.40,Dir-PPM:0.00]", "val_bits": 0.03923643020623456, "seconds": 14.077719926834106, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 340, "task": "WikipediaChemEngSpecialtiesClassification", "split": 0, "bits": 0.4315597766290104, "acc": 0.883495145631068, "tag": "bagged LR C=3162.28", "val_bits": 0.4799818799997589, "seconds": 323.1284439563751, "device": "cpu"}

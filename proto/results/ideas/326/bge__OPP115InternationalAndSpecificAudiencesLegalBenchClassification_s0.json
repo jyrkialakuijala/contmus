@@ -1,0 +1,1 @@
+{"idea": 326, "task": "OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "split": 0, "bits": 0.2894622937850727, "acc": 0.917004048582996, "tag": "GPC RBF (32 PCs)", "val_bits": 0.2249069795193063, "seconds": 3.539443254470825, "device": "cpu"}

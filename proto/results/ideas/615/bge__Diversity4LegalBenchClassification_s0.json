@@ -1,0 +1,1 @@
+{"idea": 615, "task": "Diversity4LegalBenchClassification", "split": 0, "bits": 0.17087422481755343, "acc": 0.9411764705882353, "tag": "CV5-TrackA-Champ [dense:0.00,LR:0.00,lda:0.01,tot:0.99]", "val_bits": 0.2654841475863976, "seconds": 371.7701530456543, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 326, "task": "ContractNLINoLicensingLegalBenchClassification", "split": 0, "bits": 0.33295769319002533, "acc": 0.9647058823529412, "tag": "GPC RBF (32 PCs)", "val_bits": 0.4661423567244258, "seconds": 0.48084092140197754, "device": "cpu"}

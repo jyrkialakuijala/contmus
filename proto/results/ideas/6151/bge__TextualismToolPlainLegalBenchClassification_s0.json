@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "TextualismToolPlainLegalBenchClassification", "split": 0, "bits": 0.8228535838505884, "acc": 0.7294117647058823, "tag": "CV5-ScaleDep-Champ [dense:0.26,LR:0.71,sdep-lda:0.01,sdep-tot:0.01]", "val_bits": 0.7079652151171013, "seconds": 456.8156385421753, "device": "cpu"}

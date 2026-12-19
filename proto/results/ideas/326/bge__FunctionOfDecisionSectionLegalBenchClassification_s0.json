@@ -1,0 +1,1 @@
+{"idea": 326, "task": "FunctionOfDecisionSectionLegalBenchClassification", "split": 0, "bits": 2.3957394663538474, "acc": 0.3850267379679144, "tag": "GPC RBF (32 PCs)", "val_bits": 2.3163613758008297, "seconds": 2.3971781730651855, "device": "cpu"}

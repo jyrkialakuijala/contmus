@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "ContractNLINoLicensingLegalBenchClassification", "split": 0, "bits": 0.23654215479167479, "acc": 0.9529411764705882, "tag": "CV5-Full-BMA [dense:0.95,LR:0.05]", "val_bits": 0.3162771978766683, "seconds": 169.66449451446533, "device": "cpu"}

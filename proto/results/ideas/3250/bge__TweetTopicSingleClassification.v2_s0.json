@@ -1,0 +1,1 @@
+{"idea": 3250, "task": "TweetTopicSingleClassification.v2", "split": 0, "bits": 0.638357030002535, "acc": 0.84, "tag": "kNN-LR-mix-BMA (G=22, neff=2.1)", "val_bits": 0.48810884734730137, "seconds": 32.03199315071106, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 326, "task": "CUADSourceCodeEscrowLegalBenchClassification", "split": 0, "bits": 0.36438418989760657, "acc": 0.9516129032258065, "tag": "GPC RBF (32 PCs)", "val_bits": 0.47464255281365986, "seconds": 0.38543152809143066, "device": "cpu"}

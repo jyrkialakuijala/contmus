@@ -1,0 +1,1 @@
+{"idea": 616, "task": "HUMETweetSentimentExtractionClassification", "split": 0, "bits": 0.9862341271825232, "acc": 0.682, "tag": "CV5-8020-Prod [char95:1.00]", "val_bits": 1.0042053588629611, "seconds": 596.9689581394196, "device": "cpu"}

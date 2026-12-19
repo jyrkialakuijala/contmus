@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.03532517762363131, "acc": 0.9903448275862069, "tag": "Bagged-LR-BMA (G=21, neff=6.5)", "val_bits": 0.04634272402638239, "seconds": 109.97408843040466, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 507, "task": "CanadaTaxCourtOutcomesLegalBenchClassification", "split": 0, "bits": 0.22347019694426787, "acc": 0.952, "tag": "C=100 Cc=1 T=1.5 a=0.003 93+95+270 inductive per-bank", "val_bits": 0.38790745473721155, "seconds": 193.76103162765503, "device": "cpu"}

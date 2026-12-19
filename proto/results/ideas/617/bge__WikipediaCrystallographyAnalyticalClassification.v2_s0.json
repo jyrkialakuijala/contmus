@@ -1,0 +1,1 @@
+{"idea": 617, "task": "WikipediaCrystallographyAnalyticalClassification.v2", "split": 0, "bits": 0.028354780537621447, "acc": 0.9958620689655172, "tag": "CV5-Union [char95:0.47,ricci:0.35,dense:0.10,q85:0.08]", "val_bits": 0.04710293101425982, "seconds": 653.6761772632599, "device": "cpu"}

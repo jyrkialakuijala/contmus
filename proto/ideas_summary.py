@@ -62,15 +62,15 @@ REF = {132: 9999, 133: 9999, 9999: None, 0: None}
 # Track assignments (default = "A": inductive, same encoder).
 TRACK_B = {"232", "233", "234", "330", "502", "503", "504", "505", "506"}
 TRACK_C = {"93", "94", "95", "99", "241", "242", "263", "269", "270",
-           "500", "501", "507", "508"}
+           "500", "501", "507", "508", "616", "617"}
 TRACK_D = {"299", "321", "3210", "3211", "324", "325", "3250", "326", "327", "3270",
            "328", "329", "331", "332", "3320", "333", "334", "338", "3380", "339",
-           "340", "3400", "721"}
+           "340", "3400", "721", "7210"}
 
 # Annotations for methodological transparency.
 NESTS_REF = {"54", "61", "62", "68", "71", "72", "78", "80", "278", "720", "722", "723",
              "325", "3250", "505", "506", "508", "601", "602", "605", "606", "607",
-             "608", "610", "611", "612", "613", "6020", "6050", "615", "6151", "6152"}
+             "608", "610", "611", "612", "613", "6020", "6050", "615", "6151", "6152", "6153", "6154", "616", "617"}
 ZERO_FIT_CACHE = {"68", "71", "72", "78", "80", "143", "720", "721", "722", "723"}
 
 # Post-hoc, combo, and BMA ideas not listed in the original 1..400 idea_priors.tsv.
@@ -102,10 +102,15 @@ EXTRA_TITLES = {
     "615": "Track A Champion: CV5 full-data 4-family BMA (Dense+LR+Σ_W+Total-Σ)",
     "6151": "Track A: CV5 full-data 4-family BMA w/ per-level scale-dep whitening + whitened W",
     "6152": "Track A: 615 w/ Pseudo-BMA+ Bayesian Bootstrap + M-open Dirichlet Stacking",
+    "6153": "Track A Champion v2: CV5 full-data BMA (615 + q=0.85 + Ricci diffusion + dilution prior)",
+    "6154": "Track A Champion v3: 6153 + Coifman–Lafon α=1 (608) + Tweedie residual bank (611)",
+    "617": "Track C union: 6153 + char 3–5-gram bank (616) in one CV5 full-data BMA",
+    "616": "Track C 80/20 Production Stack: CV5 full-data BMA (615 + q=0.85 + CPU char n-grams 95)",
     "6020": "Active-subspace Σ/Σ_W whitening + LR exact full-grid BMA",
     "6050": "Exact stratified 5-fold CV full-data Sobolev SSLR + LR BMA",
     "720": "Exact full-grid BMA (96 SSLR + 21 LR, τ=1)",
     "721": "Full-grid LR-BMA (21 LR candidates, fairness control)",
+    "7210": "CV5 full-data plain LR-BMA (zero scale space, Track D fairness control for 615)",
     "722": "Exact half-grid BMA (48 SSLR a=0.003 + 21 LR)",
     "723": "Jeffreys 1D mixture BMA (SSLR-BMA + LR-BMA)",
     "1320": "Batched refit on stored + val (1000 examples)",

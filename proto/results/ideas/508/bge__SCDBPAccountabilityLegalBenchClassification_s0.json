@@ -1,0 +1,1 @@
+{"idea": 508, "task": "SCDBPAccountabilityLegalBenchClassification", "split": 0, "bits": 0.44872230442295435, "acc": 0.8814432989690721, "tag": "portfolio-BMA-inductive [95:0.29,270:0.17,ref:0.17]", "val_bits": 0.5727312412307503, "seconds": 397.03232502937317, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 339, "task": "ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification", "split": 0, "bits": 0.5918830012454677, "acc": 0.8666666666666667, "tag": "C=1000 Cc=0.1 T=1.25 a=0.003", "val_bits": 0.1113505723696098, "seconds": 129.55102014541626, "device": "cpu"}

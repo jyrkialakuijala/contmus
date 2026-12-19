@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification", "split": 0, "bits": 0.4288550313288993, "acc": 0.85, "tag": "CV5-Full-BMA [dense:0.87,LR:0.13]", "val_bits": 0.388309890223006, "seconds": 196.65377354621887, "device": "cpu"}

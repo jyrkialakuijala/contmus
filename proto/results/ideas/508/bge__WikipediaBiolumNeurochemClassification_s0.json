@@ -1,0 +1,1 @@
+{"idea": 508, "task": "WikipediaBiolumNeurochemClassification", "split": 0, "bits": 0.06773387351938177, "acc": 0.9876543209876543, "tag": "portfolio-BMA-inductive [ref:0.26,270:0.26,95:0.25]", "val_bits": 0.061203844932086277, "seconds": 348.78806233406067, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 616, "task": "DBpediaClassification.v2", "split": 0, "bits": 0.1833955839246226, "acc": 0.958, "tag": "CV5-8020-Prod [char95:1.00]", "val_bits": 0.15244707368223326, "seconds": 1245.561045885086, "device": "cpu"}

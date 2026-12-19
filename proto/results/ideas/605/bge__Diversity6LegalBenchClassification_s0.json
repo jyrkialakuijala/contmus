@@ -1,0 +1,1 @@
+{"idea": 605, "task": "Diversity6LegalBenchClassification", "split": 0, "bits": 1.0050948292152921, "acc": 0.5228758169934641, "tag": "ALO-BMA w_sslr=1", "val_bits": 0.9557933034161014, "seconds": 71.45719146728516, "device": "cpu"}

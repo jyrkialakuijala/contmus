@@ -1,0 +1,1 @@
+{"idea": 6152, "task": "TweetSentimentExtractionClassification.v2", "split": 0, "bits": 1.055782371613139, "acc": 0.661, "tag": "CV5-Stacking-Champ [dense:0.79,LR:0.20,lda:0.01,tot:0.01]", "val_bits": 1.056044524260569, "seconds": 726.0825657844543, "device": "cpu"}

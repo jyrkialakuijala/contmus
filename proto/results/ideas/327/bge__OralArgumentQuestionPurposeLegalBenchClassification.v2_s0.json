@@ -1,0 +1,1 @@
+{"idea": 327, "task": "OralArgumentQuestionPurposeLegalBenchClassification.v2", "split": 0, "bits": 2.3484030819166763, "acc": 0.3860759493670886, "tag": "SVM γ×0.5 C=10", "val_bits": 2.2987889375331716, "seconds": 0.4436483383178711, "device": "cpu"}

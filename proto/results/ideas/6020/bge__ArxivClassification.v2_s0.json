@@ -1,0 +1,1 @@
+{"idea": 6020, "task": "ArxivClassification.v2", "split": 0, "bits": 0.8015415323900045, "acc": 0.821, "tag": "Active-LDA-BMA [dense:1.00,tot(.1,.25):0.00,LR:0.00]", "val_bits": 0.9332680225417087, "seconds": 1040.1837494373322, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 6050, "task": "CUADCovenantNotToSueLegalBenchClassification", "split": 0, "bits": 0.27800332218336077, "acc": 0.9235668789808917, "tag": "CV5-Full-BMA [dense:0.80,LR:0.20]", "val_bits": 0.2665237598766493, "seconds": 284.4816851615906, "device": "cpu"}

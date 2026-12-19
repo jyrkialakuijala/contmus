@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification", "split": 0, "bits": 0.6053775129812933, "acc": 0.8166666666666667, "tag": "GBT-BMA (G=12, neff=7.8)", "val_bits": 0.20871369874152484, "seconds": 0.6433696746826172, "device": "cpu"}

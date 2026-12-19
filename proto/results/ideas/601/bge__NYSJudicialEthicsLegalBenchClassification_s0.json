@@ -1,0 +1,1 @@
+{"idea": 601, "task": "NYSJudicialEthicsLegalBenchClassification", "split": 0, "bits": 1.041726339018015, "acc": 0.43333333333333335, "tag": "Dirichlet-PPM [LR-BMA:0.77,Dir-1scale:0.19,Dir-PPM:0.04]", "val_bits": 1.001632168757722, "seconds": 6.038354873657227, "device": "cpu"}

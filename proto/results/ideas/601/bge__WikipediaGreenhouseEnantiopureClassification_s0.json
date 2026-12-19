@@ -1,0 +1,1 @@
+{"idea": 601, "task": "WikipediaGreenhouseEnantiopureClassification", "split": 0, "bits": 0.023656948729968572, "acc": 0.9947183098591549, "tag": "Dirichlet-PPM [LR-BMA:0.64,Dir-1scale:0.36,Dir-PPM:0.00]", "val_bits": 0.014558371245881222, "seconds": 11.71516752243042, "device": "cpu"}

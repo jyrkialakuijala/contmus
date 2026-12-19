@@ -1,0 +1,1 @@
+{"idea": 605, "task": "EmotionClassification.v2", "split": 0, "bits": 1.2552112907439248, "acc": 0.67, "tag": "ALO-BMA w_sslr=0.997", "val_bits": 1.2933445155572223, "seconds": 104.1947181224823, "device": "cpu"}

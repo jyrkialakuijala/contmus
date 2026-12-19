@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "WikipediaBioMetChemClassification.v2", "split": 0, "bits": 0.015631322369521004, "acc": 0.997, "tag": "CV5-LR-BMA neff=5.6", "val_bits": 0.012226878142579315, "seconds": 107.55607891082764, "device": "cpu"}

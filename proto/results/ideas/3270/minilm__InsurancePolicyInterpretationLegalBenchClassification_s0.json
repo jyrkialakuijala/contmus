@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "minilm/InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 1.8795948996675915, "acc": 0.4057971014492754, "tag": "SVM-BMA (G=15, neff=14.1)", "val_bits": 1.7158858736094975, "seconds": 0.8398094177246094, "device": "cuda"}

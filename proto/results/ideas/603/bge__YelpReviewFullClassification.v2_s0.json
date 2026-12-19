@@ -1,0 +1,1 @@
+{"idea": 603, "task": "YelpReviewFullClassification.v2", "split": 0, "bits": 1.443378478814644, "acc": 0.546, "tag": "C=1 Cc=1 T=1.5 a=0.003 +W-subspace", "val_bits": 1.4845359299148777, "seconds": 299.5204484462738, "device": "cpu"}

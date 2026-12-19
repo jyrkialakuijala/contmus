@@ -1,0 +1,1 @@
+{"idea": 600, "task": "ImdbClassification.v2", "split": 0, "bits": 0.2971948087246029, "acc": 0.917, "tag": "C=3 Cc=1 γ₂=4 a=0.003 sobolev", "val_bits": 0.2299807545583021, "seconds": 138.83310508728027, "device": "cpu"}

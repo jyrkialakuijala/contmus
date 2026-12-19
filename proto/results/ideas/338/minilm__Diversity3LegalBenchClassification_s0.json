@@ -1,0 +1,1 @@
+{"idea": 338, "task": "minilm/Diversity3LegalBenchClassification", "split": 0, "bits": 0.8455067618127632, "acc": 0.6405228758169934, "tag": "Bayesian LR C=562.341", "val_bits": 0.7850906422861312, "seconds": 14.700879096984863, "device": "cuda"}

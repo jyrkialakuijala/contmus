@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "ContractNLINoticeOnCompelledDisclosureLegalBenchClassification", "split": 0, "bits": 0.10355389771422131, "acc": 0.9866666666666667, "tag": "CV5-ScaleDep-Champ [dense:0.04,LR:0.95,sdep-lda:0.00,sdep-tot:0.01]", "val_bits": 0.2543799670262779, "seconds": 726.5229122638702, "device": "cpu"}

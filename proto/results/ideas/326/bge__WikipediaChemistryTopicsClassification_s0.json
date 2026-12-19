@@ -1,0 +1,1 @@
+{"idea": 326, "task": "WikipediaChemistryTopicsClassification", "split": 0, "bits": 0.6999379825606218, "acc": 0.943, "tag": "GPC RBF (32 PCs)", "val_bits": 0.7348258493292893, "seconds": 64.72674584388733, "device": "cpu"}

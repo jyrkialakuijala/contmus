@@ -1,0 +1,1 @@
+{"idea": 326, "task": "LearnedHandsEmploymentLegalBenchClassification", "split": 0, "bits": 0.1705870577532175, "acc": 0.9692737430167597, "tag": "GPC RBF (32 PCs)", "val_bits": 0.23494952350175002, "seconds": 0.6248204708099365, "device": "cpu"}

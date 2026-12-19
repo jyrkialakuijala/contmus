@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "minilm/SDSGlovesClassification.v2", "split": 0, "bits": 0.04829377055290204, "acc": 0.995, "tag": "GBT-BMA (G=12, neff=2.0)", "val_bits": 0.12263172618031302, "seconds": 2.836524724960327, "device": "cuda"}

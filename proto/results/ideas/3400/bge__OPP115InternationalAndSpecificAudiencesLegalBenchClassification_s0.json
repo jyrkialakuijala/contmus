@@ -1,0 +1,1 @@
+{"idea": 3400, "task": "OPP115InternationalAndSpecificAudiencesLegalBenchClassification", "split": 0, "bits": 0.2741138480858242, "acc": 0.9453441295546559, "tag": "Bagged-LR-BMA (G=21, neff=8.5)", "val_bits": 0.17276383306947868, "seconds": 198.6605885028839, "device": "cpu"}

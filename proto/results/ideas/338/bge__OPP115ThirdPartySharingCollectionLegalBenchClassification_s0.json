@@ -1,0 +1,1 @@
+{"idea": 338, "task": "OPP115ThirdPartySharingCollectionLegalBenchClassification", "split": 0, "bits": 0.5534099284229742, "acc": 0.853566958698373, "tag": "Bayesian LR C=17.7828", "val_bits": 0.47968025467483877, "seconds": 7.231179237365723, "device": "cpu"}

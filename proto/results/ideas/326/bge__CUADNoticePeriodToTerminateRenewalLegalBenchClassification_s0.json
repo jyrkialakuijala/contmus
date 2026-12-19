@@ -1,0 +1,1 @@
+{"idea": 326, "task": "CUADNoticePeriodToTerminateRenewalLegalBenchClassification", "split": 0, "bits": 0.25602349030679283, "acc": 0.9298245614035088, "tag": "GPC RBF (32 PCs)", "val_bits": 0.20628858733378758, "seconds": 0.4253826141357422, "device": "cpu"}

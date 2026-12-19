@@ -1,0 +1,1 @@
+{"idea": 338, "task": "minilm/ImdbClassification.v2", "split": 0, "bits": 0.6918581742458241, "acc": 0.782, "tag": "Bayesian LR C=3.16228", "val_bits": 0.6419527040753141, "seconds": 7.649406671524048, "device": "cuda"}

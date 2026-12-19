@@ -1,0 +1,1 @@
+{"idea": 340, "task": "minilm/PatentClassification.v2", "split": 0, "bits": 1.9976918671297825, "acc": 0.508, "tag": "bagged LR C=3.16228", "val_bits": 1.899407277505787, "seconds": 228.68611335754395, "device": "cuda"}

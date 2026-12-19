@@ -1,0 +1,1 @@
+{"idea": 6151, "task": "WikipediaIsotopesFissionClassification", "split": 0, "bits": 0.10027140927028812, "acc": 0.9760765550239234, "tag": "CV5-ScaleDep-Champ [dense:0.80,LR:0.20,sdep-lda:0.00,sdep-tot:0.00]", "val_bits": 0.12006567497328402, "seconds": 616.4056241512299, "device": "cpu"}

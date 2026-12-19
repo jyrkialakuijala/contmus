@@ -1,0 +1,1 @@
+{"idea": 6153, "task": "WikipediaSaltsSemiconductorsClassification", "split": 0, "bits": 0.09582863902802831, "acc": 0.9715447154471545, "tag": "CV5-TrackA-v2 [ricci:1.00]", "val_bits": 0.08481610951505872, "seconds": 672.3763687610626, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "OPP115ThirdPartySharingCollectionLegalBenchClassification", "split": 0, "bits": 0.4338273737701843, "acc": 0.8735919899874843, "tag": "SVM-BMA (G=15, neff=2.4)", "val_bits": 0.39672052752439896, "seconds": 3.7490882873535156, "device": "cpu"}

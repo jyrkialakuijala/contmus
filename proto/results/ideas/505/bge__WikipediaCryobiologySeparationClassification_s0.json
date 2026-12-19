@@ -1,0 +1,1 @@
+{"idea": 505, "task": "WikipediaCryobiologySeparationClassification", "split": 0, "bits": 0.06248207591709328, "acc": 0.9862542955326461, "tag": "portfolio-BMA [234:1.00]", "val_bits": 0.10083644404966338, "seconds": 985.239316701889, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 508, "task": "CUADTerminationForConvenienceLegalBenchClassification", "split": 0, "bits": 0.19112976420127015, "acc": 0.9587155963302753, "tag": "portfolio-BMA-inductive [270:0.29,ref:0.18,93:0.18]", "val_bits": 0.1277457102329931, "seconds": 460.2494878768921, "device": "cpu"}

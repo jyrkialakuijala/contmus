@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/ContractNLISurvivalOfObligationsLegalBenchClassification", "split": 0, "bits": 0.5643898527030341, "acc": 0.8433734939759037, "tag": "Bayesian-LR-BMA (G=21, neff=7.7)", "val_bits": 0.35524079602077885, "seconds": 14.032477140426636, "device": "cuda"}

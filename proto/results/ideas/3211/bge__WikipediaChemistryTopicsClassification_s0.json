@@ -1,0 +1,1 @@
+{"idea": 3211, "task": "WikipediaChemistryTopicsClassification", "split": 0, "bits": 0.36148796703710856, "acc": 0.925, "tag": "GBT-BMA (G=12, neff=1.3)", "val_bits": 0.32242589393353704, "seconds": 9.845826625823975, "device": "cpu"}

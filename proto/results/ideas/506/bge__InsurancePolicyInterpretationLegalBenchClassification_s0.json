@@ -1,0 +1,1 @@
+{"idea": 506, "task": "InsurancePolicyInterpretationLegalBenchClassification", "split": 0, "bits": 1.9362609219186349, "acc": 0.391304347826087, "tag": "all-BMA [278:0.31,504-cat:0.25,LR:0.22]", "val_bits": 1.694830112223181, "seconds": 433.4383201599121, "device": "cpu"}

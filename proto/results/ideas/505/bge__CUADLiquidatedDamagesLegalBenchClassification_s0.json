@@ -1,0 +1,1 @@
+{"idea": 505, "task": "CUADLiquidatedDamagesLegalBenchClassification", "split": 0, "bits": 0.300719082304758, "acc": 0.9469026548672567, "tag": "portfolio-BMA [93:0.26,269:0.24,ref:0.14]", "val_bits": 0.402150081025101, "seconds": 361.0666582584381, "device": "cpu"}

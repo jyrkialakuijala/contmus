@@ -1,0 +1,1 @@
+{"idea": 617, "task": "ArxivClassification.v2", "split": 0, "bits": 0.664354637535888, "acc": 0.846, "tag": "CV5-Union [char95:1.00]", "val_bits": 0.8292256539408962, "seconds": 3616.629040002823, "device": "cpu"}

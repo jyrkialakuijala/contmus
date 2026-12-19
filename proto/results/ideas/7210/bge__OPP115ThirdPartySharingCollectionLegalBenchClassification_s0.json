@@ -1,0 +1,1 @@
+{"idea": 7210, "task": "OPP115ThirdPartySharingCollectionLegalBenchClassification", "split": 0, "bits": 0.47414302362355765, "acc": 0.8598247809762203, "tag": "CV5-LR-BMA neff=1.1", "val_bits": 0.4913545755054412, "seconds": 89.46508860588074, "device": "cpu"}

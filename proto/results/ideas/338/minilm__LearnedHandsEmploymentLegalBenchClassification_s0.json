@@ -1,0 +1,1 @@
+{"idea": 338, "task": "minilm/LearnedHandsEmploymentLegalBenchClassification", "split": 0, "bits": 0.3256055958133831, "acc": 0.9664804469273743, "tag": "Bayesian LR C=3.16228", "val_bits": 0.3266566621381602, "seconds": 6.660648822784424, "device": "cuda"}

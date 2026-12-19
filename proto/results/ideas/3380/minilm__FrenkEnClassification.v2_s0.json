@@ -1,0 +1,1 @@
+{"idea": 3380, "task": "minilm/FrenkEnClassification.v2", "split": 0, "bits": 0.8196583161969843, "acc": 0.697, "tag": "Bayesian-LR-BMA (G=21, neff=2.7)", "val_bits": 0.8584360274164603, "seconds": 12.826183080673218, "device": "cuda"}

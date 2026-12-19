@@ -1,0 +1,1 @@
+{"idea": 507, "task": "minilm/WikipediaChemFieldsClassification.v2", "split": 0, "bits": 1.2444296047969545, "acc": 0.708, "tag": "C=0.3 Cc=1 T=1.5 a=0.001 93+95+270 inductive per-bank", "val_bits": 1.05712665984154, "seconds": 1305.198963880539, "device": "cuda"}

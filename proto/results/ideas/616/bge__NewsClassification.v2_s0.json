@@ -1,0 +1,1 @@
+{"idea": 616, "task": "NewsClassification.v2", "split": 0, "bits": 0.39689088836991354, "acc": 0.914, "tag": "CV5-8020-Prod [char95:1.00]", "val_bits": 0.4537351156791397, "seconds": 610.702449798584, "device": "cpu"}

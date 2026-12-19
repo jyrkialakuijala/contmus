@@ -1,0 +1,1 @@
+{"idea": 615, "task": "CUADIrrevocableOrPerpetualLicenseLegalBenchClassification", "split": 0, "bits": 0.24125133578284685, "acc": 0.9370629370629371, "tag": "CV5-TrackA-Champ [dense:0.35,LR:0.63,lda:0.00,tot:0.02]", "val_bits": 0.20526701286193139, "seconds": 319.34632992744446, "device": "cpu"}

@@ -1,0 +1,1 @@
+{"idea": 3270, "task": "PatentClassification.v2", "split": 0, "bits": 1.7383732682262467, "acc": 0.592, "tag": "SVM-BMA (G=15, neff=2.2)", "val_bits": 1.5795985552116854, "seconds": 8.972721815109253, "device": "cpu"}

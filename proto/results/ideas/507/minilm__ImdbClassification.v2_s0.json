@@ -1,0 +1,1 @@
+{"idea": 507, "task": "minilm/ImdbClassification.v2", "split": 0, "bits": 0.29741537247795524, "acc": 0.917, "tag": "C=0.03 Cc=1 T=1.5 a=0.001 93+95+270 inductive per-bank", "val_bits": 0.2335218043349481, "seconds": 1129.982379436493, "device": "cuda"}

@@ -30,6 +30,24 @@ precond_fit.py. Features [embedding; β·TF-IDF], readings dense + char bank, un
   jr          + the two Ricci diffusion columns
   jw          + the word 1–2-gram bank
   rc          `ricci` (embedding only), converged
+
+--set enc2 writes results/families_enc2: a second encoder e ∈ {mpnet, e5, gte, legalbert}
+(cached embeddings of the same rows), converged fits:
+  o_<e>       jc with e in place of the pool's own encoder (is e simply the better encoder?)
+  j_<e>       linear model on [own; e; TF-IDF] + readings on own, e and char distances
+  j_all       the same with all the second encoders together
+
+--set win writes results/families_win: multi-resolution BGE (embed_windows.py), joint models
+with the embedding replaced by the mean of its 510, 254, 126 and 62 token windows:
+  w_<a>       plain windows, anchor a = c (centre), t (tail), h (head)
+  wn_ ws_     starts moved back to a negation / word start, to the sentence start (a = c, t)
+  wr_ wm_     every window a trimmed mean (4 of 8 lengths) / the plain mean of the 8
+  wb_         both: trimmed mean of windows moved back to a negation
+  k_<a>       the four plain windows side by side (each × 1/2) instead of their mean
+  e_<a>       plain LR on the mean embedding alone (no text features, no readings)
+
+--converged fits every family that has readings with precond_fit.py (held-out pools; far faster
+with many classes) and leaves out cl1, tweedie and word, which no recommended mix uses.
 """
 import os
 for v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
@@ -47,7 +65,7 @@ OUT = HERE / "results" / "families"
 
 
 def out_dir(kind):
-    return OUT if kind == "base" else HERE / "results" / f"families_{kind}"
+    return OUT if kind in ("base", "converged") else HERE / "results" / f"families_{kind}"
 
 
 def _tfidf_pair(a_txt, b_txt, **kw):
@@ -156,6 +174,120 @@ def joint_set(w):
     return {n: (None, w.G24, None, None) for n in (*JOINT_BETA, "rc")}, fit_predict
 
 
+ENC2 = ("mpnet", "e5", "gte", "legalbert")
+
+
+def enc2_set(w, t):
+    """{family: …} and fit_predict of --set enc2 for task t."""
+    import torch
+    import precond_fit
+    from ideas import dist, readings_d
+    from ideas_x import rel_ladder
+
+    own, _, task = t.name.rpartition("/")
+    held_out = own.startswith("nl_")
+    encs = [e for e in ENC2 if (HERE / "cache" / "mteb" / (f"nl_{e}" if held_out else e) / f"{task}.npz").exists()]
+    X = {}
+    for e in encs:                                     # (stored + validation, test) rows, as t.xs, t.xv, t.xt
+        u = type(t)((f"nl_{e}/" if held_out else f"{e}/") + task, t.split)
+        assert len(u.xs) == len(t.xs) and (u.yt == t.yt).all() and (u.ys == t.ys).all()
+        X[e] = tuple(torch.nn.functional.normalize(v, dim=1) for v in (torch.cat([u.xs, u.xv]), u.xt))
+
+    def second(s, e):
+        """(train rows, eval rows, readings) of encoder e on the rows of split s."""
+        def f():
+            a, b = X[e][0][s.rows], (X[e][1] if s.rows_e is None else X[e][0][s.rows_e])
+            Dk = dist(a, a)
+            taus = rel_ladder(Dk)
+            return a, b, (readings_d(Dk, s.Y, taus, w.A, loo=True), readings_d(dist(b, a), s.Y, taus, w.A))
+        return s.get(("enc", e), f)
+
+    def fit_predict(name, s, grid):
+        Zk, Ze = s.get("lexz", lambda: _lex_features(s))
+        C = s.get("charF", lambda: _lex_bank(s, "char"))
+        kind, _, e = name.partition("_")
+        use = encs if e == "all" else [e]
+        parts = [] if kind == "o" else [(s.x, s.xe, s.dense())]
+        parts += [second(s, q) for q in use]
+        xk = torch.cat([p[0] for p in parts] + [Zk], 1)
+        xe = torch.cat([p[1] for p in parts] + [Ze], 1)
+        Fk = torch.cat([p[2][0] for p in parts] + [C[0]], 2)
+        Fe = torch.cat([p[2][1] for p in parts] + [C[1]], 2)
+        m = precond_fit.fit(xk, s.y, Fk, grid, s.K, [(16 * i, 16 * i + 16) for i in range(len(parts) + 1)])
+        if float(m.grad.max()) > 1e-4:
+            print(f"  not converged: {name} {t.name} gradient {float(m.grad.max()):.1e}", flush=True)
+        with torch.no_grad():
+            return torch.log_softmax(m(xe, Fe), -1)
+
+    names = [f"{k}_{e}" for e in encs for k in "oj"] + (["j_all"] if len(encs) > 1 else [])
+    return {n: (None, w.G24, None, None) for n in names}, fit_predict
+
+
+WIN = {"w": "", "wn": "_neg", "ws": "_sent", "wr": "_trim", "wm": "_mean8", "wb": "_trimneg"}
+
+
+def win_set(w, t):
+    """{family: …} and fit_predict of --set win for task t (main encoder BGE)."""
+    import torch
+    import precond_fit
+    from ideas_x import split_index
+
+    own, _, task = t.name.rpartition("/")
+    assert own in ("", "nl_bge"), own
+    a, b, c = split_index(t)
+    rows = np.concatenate([a, b]), c
+    unit = torch.nn.functional.normalize
+    X = {}
+    for k, suffix in WIN.items():
+        with np.load(HERE / "cache" / "mteb" / f"{'nl_bge' if own else 'bge'}_win{suffix}" / f"{task}.npz") as z:
+            V = torch.as_tensor(z["X"].astype(np.float64))
+        for i in range(V.shape[1]):
+            e = "cth"[i]
+            X[f"{k}_{e}"] = unit(V[:, i].mean(1), dim=1)
+            if k == "w":
+                X[f"k_{e}"] = unit(V[:, i], dim=2).flatten(1) / 2      # Gram = mean of the four Grams
+                X[f"e_{e}"] = X[f"w_{e}"]
+    full = torch.as_tensor(np.concatenate([t.xs, t.xv]))
+    assert float((full * unit(V[:, 0, 0], dim=1)[rows[0]]).sum(1).median()) > 0.9, "row order"
+
+    def fit_predict(name, s, grid):
+        x, xe = X[name][rows[0]][s.rows], X[name][rows[1] if s.rows_e is None else rows[0][s.rows_e]]
+        if name[0] == "e":
+            m = sslr_fit(x, s.y, None, grid, False, s.K)
+            with torch.no_grad():
+                return torch.log_softmax(m(xe, None), -1)
+        Zk, Ze = s.get("lexz", lambda: _lex_features(s))
+        q = w.Split(x, s.y, s.K, None, xe, None)
+        Fk, Fe = w._cat(q.dense(), s.get("charF", lambda: _lex_bank(s, "char")))
+        m = precond_fit.fit(torch.cat([x, Zk], 1), s.y, Fk, grid, s.K, w.B32)
+        if float(m.grad.max()) > 1e-4:
+            print(f"  not converged: {name} {t.name} gradient {float(m.grad.max()):.1e}", flush=True)
+        with torch.no_grad():
+            return torch.log_softmax(m(torch.cat([xe, Ze], 1), Fe), -1)
+
+    from sslr import fit as sslr_fit
+    return {n: (None, w.LR_GRID if n[0] == "e" else w.G24, None, None) for n in X}, fit_predict
+
+
+def converged_set(w):
+    """The families of w with readings fitted by precond_fit.py; LR and lexlr by sslr.fit."""
+    import torch
+    import precond_fit
+
+    def fit_predict(name, s, grid):
+        build, _, blocks, _ = w.FAMILIES[name]
+        xk, Fk, xe, Fe = build(s)
+        if Fk is None:
+            return w._fit_predict(name, s, grid)
+        m = precond_fit.fit(xk, s.y, Fk, grid, s.K, blocks)
+        if float(m.grad.max()) > 1e-4:
+            print(f"  not converged: {name} K={s.K} gradient {float(m.grad.max()):.1e}", flush=True)
+        with torch.no_grad():
+            return torch.log_softmax(m(xe, Fe), -1)
+
+    return {n: v for n, v in w.FAMILIES.items() if n not in ("cl1", "tweedie", "word")}, fit_predict
+
+
 def run(job):
     enc, task, split, kind = job
     t0 = time.time()
@@ -167,8 +299,10 @@ def run(job):
         import sslr  # noqa: F401
         from ideas_x import texts
         w = register()
-        fams, fit_predict = joint_set(w) if kind == "joint" else (w.FAMILIES, w._fit_predict)
         t = ideas.Task(task if enc == "bge" else f"{enc}/{task}", split)
+        fams, fit_predict = (joint_set(w) if kind == "joint" else enc2_set(w, t) if kind == "enc2"
+                             else win_set(w, t) if kind == "win"
+                             else converged_set(w) if kind == "converged" else (w.FAMILIES, w._fit_predict))
         path = out_dir(kind) / enc / f"{task}_s{split}.npz"
         path.parent.mkdir(parents=True, exist_ok=True)
         res = dict(K=t.K, y_test=t.yt.numpy(), names=np.array(list(fams)))
@@ -183,11 +317,13 @@ def run(job):
                 keep = np.setdiff1d(np.arange(N), held, assume_unique=True)
                 s = w.Split(xa[keep], ya[keep], t.K, [ta[i] for i in keep],
                             xa[held], [ta[i] for i in held])
+                s.rows, s.rows_e = keep, held
                 for n, (_, grid, _, _) in fams.items():
                     t1 = time.time()
                     ll[n] = ll[n] + fit_predict(n, s, grid)[:, torch.arange(len(held)), ya[held]].sum(1)
                     sec[n] += time.time() - t1
             s = w.Split(xa, ya, t.K, ta, t.xt, list(tt))
+            s.rows, s.rows_e = np.arange(N), None
             for n, (_, grid, _, _) in fams.items():
                 t1 = time.time()
                 _, wg = w._family_bma_from_ll(ll[n])
@@ -210,8 +346,12 @@ def main():
     ap.add_argument("pools", nargs="+", help="encoder:split, e.g. bge:1 minilm:0")
     ap.add_argument("--jobs", type=int, default=24)
     ap.add_argument("--tasks", default="")
-    ap.add_argument("--set", default="base", choices=["base", "joint"])
+    ap.add_argument("--set", default="base", choices=["base", "joint", "enc2", "win"])
+    ap.add_argument("--converged", action="store_true")
     args = ap.parse_args()
+    if args.converged:
+        assert args.set == "base"
+        args.set = "converged"
     dev = sorted(p.name[:-len("_s0.json")] for p in (HERE / "results/sslr/mteb_lowc/bge").glob("*_s0.json"))
 
     def names(e):                                  # a held-out pool (new, new_minilm) lists its own tasks

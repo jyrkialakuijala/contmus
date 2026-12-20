@@ -546,3 +546,25 @@ multilingual MPNet and MiniLM, and English BGE base as a mismatched control. Ide
 416. **Mismatched encoder.** English BGE on the non-English tasks: do the readings rescue an encoder that does not know the language more than LR does?
 417. **Language-gated pooled memory.** 405 with other-language kernel weights × e^−γ, γ chosen on validation (∞ = in-language only).
 418. **Two multilingual encoders.** A second bank from another multilingual encoder (93, the best English idea, in the multilingual setting).
+
+## 22. New information and better priors (added 2026-12-20)
+701. **Soft OR over sentences.** Pool sentence scores with τ log mean exp(score/τ): τ = ∞ the mean, τ → 0 the strongest sentence.
+702. **Pairs of facts.** A low-rank second-order term over pairs of sentences.
+703. **The learned question.** Sentence weights from similarity to a vector learned from the labels, the task description as its prior.
+704. **Knockouts.** Re-encode with one sentence deleted; the change is its contribution in context.
+705. **Leaky reader.** Leaky integrators over the sentences, several decay rates, forwards and backwards.
+706. **Order as area.** The Lévy area (second-order path signature) of the sequence of sentence embeddings.
+707. **De Bruijn text.** Names, places and amounts replaced by the index of their first mention.
+708. **Order commutator.** Embedding of the text minus that of a word-shuffled copy.
+709. **Negation parity.** Even and odd part of the embedding under flipping the negations.
+710. **The text's own bootstrap.** Spread of the predictions over resampled sentences sets a temperature per text.
+711. **Heat flow on the vocabulary.** Word counts diffused over a word-similarity graph for a time t.
+712. **Surprise words.** Words weighted by −log p(word | context) of a masked language model.
+713. **Classify by code length.** One small character model per class; bits to encode the text.
+714. **Background English.** Word log-odds with a Dirichlet prior from the texts of other tasks.
+715. **Fill in the blank.** The masked language model's word distribution for "This is about [MASK]." as features.
+716. **A prior learned from other tasks.** Covariance of LR weights over other task families in place of the isotropic ridge prior.
+717. **The question as prior mean.** LR weights shrunk towards the direction of the task description, not towards 0.
+718. **Matched case–control.** Conditional likelihood on differences of similar texts with different labels.
+719. **Encoder innovation.** Distances in the residual of e5 after its prediction from BGE.
+720b. **Extrapolate to infinite data.** Logits extrapolated in 1/n from the fits on 4/5 and on all rows (720 was already used).

@@ -925,3 +925,25 @@ Selection (BGE split 0 + MiniLM split 0, mean bits; Δ paired vs 619 = 0.4510):
 - **Sentence means, confirmation:** sf (the choice) split 1 −0.0137 ± 0.0110 (36/74), without Diversity −0.0027 ± 0.0021; non-legal −0.0014 ± 0.0016 (6/17): **not confirmed outside Diversity**. Secondary bs2 (side by side with the whole text, first/last × 2): split 1 −0.0095 ± 0.0059 (50/74, p = 4·10⁻⁴), without Diversity −0.0039 ± 0.0017 (45/69); non-legal −0.0076 ± 0.0038 (10/17, p = 0.18).
 - **619c + j_e5 + q10 (exploratory, uniform over seven families, 42 LegalBench tasks):** against 619c + j_e5 −0.0119 ± 0.0073 (25/42) and −0.0121 ± 0.0072 (26/42) on splits 0 and 1; without Diversity −0.0049 ± 0.0036 and −0.0049 ± 0.0019.
 - **State:** general model 619 + j_e5. Open: 619 + j_e5 + (q10 or bs2) on held-out tasks.
+
+### Ideas 701–720b, step 1: learned prior (716) and extrapolation (720b), plan written before any score (2026-12-20)
+- **Bench (`prior_bench.py`):** plain LR on BGE, development tasks, split 0; every choice by 5-fold CV on the training rows; test bits reported with and without Diversity.
+- **716:** W ~ N(0, Σ_α/λ), Σ_α = (1 − α) I + α S, S = mean over the other task families of the trace-normalized weight covariance (trace d), each family with equal weight; the task's own family is left out. α ∈ {0, ¼, ½, ¾, 0.9}, (α, λ) by CV per task. Control S_x: the same with the covariance of the other families' embeddings (is it the weights, or only the shape of the data?).
+- **720b:** logits L_n + s·c·(L_n − mean L_{n−fold}), c = 4 from the 1/n law (3 inside the CV), s ∈ {0, ¼, ½, 1}, s by nested CV jointly with λ.
+- **Go on to the joint model only if** the mean gain without Diversity is at least 0.003 bits and better than the control.
+- **Result, step 1: both rejected** (99 tasks, ridge 0.4916, largest residual 2·10⁻⁷).
+  - **716:** chosen by CV +0.0004 ± 0.0028, without Diversity +0.0029 ± 0.0012; at fixed α worse the larger α is (+0.020 at ¼, +0.085 at 0.9), and worse than the data-covariance control (+0.0049 ± 0.0037). Overlap of a task's weights with the prior of the other families is 2.7 × chance, with its own family's 30 ×, yet sister tasks' prior also hurts (+0.023 at α = ½, 25 tasks).
+  - **Positive control:** S from weights fitted on the test rows gives −0.26 bits (24/25), so the method and code work; the directions do not transfer.
+  - **720b:** s by nested CV −0.0022 ± 0.0023, without Diversity +0.0000 ± 0.0004; fixed s > 0 harmful.
+
+### Ideas 701 and 703, step 2: plan, written before any score (2026-12-20)
+- **`sentence_pool.py`:** LR on BGE with the whole text x and its sentences s_i: logit = b + w·x + pool_i(v·s_i). pool = mean (reference, as bs1); soft OR τ log mean exp(·/τ), τ ∈ {4, 2, 1, ½, ¼}; learned question: attention softmax(q·s_i) with q learned (zero start, or starting from and shrunk towards the task description), λ_q ∈ {10⁻⁴, 10⁻³, 10⁻²}.
+- **Choice** of (τ or λ_q, λ) by 5-fold CV on the training rows, the mean being one of the options. Tasks as in the sentence-weight sweep (73, without arXiv).
+- **Go on to the joint model only if** the gain over the mean pool without Diversity is at least 0.003 bits.
+- **Result, step 2: both pass the bar** (73 tasks, mean pool 0.5001; everything by CV on the training rows). Soft OR −0.0219 ± 0.0109 (45/73), without Diversity −0.0127 ± 0.0060 (40/68, p = 0.009); at fixed τ = 1 −0.0119 ± 0.0052 (49/68, p = 2·10⁻⁴). Learned question −0.0195 ± 0.0111, without Diversity −0.0100 ± 0.0058 (36/68). The supply-chain disclosures gain most after Diversity (−0.096 and −0.090). 22 of 900 fits have a relative gradient above 10⁻³ (largest 0.06, a learned question): the attention is not convex.
+- The soft OR is chosen to go on: at least as good, one scalar parameter, better behaved.
+
+### Soft OR as a family of 619: plan, written before any score (2026-12-20)
+- **`sentence_family.py`:** so = soft OR next to the whole text (as 701); sw = the same plus the TF-IDF features of lexlr. Grid τ ∈ {∞, 2, 1, ½, ¼} × six λ, BMA within the family, the folds of `family_dump.py`.
+- **Choice on BGE split 0** between so and sw by the mean bits of 619c + j_e5 + v (uniform over seven families). **Confirmation:** once on split 1, once on the non-legal tasks (17 with several sentences) and the legal held-out tasks (22; there without e5, which is not embedded for that pool).
+- **Success:** better than 619c + j_e5 without Diversity on split 1 (sign test p < 0.05) and a negative mean on both held-out pools.

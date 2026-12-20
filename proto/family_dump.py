@@ -46,6 +46,15 @@ with the embedding replaced by the mean of its 510, 254, 126 and 62 token window
   k_<a>       the four plain windows side by side (each × 1/2) instead of their mean
   e_<a>       plain LR on the mean embedding alone (no text features, no readings)
 
+--set units writes results/families_units: BGE read by sentences and paragraphs (embed_units.py),
+joint models with the embedding replaced by sf, s1, s2, s3 (sentence means; first and last
+sentence of a paragraph × 1, 2, 3) or p1 (paragraph means), and bs1, bs2, bp1: side by side with
+the task's own embedding (each × √½). Tasks with few texts of two sentences are skipped.
+
+--set asks writes results/families_asks (LegalBench tasks, embed_asks.py): q3, q10 = the joint model
+on sentence means weighted by similarity to the task description, x3, x10 = with the description of
+another task (control), bq3, bq10, bx3, bx10 = side by side with the task's own embedding.
+
 --converged fits every family that has readings with precond_fit.py (held-out pools; far faster
 with many classes) and leaves out cl1, tweedie and word, which no recommended mix uses.
 """
@@ -241,14 +250,15 @@ def win_set(w, t):
     for k, suffix in WIN.items():
         with np.load(HERE / "cache" / "mteb" / f"{'nl_bge' if own else 'bge'}_win{suffix}" / f"{task}.npz") as z:
             V = torch.as_tensor(z["X"].astype(np.float64))
+        if k == "w":                                   # the head window of 510 is the task's own embedding
+            cos = (torch.cat([t.xs, t.xv]) * unit(V[:, 2, 0], dim=1)[rows[0]]).sum(1).min()
+            assert float(cos) > 0.999, f"row order: cosine {float(cos):.3f}"
         for i in range(V.shape[1]):
             e = "cth"[i]
             X[f"{k}_{e}"] = unit(V[:, i].mean(1), dim=1)
             if k == "w":
                 X[f"k_{e}"] = unit(V[:, i], dim=2).flatten(1) / 2      # Gram = mean of the four Grams
                 X[f"e_{e}"] = X[f"w_{e}"]
-    full = torch.as_tensor(np.concatenate([t.xs, t.xv]))
-    assert float((full * unit(V[:, 0, 0], dim=1)[rows[0]]).sum(1).median()) > 0.9, "row order"
 
     def fit_predict(name, s, grid):
         x, xe = X[name][rows[0]][s.rows], X[name][rows[1] if s.rows_e is None else rows[0][s.rows_e]]
@@ -267,6 +277,79 @@ def win_set(w, t):
 
     from sslr import fit as sslr_fit
     return {n: (None, w.LR_GRID if n[0] == "e" else w.G24, None, None) for n in X}, fit_predict
+
+
+def _same_rows(full, V):
+    """Raise unless the rows of V are the texts of full: the own row must beat the next one."""
+    own, other = (full * V).sum(1), (full * V.roll(1, 0)).sum(1)
+    if float((own > other).double().mean()) < 0.9:
+        raise RuntimeError(f"row order: own row nearer in {float((own > other).double().mean()):.2f} of the rows")
+
+
+def units_set(w, t):
+    """{family: …} and fit_predict of --set units for task t (main encoder BGE)."""
+    import torch
+    import precond_fit
+    from ideas_x import split_index
+
+    own, _, task = t.name.rpartition("/")
+    assert own in ("", "nl_bge"), own
+    a, b, c = split_index(t)
+    unit = torch.nn.functional.normalize
+    with np.load(HERE / "cache" / "mteb" / ("nl_bge_units" if own else "bge_units") / f"{task}.npz") as z:
+        V = unit(torch.as_tensor(z["X"].astype(np.float64)), dim=2)
+    full = torch.empty(len(V), V.shape[2])
+    full[np.concatenate([a, b])], full[c] = unit(torch.cat([t.xs, t.xv]), dim=1), unit(t.xt, dim=1)
+    _same_rows(full, V[:, 4])
+    X = {n: V[:, i] for i, n in enumerate(("sf", "s1", "s2", "s3", "p1"))}
+    X |= {f"b{n}": torch.cat([full, X[n]], 1) / 2 ** 0.5 for n in ("s1", "s2", "p1")}
+    rows = np.concatenate([a, b]), c
+
+    def fit_predict(name, s, grid):
+        x, xe = X[name][rows[0]][s.rows], X[name][rows[1] if s.rows_e is None else rows[0][s.rows_e]]
+        Zk, Ze = s.get("lexz", lambda: _lex_features(s))
+        q = w.Split(x, s.y, s.K, None, xe, None)
+        Fk, Fe = w._cat(q.dense(), s.get("charF", lambda: _lex_bank(s, "char")))
+        m = precond_fit.fit(torch.cat([x, Zk], 1), s.y, Fk, grid, s.K, w.B32)
+        if float(m.grad.max()) > 1e-4:
+            print(f"  not converged: {name} {t.name} gradient {float(m.grad.max()):.1e}", flush=True)
+        with torch.no_grad():
+            return torch.log_softmax(m(torch.cat([xe, Ze], 1), Fe), -1)
+
+    return {n: (None, w.G24, None, None) for n in X}, fit_predict
+
+
+def asks_set(w, t):
+    """{family: …} and fit_predict of --set asks for task t (BGE, development or legal held-out)."""
+    import torch
+    import precond_fit
+    from ideas_x import split_index
+
+    own, _, task = t.name.rpartition("/")
+    assert own in ("", "new"), own
+    a, b, c = split_index(t)
+    unit = torch.nn.functional.normalize
+    with np.load(HERE / "cache" / "mteb" / f"{own or 'bge'}_asks" / f"{task}.npz") as z:
+        V = unit(torch.as_tensor(z["X"].astype(np.float64)), dim=2)
+    full = torch.empty(len(V), V.shape[2])
+    full[np.concatenate([a, b])], full[c] = unit(torch.cat([t.xs, t.xv]), dim=1), unit(t.xt, dim=1)
+    _same_rows(full, V[:, 0])
+    X = {n: V[:, i] for i, n in enumerate(("q3", "q10", "x3", "x10"))}
+    X |= {f"b{n}": torch.cat([full, v], 1) / 2 ** 0.5 for n, v in list(X.items())}
+    rows = np.concatenate([a, b]), c
+
+    def fit_predict(name, s, grid):
+        x, xe = X[name][rows[0]][s.rows], X[name][rows[1] if s.rows_e is None else rows[0][s.rows_e]]
+        Zk, Ze = s.get("lexz", lambda: _lex_features(s))
+        q = w.Split(x, s.y, s.K, None, xe, None)
+        Fk, Fe = w._cat(q.dense(), s.get("charF", lambda: _lex_bank(s, "char")))
+        m = precond_fit.fit(torch.cat([x, Zk], 1), s.y, Fk, grid, s.K, w.B32)
+        if float(m.grad.max()) > 1e-4:
+            print(f"  not converged: {name} {t.name} gradient {float(m.grad.max()):.1e}", flush=True)
+        with torch.no_grad():
+            return torch.log_softmax(m(torch.cat([xe, Ze], 1), Fe), -1)
+
+    return {n: (None, w.G24, None, None) for n in X}, fit_predict
 
 
 def converged_set(w):
@@ -302,7 +385,12 @@ def run(job):
         t = ideas.Task(task if enc == "bge" else f"{enc}/{task}", split)
         fams, fit_predict = (joint_set(w) if kind == "joint" else enc2_set(w, t) if kind == "enc2"
                              else win_set(w, t) if kind == "win"
+                             else units_set(w, t) if kind == "units"
+                             else asks_set(w, t) if kind == "asks"
                              else converged_set(w) if kind == "converged" else (w.FAMILIES, w._fit_predict))
+        only = os.environ.get("FAMILY_ONLY")           # --only, inherited by the worker processes
+        if only:
+            fams = {n: fams[n] for n in only.split(",")}
         path = out_dir(kind) / enc / f"{task}_s{split}.npz"
         path.parent.mkdir(parents=True, exist_ok=True)
         res = dict(K=t.K, y_test=t.yt.numpy(), names=np.array(list(fams)))
@@ -346,9 +434,12 @@ def main():
     ap.add_argument("pools", nargs="+", help="encoder:split, e.g. bge:1 minilm:0")
     ap.add_argument("--jobs", type=int, default=24)
     ap.add_argument("--tasks", default="")
-    ap.add_argument("--set", default="base", choices=["base", "joint", "enc2", "win"])
+    ap.add_argument("--set", default="base", choices=["base", "joint", "enc2", "win", "units", "asks"])
     ap.add_argument("--converged", action="store_true")
+    ap.add_argument("--only", help="comma-separated families to fit, for a confirmation run on a new split")
     args = ap.parse_args()
+    if args.only:
+        os.environ["FAMILY_ONLY"] = args.only
     if args.converged:
         assert args.set == "base"
         args.set = "converged"
@@ -359,7 +450,8 @@ def main():
         return own.read_text().split() if own.exists() else dev
 
     jobs = [(e, n, int(sp), args.set) for e, sp in (p.split(":") for p in args.pools) for n in names(e)
-            if args.tasks in n and not (out_dir(args.set) / e / f"{n}_s{sp}.npz").exists()]
+            if args.tasks in n and (args.set not in ("units", "asks") or (HERE / "cache" / "mteb" / f"{e}_{args.set}" / f"{n}.npz").exists())
+            and not (out_dir(args.set) / e / f"{n}_s{sp}.npz").exists()]
     total, done, fail, t0 = len(jobs), 0, 0, time.time()
     print(f"{total} jobs, {args.jobs} processes", flush=True)
     # One fresh process per task keeps the memory of one task from adding to the next.

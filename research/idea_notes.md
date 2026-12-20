@@ -861,3 +861,67 @@ Selection (BGE split 0 + MiniLM split 0, mean bits; Δ paired vs 619 = 0.4510):
 - **Window starts:** (a) plain; (b) moved back to a negation within 3 tokens and to a word start; (c) moved back to the sentence start (≤ w/4); (d) per length a trimmed mean, the 4 of 8 windows of w … 1.5 w closest to their mean; (e) the plain mean of those 8 (control for the trimming); (f) both b and d.
 - **Facts beforehand:** in 82 of the 100 tasks > 20 % of the texts exceed 62 tokens; in 8 tasks > 20 % exceed 510 (BGE never saw their end). Of the centre / tail windows starting inside a text, 3.0 % cut off a negation within 3 tokens (5 % in LearnedHands and ContractNLI), 96 % start within a sentence, 9.5 % within a word.
 - **Rule:** choose on BGE split 0 the variant v with the lowest mean bits of 619c + v (uniform over six families); confirm once on BGE split 1 and once on the non-legal tasks.
+
+### BGE by sentences and paragraphs (the user's idea): plan, written before any score of it (2026-12-20)
+- **Interim look at the windows first (44 of 100 tasks, none of the long-text ones):** added to 619c, tail −0.0021 ± 0.0014, centre +0.0001 ± 0.0006, head +0.0005 ± 0.0009; as a replacement of the embedding none helps. Not a result; the rule above stands.
+- **Families (`embed_units.py`, `family_dump.py --set units`):** joint model on the mean of all sentences (sf); paragraphs as weighted sentence means with the first and last sentence × 1, 2, 3 (s1, s2, s3), text = mean of its paragraphs; whole paragraphs (p1); s1, s2, p1 side by side with the embedding of the full text (bs1, bs2, bp1). The whole text is read, also beyond 512 tokens.
+- **Tasks:** those where ≥ 10 % of the texts have two sentences (a rule on the texts, not on scores). s1, s2 and s3 differ only for paragraphs of three or more sentences; results are also shown for tasks where ≥ 20 % of the texts have three.
+- **Questions:** (1) s2 and s3 against s1 (the first/last weight), paired; (2) p1 against s1 (paragraph or sentences); (3) 619c + v, uniform over six families: v chosen on BGE split 0, confirmed once on split 1 and once on the non-legal tasks, together with the windows' choice.
+
+### Weights of the first and last sentence, and question weighting: plan (2026-12-20)
+- **`sentence_weights.py`:** plain LR on weighted sentence means (no text features), first × a and last × b separately, a, b ∈ {0, ½, 1, 2, 3, 5}, per paragraph (p) and with the text as one paragraph (t). Sentence weights softmax(β cos(s, q)), β ∈ {3, 10, 20, 40}, with q = the text's own question sentences (qi, tasks where ≥ 30 % of the texts have one), the task description (qd, LegalBench), or another task's description (qx, the control).
+- **Choice:** lowest mean 5-fold CV bits on the training rows; test bits only reported. One setting for all tasks, judged with the task family held out of the choice, and one per task. Then the chosen setting goes into the joint model and 619c as a family, confirmed on BGE split 1 and the non-legal tasks.
+- **Already seen when this was written:** one task, Diversity 1: whole text 0.433, equal sentences 0.026, question 0.006, the wrong question 0.013 test bits.
+- **arXiv papers** (1.3·10⁶ sentences) are left out of the sweep, not of the models.
+- **Result of the sweep (BGE split 0, 73 tasks, `sentence_weights_report.py`):** the best common weights by CV are 1 and 1 (per paragraph). With the text as one paragraph and only the 53 tasks with longer paragraphs, first × 2, last × 1 is best by CV (−0.0041), but not confirmed on test with the family held out (+0.0031 ± 0.0067). Dropping the last sentence costs ~0.08 bits, dropping the first ~0.05. Own weights per task by CV: −0.0038 ± 0.0034 (t), +0.0012 ± 0.0046 (p).
+- **Sentences instead of the whole text (plain LR):** −0.0118 ± 0.0369 over all, only from Diversity (0.5425 → 0.0347); worse in most other families.
+- **Question weighting (42 LegalBench tasks):** task description, β = 3: −0.0180 ± 0.0061 (34/42) against equal weights; the wrong description −0.0001 ± 0.0051. The text's own question: worse (+0.0252 ± 0.0052; that sentence then takes most of the weight).
+- **Next (`--set asks`), fixed now:** q3, q10 and side by side with the whole text (bq3, bq10), controls x, in the joint model. v with the lowest mean bits of 619c + v on BGE split 0, then one confirmation on BGE split 1 and one on the legal held-out tasks.
+
+### Second encoder: result (2026-12-20, `added_family.py enc2 0 1`; 198 fits, 0 failures, one at gradient 1.2·10⁻⁴)
+- **Chosen on split 0 by the rule: e5-small (j_e5).** 619c + j_e5 against 619c: −0.0196 ± 0.0147 (67/100) on split 0; confirmation on split 1 −0.0220 ± 0.0160 (73/100, sign test p = 2.5·10⁻⁶), 0.4307 → 0.4087.
+- **Uneven:** Diversity (5 tasks) gives −0.29 / −0.31 and sentiment (9) −0.038 / −0.034; this is most of the mean, hence the wide standard error. See the analysis without Diversity (post hoc) in the same script.
+- **The pair matters, not only the other encoder:** j_e5 against o_e5 in the mix −0.0050 ± 0.0017 and −0.0048 ± 0.0016. mpnet gives a smaller, more even gain (−0.0110 ± 0.0033 on split 0), gte almost none.
+- **All five encoders (headroom, not a candidate):** −0.0314 ± 0.0149 (80/100) and −0.0338 ± 0.0165 (82/100).
+- Split 1 re-divides the rows of the same 100 tasks; the test on new tasks is the non-legal pool.
+- **Without Diversity (post hoc):** j_e5 −0.0056 ± 0.0035 (62/95) / −0.0066 ± 0.0030 (68/95); j_mpnet −0.0102 ± 0.0033 (69/95) / −0.0087 ± 0.0015 (72/95), split 0 / 1.
+- **Non-legal tasks, fixed now:** primary 619 + j_e5 against 619; secondary j_mpnet and j_all (there: mpnet, e5 and gte; legal-BERT is not embedded for that pool).
+
+### Multi-resolution windows: result on split 0 (2026-12-20; 99 of 100 tasks, arXiv still running)
+- **Added to 619c (0.4284):** tail anchor −0.0021 … −0.0024 ± 0.0010–0.0014 in all seven variants, ~half of the tasks better; centre −0.0003 … −0.0006; head (control) +0.0003. Lowest: wn_t (tail, negation rule, 0.4260), by 0.0001 over the plain tail and the mean of 8 lengths.
+- **The refinements do not separate:** negation rule, sentence start, trimmed mean, both: all within 0.0003 of plain windows. Trimming is not better than the mean of the 8.
+- **Instead of the whole-text embedding:** worse (+0.002 … +0.006).
+- **Texts over 512 tokens (six tasks):** −0.007 ± 0.006 (4/6) with the tail; suggestive at most.
+- **Confirmation queued on split 1** with only wn_t, wm_t, w_t fitted (`--only`), so that the choice can still follow the rule once arXiv is in.
+
+### 619 on the 24 held-out non-legal tasks: passed (2026-12-20, `nonlegal_test.py bge minilm`; 48 fits, 0 failures)
+| Encoder | 7210 (LR) | 615 | 617 | 619 | 619 − 617 | 619 − 7210 |
+|---|---|---|---|---|---|---|
+| BGE | 0.6799 | 0.6445 | 0.6378 | **0.6225** | −0.0153 ± 0.0063 (18/24, p = 0.023) | −0.0574 ± 0.0113 (24/24) |
+| MiniLM | 0.8300 | 0.7823 | 0.7552 | **0.7289** | −0.0264 ± 0.0059 (23/24, p = 3·10⁻⁶) | −0.1011 ± 0.0181 (23/24) |
+- The prediction (a gain of 0.000–0.011 on BGE, smaller than on legal tasks) was too low for the mean; the median gain is 0.0069. Question types (−0.122) and MeSH descriptors (−0.090) give more than half of the BGE mean.
+- On BGE 619 is slightly worse (≤ 0.012) in six tasks, mostly topic or intent with many classes.
+- Banking77 on MiniLM: all mixes equal LR: 75 classes with ~13 rows each, the CV evidence puts all weight on LR.
+- These tasks are now seen for 619; the second encoder, windows and sentences are still to be tested on them once.
+
+### Splitter correction (2026-12-20)
+- `text_units.py` needed a capital letter after a full stop, so lowercased texts (patents, the Textualism tasks, Enron spam) were read as one or a few sentences. Corrected; patents 24 → 146 sentences per text, Textualism 2.3 → 7.6. Those tasks and the two tweet tasks are redone; elsewhere under 5.5 % of the texts change (arXiv 15 %, with the same number of sentences to 0.1 %) and the old embeddings are kept.
+- The row-order check was too strict for texts over 512 tokens (3 sentence fits stopped); it now compares each row with its neighbour.
+- **Sentences and paragraphs on split 0, 71 tasks, before the redo:** sf −0.0075 ± 0.0090, all from Diversity (without it +0.0016 ± 0.0011); side by side bs2 −0.0053 ± 0.0045 (41/71); paragraphs p1 −0.0001, bp1 −0.0007.
+
+### Question-weighted sentences in the joint model: split 0 (2026-12-20, `added_family.py asks 0`, 42 LegalBench tasks, 0 failures)
+- **Chosen by the rule: q10** (619c 0.5067 → 0.4627, −0.0440 ± 0.0397, 27/42). Almost all from Diversity (−0.35 per task); without it −0.0027 ± 0.0036 (22/37).
+- **Control:** the wrong question x10 −0.0348 ± 0.0370; q10 − x10 = −0.0092 ± 0.0040 (23/42), without Diversity −0.0064 ± 0.0034 (18/37). The mean favours the right question, the count of tasks does not.
+- So of the −0.018 in plain LR little is left once text features are in the model.
+- **Confirmation queued:** q10 and x10 on BGE split 1 and on the legal held-out tasks with ≥ 10 % multi-sentence texts (22).
+- **First/last weights after the splitter correction:** unchanged, 1 and 1 per paragraph.
+
+### Confirmations (2026-12-20)
+- **Second encoder on the 24 held-out non-legal tasks: confirmed.** 619 + j_e5 (the choice made on the development tasks) 0.6225 → **0.6031**, −0.0194 ± 0.0038, 22/24, sign test p = 3.6·10⁻⁵; against 617 −0.0347 ± 0.0074 (23/24). Even here, unlike on the development tasks: no task worse by more than 0.007. Secondary: mpnet −0.0160 ± 0.0047 (18/24), mpnet + e5 + gte −0.0262 ± 0.0057 (21/24). j_e5 against o_e5 in the mix: −0.0150 ± 0.0032 (21/24), so the pair matters.
+- **Multi-resolution windows on BGE split 1: not confirmed.** 619c + wn_t −0.0006 ± 0.0011 (49/100), plain tail −0.0006, mean of 8 lengths −0.0008 ± 0.0010 (53/100); split 0 had −0.0024. Dropped.
+- **New recommendation: 619 + j_e5** (six families, uniform prior), where a second encoding is affordable.
+- **Sentences and paragraphs, complete on split 0 (74 tasks):** chosen by the rule sf (mean of all sentences) −0.0080 ± 0.0087 (29/74), without Diversity +0.0007 ± 0.0015; bs2 (side by side, first/last × 2) −0.0059 ± 0.0044 (44/74); paragraphs p1 −0.0008, bp1 −0.0017 ± 0.0013. Confirmation queued on split 1 and the non-legal pool: sf primary, bs2 secondary.
+- **Question weighting: gain confirmed, its cause mostly not.** 619c + q10 − 619c: split 1 −0.0510 ± 0.0430 (28/42, p = 0.0095), without Diversity −0.0066 ± 0.0023 (23/37); 22 legal held-out tasks −0.0214 ± 0.0137 (14/22, p = 0.12), of which Diversity 2 alone −0.296, the other 21 on average −0.008, none worse by more than 0.003. The wrong question gives nearly the same (−0.0444; −0.0184): right − wrong −0.0066 ± 0.0027 (23/42) and −0.0030 ± 0.0011 (14/22). Most of the gain is the sentence-wise reading, not the question.
+- **Sentence means, confirmation:** sf (the choice) split 1 −0.0137 ± 0.0110 (36/74), without Diversity −0.0027 ± 0.0021; non-legal −0.0014 ± 0.0016 (6/17): **not confirmed outside Diversity**. Secondary bs2 (side by side with the whole text, first/last × 2): split 1 −0.0095 ± 0.0059 (50/74, p = 4·10⁻⁴), without Diversity −0.0039 ± 0.0017 (45/69); non-legal −0.0076 ± 0.0038 (10/17, p = 0.18).
+- **619c + j_e5 + q10 (exploratory, uniform over seven families, 42 LegalBench tasks):** against 619c + j_e5 −0.0119 ± 0.0073 (25/42) and −0.0121 ± 0.0072 (26/42) on splits 0 and 1; without Diversity −0.0049 ± 0.0036 and −0.0049 ± 0.0019.
+- **State:** general model 619 + j_e5. Open: 619 + j_e5 + (q10 or bs2) on held-out tasks.

@@ -822,3 +822,28 @@ Everything fitted with one routine (`family_dump.py`). Split 1 is a new halving 
 - **617 vs 615 is not confirmed on BGE here:** −0.0018 ± 0.0050 (23/30 better, but SCDBP/SCDD +0.018); on MiniLM it is −0.0152 ± 0.0065 (24/30). The Ricci and char-bank gains of the development tasks transfer less than the joint linear model.
 - `joint` alone: 0.3499 / 0.3706, close to 619; the mix mostly protects (Diversity2, LearnedHands).
 - These tasks are now seen: they can no longer serve as an untouched test for later changes.
+
+
+### A converged solver, and variants of the joint family: plan (2026-12-19)
+- **`proto/precond_fit.py`:** the same objective as `BlockSobolevSSLR`, solved on the principal axes of the features (≤ min(n, d) coordinates; a rotation) with every axis scaled by the inverse root of its curvature, warm-started from small to large C. One fold of `joint`, 24 settings, one thread: 1.1 / 1.8 / 2.3 / 10.3 s against 14.8 / 15.4 / 23.7 / 42.2 s (`WikipediaLuminescence`, `Diversity4`, `CUADMinimumCommitment`, `Imdb`). Objective never higher than the old one's beyond rounding; the old one was up to 3.7e-4 nats too high at C = 1000. Gradient norm (scaled coordinates) ≤ 2.5e-6.
+- **Variants (`family_dump.py --set joint`):** `jc` = joint converged; `jb25…jb400` = TF-IDF features × 0.25, 0.5, 2, 4; `jr` = + Ricci columns; `jw` = + word bank; `rc` = ricci converged.
+- **Rule, fixed before the runs:** choose on BGE split 0 and MiniLM split 0 together; confirm the choice once on BGE split 1.
+
+### Variants of the joint family: result — 624 is not confirmed; keep 619 (300/300 fits, 0 failures) (2026-12-20)
+Selection (BGE split 0 + MiniLM split 0, mean bits; Δ paired vs 619 = 0.4510):
+
+| portfolio | bits | Δ vs 619 | better |
+|---|---|---|---|
+| jc / jr / jw alone | 0.4583 / 0.4546 / 0.4589 | +0.0073 / +0.0036 / +0.0079 | |
+| TF-IDF scale β = 0.25, 0.5, 1, 2, 4 alone | 0.4825, 0.4710, 0.4583, 0.4555, 0.4599 | | |
+| BMA over the five β | 0.4527 | +0.0017 ± 0.0020 | 97/197 |
+| 619 converged (`619c`) | 0.4509 | −0.0001 ± 0.0001 | 68/124 |
+| 619c + jr | 0.4483 | −0.0027 ± 0.0007 | 130/191 |
+| 619c with β-mix for joint, + jr | 0.4475 | −0.0035 ± 0.0010 | 131/197 |
+| **624** = jr, β-mix, lexlr (chosen: lowest mean) | 0.4474 | −0.0036 ± 0.0013 | 125/198 |
+
+- **Confirmation on BGE split 1: 624 vs 619 −0.0010 ± 0.0015 (59/100, p = 0.09): not confirmed.** It loses on Diversity (+0.020) and SCDBP/SCDD (+0.008), where 619's embedding-only families protect. 624 vs 617: −0.0155 ± 0.0033.
+- 619c with β-mix and jr gave −0.0022 ± 0.0006 (68/99) on the same split, but it was not the registered choice; needs fresh tasks before any claim.
+- **Consistent on all three pools:** averaging over β beats any fixed β (best β: 1 on BGE, 2 on MiniLM); jr beats jc through Wikipedia chemistry and topic tasks; the word bank adds nothing; convergence does not change the score (but makes fits reproducible and 4–13 times faster).
+- 8 fits (one 9-class task, rc) ended with a gradient norm of 1e-4 – 1e-3, above the 1e-6 target.
+- **Headroom with the same features (oracles that see the test labels, 624, split 0):** the best temperature per task would gain 0.010 bits, the best single family per task 0.007–0.008. Weighting and calibration are nearly exhausted; the next gain needs new information.

@@ -13,3 +13,4 @@ proto/results/ideas/**/*.lock
 proto/results/xp/**/*.npz
 proto/results/**/*.log
 proto/results/families/**/*.npz
+proto/results/families_*/**/*.npz

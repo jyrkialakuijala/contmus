@@ -947,3 +947,10 @@ Selection (BGE split 0 + MiniLM split 0, mean bits; Δ paired vs 619 = 0.4510):
 - **`sentence_family.py`:** so = soft OR next to the whole text (as 701); sw = the same plus the TF-IDF features of lexlr. Grid τ ∈ {∞, 2, 1, ½, ¼} × six λ, BMA within the family, the folds of `family_dump.py`.
 - **Choice on BGE split 0** between so and sw by the mean bits of 619c + j_e5 + v (uniform over seven families). **Confirmation:** once on split 1, once on the non-legal tasks (17 with several sentences) and the legal held-out tasks (22; there without e5, which is not embedded for that pool).
 - **Success:** better than 619c + j_e5 without Diversity on split 1 (sign test p < 0.05) and a negative mean on both held-out pools.
+
+### Idea 711, heat flow on the vocabulary: plan, written before any score (2026-12-20)
+- **`word_heat.py`:** TF-IDF rows X diffused as X e^{−t} Σ tᵏ/k! Pᵏ, P = random walk from a word to its 10 nearest training words (BGE embeddings of the words), t ∈ {0, ½, 1, 2, 4}; unseen test words reach training words only for t > 0. LR on the diffused words alone and next to the BGE embedding; (t, λ) by 5-fold CV on the training rows; development tasks, split 0.
+- **Control:** the same walk with the words permuted (is it the similarity, or only smoothing?).
+- **Bar:** next to the embedding, at least 0.003 bits better than t = 0 without Diversity, and better than the control.
+- **Result, 711: fails the bar next to the embedding** (99 tasks, largest residual 6·10⁻⁸). (t, λ) by CV: −0.0033 ± 0.0044 (35/99), without Diversity +0.0005 ± 0.0023 (31/94). Fixed t = ½ −0.0039 ± 0.0017 (61/99, p = 0.03), but t was not fixed in the plan.
+  **Words alone it works:** 0.5592 → −0.0254 ± 0.0107 (63/99), without Diversity −0.0218 ± 0.0103 (59/94, p = 10⁻⁵); the permuted control +0.0053 ± 0.0024. So word similarity is real information, which the embedding already has. Useful where no text encoder can be run.

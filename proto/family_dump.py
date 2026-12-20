@@ -5,6 +5,8 @@ portfolio (615, 616, 617, 6153, 6154, ablations, new priors) is post-processing:
     python3 family_dump.py --jobs 8 new:0 new_minilm:0         # 30 held-out tasks (texts: mteb_texts.py)
     python3 family_dump.py --jobs 1 --tasks CUADMinimum bge:0  # only tasks whose name contains it
 
+    python3 family_dump.py --set joint --jobs 8 bge:0          # variants of the joint family, below
+
 One process per task, one thread each (4 threads are hardly faster than 1 at n ≈ 1000, and
 4 workers are). Resumable: finished files are skipped, and files appear by atomic rename, so
 no locks are needed; run only one instance at a time. Progress every 60 s.
@@ -20,6 +22,14 @@ Families beyond ideas_wave2c.py carry text signal rather than another kernel on 
   lexlr    linear model on TF-IDF features (word 1–2-grams + char 3–5-grams), no embedding
   joint    linear model on [embedding; TF-IDF] + dense and char readings
   word     dense readings + a word 1–2-gram TF-IDF reading bank
+
+--set joint writes results/families_joint instead, with every fit run to convergence by
+precond_fit.py. Features [embedding; β·TF-IDF], readings dense + char bank, unless noted:
+  jc          β = 1: `joint`, converged (the control)
+  jb25 jb50 jb200 jb400   β = 0.25, 0.5, 2, 4
+  jr          + the two Ricci diffusion columns
+  jw          + the word 1–2-gram bank
+  rc          `ricci` (embedding only), converged
 """
 import os
 for v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
@@ -34,6 +44,10 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / "results" / "families"
+
+
+def out_dir(kind):
+    return OUT if kind == "base" else HERE / "results" / f"families_{kind}"
 
 
 def _tfidf_pair(a_txt, b_txt, **kw):
@@ -108,8 +122,42 @@ def register():
     return w
 
 
+JOINT_BETA = {"jc": 1.0, "jb25": 0.25, "jb50": 0.5, "jb200": 2.0, "jb400": 4.0, "jr": 1.0, "jw": 1.0}
+
+
+def joint_set(w):
+    """{family: (None, grid, None, None)} and fit_predict(name, split, grid) of --set joint."""
+    import torch
+    import precond_fit
+
+    def fit_predict(name, s, grid):
+        if name == "rc":
+            xk, Fk, xe, Fe = w.f_ricci(s)
+            blocks = w.B16
+        else:
+            Zk, Ze = s.get("lexz", lambda: _lex_features(s))
+            b = JOINT_BETA[name]
+            xk, xe = torch.cat([s.x, b * Zk], 1), torch.cat([s.xe, b * Ze], 1)
+            Fk, Fe = s.get("jF", lambda: w._cat(s.dense(), _lex_bank(s, "char")))
+            blocks = w.B32
+            if name == "jr":
+                Fk, Fe = w._cat((Fk, Fe), w._ricci_diffusion_pair(s.x, s.Y, s.xe, s.K, a=w.A))
+            if name == "jw":
+                Fk, Fe = w._cat((Fk, Fe), _lex_bank(s, "word"))
+                blocks = w.B32 + [(32, 48)]
+        axes = s.get(("axes", "rc" if name == "rc" else JOINT_BETA[name]), lambda: precond_fit.Axes(xk))
+        m = precond_fit.fit(xk, s.y, Fk, grid, s.K, blocks, axes=axes)
+        worst = float(m.grad.max())
+        if worst > 1e-4:
+            print(f"  not converged: {name} K={s.K} n={len(xk)} gradient {worst:.1e}", flush=True)
+        with torch.no_grad():
+            return torch.log_softmax(m(xe, Fe), -1)
+
+    return {n: (None, w.G24, None, None) for n in (*JOINT_BETA, "rc")}, fit_predict
+
+
 def run(job):
-    enc, task, split = job
+    enc, task, split, kind = job
     t0 = time.time()
     try:
         import torch
@@ -119,31 +167,32 @@ def run(job):
         import sslr  # noqa: F401
         from ideas_x import texts
         w = register()
+        fams, fit_predict = joint_set(w) if kind == "joint" else (w.FAMILIES, w._fit_predict)
         t = ideas.Task(task if enc == "bge" else f"{enc}/{task}", split)
-        path = OUT / enc / f"{task}_s{split}.npz"
+        path = out_dir(kind) / enc / f"{task}_s{split}.npz"
         path.parent.mkdir(parents=True, exist_ok=True)
-        res = dict(K=t.K, y_test=t.yt.numpy(), names=np.array(list(w.FAMILIES)))
+        res = dict(K=t.K, y_test=t.yt.numpy(), names=np.array(list(fams)))
         xa, ya = torch.cat([t.xs, t.xv]), torch.cat([t.ys, t.yv])
         N = res["N"] = len(xa)
         if t.K >= 2:
             ts, tv, tt = texts(t)
             ta = list(ts) + list(tv)
-            ll = {n: 0.0 for n in w.FAMILIES}
-            sec = dict.fromkeys(w.FAMILIES, 0.0)
+            ll = {n: 0.0 for n in fams}
+            sec = dict.fromkeys(fams, 0.0)
             for held in w._stratified_folds(ya.numpy(), n_folds=5, seed=13):
                 keep = np.setdiff1d(np.arange(N), held, assume_unique=True)
                 s = w.Split(xa[keep], ya[keep], t.K, [ta[i] for i in keep],
                             xa[held], [ta[i] for i in held])
-                for n, (_, grid, _, _) in w.FAMILIES.items():
+                for n, (_, grid, _, _) in fams.items():
                     t1 = time.time()
-                    ll[n] = ll[n] + w._fit_predict(n, s, grid)[:, torch.arange(len(held)), ya[held]].sum(1)
+                    ll[n] = ll[n] + fit_predict(n, s, grid)[:, torch.arange(len(held)), ya[held]].sum(1)
                     sec[n] += time.time() - t1
             s = w.Split(xa, ya, t.K, ta, t.xt, list(tt))
-            for n, (_, grid, _, _) in w.FAMILIES.items():
+            for n, (_, grid, _, _) in fams.items():
                 t1 = time.time()
                 _, wg = w._family_bma_from_ll(ll[n])
                 _, wa, ga = w._active_subset(wg, grid)
-                P = torch.einsum("g,gnk->nk", wa, w._fit_predict(n, s, ga).exp())
+                P = torch.einsum("g,gnk->nk", wa, fit_predict(n, s, ga).exp())
                 if not torch.isfinite(P).all() or not torch.isfinite(ll[n]).all():
                     raise FloatingPointError(f"non-finite predictions in family {n}")
                 res[f"ll_{n}"], res[f"P_{n}"] = ll[n].numpy(), P.numpy().astype(np.float32)
@@ -161,6 +210,7 @@ def main():
     ap.add_argument("pools", nargs="+", help="encoder:split, e.g. bge:1 minilm:0")
     ap.add_argument("--jobs", type=int, default=24)
     ap.add_argument("--tasks", default="")
+    ap.add_argument("--set", default="base", choices=["base", "joint"])
     args = ap.parse_args()
     dev = sorted(p.name[:-len("_s0.json")] for p in (HERE / "results/sslr/mteb_lowc/bge").glob("*_s0.json"))
 
@@ -168,8 +218,8 @@ def main():
         own = HERE / "cache" / "mteb" / e / "tasks.txt"
         return own.read_text().split() if own.exists() else dev
 
-    jobs = [(e, n, int(sp)) for e, sp in (p.split(":") for p in args.pools) for n in names(e)
-            if args.tasks in n and not (OUT / e / f"{n}_s{sp}.npz").exists()]
+    jobs = [(e, n, int(sp), args.set) for e, sp in (p.split(":") for p in args.pools) for n in names(e)
+            if args.tasks in n and not (out_dir(args.set) / e / f"{n}_s{sp}.npz").exists()]
     total, done, fail, t0 = len(jobs), 0, 0, time.time()
     print(f"{total} jobs, {args.jobs} processes", flush=True)
     # One fresh process per task keeps the memory of one task from adding to the next.

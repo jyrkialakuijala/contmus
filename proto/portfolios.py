@@ -35,6 +35,10 @@ PORTFOLIOS = {
     # Simplified 618, chosen by ablation on bge:1 (so bge:1 flatters it); fixed on 2026-12-19
     # before any MiniLM result of a text family was seen: minilm:0 is its test.
     "619": {"joint": .2, "ricci": .2, "LR": .2, "lexlr": .2, "tot": .2},
+    # Families of family_dump.py --set joint. Chosen on bge:0 + minilm:0 (lowest mean of the
+    # candidates in research/idea_notes.md); bge:1 is its confirmation.
+    "624": {"jr": 1 / 3, "lexlr": 1 / 3, **{b: 1 / 15 for b in ("jb25", "jb50", "jc", "jb200", "jb400")}},
+    "619c": {"jc": .2, "rc": .2, "LR": .2, "lexlr": .2, "tot": .2},
     "joint": {"joint": 1.0},
     "lexlr": {"lexlr": 1.0},
 }
@@ -45,7 +49,13 @@ def load(enc, split):
     for f in sorted((DUMPS / enc).glob(f"*_s{split}.npz")):
         if not f.name.endswith(".tmp.npz"):
             with np.load(f) as d:
-                out[f.name[:-len(f"_s{split}.npz")]] = {k: d[k] for k in d.files}
+                a = {k: d[k] for k in d.files}
+            g = HERE / "results" / "families_joint" / enc / f.name
+            if g.exists():                              # --set joint, the same rows
+                with np.load(g) as d:
+                    assert (d["y_test"] == a["y_test"]).all(), g
+                    a |= {k: d[k] for k in d.files if k.startswith(("ll_", "P_", "sec_"))}
+            out[f.name[:-len(f"_s{split}.npz")]] = a
     return out
 
 
@@ -88,7 +98,7 @@ def paired(a, b, verbose=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pools", nargs="*")
-    ap.add_argument("--pairs", default="615:7210,6153:615,616:615,617:615,617:616,617:6153,6154:6153,618:617,619:618,619:617,joint:617,lexlr:7210")
+    ap.add_argument("--pairs", default="615:7210,6153:615,616:615,617:615,617:616,617:6153,6154:6153,618:617,619:618,619:617,624:619,619c:619,joint:617,lexlr:7210")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--save", action="store_true", help="write results/families/portfolios_<enc>_s<split>.json")
     args = ap.parse_args()
@@ -99,10 +109,12 @@ def main():
         if not D:
             print(f"\n== {pool}: no results")
             continue
-        S = {i: {t: score(d, pri) for t, d in D.items()} for i, pri in PORTFOLIOS.items()}
+        have = {i: pri for i, pri in PORTFOLIOS.items()                # families fitted on every task
+                if all(f"P_{n}" in d for d in D.values() if int(d["K"]) >= 2 for n in pri)}
+        S = {i: {t: score(d, pri) for t, d in D.items()} for i, pri in have.items()}
         bits = {i: {t: v[0] for t, v in s.items()} for i, s in S.items()}
         print(f"\n== {pool}: {len(D)} tasks")
-        for i in PORTFOLIOS:
+        for i in have:
             w = collections.Counter()
             for v in S[i].values():
                 w.update(v[2])
@@ -110,9 +122,11 @@ def main():
                   + " ".join(f"{k}:{x / len(D):.2f}" for k, x in w.most_common()))
         for p in args.pairs.split(","):
             a, b = p.split(":")
+            if a not in have or b not in have:
+                continue
             print(f"  {a} vs {b}: {paired(bits[a], bits[b])}")
         if args.check:
-            for i in PORTFOLIOS:
+            for i in have:
                 e = []
                 for t in D:
                     f = HERE / f"results/ideas/{i}/{enc}__{t}_s{split}.json"

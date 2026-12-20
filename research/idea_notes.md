@@ -847,3 +847,17 @@ Selection (BGE split 0 + MiniLM split 0, mean bits; Δ paired vs 619 = 0.4510):
 - **Consistent on all three pools:** averaging over β beats any fixed β (best β: 1 on BGE, 2 on MiniLM); jr beats jc through Wikipedia chemistry and topic tasks; the word bank adds nothing; convergence does not change the score (but makes fits reproducible and 4–13 times faster).
 - 8 fits (one 9-class task, rc) ended with a gradient norm of 1e-4 – 1e-3, above the 1e-6 target.
 - **Headroom with the same features (oracles that see the test labels, 624, split 0):** the best temperature per task would gain 0.010 bits, the best single family per task 0.007–0.008. Weighting and calibration are nearly exhausted; the next gain needs new information.
+
+
+### Second encoder, and 619 on held-out non-legal tasks: plan, written before any score of either (2026-12-20)
+- **Second encoder (`family_dump.py --set enc2`, main encoder BGE base):** `j_e` = linear model on [BGE; e; TF-IDF] + readings on BGE, e and char distances, for e = mpnet, e5-small, gte-small, legal-BERT; `o_e` = the joint model with e in place of BGE (control: a better encoder or a useful pair?); `j_all` = all five encoders (headroom only).
+- **Candidate:** 619c + `j_e`, uniform prior over the six families. **e is chosen on BGE split 0 (lowest mean bits) and confirmed on split 1 and on the non-legal tasks.** Expected if it only repeats earlier multi-encoder results (508: −0.027 over the old reference, before text features): a small gain.
+- **Held-out non-legal tasks (`prep_nonlegal.py`):** the unused English non-legal classification tasks of MTEB and eight public data sets, ≤ 2000 rows each; repeated texts removed, classes under 10 rows dropped, tasks with > 2 % of texts seen in the development tasks (or in an earlier task of this pool) dropped. The task list is fixed by these rules, before any fit.
+- **Primary test:** 619c vs 617 on BGE and MiniLM. Secondary: vs 7210 (plain LR) and 615. All readings families fitted to convergence (`--converged`); on the development tasks that changed 619 by ≤ 0.0002 bits.
+- **Prediction:** a smaller gain than on legal tasks (non-legal development families, 619 vs 617: topic −0.011, Wikipedia chemistry −0.003, sentiment −0.006, toxicity 0.000 on BGE split 0).
+
+### Multi-resolution BGE windows (the user's idea): plan, written before any comparison (2026-12-20)
+- **Idea:** encode a text also through windows of 510, 254, 126 and 62 tokens sharing their centre or tail (head as a control) and average the embeddings. `embed_windows.py`; families in `family_dump.py --set win`.
+- **Window starts:** (a) plain; (b) moved back to a negation within 3 tokens and to a word start; (c) moved back to the sentence start (≤ w/4); (d) per length a trimmed mean, the 4 of 8 windows of w … 1.5 w closest to their mean; (e) the plain mean of those 8 (control for the trimming); (f) both b and d.
+- **Facts beforehand:** in 82 of the 100 tasks > 20 % of the texts exceed 62 tokens; in 8 tasks > 20 % exceed 510 (BGE never saw their end). Of the centre / tail windows starting inside a text, 3.0 % cut off a negation within 3 tokens (5 % in LearnedHands and ContractNLI), 96 % start within a sentence, 9.5 % within a word.
+- **Rule:** choose on BGE split 0 the variant v with the lowest mean bits of 619c + v (uniform over six families); confirm once on BGE split 1 and once on the non-legal tasks.

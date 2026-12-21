@@ -60,25 +60,30 @@ def line(name, q):
 
 
 if __name__ == "__main__":
-    kind, splits = sys.argv[1], sys.argv[2:]
-    R = table(kind, splits[0])
+    kind, specs = sys.argv[1], sys.argv[2:]
+    parse = lambda s: (s.split(":")[0], s.split(":")[1]) if ":" in s else ("bge", s)
+    enc0, s0 = parse(specs[0])
+    R = table(kind, s0, enc0)
     common = set.intersection(*(set(r) for r in R.values()))
     new = [k[1:] for k in next(iter(R.values())) if k[0] == "+" and k in common]
     m = lambda k, R=R: np.mean([r[k] for r in R.values()])
-    print(f"{kind}, split {splits[0]}: {len(R)} tasks; 617 {m('617'):.4f}, 619c {m('619c'):.4f}, jc {m('jc'):.4f}")
+    print(f"{kind}, {enc0}:{s0}: {len(R)} tasks; 617 {m('617'):.4f}, 619c {m('619c'):.4f}, jc {m('jc'):.4f}")
     for v in sorted(new, key=lambda v: m("+" + v)):
         print(f"  {v:12s} alone {m(v):.4f}  619c+{v} {m('+' + v):.4f}", end="  ")
         line("", paired(R, "+" + v, "619c"))
     pool = [v for v in new if v != "j_all" and v[0] != "o"] if kind == "enc2" else new
     best = min(pool, key=lambda v: m("+" + v))
     print(f"chosen: 619c+{best}")
-    for s in splits:
-        Q = table(kind, s)
-        print(f"split {s}: 619c {m('619c', Q):.4f}, 619c+{best} {m('+' + best, Q):.4f}")
+    for sp in specs:
+        enc, s = parse(sp)
+        Q = table(kind, s, enc)
+        print(f"{enc}:{s}: 619c {m('619c', Q):.4f}, 619c+{best} {m('+' + best, Q):.4f}")
         line(f"  619c+{best} − 619c", paired(Q, "+" + best, "619c"))
         line("    without Diversity", paired(Q, "+" + best, "619c", lambda t: family(t) != "legal: Diversity"))
         for f in sorted({family(t) for t in Q}):
             line("    " + f, paired(Q, "+" + best, "619c", lambda t: family(t) == f))
         if kind == "enc2":
-            line("  619c+j_all − 619c", paired(Q, "+j_all", "619c"))
-            line(f"  619c+{best} − 619c+o{best[1:]}", paired(Q, "+" + best, "+o" + best[1:]))
+            if "+j_all" in next(iter(Q.values())):
+                line("  619c+j_all − 619c", paired(Q, "+j_all", "619c"))
+            if "+o" + best[1:] in next(iter(Q.values())):
+                line(f"  619c+{best} − 619c+o{best[1:]}", paired(Q, "+" + best, "+o" + best[1:]))

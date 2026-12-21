@@ -92,18 +92,25 @@ def main():
     ap.add_argument("key")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--tasks", default=None)
+    ap.add_argument("--ref", default="", help="subpool under cache/mteb/ holding reference .npz and tasks.txt (e.g. new)")
     ap.add_argument("--threads", type=int, default=4)
     args = ap.parse_args()
     torch.set_num_threads(args.threads)
+    ref_dir = CACHE / args.ref if args.ref else CACHE
     out_dir = CACHE / args.key
     out_dir.mkdir(parents=True, exist_ok=True)
-    names = args.tasks.split(",") if args.tasks else sorted(p.stem for p in TEXTS.glob("*.json") if not p.stem.startswith("_"))
+    if args.tasks:
+        names = args.tasks.split(",")
+    elif args.ref and (ref_dir / "tasks.txt").exists():
+        names = (ref_dir / "tasks.txt").read_text().split()
+    else:
+        names = sorted(p.stem for p in TEXTS.glob("*.json") if not p.stem.startswith("_"))
     for name in names:
         out = out_dir / f"{name}.npz"
         if out.exists():
             continue
         d = json.load(open(TEXTS / f"{name}.json"))
-        ref = np.load(CACHE / f"{name}.npz")
+        ref = np.load(ref_dir / f"{name}.npz")
         texts = d["tr"] + d["te"]
         k = args.key
         if k in ST:

@@ -1061,6 +1061,189 @@ Selection (BGE split 0 + MiniLM split 0, mean bits; Δ paired vs 619 = 0.4510):
   - **`j_dq` (zero extra encoding):** added as a 7th family (`619c + j_e5 + j_dq` = 0.4108) −0.0003 ± 0.0006 (without Diversity −0.0004 ± 0.0006, 57/95, `p = 0.021`). `j_m2` beats `j_dq` by −0.0006 ± 0.0003.
   - **Verdict:** the effect is real and broad (66/100 standalone, 56/95 in portfolio without Diversity), confirming that `sent_m2` carries genuine signal, but ~80 % of its −0.0054 LR gain is already absorbed by `619 + e5`'s nonlinear kernel readings and `tot`. At −0.0010 bits it misses the pre-registered 0.002-bit bar, so confirmation is not run and **`619 + e5` remains the general model**. (In linear-only models without kernel readings, `sent_m2` is a strong −0.0054 bit addition.)
 
+### Creative Experiment A — Tempered & log-linear (Product-of-Experts) cross-family pooling: plan, written before any score (2026-12-21)
+- **Hypothesis:** standard cross-family BMA (`w ∝ p · exp(ll)`, linear pool `Σ w_m P_m`) collapses to ~99.9 % weight on one family at large `N` (`N = 1000`), throwing away ensemble diversity across `619 + e5` (6 families) and `619 + e5 + mpnet` (7 families).
+- **Candidates (`meta_pool.py`):** on `bge:0` (100 tasks), test:
+  - Tempered linear BMA: `w ∝ p · exp(β · ll)` for `β ∈ {0.0, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0}` (`β = 1.0` is standard BMA; `β = 0.0` is uniform average).
+  - Log-linear (geometric / PoE) pooling: `P ∝ Π_m P_m^{w_m}` with `w ∝ p · exp(β · ll)` for the same `β` grid.
+- **Selection & confirmation:** pick the single `(pool_type, β)` with lowest mean bits without Diversity on `bge:0` (requiring ≥ 0.002 bits gain over standard linear `β = 1.0` without Diversity), then confirm ONCE on `bge:1`, `nl_bge:0`, and `new:0`.
+- **Result, Experiment A (`meta_pool.py bge:0`, 100 tasks): below the 0.002-bit bar.**
+  - `619c + e5` (std `lin:1.0` = `0.4112`): best without Diversity is `geo:0.2` at −0.0010 ± 0.0009 (without Diversity −0.0011 ± 0.0009, 55/95, `p = 0.097`); `geo:0.35` −0.0009 (57/95, `p = 0.028`).
+  - `619c + e5 + mpnet` (std `lin:1.0` = `0.4043`): best without Diversity is `lin:0.5` at −0.0007 ± 0.0007 (without Diversity −0.0007 ± 0.0008, 59/95, `p = 0.0012`); `lin:0.35` −0.0006 (62/95, `p = 4.4·10⁻⁴`).
+  - Tempering improves the win count (~62/95) by preserving cross-family blending, but the mean gain (~0.0007–0.0011 bits) misses the 0.002-bit bar; confirmation is not run.
+
+### Creative Experiment B — Nyström Cross-Encoder Entailment Space (`nli_proto`): plan, written before any score (2026-12-21)
+- **Idea:** bi-encoders (`BGE`, `e5`, `mpnet`) encode texts independently and cannot perform token-to-token cross-attention across documents. Select `M = min(24, N)` training anchor texts per task via unsupervised farthest-point sampling on training BGE embeddings (zero label leakage across CV folds), and score every text `x` against every anchor `a_m` with `cross-encoder/nli-deberta-v3-small` (premise `x`, hypothesis `a_m`, max 120 tokens each), yielding `3M = 72` NLI features (contradiction, entailment, neutral logits `nli_logit` and softmax probs `nli_prob`, with self-pairs `x == a_m` imputed by the column median of non-self training rows).
+- **Controls:**
+  - `deberta_cls`: single-text mean-pooled last hidden state (768-d, center-then-normalize) from the exact same `cross-encoder/nli-deberta-v3-small` model without cross-attention pairs (separates DeBERTa-v3 backbone from cross-attention).
+  - `bge_proto`: bi-encoder cosine similarities to the exact same `M` anchors in `[BGE; e5]` (48-d, self-pairs imputed; separates Nyström prototype basis from cross-encoder NLI).
+- **Bench (`nli_proto_bench.py`):** 99 development tasks (split 0), screened directly next to `base_j = [BGE; e5; TF-IDF]` ridge LR (11 λ values, 5-fold CV, `β ∈ {0, ¼, ½, 1}` by CV and fixed `β = ½`).
+- **Bar to promote:** at least **0.003 bits** better than `base_j` without Diversity by CV on split 0, AND better than both `deberta_cls` and `bge_proto` (or if `deberta_cls` itself clears 0.003 bits, promote DeBERTa-v3 as an encoder).
+- **Result, Experiment B (`nli_proto_bench.py`, 99 tasks, `base_j = [BGE; e5; TF-IDF]` LR `0.4352`): rejected.**
+  - `nli_logit:cv − base_j`: −0.0036 ± 0.0059 (25/99), **without Diversity +0.0017 ± 0.0028 (20/94)**; `nli_prob:cv` +0.0053 ± 0.0025 without Diversity (17/94).
+  - **Both lost to both controls:** `deberta_cls:cv` −0.0014 ± 0.0018 without Diversity (18/94); `bge_proto:cv` −0.0026 ± 0.0014 without Diversity (28/94, `p = 0.044`); `nli_logit − bge_proto` = +0.0043 ± 0.0029 (`p = 0.017`). Cross-encoder NLI against unsupervised anchors wins big on a few sentiment tasks (`TweetSentimentExtraction` −0.0653) and Diversity, but produces mostly neutral noise across general topic/legal tasks.
+
+### Creative Experiment C — Idea 718: Matched Case–Control Conditional Likelihood & Local Boundary Metric (`matched_cc`): plan, written before any score (2026-12-21)
+- **Idea (part 1 — `cc_lr`):** for each training point `i`, find its `k = 5` nearest opposite-class training neighbours `j` in `[BGE; e5]` cosine distance, weighted by `w_{ij} = softmax(−d_{ij} / τ)` (`τ = median(d_opp)`). Fit conditional logistic regression on the matched difference vectors `Δ_{ij} = x_i − x_j` (in `[BGE; e5; TF-IDF]` space, cancelling shared confounders), then calibrate `(scale, bias)` on training rows and evaluate both standalone and blended `(1 − α)·logit(base_j) + α·logit(cc_lr)` (`α ∈ {0, 0.1, 0.25, 0.5, 1.0}` by 5-fold CV).
+  - **Control (`rand_cc_lr`):** identical conditional pairwise fit on `k = 5` *random* (unmatched) opposite-class training neighbours with uniform weights.
+- **Idea (part 2 — `j_e5_cc` local boundary metric bank):** inside each CV fold of `j_e5`, form the proximity-weighted covariance of matched opposite-class neighbour differences `M_opp` and matched same-class neighbour differences `M_same` on `[BGE; e5]`. Map embeddings through the full-rank local discriminant transform `A = (M_same + γI)^{−1/2} (M_opp + δI)^{1/2}` (unit-normalized) and add a reading bank on `x̃ = normalize(x A)` to `j_e5`.
+  - **Control (`j_e5_randm`):** identical metric transform built from *random* (unmatched) opposite-class and same-class pairs (reduces to global discriminant whitening).
+- **Bar to promote:** part 1 ≥ **0.003 bits** better than `base_j` without Diversity (and beating `rand_cc_lr`); part 2 ≥ **0.002 bits** better than `619c + j_e5` without Diversity (and beating `j_e5_randm`).
+- **Result, Experiment C — 718 (`matched_cc_bench.py`, 100 tasks, 0 failures): rejected (below bar and tied unmatched controls).**
+  - **Part 1 (conditional pairwise LR, 99 tasks, base `0.4367`):** `cc_alone` +0.1627 without Diversity (worse than `rand_alone` +0.1059); `cc_blend − base` −0.0027 ± 0.0021 (41/99, `p = 0.0022`), without Diversity −0.0020 ± 0.0021 (37/94, `p = 0.0055`), vs unmatched `rand_blend` −0.0016 (`cc_blend − rand_blend` = −0.0004 ± 0.0016).
+  - **Part 2 (local boundary metric bank in `619c + j_e5`, 100 tasks, `619c + j_e5 = 0.4112`):** standalone `j_e5_cc` is worse (+0.0170 without Diversity, overfits small tasks), while as a 7th family `619c + j_e5 + j_e5_cc − (619c + j_e5)` = **−0.0036 ± 0.0026** (60/100, `p = 3.2·10⁻⁵`), without Diversity **−0.0014 ± 0.0011** (55/95, `p = 2.2·10⁻⁴`). **However, the unmatched global-discriminant control `add_randm` gives nearly the exact same gain** (−0.0035 overall, −0.0012 without Diversity; `add_cc − add_randm` = −0.0001 ± 0.0005), and both miss the 0.002-bit bar without Diversity.
+
+### Creative Experiment D — Larger / longer-context / different-objective encoders beyond `[BGE; e5; mpnet; TF-IDF]`: plan, written before any score (2026-12-21)
+- **Motivation:** `mpnet_extension.md` showed adding `mpnet` to `619c + e5` gains −0.0072 (dev 0, no Diversity) / −0.0058 (dev 1) / −0.0055 (non-legal). Test whether fundamentally larger, longer-context, or different-objective locally cached encoders still add substantial signal *beyond* all three (`[BGE; e5; mpnet; TF-IDF]`).
+- **Candidates (`big_enc_bench.py`, 99 dev tasks split 0, ridge LR next to `base_3 = [BGE; e5; mpnet; TF-IDF]` AND `base_2 = [BGE; e5; TF-IDF]`):**
+  - `bgem3_512`: `BAAI/bge-m3` (568M XLM-RoBERTa-large, 1024-d, CLS, max 512 tokens).
+  - `bgem3_2048`: same `BAAI/bge-m3` with max 2048 tokens (isolates long-context benefit vs 512-token backbone benefit).
+  - `me5l`: `intfloat/multilingual-e5-large` (560M XLM-RoBERTa-large, 1024-d, `"query: "` prefix, mean pooling).
+  - `labse`: `sentence-transformers/LaBSE` (471M translation-pair bitext encoder, 768-d — completely different pretraining objective).
+- **Bar to promote to a full family (and fresh held-out test):** at least **0.003 bits** better than `base_3 = [BGE; e5; mpnet; TF-IDF]` without Diversity by CV on split 0 (and at least **0.005 bits** better than `base_2 = [BGE; e5; TF-IDF]` without Diversity).
+- **Result, Experiment D (`big_enc_bench.py`, 99 tasks, `base_2 = 0.4352`, `base_3 = 0.4312`): ALL FOUR CLEAR THE BAR!**
+  - Standalone LR (all / without Diversity): **`me5l` 0.4481 / 0.4714** (0.0435 bits stronger than BGE-base alone!), `bgem3_2048` 0.4749 / 0.4947, `bgem3_512` 0.4794 / 0.4995, `labse` 0.5369 / 0.5634.
+  - **Added to `base_2 = [BGE; e5; TF-IDF]` (CV, without Diversity):**
+    - **`me5l`**: **−0.0101 ± 0.0029** (68/94, `p = 1.1·10⁻⁹`); fixed β = 1 overall **−0.0134 ± 0.0037** (**84/99**, `p = 8.2·10⁻¹³`).
+    - **`bgem3_2048`**: **−0.0093 ± 0.0029** (66/94, `p = 8.6·10⁻⁹`); fixed β = ½ **78/94** (`p = 5.8·10⁻¹¹`). Beats `bgem3_512` (−0.0078) by **−0.0015 ± 0.0006** (40/94, `p = 0.0018`), proving genuine long-context (>512 token) gain!
+    - **`labse`** (471M bitext, despite weaker standalone 0.5369): **−0.0053 ± 0.0023** (38/94).
+  - **Added to `base_3 = [BGE; e5; mpnet; TF-IDF]` (CV, without Diversity):**
+    - **`me5l`**: **−0.0058 ± 0.0026** (59/94, `p = 4.8·10⁻⁵`); fixed β = 1 overall **−0.0082 ± 0.0034** (**73/99**, `p = 2.5·10⁻⁶`).
+    - **`bgem3_2048`**: **−0.0052 ± 0.0024** (57/94, `p = 2.9·10⁻⁵`); fixed β = ½ **76/94** (`p = 1.2·10⁻⁹`).
+    - **`bgem3_512`**: **−0.0045 ± 0.0023** (53/94, `p = 4.5·10⁻⁴`).
+    - **`labse`**: **−0.0033 ± 0.0017** (37/94).
+
+### Promoting `me5l` (`multilingual-e5-large`) and `bgem3_2048` (`BAAI/bge-m3`, 2048-tok) to full families: plan, written before any score (2026-12-21)
+- **Families (`big_enc_family.py`, converged `precond_fit.fit`, exact 5-fold CV splits `seed=13` of `family_dump.py`):**
+  - `j_me5l`: linear `[BGE; me5l; TF-IDF]` + reading banks `BGE, me5l, char` (and `o_me5l` control: `[me5l; TF-IDF]` + `me5l, char`).
+  - `j_bgem3`: linear `[BGE; bgem3_2048; TF-IDF]` + reading banks `BGE, bgem3_2048, char` (and `o_bgem3` control: `[bgem3_2048; TF-IDF]` + `bgem3_2048, char`).
+- **Selection on `bge:0` (100 tasks):** choose the single best family `v ∈ {j_me5l, j_bgem3}` for `619c + j_e5 + v` (7 families, uniform prior) by lowest mean bits without Diversity on `bge:0`. Also log `619c + v` (6 families, replacing `j_e5`), `619c + j_e5 + j_me5l + j_bgem3` (8 families), and `619c + j_e5 + j_mpnet + v` (8 families).
+- **Confirmation (after fixing `v` on `bge:0`):** run ONCE on `bge:1` (100 tasks), `nl_bge:0` (24 non-legal tasks), and `new:0` (30 legal tasks). Primary test: `619c + j_e5 + v` vs `619c + j_e5`; secondary: `619c + j_e5 + j_me5l + j_bgem3` vs `619c + j_e5` and `619c + j_e5 + j_mpnet + v` vs `619c + j_e5 + j_mpnet`. Success: negative mean without Diversity on `bge:1` (sign test `p < 0.05`) and negative mean without Diversity on both `nl_bge:0` and `new:0`.
+- **Selection on `bge:0` (`big_enc_family.py`, 100 tasks, 0 failures): chosen `v = j_me5l`** (`619c` 0.4308, `619c + e5` 0.4112, `619c + e5 + mpnet` 0.4043).
+  - **`619c + e5 + j_me5l` (0.4034):** vs `619c + e5` **−0.0077 ± 0.0029** (77/100, `p = 4.6·10⁻⁹`), **without Diversity −0.0081 ± 0.0031 (77/95, `p = 2.7·10⁻¹⁰`)**. Replacing `e5` (`619c + j_me5l` = 0.4057): −0.0085 ± 0.0030 without Diversity (74/95). Pair vs solo control (`619c + j_me5l − 619c + o_me5l`): **−0.0070 ± 0.0029** (64/100, `p = 0.0046`), confirming the BGE + `me5l` pair beats `me5l` solo.
+  - **`619c + e5 + j_bgem3` (0.4048):** vs `619c + e5` −0.0064 ± 0.0017 (77/100, `p = 3.2·10⁻¹²`), without Diversity −0.0067 ± 0.0018 (77/95, `p = 3.2·10⁻¹²`).
+  - **Combined:** `619c + e5 + j_me5l + j_bgem3` = **0.4014** (**−0.0103 ± 0.0033** without Diversity vs `619c + e5`, 78/95, `p = 5.8·10⁻¹¹`); `619c + e5 + mpnet + j_me5l` = **0.3987** (−0.0059 ± 0.0026 without Diversity vs `+mpnet`, 69/95, `p = 1.8·10⁻⁷`); `619c + e5 + mpnet + j_me5l + j_bgem3` = **0.3968** (−0.0080 ± 0.0034 without Diversity vs `+mpnet`, 67/95, `p = 3.8·10⁻⁶`).
+  - **Confirmation queued** on `bge:1`, `nl_bge:0`, and `new:0` with `--only j_me5l,j_bgem3`.
+- **Confirmation (`big_enc_family.py fit --only j_me5l,j_bgem3 bge:1 nl_bge:0 new:0`, 154/154 tasks, 0 failures): CONFIRMED ON EVERY POOL!**
+  - **`bge:1` (100 tasks):** `619` 0.4307, `619 + e5` 0.4087, `619 + e5 + mpnet` 0.4032:
+    - Primary **`619 + e5 + j_me5l` = 0.4013**: vs `619 + e5` **−0.0074 ± 0.0028** (75/100, `p = 5.6·10⁻⁷`), **without Diversity −0.0079 ± 0.0029 (75/95, `p = 1.2·10⁻⁸`)**; vs `+mpnet` −0.0051 ± 0.0028 without Diversity (62/95, `p = 1.6·10⁻⁴`).
+    - `619 + e5 + j_bgem3` = 0.4028: vs `619 + e5` −0.0063 ± 0.0016 without Diversity (71/95, `p = 1.6·10⁻⁷`).
+    - Combined **`619 + e5 + j_me5l + j_bgem3` = 0.4000**: vs `619 + e5` **−0.0092 ± 0.0029 without Diversity (77/95, `p = 7.3·10⁻¹⁰`)**. With `mpnet`: **0.3971** (−0.0064 ± 0.0030 without Diversity vs `+mpnet`, 64/95, `p = 7.7·10⁻⁵`).
+  - **`nl_bge:0` (24 non-legal held-out tasks):** `619` 0.6225, `619 + e5` 0.6031, `619 + e5 + mpnet` 0.5976:
+    - Primary **`619 + e5 + j_me5l` = 0.5864**: vs `619 + e5` **−0.0167 ± 0.0038 (20/24, `p = 4.9·10⁻⁴`)**; vs `+mpnet` **−0.0127 ± 0.0036 (19/24, `p = 4.0·10⁻⁵`)**.
+    - `619 + e5 + j_bgem3` = 0.5949: vs `619 + e5` −0.0082 ± 0.0024 (20/24, `p = 2.1·10⁻⁵`).
+    - Combined **`619 + e5 + j_me5l + j_bgem3` = 0.5870** (−0.0162 ± 0.0037, 21/24, `p = 2.8·10⁻⁴`); with `mpnet`: **0.5845** (−0.0131 ± 0.0036 vs `+mpnet`, 21/24, `p = 6.6·10⁻⁵`).
+  - **`new:0` (30 legal held-out tasks):** `619` 0.3444, `619 + e5` 0.3298:
+    - Primary **`619 + e5 + j_me5l` = 0.3263**: vs `619 + e5` **−0.0034 ± 0.0013 (21/30, `p = 0.043`)**, **without Diversity 2 −0.0036 ± 0.0014 (21/29, `p = 0.024`)**.
+    - **`619 + e5 + j_bgem3` = 0.3215**: vs `619 + e5` **−0.0082 ± 0.0018 (22/30, `p = 0.0081`)**, **without Diversity 2 −0.0085 ± 0.0018 (22/29, `p = 0.0081`)** — 2048-token `bge-m3` dominates long legal tasks while `me5l` dominates non-legal tasks!
+    - Combined **`619 + e5 + j_me5l + j_bgem3` = 0.3215**: gets the best of both worlds (**−0.0085 ± 0.0019** without Diversity 2 on legal held-out, **−0.0162** on non-legal held-out, **−0.0092** on dev split 1).
+
+### Creative Experiment E — Zero-extra-pass internal signals inside `me5l` (token max, token std, middle layers L16/L20): plan, written before any score (2026-12-21)
+- **Idea:** a single forward pass of 24-layer `intfloat/multilingual-e5-large` produces token-level hidden states at every layer, yet standard mean-pooling of layer 24 discards (a) localized single-token/phrase spikes (lost to averaging), (b) within-document semantic spread, and (c) pre-contrastive syntactic/stylistic features in middle layers.
+- **Candidates (`internal_tap_bench.py`, all extracted from the exact same single forward pass of `me5l`, center-then-unit normalized on training rows):**
+  - `me5l_max`: token-level max pooling of layer 24 (1024-channel token-level OR detector).
+  - `me5l_std`: token-level standard deviation pooling of layer 24 (1024-channel within-document spread).
+  - `me5l_L16`, `me5l_L20`: mean-pooled hidden states of layers 16 and 20 (out of 24).
+- **Baselines (99 dev tasks, split 0, ridge LR, `β ∈ {0, ¼, ½, 1}` by 5-fold CV and fixed `β = ½`):**
+  - `base_m`: `me5l_L24` alone (tests whether zero-cost internal taps improve a single encoder).
+  - `base_4`: `[BGE; e5; mpnet; me5l_L24; TF-IDF]` (the strongest 4-encoder linear baseline).
+- **Bar to promote:** at least **0.002 bits** better than `base_4` without Diversity by CV on split 0 (and ≥ 0.003 bits better than `base_m` without Diversity).
+- **Result, Experiment E (`internal_tap_bench.py`, 99 tasks, `base_m = 0.4481`, `base_4 = 0.4230`): BOTH `me5l_L16` AND `me5l_max` CLEAR THE BAR WITH ZERO EXTRA FORWARD PASSES!**
+  - **`me5l_L16` (layer 16 of 24, mean-pooled, center-then-unit):**
+    - On `base_m` (`me5l` L24 alone, no dilution from other encoders): **−0.0090 ± 0.0051** (57/99, `p = 2.9·10⁻⁵`), **without Diversity −0.0092 ± 0.0054 (52/94, `p = 2.1·10⁻⁴`)**; fixed β = ½ **−0.0085 ± 0.0037** (59/94, `p = 0.017`). Proves layer 16 carries genuine pre-contrastive signal discarded by layer 24!
+    - On `base_4` (`[BGE; e5; mpnet; me5l_L24; TF-IDF]`): **−0.0071 ± 0.0047**, **without Diversity −0.0051 ± 0.0043**; fixed β = ½ **−0.0037 ± 0.0021 (57/94, `p = 0.049`)**.
+  - **`me5l_max` (layer 24 token-level max pooling, 1024-channel token OR detector):**
+    - On `base_m`: −0.0014 ± 0.0016 without Diversity (38/94).
+    - On `base_4`: **−0.0072 ± 0.0039** (52/99, `p = 0.0097`), **without Diversity −0.0051 ± 0.0033 (47/94, `p = 0.037`)**; fixed β = ½ **−0.0035 ± 0.0015 (63/94, `p = 0.0013`)** (partly also reweighting `me5l` up relative to weaker encoders in `base_4`).
+  - **`me5l_L20`:** −0.0044 without Diversity on `base_m`, −0.0039 on `base_4`.
+  - **`me5l_std`:** rejected (+0.0021 on `base_m`, +0.0013 on `base_4`).
+  - **Key follow-up:** test **zero-cost middle-layer tap (`L8` of 12-layer BGE & `L8` of 12-layer e5, AND `L16` of 24-layer `me5l`)** directly as converged families inside `619 + e5` (and `619 + e5 + j_me5l`)!
+
+### Creative Experiment F — Zero-extra-pass 2/3-depth middle-layer taps of BGE (L8/12) and e5 (L8/12): plan, written before any score (2026-12-21)
+- **Idea:** `me5l_L16` (2/3 depth of 24-layer `multilingual-e5-large`) gained −0.0092 bits on `me5l` alone and −0.0051 on `base_4`. Test whether the exact same 2/3-depth middle-layer tap (layer 8 of 12, mean-pooled, plus layer 12 token-level max pooling) on the **existing `619 + e5` encoders (`BGE-base` and `e5-small`)** improves `[BGE; e5; TF-IDF]` with **zero extra encoders and zero extra forward passes**.
+- **Candidates (`midlayer_screen.py`, 99 dev tasks split 0, ridge LR next to `base_j = [BGE; e5; TF-IDF]`, center-then-unit normalized on training rows, `β ∈ {0, ¼, ½, 1}` by CV and fixed `β = ½`):**
+  - `bge_L8`, `bge_max`: layer-8 mean and layer-12 token max of `BAAI/bge-base-en-v1.5`.
+  - `e5_L8`, `e5_max`: layer-8 mean and layer-12 token max of `intfloat/e5-small-v2`.
+  - `both_L8`: `[bge_L8; e5_L8]` (both 2/3-depth taps together).
+- **Bar to promote to a zero-extra-pass family of `619 + e5`:** at least **0.003 bits** better than `base_j` without Diversity by CV on split 0. Also cache `bge_L8`, `e5_L8`, `me5l_L16`, `me5l_max` embeddings for `bge`, `nl_bge`, `new` so any winner can be fitted as a full family immediately.
+- **Result, Experiment F (`midlayer_screen.py`, 99 tasks, `base_j = 0.4352`): rejected for BGE/e5 (below bar).**
+  - Without Diversity (CV): `bge_L8` +0.0017 ± 0.0026 (21/94), `bge_max` +0.0005 ± 0.0018 (21/94), `e5_L8` −0.0008 ± 0.0022 (21/94), `e5_max` −0.0025 ± 0.0017 (26/94; fixed β = ½ −0.0028), `both_L8` −0.0015 ± 0.0033 (22/94). Middle-layer tapping helps the deep 24-layer `me5l` (−0.0092 alone, −0.0051 on `base_4`), not the shallower 12-layer BGE-base / e5-small next to `[BGE; e5; TF-IDF]`.
+
+### Joint big-encoder fusion + zero-extra-pass `me5l_L16` tap (`fusion_tap_family.py`): plan, written before any score (2026-12-21)
+- **Hypothesis:** (1) `j_me5l` and `j_bgem3` are strongly complementary (non-legal vs long legal), so jointly fusing `[BGE; me5l; bgem3_2048; TF-IDF]` + 4 reading banks (`BGE, me5l, bgem3_2048, char`) in ONE family (`j_me5l_m3`) should beat choosing between separate BMA families `j_me5l` and `j_bgem3`; (2) adding zero-extra-pass `0.5 · me5l_L16` (center-then-unit strictly inside each fold) should further improve `j_me5l` (`j_me5l_tap`) and `j_me5l_m3` (`j_me5l_m3_tap`) at zero extra inference cost.
+- **Selection on `bge:0` (100 tasks):** compare `619c + e5 + j_me5l + j_bgem3` (`0.4014`) against adding/replacing with `j_me5l_tap`, `j_me5l_m3`, and `j_me5l_m3_tap` (uniform prior). Bar to confirm on `bge:1`, `nl_bge:0`, and `new:0`: at least **0.002 bits** better than `619c + e5 + j_me5l + j_bgem3` without Diversity on `bge:0` (or ≥ 0.0015 for zero-cost `j_me5l_tap` vs `j_me5l`).
+- **Selection on `bge:0` (`fusion_tap_family.py`, 100 tasks, 0 failures): ALL THREE CLEAR THEIR BARS WITH ZERO EXTRA FORWARD PASSES!** (`619c + e5` 0.4112, `+me5l` 0.4034, `+both` 0.4014, `+mp+both` 0.3968):
+  - **Zero-cost `me5l_L16` tap (`j_me5l_tap`):** standalone `0.3988` vs `j_me5l` `0.4053` (**−0.0066 ± 0.0037**, 62/100, `p = 0.015`; without Diversity **−0.0034 ± 0.0019**, 57/95, `p = 0.049`). In 7-family mix (`619c + e5 + j_me5l_tap` = **0.3997**): **−0.0037 ± 0.0020** (60/100, `p = 0.044`), without Diversity **−0.0032 ± 0.0020** (56/95) — clears 0.0015 bar by >2×!
+  - **Joint fusion (`j_me5l_m3`):** 7-family `619c + e5 + j_me5l_m3` = `0.3999` (beats 8-family `+both` by −0.0015 ± 0.0005); added to `+both` (`0.3992`): **−0.0024 ± 0.0007 without Diversity (74/95, `p = 1.2·10⁻⁹`)**.
+  - **Chosen winner — Joint fusion + zero-cost L16 tap (`j_me5l_m3_tap`):** standalone **`0.3945`**; 7-family `619c + e5 + j_me5l_m3_tap` = **`0.3965`** (−0.0049 ± 0.0020 vs `+both`, without Diversity **−0.0043 ± 0.0020**); added to `+both` (**0.3959**): **−0.0055 ± 0.0019 (77/100, `p = 1.9·10⁻⁹`)**, **without Diversity −0.0050 ± 0.0019 (73/95, `p = 5.0·10⁻⁹`)**; added to `+mp+both` (**0.3931**): **−0.0037 ± 0.0012 (69/100, `p = 1.7·10⁻⁶`)**, without Diversity **−0.0030 ± 0.0010 (65/95, `p = 4.3·10⁻⁶`)**.
+  - **Confirmation queued** for `--only j_me5l_tap,j_me5l_m3_tap` on `bge:1`, `nl_bge:0`, and `new:0`.
+- **Confirmation (`fusion_tap_family.py fit --only j_me5l_tap,j_me5l_m3_tap bge:1 nl_bge:0 new:0`, 154/154 tasks, 0 failures): CONFIRMED ACROSS EVERY SINGLE POOL WITH ZERO EXTRA FORWARD PASSES!**
+  - **Zero-cost `me5l_L16` tap (`619 + e5 + j_me5l_tap` vs `619 + e5 + j_me5l`, same 7 families):**
+    - `bge:1`: `0.4013 →` **`0.3979`** (**−0.0034 ± 0.0017**, 66/100, `p = 7.7·10⁻⁴`; without Diversity **−0.0022 ± 0.0012**, 62/95, `p = 0.0017`).
+    - `nl_bge:0` (24 tasks): `0.5864 →` **`0.5790`** (**−0.0074 ± 0.0020**, **18/24**, `p = 0.011`).
+    - `new:0` (30 tasks): `0.3263 →` **`0.3234`** (**−0.0030 ± 0.0010**, 22/30, `p = 0.016`; without Diversity 2 **−0.0031 ± 0.0011**, **22/29**, `p = 0.0081`).
+  - **Joint fusion + zero-cost L16 tap (`619 + e5 + j_me5l_m3_tap`, ONLY 7 families!) vs 8-family `619 + e5 + j_me5l + j_bgem3`:**
+    - `bge:1`: `0.4000 →` **`0.3953`** (**−0.0047 ± 0.0018**, 65/100, `p = 0.0035`; without Diversity **−0.0036 ± 0.0014**, **61/95**, `p = 0.0073`); added as 9th family (`0.3952`): **−0.0039 ± 0.0014** without Diversity (64/95, `p = 3.7·10⁻⁴`); with `mpnet` (**0.3932**): −0.0029 ± 0.0011 without Diversity (59/95, `p = 0.0018`).
+    - `nl_bge:0` (24 non-legal tasks): `0.5870 →` **`0.5750`** (**−0.0119 ± 0.0029**, **22/24**, `p = 3.6·10⁻⁵`! **−0.0281 below `619 + e5`**, **−0.0475 below `619`**, **−0.1049 below plain LR 0.6799**!). With `mpnet`: **`0.5739`** (−0.0106 ± 0.0026 vs `+mp+both`, 20/24, `p = 1.2·10⁻⁴`).
+    - `new:0` (30 legal tasks): `0.3215 →` **`0.3176`** (**−0.0039 ± 0.0016**, 22/30, `p = 0.016`; without Diversity 2 **−0.0040 ± 0.0017**, **21/29**, `p = 0.024`; added to `+both`: **24/29, `p = 5.5·10⁻⁴`**!).
+  - **New state-of-the-art model (when 560M encoders are affordable):** **`619 + e5 + j_me5l_m3_tap`** (7 families, uniform prior) — beats `619 + e5` by −0.0147 (dev 0), −0.0134 (dev 1), −0.0281 (non-legal), and −0.0122 (legal held-out), using only one extra family beyond `619 + e5`.
+
+### Creative Experiment G — BGE-M3 learned contextual sparse lexical head (`sparse_linear.pt`, 2048 tokens): plan, written before any score (2026-12-21)
+- **Idea:** `BAAI/bge-m3` ships with a trained `sparse_linear.pt` head producing contextual token importance weights `w_t = ReLU(W h_t + b)` across 2048 tokens in the exact same forward pass as `bgem3_2048` (zero extra forward pass). Aggregate `S[doc, tok_id] = max_{t: id=tok_id} w_t` (excluding special tokens), L2-normalize per document, and extract kernel-PCA coordinates of the training Gram matrix `S_tr S_trᵀ`.
+- **Control:** compare `bgem3_sparse` alone vs `TF-IDF` alone (`lexlr` linear features), and screen `bgem3_sparse` directly next to `base_big = [BGE; e5; bgem3_2048; me5l; TF-IDF]` (`β ∈ {0, ¼, ½, 1}` by CV and fixed `β = ½`) on the 99 dev tasks (split 0).
+- **Bar to promote:** at least **0.002 bits** better than `base_big` without Diversity by CV on split 0 (or replacing TF-IDF cleanly).
+- **Result, Experiment G (`bgem3_sparse_bench.py`, 99 tasks, `base_big = [BGE; e5; bgem3_2048; me5l; TF-IDF] = 0.4211`): CLEARS THE BAR BY 2× WITH ZERO EXTRA FORWARD PASSES!**
+  - **Added to `base_big` (4 dense encoders + full TF-IDF):** by CV **`−0.0046 ± 0.0012`** (39/99), **without Diversity `−0.0040 ± 0.0011`** (3.6 SE below zero; fixed β = ½ **−0.0017 ± 0.0005**, 56/94).
+  - **Single-model `BAAI/bge-m3` (`m3_dense` → `m3_dense + m3_sparse`, 1 forward pass):** `0.4749` → **`0.4429`** (**−0.0320 ± 0.0083**, without Diversity **−0.0301 ± 0.0085**, **71/94**, `p = 7.3·10⁻⁷`).
+  - **Lexical alone (`tfidf` → `tfidf + m3_sparse`):** `0.5390` → **`0.5077`** (**−0.0313 ± 0.0130**, without Diversity **−0.0189 ± 0.0042**, **70/94**, `p = 2.2·10⁻⁶`).
+  - **Why it works:** unlike dense encoders, it keeps exact token identity across 250k subwords up to 2048 tokens; unlike static TF-IDF, every token weight is computed contextually by BGE-M3's 24-layer transformer. Promote to a full family (both linear `bgem3_sparse` features and `bgem3_sparse` reading bank — zero extra forward pass beyond `bgem3_2048`!).
+
+### Promoting `bgem3_sparse` to a full converged family (`bgem3_sparse_family.py`): plan, written before any score (2026-12-21)
+- **Families (converged `precond_fit.fit`, exact 5-fold CV splits `seed=13` of `family_dump.py`, zero extra forward pass beyond `bgem3_2048`):**
+  - `splex`: pure contextual-lexical family — linear `[bgem3_sparse; TF-IDF]` + reading banks `bgem3_sparse, char` (no dense embeddings; compares directly against `lexlr` and adds a strong lexical family).
+  - `j_m3_sp`: `j_bgem3` augmented with `bgem3_sparse` — linear `[BGE; bgem3_2048; TF-IDF; 0.5 · bgem3_sparse]` + reading banks `BGE, bgem3_2048, bgem3_sparse, char`.
+- **Selection on `bge:0` (100 tasks):** compare replacing `j_bgem3` with `j_m3_sp` (same number of families!) AND adding `j_m3_sp` / `splex` to `619c + e5 + j_me5l + j_bgem3`. Bar to confirm on `bge:1`, `nl_bge:0`, and `new:0`: at least **0.0015 bits** better than `619c + e5 + j_me5l + j_bgem3` without Diversity on `bge:0` (zero extra inference cost beyond `bgem3_2048`).
+- **Selection on `bge:0` (`bgem3_sparse_family.py`, 100 tasks, 0 failures): `splex` CLEARS THE 0.0015-BIT BAR!** (`lexlr` 0.5286, `j_bgem3` 0.4151, `+both` 0.4014):
+  - **`splex` (pure contextual-lexical family `[bgem3_sparse; TF-IDF]` + `bgem3_sparse, char` banks):** standalone `0.4947` vs `lexlr` `0.5286` (**−0.0339 ± 0.0130**, 75/100, `p = 2.8·10⁻⁷`; **without Diversity −0.0217 ± 0.0047, 70/95, `p = 2.2·10⁻⁶`**). Added to `+both`: **−0.0017 ± 0.0009**, **without Diversity −0.0018 ± 0.0009** (clears 0.0015 bar!).
+  - **`j_m3_sp` (dense + sparse combined):** standalone vs `j_bgem3` −0.0042 ± 0.0032 (63/100, `p = 0.0086`; without Diversity −0.0010 ± 0.0006, 58/95, `p = 0.03`); added to `+both` −0.0012 ± 0.0004 without Diversity (59/95, `p = 7.3·10⁻⁴`); replacing `j_bgem3` −0.0006 ± 0.0004. Keeping the contextual-lexical signal in its own family (`splex`, analogous to `lexlr` in `619`) beats diluting it inside the dense family.
+  - **Confirmation queued** for `--only splex` on `bge:1`, `nl_bge:0`, and `new:0` once `fusion_tap_family.py` confirmation finishes.
+- **Confirmation (`bgem3_sparse_family.py fit --only splex bge:1 nl_bge:0 new:0`, 154/154 tasks, 0 failures): NOT CONFIRMED on top of `+both` (strong standalone vs `lexlr`).**
+  - Standalone `splex − lexlr`: `bge:1` **−0.0367 ± 0.0148** (73/100, `p = 4.7·10⁻⁶`; noDiv −0.0227); `nl_bge:0` **−0.0578 ± 0.0168** (19/24, `p = 0.0066`); `new:0` **−0.0420 ± 0.0123** (23/30, `p = 0.0052`; noDiv −0.0328).
+  - Added to `619c + e5 + j_me5l + j_bgem3`: `bge:1` **+0.0005 ± 0.0005** (28/95, `p = 0.48`); `nl_bge:0` **0.0000** (1/24); `new:0` −0.0018 ± 0.0017 (11/29, `p = 0.48`). Dropped from the dense portfolio; **`619 + e5 + j_me5l_m3_tap`** (7 families) stays the clean champion.
+
+### Creative Experiment H — BGE-M3 middle layers (L12, L16), token-max, and sparse-pruned ColBERT MaxSim (`bgem3_m3all_bench.py`, Idea 410): plan, written before any score (2026-12-21)
+- **Idea:** from the exact same single forward pass of 24-layer `BAAI/bge-m3` (2048 tokens, zero extra forward pass), extract four unused internal representations:
+  - `m3_L16`, `m3_L12`: mean-pooled hidden states at layers 16 and 12 (of 24), center-then-unit normalized (testing whether 24-layer BGE-M3 shows the same pre-contrastive middle-layer gain as `me5l_L16`).
+  - `m3_max`: layer-24 token-level max pooling, center-then-unit normalized.
+  - `m3_colbert` (**Idea 410**, sparse-pruned ColBERT MaxSim): select the top-32 highest-importance non-special tokens per document using BGE-M3's own `sparse_linear.pt` head, project them through `colbert_linear.pt` (1024 → 1024, unit-normalized), compute symmetric `MaxSim(i, j) = 0.5 · (mean_a max_b c_{i,a}·c_{j,b} + mean_b max_a c_{i,a}·c_{j,b})` on GPU, and extract kernel-PCA coordinates of the training Gram matrix (Nyström / out-of-sample projection for test rows, zero label leakage).
+- **Baselines (99 dev tasks, split 0, ridge LR, `β ∈ {0, ¼, ½, 1}` by CV and fixed `β = ½`):**
+  - `base_m3`: `bgem3_2048` alone.
+  - `base_ultra`: `[BGE; e5; bgem3_2048; me5l; 0.5 · me5l_L16; TF-IDF]`.
+- **Bar to promote:** at least **0.002 bits** better than `base_ultra` without Diversity by CV on split 0 (zero extra forward pass beyond `bgem3_2048`).
+- **Result, Experiment H (`bgem3_m3all_bench.py`, 99 tasks, `base_m3 = 0.4749`, `base_ultra = 0.4166`): strong standalone replication of the 2/3-depth law and ColBERT MaxSim, below bar on top of `base_ultra`.**
+  - **On `base_m3` alone (zero extra forward pass):**
+    - **`m3_L16` (layer 16 of 24):** **−0.0146 ± 0.0061** (61/99, `p = 5.7·10⁻⁷`), **without Diversity −0.0107 ± 0.0046 (56/94, `p = 5.3·10⁻⁶`)**; fixed β = ½ **−0.0126 ± 0.0051 (72/94, `p = 2.3·10⁻⁷`)** — independently replicates our `me5l_L16` finding (−0.0092) on a second 24-layer encoder!
+    - **`m3_L12`:** −0.0085 without Diversity (fixed β = ½ −0.0114, 69/94).
+    - **`m3_colbert` (Idea 410, top-32 sparse-pruned ColBERT MaxSim):** **−0.0094 ± 0.0032** (65/99, `p = 2.1·10⁻⁷`), **without Diversity −0.0088 ± 0.0033 (61/94, `p = 1.3·10⁻⁶`)**; fixed β = ½ **71/94** (`p = 3.5·10⁻⁷`).
+    - `m3_max`: +0.0007 without Diversity.
+  - **Added to `base_ultra = [BGE; e5; bgem3_2048; me5l; 0.5·me5l_L16; TF-IDF]` (CV, without Diversity):** `m3_L16` −0.0018 ± 0.0016 (24/94, misses 0.002 bar; `me5l_L16` already supplies most of the XLM-RoBERTa-large layer-16 signal), `m3_L12` −0.0002, `m3_max` +0.0001, `m3_colbert` +0.0009 (absorbed by dense + TF-IDF, unlike `bgem3_sparse` which gained −0.0040). Not promoted further.
+
+### Creative Experiment I — Virgin Multilingual Generalization Test (43 tasks, 8 languages: en, de, fi, zh, ja, sw, ar, ru): plan, written before any score (2026-12-21)
+- **Purpose:** zero-peeking, out-of-language validation of today's three zero-extra-pass discoveries — (1) the **2/3-depth Layer-16 law** (`me5l_L16`, `bgem3_L16`), (2) **BGE-M3 contextual sparse lexical weights** (`bgem3_sparse`), and (3) **joint fusion** (`[bgem3; me5l; 0.5·me5l_L16; 0.5·bgem3_sparse; TF-IDF]`) — on 43 completely unseen multilingual tasks (37 non-English, including native German, Finnish, and Chinese tasks).
+- **Fixed recipe (no hyperparameter tuning on this pool — exact fixed `β = 0.5` from English!):**
+  1. `me5l` → `me5l + 0.5·me5l_L16` (does the 2/3-depth law transfer across all 8 languages?)
+  2. `bgem3` → `bgem3 + 0.5·bgem3_L16` (independent second-encoder check across 8 languages)
+  3. `tfidf` vs `bgem3_sparse` vs `[tfidf; bgem3_sparse]`, and `bgem3` → `bgem3 + bgem3_sparse` (especially Chinese/Japanese/Finnish/Arabic!)
+  4. `pair_base = [bgem3; me5l; TF-IDF]` → `pair_tap = [+0.5·me5l_L16]` → `pair_tap_sp = [+0.5·me5l_L16; +0.5·bgem3_sparse]`
+- **Evaluation:** ridge LR (11 λ values, 5-fold stratified CV on training rows, exact same split as `ml_me5l`/`ml_bgem3`), reported overall (43 tasks), non-English only (37 tasks), and broken down by language (ar, de, en, fi, ja, ru, sw, zh), with SE clustered by task base name (`MLMassiveIntent`, `MLSIB200`, etc.).
+- **Result, Experiment I (`ml_generalization_test.py`, 43 virgin tasks / 37 non-English, zero tuning, exact fixed `β = 0.5` from English): MASSIVE UNIVERSAL CONFIRMATION ACROSS ALL 8 LANGUAGES!**
+  - **2/3-depth Layer-16 law (zero extra forward pass):**
+    - `me5l + 0.5·me5l_L16 − me5l`: all **−0.0249 ± 0.0045** (36/43, `p = 9.0·10⁻⁶`); **37 non-English −0.0245 ± 0.0046 (31/37, `p = 4.1·10⁻⁵`)**.
+    - `bgem3 + 0.5·bgem3_L16 − bgem3`: all **−0.0355 ± 0.0055** (**42/43**, `p = 1.0·10⁻¹¹`); **37 non-English −0.0361 ± 0.0058 (36/37, `p = 5.5·10⁻¹⁰`)**.
+    - Added to `[bgem3; me5l; TF-IDF]` (`pair_base = 0.9981`): `pair_tap` (`+0.5·me5l_L16`) **−0.0261 ± 0.0040 (42/43, `p = 1.0·10⁻¹¹`)**, non-English **−0.0265 ± 0.0041 (36/37, `p = 5.5·10⁻¹⁰`)**; `pair_both_tap_sp` (`+0.5·me5l_L16, +0.5·bgem3_L16, +0.5·bgem3_sparse`) **−0.0306 ± 0.0043 (42/43)**, non-English **−0.0319 ± 0.0045 (36/37, `p = 5.5·10⁻¹⁰`)**.
+  - **Every single one of the 8 languages wins** (largest gains in lower-resource / morphologically rich / non-Latin scripts: `bgem3_L16` Russian −0.0555, Arabic −0.0522, Swahili −0.0517, German −0.0425, Japanese −0.0348, Finnish −0.0285, Chinese −0.0206; `me5l_L16` Swahili −0.0488, Japanese −0.0385, German −0.0317, Arabic −0.0294).
+  - **BGE-M3 contextual sparse lexical (`m3_sparse` vs `TF-IDF`):** all **−0.2104 ± 0.0579** (non-English **−0.2452 ± 0.0615**), crushing TF-IDF on non-space-delimited & morphologically rich scripts (Chinese **−0.6715**, Japanese **−0.5887**, Finnish **−0.0561**, Russian **−0.0431**, Arabic **−0.0241**); `[TF-IDF; m3_sparse] − TF-IDF` = **−0.2826 ± 0.0588** non-English (**35/37**, `p = 1.0·10⁻⁸`). Next to `[bgem3; me5l; me5l_L16; TF-IDF]`, adding `0.5·m3_sparse` directly inside the linear block was +0.0018 (consistent with English, where keeping sparse in its own family `splex` works better than diluting dense linear weights).
+
 ### Idea 713 (Classify by code length: per-class interpolated byte language model): plan, written before any score (2026-12-21)
 - **Idea:** fit one order-5 interpolated byte language model per class (`p_d(b | ctx, k) = (C_k(ctx, b) + α·p_{d−1}(b | ctx[1:], k)) / (N_k(ctx) + α)` for `d = 1..5`, `p_0` Laplace-smoothed over 256 bytes, texts up to 16,384 UTF-8 bytes). For every document `s`, compute exact code length `L_k(s)` (bits) and bits per byte `bpb_k(s) = L_k(s) / L` under each class `k`, using exact leave-one-out counts on training rows.
 - **Family (`codelen_bench.py`):** on all 100 development tasks (BGE split 0, exact 5-fold CV splits of `family_dump.py`), calibrate `logit_k(s) = b_k − β · score_k(s)` (fitting `(β, b)` on exact LOO training scores per fold, grid over `α ∈ {0.5, 2.0}`, length scaling `L_k / L^γ` for `γ ∈ {0, 0.5, 1}`, and L2 penalty on `b`). Save `P_codelen`, `ll_codelen` in `results/families_codelen/bge/`.

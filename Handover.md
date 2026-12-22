@@ -1,72 +1,107 @@
-# Handover (2026-12-21)
+# Handover (2026-12-22)
 
 State of the search for better text classification on frozen embeddings. The metric is bits per test
-row (mean −log₂ p of the right class), lower is better. The full record, with plans written before
-the results, is in `research/idea_notes.md`; this page is the short version.
+row (mean −log₂ p of the right class), lower is better. The full chronological record, with every
+plan written before seeing any score, is in `research/idea_notes.md` (and `research/mpnet_extension.md`
+for the MPNet extension). Nothing is running in the background.
 
-## Recommended model
-**619 + e5** (`619c` + `j_e5`): a Bayesian model average of six families with a uniform prior, weighted by the
-evidence of 5-fold cross-validation, refitted on all rows. **Confirmed across all three pools** (dev splits 0–1,
-24 held-out non-legal tasks, and 30 held-out legal tasks).
+## Recommended models
+1. **Lightweight default (small/base encoders only): `619 + e5`** (`619c` + `j_e5`, 6 families, uniform prior).
+   Confirmed across development splits 0–1, 24 non-legal held-out tasks, and 30 legal held-out tasks.
+   - *Experimental 3-small-encoder variant:* `619 + e5 + mpnet` (7 families; −0.0072 dev 0, −0.0058 dev 1,
+     −0.0055 non-legal, 4/4 on `small_legal`; see `research/mpnet_extension.md`).
+2. **New state of the art (560M encoders affordable): `619 + e5 + j_me5l_m3_tap`** (7 families, uniform prior).
+   Adds ONE jointly fused family combining `[BGE; me5l; bgem3_2048; 0.5·me5l_L16; TF-IDF]` + reading banks
+   `BGE, me5l, bgem3_2048, char`, where `me5l_L16` is the **zero-extra-forward-pass layer-16 (2/3-depth) mean
+   hidden state** of 24-layer `intfloat/multilingual-e5-large` (center-then-unit normalized strictly inside
+   each CV fold). **Confirmed across every English pool, and the 2/3-depth Layer-16 law was independently
+   confirmed on 43 virgin multilingual tasks across 8 languages.**
 
-| Pool (BGE) | 7210 (LR) | 617 | 619 | **619 + e5** | Δ vs 619 |
-|---|---|---|---|---|---|
-| Held-out non-legal (24 tasks) | 0.680 | 0.638 | 0.623 | **0.603** | −0.0194 ± 0.0038 (22/24, p = 3.6·10⁻⁵) |
-| Held-out legal (`new:0`, 30 tasks) | — | 0.375 | 0.344 | **0.330** | −0.0146 ± 0.0089 (24/30, p = 0.0014); without Diversity 2 −0.0065 ± 0.0024 (23/29, p = 0.0023) |
+| Pool (BGE) | 7210 (LR) | 617 | 619 | 619 + e5 | `+e5+mpnet` | `+me5l+bgem3` (8 fam) | **`619 + e5 + j_me5l_m3_tap` (7 fam)** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dev split 0 (100 tasks) | 0.492 | 0.453 | 0.4308 | 0.4112 | 0.4043 | 0.4014 | **0.3965** (with `mpnet`+`both`: **0.3931**) |
+| Dev split 1 (100 tasks) | — | — | 0.4307 | 0.4087 | 0.4032 | 0.4000 | **0.3953** (with `mpnet`+`both`: **0.3932**) |
+| Held-out non-legal (`nl_bge:0`, 24) | 0.6799 | 0.6378 | 0.6225 | 0.6031 | 0.5976 | 0.5870 | **0.5750** (−0.0281 vs `619+e5`, 22/24 vs `+both`, p = 3.6·10⁻⁵) |
+| Held-out legal (`new:0`, 30) | — | 0.3751 | 0.3444 | 0.3298 | — | 0.3215 | **0.3176** (−0.0122 vs `619+e5`, 21/29 noDiv vs `+both`, p = 0.024) |
 
-619 also passed on 30 held-out legal tasks and 24 non-legal tasks with MiniLM in place of BGE.
+## Universal finding: the 2/3-depth Layer-16 law (zero extra forward pass)
+On deep (24-layer) retrieval-trained encoders (`intfloat/multilingual-e5-large`, `BAAI/bge-m3`), the final 8 layers
+specialize aggressively for cross-lingual/retrieval alignment and discard pre-contrastive syntax, style, sentiment,
+and language-specific nuance. Tapping layer 16 (mean-pooled, center-then-unit normalized on training rows only,
+weight `β = 0.5`) alongside the final layer costs **zero extra forward passes** and gains consistently everywhere:
+- **English families (`j_me5l_tap` vs `j_me5l`, same 7 families):**
+  - Dev split 1: −0.0022 ± 0.0012 without Diversity (62/95, p = 0.0017).
+  - Non-legal held-out (24): **−0.0074 ± 0.0020** (18/24, p = 0.011).
+  - Legal held-out (30): **−0.0031 ± 0.0011** without Diversity 2 (22/29, p = 0.0081).
+- **Virgin 43-task, 8-language multilingual test (`ml_generalization_test.py`, zero tuning, fixed `β = 0.5` from English):**
+  - `me5l + 0.5·me5l_L16 − me5l`: **−0.0245 ± 0.0046** on 37 non-English tasks (31/37, p = 4.1·10⁻⁵).
+  - `bgem3 + 0.5·bgem3_L16 − bgem3`: **−0.0361 ± 0.0058** on 37 non-English tasks (**36/37**, p = 5.5·10⁻¹⁰).
+  - Added to `[bgem3; me5l; TF-IDF]`: **−0.0265 ± 0.0041** non-English (**36/37**, p = 5.5·10⁻¹⁰; with both L16 taps + `bgem3_sparse`: **−0.0319 ± 0.0045**, 36/37).
+  - **Every single one of the 8 languages wins** (`bgem3_L16`: Russian −0.0555, Arabic −0.0522, Swahili −0.0517, German −0.0425, Japanese −0.0348, Finnish −0.0285, Chinese −0.0206; `me5l_L16`: Swahili −0.0488, Japanese −0.0385, German −0.0317, Arabic −0.0294).
+- Does **not** help shallower 12-layer base/small encoders (`BGE-base` L8, `e5-small` L8) next to `[BGE; e5; TF-IDF]`.
 
 ## What was learned
 | Idea | Verdict |
 |---|---|
-| e5 as a second encoder (`j_e5`) | **Confirmed everywhere:** −0.0194 on non-legal (22/24), −0.0146 on legal held-out (24/30; −0.0065 without Diversity 2, 23/29); mpnet + e5 + gte −0.026 on non-legal |
-| Soft OR over sentences (701, `sw`) | −0.013 without Diversity in plain LR; not confirmed on top of 619 + e5 (split 1 −0.0051, p = 0.66; non-legal 0.000; legal held-out −0.0092, 10/22, p = 1) |
-| Learned question / attention over sentences (703) | −0.010 without Diversity in plain LR only (non-convex, beaten by soft OR) |
-| Sentence second moments (`sent_m2`, 702 follow-up) | **−0.0054 ± 0.0028** without Diversity next to `[BGE; e5; TF-IDF]` LR (46/67, p = 3.3·10⁻⁶; fixed β = ½ 53/67, p = 1.8·10⁻⁶). In `619 + e5` (`j_m2`), real but small: **−0.0010 ± 0.0005** (56/95, p = 0.019; standalone 66/100, p = 0.0012), below the 0.002-bit bar because kernel readings + `tot` absorb ~80 % of it |
-| Pairs of facts (702, cross-sentence `i ≠ j`) | −0.0033 next to `[x; mean_s]` LR, beaten by within-sentence second moments `sent_m2` (−0.0071); learned rank-8 pairs 0.000 |
-| Leaky reader (705) & Lévy area (706) | Rejected (+0.0009 and +0.0002 without Diversity) |
-| De Bruijn text (707) & entity anonymization | Fresh-index anonymization beats De Bruijn coreference (−0.0046 vs BGE LR, 64/94); absorbed by `[BGE; e5; TF-IDF]` (+0.0004) |
-| Order commutator & word-shuffled BGE (708) | `shuf` gains −0.0071 vs BGE LR (59/94; −0.0073 on short texts) and `ord` beats dropout control; absorbed by `[BGE; e5; TF-IDF]` (+0.0004) |
-| Negation parity (709) | Rejected (+0.0018 without Diversity, tied filler control) |
-| Heat flow on vocabulary (711) | −0.025 for words alone, nothing next to BGE (+0.0005) |
-| GPT-2-medium: surprise words (712) & fill-in-the-blank (715) | Rejected next to `[BGE; e5; TF-IDF]` (+0.0064 and +0.0030; `gpt2_mean` +0.0017) |
-| Classify by code length (713, order-5 byte LM) | Strong standalone (0.6607 vs 1.0869 order-0 control, 97/100; no encoder needed), adds nothing to `619 + e5` (+0.0003) |
-| Prior covariance from other tasks (716) | Harmful: useful directions are specific to a task |
-| Encoder innovation (719, e5 residual orthogonal to BGE) | Rejected (+0.0005 as 4th bank, +0.0024 replacing e5 bank, without Diversity) |
-| Extrapolation to infinite data (720b) | Nothing |
-| Multi-resolution BGE windows; paragraphs; first/last weights | Not confirmed; equal sentence weights are best |
+| `multilingual-e5-large` (`j_me5l`) & `BAAI/bge-m3` 2048-tok (`j_bgem3`) | **Confirmed everywhere:** `me5l` dominates non-legal (−0.0167), 2048-tok `bge-m3` dominates long legal (−0.0085; 2048 vs 512 tokens −0.0015, p = 0.0018); joint fusion beats separate BMA families |
+| 2/3-depth Layer-16 tap (`me5l_L16`, `bgem3_L16`, zero extra pass) | **Confirmed across English + 8 virgin languages:** −0.003 to −0.007 in English `619+e5+j_me5l_tap`; −0.025 to −0.036 across 37 virgin non-English tasks (36/37) |
+| `e5-small` as second encoder (`j_e5`) | **Confirmed everywhere:** −0.0194 non-legal (22/24), −0.0146 legal held-out (24/30; −0.0065 without Diversity 2, 23/29) |
+| `mpnet` as third small encoder (`j_mpnet`) | Strong on dev 0 (−0.0072 noDiv), dev 1 (−0.0058), non-legal (−0.0055), and 4/4 `small_legal`; needs larger fresh pool (`research/mpnet_extension.md`) |
+| BGE-M3 contextual sparse head (`sparse_linear.pt`, `splex`) | **Huge standalone lexical win** (−0.022 to −0.058 vs `lexlr` in English; −0.672 Chinese, −0.589 Japanese vs TF-IDF), **not confirmed** on top of dense `619+e5+me5l+bgem3` (`bge:1` +0.0005, `nl_bge:0` 0.0000) |
+| BGE-M3 sparse-pruned ColBERT MaxSim (410) | Strong on `bgem3` alone (−0.0088, 61/94), absorbed by `base_ultra` (+0.0009) |
+| Sentence second moments (`sent_m2`, 702 follow-up) | −0.0054 next to `[BGE; e5; TF-IDF]` LR (46/67, p = 3.3·10⁻⁶); inside `619 + e5` (`j_m2`) real but small (−0.0010, 56/95, below 0.002 bar; kernel readings + `tot` absorb ~80%) |
+| Soft OR over sentences (701, `sw`) | −0.013 noDiv in plain LR; not confirmed on top of `619 + e5` (dev 1 −0.0051 p = 0.66; non-legal 0.000; legal held-out −0.0092, 10/22, p = 1) |
+| Tempered / log-linear (PoE) BMA (`meta_pool.py`) | Improves win count (62/95), mean gain too small (−0.0007 to −0.0011, below 0.002 bar) |
+| Nyström NLI cross-encoder prototypes (`nli-deberta-v3-small`) | Rejected (+0.0017 noDiv, lost to both `deberta_cls` and `bge_proto`; strong only on tweet sentiment −0.065) |
+| Matched case–control LR & local boundary metric (718) | Rejected: blend −0.0020 (tied unmatched −0.0016); local metric bank −0.0014 noDiv (tied unmatched global-discriminant control −0.0012) |
+| De Bruijn text (707), order commutator/`shuf` (708), negation parity (709) | Anonymization (−0.0046) and `shuf` (−0.0071) helped plain BGE LR, both absorbed by `[BGE; e5; TF-IDF]` (+0.0004); negation parity rejected (+0.0018) |
+| Leaky reader (705), Lévy area (706), heat flow (711), GPT-2 surprise (712) & fill-in-the-blank (715), code length (713), learned prior (716), encoder innovation (719), 1/n extrapolation (720b) | All rejected next to `[BGE; e5; TF-IDF]` / `619 + e5` (code-length order-5 byte LM works standalone: 0.661 vs 1.087 order-0; heat flow works on words alone: −0.025) |
 
-### Core takeaway
-- **New encoder diversity is the only remaining large lever** (`619 + e5` gains −0.015 to −0.020 across all pools; `mpnet + e5 + gte` reaches −0.026 on non-legal, and `j_all` reaches −0.031 to −0.034 on dev).
-- Ideas that beat plain BGE LR by 0.005–0.015 bits (`shuf`, `anon`, `word_heat`, `sw`, `sent_m2`) are mostly or wholly absorbed once `[BGE; e5; TF-IDF]` and nonlinear kernel readings (`dense`, `char`, `ricci`, `tot`) are present. Always screen new ideas directly next to `[BGE; e5; TF-IDF]` (and then inside `619 + e5`).
-- **Diversity** (5 development tasks, 1 legal held-out task) gains 0.1–0.5 bits from sentence-level or multi-encoder models and dominates means. Report every mean with and without it.
+### Core principles established
+- **Three real levers:** (1) distinct/stronger encoders (`e5`, `mpnet`, `me5l`, `bgem3_2048`), (2) longer context (>512 tokens via `bgem3_2048`, especially on legal tasks), and (3) **2/3-depth intermediate-layer tapping** on deep (24-layer) retrieval encoders (`me5l_L16`, `bgem3_L16`) at zero extra forward-pass cost.
+- **Screen directly next to the real baseline:** single-encoder tweaks and text perturbations (`shuf`, `anon`, `word_heat`, `sw`, `sent_m2`, `colbert`) routinely gain 0.005–0.015 bits on plain BGE LR and vanish once `[BGE; e5; TF-IDF]` and nonlinear kernel readings (`dense`, `char`, `ricci`, `tot`) are in the model.
+- **Diversity** (5 dev tasks, 1 legal held-out task) gains 0.1–0.5 bits from sentence-level or multi-encoder models and dominates means; always report every mean with and without it.
+
+## Quick reproduction commands (from `proto/`)
+```sh
+# Score the confirmed big-encoder and zero-cost L16-tap champion families
+../.venv/bin/python big_enc_family.py report bge:0 bge:1 nl_bge:0 new:0
+../.venv/bin/python fusion_tap_family.py report bge:0 bge:1 nl_bge:0 new:0
+../.venv/bin/python bgem3_sparse_family.py report bge:0 bge:1 nl_bge:0 new:0
+
+# Re-print the virgin 43-task, 8-language multilingual test
+../.venv/bin/python ml_generalization_test.py --report
+```
 
 ## Next steps
-1. **Build a fresh held-out pool** before testing any new model (the 30 legal and 24 non-legal held-out pools have now been used for `619` and `619 + e5`; `prep_nonlegal.py` shows the overlap-checked template).
-2. **Test stronger / genuinely distinct encoders** (cached locally: `BAAI/bge-m3` 568M/1024d/8192-tok, `all-mpnet-base-v2`, `gte-small`) as a 3-encoder family or 7th family alongside `619 + e5`, evaluated on the fresh held-out pool.
-3. Remaining minor untested ideas in `research/improvements.md` §22: 704 (knockouts), 710 (sentence bootstrap temperature), 714 (background English Dirichlet prior), 717 (question as prior mean), 718 (matched case–control). Based on the pattern above, expect small effects unless they bring genuinely new external information.
+1. **Commit & clean up working tree:** see "Git / workspace state" below (both our Experiments A–I and parallel core/MPNet edits are currently uncommitted on top of `92dd3f55`).
+2. **Full `619` multilingual evaluation:** run `j_me5l_m3_tap` (including **both** `me5l_L16` and `bgem3_L16` taps, which gave −0.0319 on non-English!) inside the full 5-fold `619` reading-bank portfolio on the 43 multilingual tasks (`ml_bgem3` / `ml_me5l`).
+3. **Fresh English held-out pool:** construct a brand-new unseen English pool (outside development, `new`, `nl_bge`, and `small_legal`) to confirm `619 + e5 + j_me5l_m3_tap` (and `mpnet`) on virgin English tasks.
+4. **Generalize 2/3-depth tapping to other 24-layer encoders** (e.g. `bge-large-en-v1.5`, `e5-large-v2`, `gte-large` if fetched).
 
 ## Where things are (`proto/`)
 | File | Purpose |
 |---|---|
-| `family_dump.py` | Fits the model families once per task: `--set joint, enc2, win, units, asks`, `--converged`, `--only` |
-| `portfolios.py`, `added_family.py`, `nonlegal_test.py`, `or_test.py` | Score mixes from the dumps, paired tests (`added_family.py` now supports `enc:split`, e.g. `new:0`) |
-| `precond_fit.py` | Converging solver for the families with readings |
-| `prep_nonlegal.py`, `prep_newpool.py`, `embed_more.py` | Held-out pools and embeddings (`embed_more.py` now supports `--ref new`) |
-| `embed_units.py`, `embed_asks.py`, `embed_windows.py`, `text_units.py` | Sentences, question weighting, windows |
-| `sentence_weights.py`, `sentence_pool.py`, `sentence_family.py` | First/last weights, soft OR and learned question |
-| `prior_bench.py`, `word_heat.py` | Ideas 716, 720b, 711 |
-| `text_perturb_bench.py`, `joint_screen_bench.py`, `gpt2_cov_bench.py` | Ideas 707, 708, 709, 712, 715, `sent_m2` |
-| `sentence_order_bench.py`, `m2_family.py` | Ideas 702, 705, 706, and `j_dq`/`j_m2` families |
-| `innov_bench.py`, `codelen_bench.py`, `codelen_core.cpp` | Ideas 719 (encoder innovation) and 713 (order-5 byte LM) |
+| `family_dump.py`, `portfolios.py`, `added_family.py`, `precond_fit.py` | Core family fits, scoring, and converging solver (`added_family.py` supports `enc:split`) |
+| `big_enc_bench.py`, `big_enc_family.py` | Screening & full families for `me5l`, `bgem3_2048`, `bgem3_512`, `labse` |
+| `internal_tap_bench.py`, `midlayer_screen.py`, `fusion_tap_family.py` | Zero-extra-pass middle-layer taps (`me5l_L16`, `bge_L8`, `e5_L8`) and joint fusion (`j_me5l_m3_tap`) |
+| `bgem3_sparse_bench.py`, `bgem3_sparse_family.py`, `bgem3_m3all_bench.py` | BGE-M3 sparse lexical (`sparse_linear.pt`, `splex`), L12/L16/max, and ColBERT MaxSim (410) |
+| `ml_generalization_test.py` | Virgin 43-task, 8-language multilingual generalization test |
+| `meta_pool.py`, `nli_proto_bench.py`, `matched_cc_bench.py` | Tempered/PoE BMA, Nyström NLI cross-encoder, and Idea 718 matched case–control |
+| `text_perturb_bench.py`, `sentence_order_bench.py`, `joint_screen_bench.py`, `gpt2_cov_bench.py`, `innov_bench.py`, `codelen_bench.py`, `codelen_core.cpp`, `m2_family.py` | Earlier §22 screening benches and `j_m2` (committed in `92dd3f55` / `0f18972b`) |
+| `mpnet_extension.py`, `prep_small_legal.py`, `test_core_regressions.py`, `test_mpnet_extension.py` | Parallel MPNet extension and regression test suite |
 
-Pools: `bge:0`, `bge:1` (two splits of the 100 development tasks), `minilm:0`, `new:0` (legal held-out), `nl_bge:0`,
-`nl_minilm:0` (non-legal held-out).
+## Git / workspace state
+- **HEAD (`origin/main`):** `92dd3f55` (*Confirm 619+e5 on legal held-out; screen 702, 705-709, 712-713, 715, 719*).
+- **Uncommitted — Experiments A–I & confirmations:** `Handover.md`, `research/idea_notes.md`, `proto/{meta_pool,nli_proto_bench,matched_cc_bench,big_enc_bench,big_enc_family,internal_tap_bench,midlayer_screen,fusion_tap_family,bgem3_sparse_bench,bgem3_sparse_family,bgem3_m3all_bench,ml_generalization_test}.py`, and `proto/results/{nli_proto_bench,big_enc_bench,internal_tap_bench,midlayer_screen,bgem3_sparse_bench,bgem3_m3all_bench,ml_generalization_test}.json` + `proto/results/matched_cc_lr/`.
+- **Uncommitted — parallel core / MPNet work (left untouched):** `README.md`, `proto/{data,family_dump,models,portfolios,precond_fit,sslr,mpnet_extension,prep_small_legal,test_core_regressions,test_mpnet_extension}.py`, `proto/results/mpnet_extension.json`, `research/{mpnet_extension,mteb_report,paper}.md`.
 
 ## Pitfalls
-- **Only on this machine:** `proto/cache/` (texts, embeddings) and the `.npz` dumps in `proto/results/families*/` are not in git.
-- **Memory:** use at most 8 CPU workers; on GPU, `Encoder` defaults to a 2 GB cap (`set_per_process_memory_fraction`), which needs raising (e.g., 8–12 GB) for long-sentence tasks like Patent.
-- **Offline GPT-2 cache:** `openai-community/gpt2-medium` lacks tokenizer vocab files locally; load tokenizer from `openai-community/gpt2` (same 50,257 BPE vocab) and always center GPT-2 hidden states *before* unit-normalizing (constant spike `|h| ≈ 380`).
-- **One instance per pool:** the dump scripts are resumable but have no locks.
+- **Only on this machine:** `proto/cache/` (texts, embeddings, `bgem3_sparse`, `me5l_L16`, `bge_sents`) and the `.npz` dumps in `proto/results/families*/` are not in git.
+- **Memory:** use at most 8 CPU workers; on GPU, raise `set_per_process_memory_fraction` when loading 560M encoders or long-sentence tasks (12–14 GB works cleanly on the 32 GB RTX 5090).
+- **Center-then-unit for intermediate layers & causal LMs:** raw middle-layer hidden states (`me5l_L16`, `bgem3_L16`) and GPT-2 hidden states have large constant offsets (`|h| ≈ 380`); always center using training rows *before* row-normalizing to unit length (strictly inside each CV fold).
+- **Offline GPT-2 cache:** `openai-community/gpt2-medium` lacks tokenizer vocab files locally; load tokenizer from `openai-community/gpt2`.
+- **Multilingual `tasks.txt` duplicate:** `cache/mteb/ml_me5l/tasks.txt` lists `MLMultilingualSentiment_zh` twice; deduplicate with `sorted(set(...))` (43 unique tasks).
+- **One instance per pool:** the dump scripts are resumable via atomic rename, with no file locks.
 - **arXiv** (1.3·10⁶ sentences) is left out of the sentence-level tests.
-- Standard errors are clustered by task family. Split 1 re-divides the rows of the same tasks; it is not new data.
+- Standard errors are clustered by task family (or base task name on multilingual). Split 1 re-divides the rows of the same tasks; it is not new data.

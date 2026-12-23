@@ -1,6 +1,6 @@
 # Scale-space logistic regression on MTEB: results so far
 
-2026-12-11
+Original report dated 2026-12-11. The [December 21 follow-up](#encoder-alignment-and-classification) covers the current classifier and the separate retrieval experiment.
 
 ## Summary
 
@@ -117,3 +117,22 @@ On the first 7 tasks of each encoder, all three beat LR. On BGE they are close t
   - With c = (0, 1, 0) the head equals the pretrained one, so MiniLM can be converted and fine-tuned from where it is.
   - Differential Transformer (2024) reports gains from a related difference of two attention maps.
   - This needs about 8–10 GB of GPU memory; about 2 GB is free now.
+
+
+## Encoder alignment and classification
+
+*2026-12-21*
+
+**Classification.** The recommended six-family portfolio, `619 + e5`, adds a joint BGE, E5 and TF-IDF model to 619. It lowered mean test loss by 0.0194 bits per row on 24 non-legal tasks and 0.0146 on 30 legal tasks. Adding MPNet as a seventh family yielded a further 0.0055 and 0.0005 bits respectively. The [MPNet report](mpnet_extension.md) details the task splits, uncertainty and the four additional small legal tasks.
+
+**Cross-encoder retrieval.** The independent `rot-e5-bge` project fitted a single centered orthogonal Procrustes map using 42,757 paired training texts from 100 development tasks. It evaluated 22,672 distinct texts from the test partitions of the 24 non-legal tasks. Each query searched its own task’s gallery of 498–1,000 texts. A tie for first counted as a miss.
+
+| Method | E5 → BGE top 1 | BGE → E5 top 1 | Mean paired cosine |
+|---|---:|---:|---:|
+| Centered rotation | 99.03% | 98.54% | 0.594 |
+| Project BGE to the paired axes and renormalize | 99.19% | 98.54% | 0.623 |
+| Shuffle training pairs before fitting | 0.09% | 0.07% | −0.012 |
+
+These are equal-weight task averages. The high retrieval rates show that the encoders share enough structure to identify the same document among alternatives. The paired cosine remains far below one. Whether the map preserves relevance between different texts or improves classification remains open.
+
+**Next classification test.** The map embeds 384 E5 coordinates in 768 BGE dimensions. For paired documents, retain the scaled sum and difference of the aligned coordinates plus the 384 remaining BGE coordinates. With a free intercept and one isotropic L2 penalty, a linear classifier on all three blocks should reproduce the optimum on the original normalized concatenation. Check that equivalence first. Then test separate block penalties or neighborhood scores with model selection confined to the training folds. Keep alignment training texts disjoint from downstream evaluation texts.

@@ -21,6 +21,19 @@ No encoder fine-tuning. About **0.05 ms per query** on CPU (<1% of encoding cost
 
 ---
 
+## Which classifier should I use?
+
+**Start with 619 + e5 for text classification when both frozen encoders are available.** It averages six model families using five-fold cross-validation evidence. The E5 family concatenates BGE, E5 and TF-IDF features and computes separate neighborhood scores for each encoder and for character features.
+
+| Evaluation pool | 619 | 619 + e5 | 619 + e5 + MPNet |
+|---|---:|---:|---:|
+| 24 non-legal tasks | 0.6225 | 0.6031 | 0.5976 |
+| 30 legal tasks | 0.3444 | 0.3298 | 0.3293 |
+
+Values are mean bits per test row, with equal weight per task. Lower is better. MPNet helps on the non-legal pool. On legal tasks its small reduction in loss comes with a drop in mean accuracy from 91.36% to 91.14%. See the [model comparison](research/mpnet_extension.md) and [research handover](Handover.md).
+
+The separate `rot-e5-bge` experiment asks whether one encoder can retrieve the same text embedded by the other. Its [retrieval results and implications for classification](research/mteb_report.md#encoder-alignment-and-classification) explain why the current classifier still uses both embeddings directly.
+
 ## Highlights (and plot twists) from the experiments
 
 - **Beats logistic regression across 100 MTEB tasks:** SSLR wins on **143 / 198** non-tied runs (100 tasks × frozen BGE and MiniLM; 2 exact ties on single-class *SDSEyeProtection*) by **−0.0241 bits/label**, with the biggest payoffs on topics and rare classes (**−0.189 bits** on classes with fewer than 10 examples).
@@ -41,7 +54,7 @@ New here? Start with **[STORY.md](STORY.md)**—it begins with a gentle, zero-ja
 |---|---|
 | [STORY.md](STORY.md) | **Starting here:** plain-language intro, softmax vs. LR subtleties, how the project pivoted, and an honest explainability check |
 | [research/paper.md](research/paper.md) | **The full scientific draft:** method, derivations, ablations, 100-task MTEB, multilingual, images, tabular, and LM results |
-| [research/synthesis_2026-12-15.md](research/synthesis_2026-12-15.md) | **Latest breakthroughs:** exact full-grid BMA (`idea 720`), bank complementarity, fairness controls, and the $0.17$ derivation |
+| [research/synthesis_2026-12-15.md](research/synthesis_2026-12-15.md) | **December 15 results:** exact full-grid BMA (`idea 720`), bank complementarity, fairness controls, and the $0.17$ derivation |
 | [research/experiment_roadmap.md](research/experiment_roadmap.md) | **Holistic prioritized roadmap:** deduplicated priority ladder, Waves 0–4 dependency flow, go/kill gates, and experiment-generation rules |
 | [FurtherImprovementThoughts.md](FurtherImprovementThoughts.md) | **Six-perspective deep dive:** ML Scientist, Senior Data Scientist, Linear Algebra, Creative Math, Differential Geometry, and 19 Axes of Scale |
 | [research/idea_trials.md](research/idea_trials.md) | **Watching hypotheses live or die:** pre-registered predictions vs. measured bits across 78+ ideas |

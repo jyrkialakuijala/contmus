@@ -1,40 +1,60 @@
 {
  "sslr.readings(self_loo=True)": {
-  "own_reading_moves": 0.0625203569813344,
-  "duplicate_reading_moves": 7.188144695509446,
-  "ok": false
+  "own_reading_moves": 0.0,
+  "duplicate_reading_moves": 7.171764178715518,
+  "ok": true
+ },
+ "ideas_s4.readings_w(loo=True)": {
+  "own_reading_moves": 0.0,
+  "duplicate_reading_moves": 7.171764178715518,
+  "ok": true
  },
  "ideas.readings_d(loo=True)": {
-  "own_reading_moves": 0.0625203569813344,
-  "duplicate_reading_moves": 7.188144695509446,
-  "ok": false
+  "own_reading_moves": 0.0,
+  "duplicate_reading_moves": 7.171764178715518,
+  "ok": true
  },
  "ideas_s5.kernel_readings": {
-  "own_reading_moves": 0.0625203569813344,
-  "duplicate_reading_moves": 7.188144695509446,
-  "ok": false
+  "own_reading_moves": 0.0,
+  "duplicate_reading_moves": 7.171764178715518,
+  "ok": true
  },
  "ideas_x.bank": {
-  "own_reading_moves": 0.0625203569813344,
-  "duplicate_reading_moves": 7.188144695509446,
-  "ok": false
+  "own_reading_moves": 0.0,
+  "duplicate_reading_moves": 7.171764178715518,
+  "ok": true
+ },
+ "ideas_wave1b._aniso_readings(cl)": {
+  "own_reading_moves": 0.0,
+  "duplicate_reading_moves": 6.479434177117831,
+  "ok": true
+ },
+ "ideas_wave1b._neff_readings": {
+  "own_reading_moves": 0.0,
+  "duplicate_reading_moves": 4.627060428676779,
+  "ok": true
  },
  "sslr_tau.TauSSLR.read(loo=True)": {
-  "own_reading_moves": 0.06453852113757197,
-  "duplicate_reading_moves": 7.196237031604483,
-  "ok": false
+  "own_reading_moves": 0.0,
+  "duplicate_reading_moves": 7.171764178715518,
+  "ok": true
  },
  "168": {
   "autograd": [
-   -0.00043008941270298673,
-   -0.04399235202381108,
-   0.009845791352498757
+   -0.00048788315898471525,
+   -0.059539857630142815,
+   0.009866251473064403
   ],
   "finite_difference": [
-   -0.0004300892975095394,
-   -0.04399235209451291,
-   0.00984579151541709
+   -0.0004878829562571241,
+   -0.05953985759976632,
+   0.009866251371448698
   ],
-  "max_rel_err": 2.6783604447627095e-07
+  "max_rel_err": 4.1552487931075915e-07
+ },
+ "167": {
+  "max_grad_norm": 1.6012048505203688e-06,
+  "max_batched_vs_solo_bits_diff": 4.440892098500626e-16,
+  "ok": true
  }
 }

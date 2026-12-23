@@ -153,7 +153,9 @@ def gated(F, g):
 
 def readings_d(Dq, Ys, taus, a, loo=False):
     """sslr.readings from a given (nq, ns) distance matrix."""
-    prior = (Ys.sum(0) + 0.5) / (len(Ys) + 0.5 * Ys.shape[1])
+    if loo and Dq.shape[0] != Dq.shape[1]:
+        raise ValueError(f"readings_d: loo needs a square distance matrix, got {Dq.shape}")
+    prior = sslr.loo_prior(Ys) if loo else (Ys.sum(0) + 0.5) / (len(Ys) + 0.5 * Ys.shape[1])
     out = []
     for tau in taus:
         w = torch.exp(-Dq / tau)

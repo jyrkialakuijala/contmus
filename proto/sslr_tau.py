@@ -55,7 +55,10 @@ class TauSSLR(torch.nn.Module):
         tau = torch.exp(self.logtau)[:, :, None, None]             # (G, L, 1, 1)
         w = torch.exp(-D[None, None] / tau)                          # (G, L, nq, ns)
         if loo:
-            w = w * (1.0 - torch.eye(D.shape[0]))
+            if D.shape[0] != D.shape[1]:
+                raise ValueError(f"TauSSLR.read: loo needs a square distance matrix, got {D.shape}")
+            w = w * (1.0 - torch.eye(D.shape[0], dtype=w.dtype, device=w.device))
+            prior = sslr.loo_prior(Ys)[None, None]                 # (1, 1, n, K), excludes own label
         p = (w @ Ys + a * prior) / (w.sum(-1, keepdim=True) + a)     # (G, L, nq, K)
         return torch.log(p.clamp_min(1e-12))
 

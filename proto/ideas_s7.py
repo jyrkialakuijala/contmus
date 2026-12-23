@@ -173,12 +173,13 @@ def no_hot_backoff(t):
     def F(a):
         def R(D, loo):
             out = []
+            pr = sslr.loo_prior(t.Ys) if loo else prior
             for tau in LADDER:
                 aj = a if tau <= tp else 1e-12
                 w = torch.exp(-D / tau)
                 if loo:
                     w = w - torch.diag(torch.diag(w))
-                out.append(torch.log(((w @ t.Ys + aj * prior) / (w.sum(1, keepdim=True) + aj)).clamp_min(1e-12)))
+                out.append(torch.log(((w @ t.Ys + aj * pr) / (w.sum(1, keepdim=True) + aj)).clamp_min(1e-12)))
             return torch.stack(out, 2)
         return R(D3[0], True), R(D3[1], False), R(D3[2], False)
     return grid_model(t, plain(t), F=F, tag=" no hot backoff")
@@ -349,11 +350,12 @@ def per_class_tau(t):
     def F(a):
         def R(D, loo):
             out = []
+            pr = sslr.loo_prior(t.Ys) if loo else prior
             for tau in LADDER:
                 w = torch.exp(-D / (tau * sy))
                 if loo:
                     w = w - torch.diag(torch.diag(w))
-                out.append(torch.log(((w @ t.Ys + a * prior) / (w.sum(1, keepdim=True) + a)).clamp_min(1e-12)))
+                out.append(torch.log(((w @ t.Ys + a * pr) / (w.sum(1, keepdim=True) + a)).clamp_min(1e-12)))
             return torch.stack(out, 2)
         return R(D3[0], True), R(D3[1], False), R(D3[2], False)
     return grid_model(t, plain(t), F=F, tag=" per-class τ")
@@ -394,12 +396,13 @@ def asymmetric_tau(t):
 
     def R(D, loo, a, f0, f1):
         out = []
+        pr = sslr.loo_prior(t.Ys) if loo else prior
         sc = (t.Ys @ torch.tensor([f0, f1]))[None]
         for tau in LADDER:
             w = torch.exp(-D / (tau * sc))
             if loo:
                 w = w - torch.diag(torch.diag(w))
-            out.append(torch.log(((w @ t.Ys + a * prior) / (w.sum(1, keepdim=True) + a)).clamp_min(1e-12)))
+            out.append(torch.log(((w @ t.Ys + a * pr) / (w.sum(1, keepdim=True) + a)).clamp_min(1e-12)))
         return torch.stack(out, 2)
 
     def F(a):

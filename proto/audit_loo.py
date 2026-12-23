@@ -65,8 +65,14 @@ def neff_1b(Ys):
     return _neff_readings(task(Ys), D, D[:5], D[:5], 0.01)[0]
 
 
+def readings_w_s4(Ys):
+    from ideas_s4 import readings_w
+    return readings_w(dist(x, x), Ys, torch.ones(len(x)), LADDER, a, loo=True)
+
+
 HELPERS = {
     "sslr.readings(self_loo=True)": lambda Ys: sslr.readings(x, x, Ys, LADDER, a, False, self_loo=True),
+    "ideas_s4.readings_w(loo=True)": readings_w_s4,
     "ideas.readings_d(loo=True)": lambda Ys: readings_d(dist(x, x), Ys, LADDER, a, loo=True),
     "ideas_s5.kernel_readings": kernel_readings_s5,
     "ideas_x.bank": bank_x,

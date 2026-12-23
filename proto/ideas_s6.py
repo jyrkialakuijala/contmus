@@ -138,6 +138,7 @@ def rank_bands(t):
 
     def bands(D, loo, a):
         D = D.clone()
+        pr = sslr.loo_prior(t.Ys) if loo else prior
         if loo:
             D.fill_diagonal_(float("inf"))
         order = D.argsort(1)
@@ -145,7 +146,7 @@ def rank_bands(t):
         for k in (1, 2, 4, 8, 16, 32):
             idx = order[:, k:3 * k]
             m = t.Ys[idx].sum(1)
-            out.append(torch.log(((m + a * prior) / (m.sum(1, keepdim=True) + a)).clamp_min(1e-12)))
+            out.append(torch.log(((m + a * pr) / (m.sum(1, keepdim=True) + a)).clamp_min(1e-12)))
         return torch.stack(out, 2)
 
     D3 = (dist(t.xs, t.xs), dist(t.xv, t.xs), dist(t.xt, t.xs))
@@ -321,12 +322,13 @@ def signed_kernel_readings(t, wfun, a):
 
     def R(D, loo):
         out = []
+        pr = sslr.loo_prior(t.Ys) if loo else prior
         for tau in LADDER:
             w = wfun(D, tau)
             if loo:
                 w = w - torch.diag(torch.diag(w))
             m = (w @ t.Ys).clamp_min(0)
-            out.append(torch.log(((m + a * prior) / (m.sum(1, keepdim=True) + a)).clamp_min(1e-12)))
+            out.append(torch.log(((m + a * pr) / (m.sum(1, keepdim=True) + a)).clamp_min(1e-12)))
         return torch.stack(out, 2)
     return R(dist(t.xs, t.xs), True), R(dist(t.xv, t.xs), False), R(dist(t.xt, t.xs), False)
 

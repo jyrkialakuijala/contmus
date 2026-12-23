@@ -418,6 +418,10 @@ def template_projection(t):
 def readings_w(D, Ys, ew, taus, a, loo=False):
     """Readings with per-stored-example weights ew: p = (Σ ew k y + aπ)/(Σ ew k + a)."""
     prior = (Ys.sum(0) + 0.5) / (len(Ys) + 0.5 * Ys.shape[1])
+    if loo:
+        if D.shape[0] != D.shape[1]:
+            raise ValueError(f"readings_w: loo needs a square distance matrix, got {D.shape}")
+        prior = sslr.loo_prior(Ys)
     out = []
     for tau in taus:
         w = torch.exp(-D / tau) * ew[None]
@@ -443,7 +447,7 @@ def example_weights(t):
     def closure():
         opt.zero_grad()
         w = k * torch.exp(u)[None]
-        p = (w @ t.Ys + 0.003 * prior) / (w.sum(1, keepdim=True) + 0.003)
+        p = (w @ t.Ys + 0.003 * sslr.loo_prior(t.Ys)) / (w.sum(1, keepdim=True) + 0.003)
         loss = -torch.log(p.gather(1, t.ys[:, None]).clamp_min(1e-12)).mean() + 0.1 * (u ** 2).mean()
         loss.backward()
         return loss
@@ -547,6 +551,8 @@ def box_ladder(t):
     backed off to π; signed c over cumulative boxes is a piecewise-constant distance profile."""
     def R(D, a, loo=False):
         prior = (t.Ys.sum(0) + 0.5) / (len(t.Ys) + 0.5 * t.K)
+        if loo:
+            prior = sslr.loo_prior(t.Ys)
         out = []
         for tau in LADDER:
             w = (D < 4 * tau).double()

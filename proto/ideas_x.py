@@ -267,12 +267,13 @@ def label_bank(t, fallback=None):
     for wgt in (1.0, 5.0):
         def R(xq, a, loo):
             out = []
+            pr = sslr.loo_prior(t.Ys) if loo else prior
             for tau in LADDER:
                 w = torch.exp(-dist(xq, t.xs) / tau)
                 if loo:
                     w.fill_diagonal_(0.0)
                 wl = wgt * torch.exp(-dist(xq, E) / tau)           # (n, K): one name per class
-                p = (w @ t.Ys + wl + a * prior) / (w.sum(1, keepdim=True) + wl.sum(1, keepdim=True) + a)
+                p = (w @ t.Ys + wl + a * pr) / (w.sum(1, keepdim=True) + wl.sum(1, keepdim=True) + a)
                 out.append(torch.log(p.clamp_min(1e-12)))
             return torch.stack(out, 2)
         for a in BACKOFF:

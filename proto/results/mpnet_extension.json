@@ -1,0 +1,1048 @@
+{
+  "bge:0": {
+    "AmazonPolarityClassification.v2": {
+      "baseline": 0.17400654083360662,
+      "mpnet": 0.1740063205451527
+    },
+    "ArxivClassification.v2": {
+      "baseline": 0.6613696984822991,
+      "mpnet": 0.6340410241817992
+    },
+    "CUADAntiAssignmentLegalBenchClassification": {
+      "baseline": 0.20010510963933373,
+      "mpnet": 0.20459895042733695
+    },
+    "CUADAuditRightsLegalBenchClassification": {
+      "baseline": 0.028553149436862605,
+      "mpnet": 0.022708533695127372
+    },
+    "CUADChangeOfControlLegalBenchClassification": {
+      "baseline": 0.29568617557926336,
+      "mpnet": 0.29713065564599667
+    },
+    "CUADCompetitiveRestrictionExceptionLegalBenchClassification": {
+      "baseline": 0.49207107218787505,
+      "mpnet": 0.4879867255440545
+    },
+    "CUADCovenantNotToSueLegalBenchClassification": {
+      "baseline": 0.19210263674907055,
+      "mpnet": 0.19193920945492723
+    },
+    "CUADEffectiveDateLegalBenchClassification": {
+      "baseline": 0.2821415910919997,
+      "mpnet": 0.27186870295975085
+    },
+    "CUADExclusivityLegalBenchClassification": {
+      "baseline": 0.39290758215516625,
+      "mpnet": 0.3955093940061402
+    },
+    "CUADExpirationDateLegalBenchClassification": {
+      "baseline": 0.21624387193037092,
+      "mpnet": 0.20765219956870648
+    },
+    "CUADGoverningLawLegalBenchClassification": {
+      "baseline": 0.00438862355597028,
+      "mpnet": 0.0043084000268142925
+    },
+    "CUADIPOwnershipAssignmentLegalBenchClassification": {
+      "baseline": 0.2052461932773031,
+      "mpnet": 0.19785844259929478
+    },
+    "CUADIrrevocableOrPerpetualLicenseLegalBenchClassification": {
+      "baseline": 0.2341830391566987,
+      "mpnet": 0.2341129791766149
+    },
+    "CUADJointIPOwnershipLegalBenchClassification": {
+      "baseline": 0.19844048666939867,
+      "mpnet": 0.19157284100649238
+    },
+    "CUADLicenseGrantLegalBenchClassification": {
+      "baseline": 0.21240548608985102,
+      "mpnet": 0.22302342025731725
+    },
+    "CUADLiquidatedDamagesLegalBenchClassification": {
+      "baseline": 0.1731226521072193,
+      "mpnet": 0.16742408692645408
+    },
+    "CUADMinimumCommitmentLegalBenchClassification": {
+      "baseline": 0.20184460717649172,
+      "mpnet": 0.2013831625953886
+    },
+    "CUADNonCompeteLegalBenchClassification": {
+      "baseline": 0.3036649551337302,
+      "mpnet": 0.2933627778149423
+    },
+    "CUADNoticePeriodToTerminateRenewalLegalBenchClassification": {
+      "baseline": 0.1621115234208478,
+      "mpnet": 0.16442832407316976
+    },
+    "CUADRenewalTermLegalBenchClassification": {
+      "baseline": 0.14201948895077465,
+      "mpnet": 0.15785260503565307
+    },
+    "CUADRevenueProfitSharingLegalBenchClassification": {
+      "baseline": 0.12126002108254938,
+      "mpnet": 0.12072346088710884
+    },
+    "CUADRofrRofoRofnLegalBenchClassification": {
+      "baseline": 0.25069272754460986,
+      "mpnet": 0.250328401377572
+    },
+    "CUADSourceCodeEscrowLegalBenchClassification": {
+      "baseline": 0.1439358941112786,
+      "mpnet": 0.13790477341964327
+    },
+    "CUADTerminationForConvenienceLegalBenchClassification": {
+      "baseline": 0.16077358023716937,
+      "mpnet": 0.16035966182224082
+    },
+    "CUADWarrantyDurationLegalBenchClassification": {
+      "baseline": 0.16397829512728634,
+      "mpnet": 0.16812855550540212
+    },
+    "CanadaTaxCourtOutcomesLegalBenchClassification": {
+      "baseline": 0.15514162794158823,
+      "mpnet": 0.15447630016425823
+    },
+    "ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification": {
+      "baseline": 0.57534419574031,
+      "mpnet": 0.5767627639189553
+    },
+    "ContractNLINoLicensingLegalBenchClassification": {
+      "baseline": 0.20525208340490006,
+      "mpnet": 0.20752542304925561
+    },
+    "ContractNLINoticeOnCompelledDisclosureLegalBenchClassification": {
+      "baseline": 0.0994481413679922,
+      "mpnet": 0.09920365673755406
+    },
+    "ContractNLIPermissibleAcquirementOfSimilarInformationLegalBenchClassification": {
+      "baseline": 0.2119331009908211,
+      "mpnet": 0.21193730896724525
+    },
+    "ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification": {
+      "baseline": 0.19549460421197087,
+      "mpnet": 0.19550382298882385
+    },
+    "ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification": {
+      "baseline": 0.3685643920214185,
+      "mpnet": 0.39066663841992266
+    },
+    "ContractNLISharingWithThirdPartiesLegalBenchClassification": {
+      "baseline": 0.36190038351422243,
+      "mpnet": 0.3607171486336995
+    },
+    "ContractNLISurvivalOfObligationsLegalBenchClassification": {
+      "baseline": 0.3052830244810811,
+      "mpnet": 0.30473210066385115
+    },
+    "DBpediaClassification.v2": {
+      "baseline": 0.1345393120433296,
+      "mpnet": 0.11538103582105216
+    },
+    "Diversity1LegalBenchClassification": {
+      "baseline": 0.057829500983271935,
+      "mpnet": 0.05782950098412914
+    },
+    "Diversity3LegalBenchClassification": {
+      "baseline": 0.05963863954885505,
+      "mpnet": 0.05963863954949594
+    },
+    "Diversity4LegalBenchClassification": {
+      "baseline": 0.05381183325587768,
+      "mpnet": 0.05381183396362719
+    },
+    "Diversity5LegalBenchClassification": {
+      "baseline": 0.07408530340216515,
+      "mpnet": 0.07408530340216515
+    },
+    "Diversity6LegalBenchClassification": {
+      "baseline": 0.093032854828227,
+      "mpnet": 0.093032854828227
+    },
+    "EmotionClassification.v2": {
+      "baseline": 1.0851885354794615,
+      "mpnet": 1.0851885354794615
+    },
+    "FinancialPhrasebankClassification.v2": {
+      "baseline": 0.18488527381228229,
+      "mpnet": 0.18288164906522741
+    },
+    "FrenkEnClassification.v2": {
+      "baseline": 0.7533266161095948,
+      "mpnet": 0.7478392036590233
+    },
+    "FunctionOfDecisionSectionLegalBenchClassification": {
+      "baseline": 2.1099808010680694,
+      "mpnet": 2.1099757792315033
+    },
+    "HUMEEmotionClassification": {
+      "baseline": 0.9814984590033636,
+      "mpnet": 0.9814984590033868
+    },
+    "HUMEToxicConversationsClassification": {
+      "baseline": 0.2936538209278672,
+      "mpnet": 0.29364628776994517
+    },
+    "HUMETweetSentimentExtractionClassification": {
+      "baseline": 0.938600980029075,
+      "mpnet": 0.938600980029075
+    },
+    "ImdbClassification.v2": {
+      "baseline": 0.27340169174182016,
+      "mpnet": 0.2733427106256595
+    },
+    "InsurancePolicyInterpretationLegalBenchClassification": {
+      "baseline": 1.8108391620983078,
+      "mpnet": 1.8107049564391375
+    },
+    "LearnedHandsConsumerLegalBenchClassification": {
+      "baseline": 0.45479009132081893,
+      "mpnet": 0.4500894810879157
+    },
+    "LearnedHandsCourtsLegalBenchClassification": {
+      "baseline": 0.7578306498766266,
+      "mpnet": 0.7502132748105487
+    },
+    "LearnedHandsCrimeLegalBenchClassification": {
+      "baseline": 0.5000357357348694,
+      "mpnet": 0.4977890439460959
+    },
+    "LearnedHandsDivorceLegalBenchClassification": {
+      "baseline": 0.4104774844564537,
+      "mpnet": 0.41529640462165973
+    },
+    "LearnedHandsEmploymentLegalBenchClassification": {
+      "baseline": 0.10218283920926309,
+      "mpnet": 0.099034570013453
+    },
+    "LearnedHandsEstatesLegalBenchClassification": {
+      "baseline": 0.1713652917866033,
+      "mpnet": 0.1121339910183004
+    },
+    "LearnedHandsFamilyLegalBenchClassification": {
+      "baseline": 0.18417511067076958,
+      "mpnet": 0.17567176120592545
+    },
+    "LearnedHandsHealthLegalBenchClassification": {
+      "baseline": 0.39413111332147505,
+      "mpnet": 0.3936342409455297
+    },
+    "LearnedHandsHousingLegalBenchClassification": {
+      "baseline": 0.26407803004184127,
+      "mpnet": 0.256708057537519
+    },
+    "LearnedHandsTrafficLegalBenchClassification": {
+      "baseline": 0.19425048780398607,
+      "mpnet": 0.19307859435449992
+    },
+    "MAUDLegalBenchClassification.v2": {
+      "baseline": 1.1501275118732863,
+      "mpnet": 1.1501168993463866
+    },
+    "NYSJudicialEthicsLegalBenchClassification": {
+      "baseline": 1.03447714413853,
+      "mpnet": 1.032678417053692
+    },
+    "NewsClassification.v2": {
+      "baseline": 0.3883073955521656,
+      "mpnet": 0.3848527152586465
+    },
+    "OPP115DataSecurityLegalBenchClassification.v2": {
+      "baseline": 0.28497332296126465,
+      "mpnet": 0.2858620670784828
+    },
+    "OPP115FirstPartyCollectionUseLegalBenchClassification": {
+      "baseline": 0.4802369176821933,
+      "mpnet": 0.4526041407406942
+    },
+    "OPP115InternationalAndSpecificAudiencesLegalBenchClassification": {
+      "baseline": 0.2609929927049521,
+      "mpnet": 0.26092977328380484
+    },
+    "OPP115PolicyChangeLegalBenchClassification": {
+      "baseline": 0.2712970199971673,
+      "mpnet": 0.2696932935607032
+    },
+    "OPP115ThirdPartySharingCollectionLegalBenchClassification": {
+      "baseline": 0.3828957426669712,
+      "mpnet": 0.3697372286933536
+    },
+    "OralArgumentQuestionPurposeLegalBenchClassification.v2": {
+      "baseline": 2.202939527572769,
+      "mpnet": 2.1646914836715236
+    },
+    "PatentClassification.v2": {
+      "baseline": 1.6637445866151375,
+      "mpnet": 1.6421356159864404
+    },
+    "PoemSentimentClassification.v2": {
+      "baseline": 0.6728623701165658,
+      "mpnet": 0.6715998172809959
+    },
+    "SCDBPAccountabilityLegalBenchClassification": {
+      "baseline": 0.42265562120606015,
+      "mpnet": 0.4241600780697816
+    },
+    "SCDBPCertificationLegalBenchClassification": {
+      "baseline": 0.6936854661284781,
+      "mpnet": 0.6936382767369409
+    },
+    "SCDBPTrainingLegalBenchClassification": {
+      "baseline": 0.6883073304071344,
+      "mpnet": 0.6888127369000243
+    },
+    "SCDDTrainingLegalBenchClassification": {
+      "baseline": 0.4257932458843341,
+      "mpnet": 0.42584585729808994
+    },
+    "SDSEyeProtectionClassification.v2": {
+      "baseline": 0.0,
+      "mpnet": 0.0
+    },
+    "SDSGlovesClassification.v2": {
+      "baseline": 0.04382905024969677,
+      "mpnet": 0.04378115599301677
+    },
+    "TextualismToolDictionariesLegalBenchClassification": {
+      "baseline": 0.30070971996017953,
+      "mpnet": 0.3016089629725807
+    },
+    "TextualismToolPlainLegalBenchClassification": {
+      "baseline": 0.7461411574778046,
+      "mpnet": 0.7464193830279936
+    },
+    "ToxicChatClassification.v2": {
+      "baseline": 0.2324981681491038,
+      "mpnet": 0.2197526668540045
+    },
+    "ToxicConversationsClassification.v2": {
+      "baseline": 0.3465074970986044,
+      "mpnet": 0.34649212611540575
+    },
+    "TweetSentimentExtractionClassification.v2": {
+      "baseline": 0.9870843340159149,
+      "mpnet": 0.9870843340158973
+    },
+    "TweetTopicSingleClassification.v2": {
+      "baseline": 0.4706188403642654,
+      "mpnet": 0.46873601265211007
+    },
+    "UCCVCommonLawLegalBenchClassification": {
+      "baseline": 0.6677479322171007,
+      "mpnet": 0.45712808066079086
+    },
+    "WikipediaBioMetChemClassification.v2": {
+      "baseline": 0.007190244818465606,
+      "mpnet": 0.00723489440437044
+    },
+    "WikipediaBiolumNeurochemClassification": {
+      "baseline": 0.031257423114396644,
+      "mpnet": 0.03126173652017003
+    },
+    "WikipediaChemEngSpecialtiesClassification": {
+      "baseline": 0.23242757451529178,
+      "mpnet": 0.2436628621821805
+    },
+    "WikipediaChemFieldsClassification.v2": {
+      "baseline": 1.143435293920888,
+      "mpnet": 1.0904708887411496
+    },
+    "WikipediaChemistryTopicsClassification": {
+      "baseline": 0.10087584000533492,
+      "mpnet": 0.09505461579302085
+    },
+    "WikipediaCompChemSpectroscopyClassification.v2": {
+      "baseline": 0.22355903217520517,
+      "mpnet": 0.19190137800621965
+    },
+    "WikipediaCryobiologySeparationClassification": {
+      "baseline": 0.06784821475440929,
+      "mpnet": 0.05285047825192551
+    },
+    "WikipediaCrystallographyAnalyticalClassification.v2": {
+      "baseline": 0.030344319973122116,
+      "mpnet": 0.029046858207284316
+    },
+    "WikipediaGreenhouseEnantiopureClassification": {
+      "baseline": 0.014674033431137752,
+      "mpnet": 0.014185569608060366
+    },
+    "WikipediaIsotopesFissionClassification": {
+      "baseline": 0.08974587826132253,
+      "mpnet": 0.08869238058640337
+    },
+    "WikipediaLuminescenceClassification": {
+      "baseline": 0.10151856212115977,
+      "mpnet": 0.09666847083913109
+    },
+    "WikipediaOrganicInorganicClassification": {
+      "baseline": 0.10256012240243852,
+      "mpnet": 0.10185836042498342
+    },
+    "WikipediaSaltsSemiconductorsClassification": {
+      "baseline": 0.09587187669148735,
+      "mpnet": 0.08705241294017975
+    },
+    "WikipediaSolidStateColloidalClassification": {
+      "baseline": 0.11909083032363185,
+      "mpnet": 0.09581473457912675
+    },
+    "WikipediaTheoreticalAppliedClassification.v2": {
+      "baseline": 0.5756122468382928,
+      "mpnet": 0.5458624979666177
+    },
+    "YahooAnswersTopicsClassification.v2": {
+      "baseline": 1.6674195882098992,
+      "mpnet": 1.625601561151122
+    },
+    "YelpReviewFullClassification.v2": {
+      "baseline": 1.2652387673900458,
+      "mpnet": 1.2652387673900458
+    }
+  },
+  "bge:1": {
+    "AmazonPolarityClassification.v2": {
+      "baseline": 0.16591638564732256,
+      "mpnet": 0.1659159615505384
+    },
+    "ArxivClassification.v2": {
+      "baseline": 0.7357460294960333,
+      "mpnet": 0.7243938183516033
+    },
+    "CUADAntiAssignmentLegalBenchClassification": {
+      "baseline": 0.1753816993777489,
+      "mpnet": 0.17249585053475452
+    },
+    "CUADAuditRightsLegalBenchClassification": {
+      "baseline": 0.03630443742611349,
+      "mpnet": 0.03708473790772883
+    },
+    "CUADChangeOfControlLegalBenchClassification": {
+      "baseline": 0.25024477824851704,
+      "mpnet": 0.26447125580048647
+    },
+    "CUADCompetitiveRestrictionExceptionLegalBenchClassification": {
+      "baseline": 0.5635587579882549,
+      "mpnet": 0.5535179812518888
+    },
+    "CUADCovenantNotToSueLegalBenchClassification": {
+      "baseline": 0.20574176199028868,
+      "mpnet": 0.20563042428694683
+    },
+    "CUADEffectiveDateLegalBenchClassification": {
+      "baseline": 0.20008413657578908,
+      "mpnet": 0.17814308026227196
+    },
+    "CUADExclusivityLegalBenchClassification": {
+      "baseline": 0.40552678764285827,
+      "mpnet": 0.40552678591700614
+    },
+    "CUADExpirationDateLegalBenchClassification": {
+      "baseline": 0.28094878745412,
+      "mpnet": 0.22564111891408464
+    },
+    "CUADGoverningLawLegalBenchClassification": {
+      "baseline": 0.006587555805260185,
+      "mpnet": 0.006167687516940037
+    },
+    "CUADIPOwnershipAssignmentLegalBenchClassification": {
+      "baseline": 0.2837611334871015,
+      "mpnet": 0.2865339701179021
+    },
+    "CUADIrrevocableOrPerpetualLicenseLegalBenchClassification": {
+      "baseline": 0.09557552016709779,
+      "mpnet": 0.09594279776721358
+    },
+    "CUADJointIPOwnershipLegalBenchClassification": {
+      "baseline": 0.19774750380156686,
+      "mpnet": 0.19041503425321243
+    },
+    "CUADLicenseGrantLegalBenchClassification": {
+      "baseline": 0.19979405015817114,
+      "mpnet": 0.20189659639073995
+    },
+    "CUADLiquidatedDamagesLegalBenchClassification": {
+      "baseline": 0.11443131899752669,
+      "mpnet": 0.11468203187296733
+    },
+    "CUADMinimumCommitmentLegalBenchClassification": {
+      "baseline": 0.21190215324774364,
+      "mpnet": 0.21161002490842298
+    },
+    "CUADNonCompeteLegalBenchClassification": {
+      "baseline": 0.2636663318667777,
+      "mpnet": 0.2629891862175708
+    },
+    "CUADNoticePeriodToTerminateRenewalLegalBenchClassification": {
+      "baseline": 0.2552313175819303,
+      "mpnet": 0.26138878614352495
+    },
+    "CUADRenewalTermLegalBenchClassification": {
+      "baseline": 0.11297826008918027,
+      "mpnet": 0.11275775293559558
+    },
+    "CUADRevenueProfitSharingLegalBenchClassification": {
+      "baseline": 0.12576766758626,
+      "mpnet": 0.11516335338499703
+    },
+    "CUADRofrRofoRofnLegalBenchClassification": {
+      "baseline": 0.1643471111433486,
+      "mpnet": 0.15929220432877159
+    },
+    "CUADSourceCodeEscrowLegalBenchClassification": {
+      "baseline": 0.14460453043088506,
+      "mpnet": 0.1331921769625588
+    },
+    "CUADTerminationForConvenienceLegalBenchClassification": {
+      "baseline": 0.22182157040615091,
+      "mpnet": 0.22145652262166504
+    },
+    "CUADWarrantyDurationLegalBenchClassification": {
+      "baseline": 0.12421394894103989,
+      "mpnet": 0.1395591686286938
+    },
+    "CanadaTaxCourtOutcomesLegalBenchClassification": {
+      "baseline": 0.2693416953802649,
+      "mpnet": 0.2682159897367948
+    },
+    "ContractNLIInclusionOfVerballyConveyedInformationLegalBenchClassification": {
+      "baseline": 0.5878137845592699,
+      "mpnet": 0.5876015525604832
+    },
+    "ContractNLINoLicensingLegalBenchClassification": {
+      "baseline": 0.1822435435145739,
+      "mpnet": 0.1812123357528849
+    },
+    "ContractNLINoticeOnCompelledDisclosureLegalBenchClassification": {
+      "baseline": 0.09990964001516604,
+      "mpnet": 0.10040518409299469
+    },
+    "ContractNLIPermissibleAcquirementOfSimilarInformationLegalBenchClassification": {
+      "baseline": 0.23031215516054135,
+      "mpnet": 0.23030877968282826
+    },
+    "ContractNLIPermissibleDevelopmentOfSimilarInformationLegalBenchClassification": {
+      "baseline": 0.10228610437272298,
+      "mpnet": 0.10288620208865447
+    },
+    "ContractNLIPermissiblePostAgreementPossessionLegalBenchClassification": {
+      "baseline": 0.35114871311883117,
+      "mpnet": 0.33516181188630106
+    },
+    "ContractNLISharingWithThirdPartiesLegalBenchClassification": {
+      "baseline": 0.3323509893693602,
+      "mpnet": 0.3357020421472977
+    },
+    "ContractNLISurvivalOfObligationsLegalBenchClassification": {
+      "baseline": 0.26483786979854784,
+      "mpnet": 0.26629579742771514
+    },
+    "DBpediaClassification.v2": {
+      "baseline": 0.12528860366824124,
+      "mpnet": 0.11661958736980055
+    },
+    "Diversity1LegalBenchClassification": {
+      "baseline": 0.07396453499946587,
+      "mpnet": 0.07396453499946587
+    },
+    "Diversity3LegalBenchClassification": {
+      "baseline": 0.07086855187193213,
+      "mpnet": 0.0708685518739917
+    },
+    "Diversity4LegalBenchClassification": {
+      "baseline": 0.06121738387287339,
+      "mpnet": 0.06121738387287406
+    },
+    "Diversity5LegalBenchClassification": {
+      "baseline": 0.07364210485506123,
+      "mpnet": 0.07364210485506324
+    },
+    "Diversity6LegalBenchClassification": {
+      "baseline": 0.07061003972838903,
+      "mpnet": 0.07061003972838903
+    },
+    "EmotionClassification.v2": {
+      "baseline": 1.0145400647011682,
+      "mpnet": 1.014540064702359
+    },
+    "FinancialPhrasebankClassification.v2": {
+      "baseline": 0.26075575636123643,
+      "mpnet": 0.23211778776868816
+    },
+    "FrenkEnClassification.v2": {
+      "baseline": 0.7812615213055902,
+      "mpnet": 0.7789560432616645
+    },
+    "FunctionOfDecisionSectionLegalBenchClassification": {
+      "baseline": 2.1155785921438275,
+      "mpnet": 2.115573534315318
+    },
+    "HUMEEmotionClassification": {
+      "baseline": 1.0336618031777434,
+      "mpnet": 1.0336622733203638
+    },
+    "HUMEToxicConversationsClassification": {
+      "baseline": 0.31764565972250064,
+      "mpnet": 0.31764418893034346
+    },
+    "HUMETweetSentimentExtractionClassification": {
+      "baseline": 0.9294919162104913,
+      "mpnet": 0.9294919162104768
+    },
+    "ImdbClassification.v2": {
+      "baseline": 0.3196333753613943,
+      "mpnet": 0.31947062961670564
+    },
+    "InsurancePolicyInterpretationLegalBenchClassification": {
+      "baseline": 1.5339389339479688,
+      "mpnet": 1.5339192830591024
+    },
+    "LearnedHandsConsumerLegalBenchClassification": {
+      "baseline": 0.4523453984911366,
+      "mpnet": 0.4372917292056985
+    },
+    "LearnedHandsCourtsLegalBenchClassification": {
+      "baseline": 0.6631736910256871,
+      "mpnet": 0.6265355898926861
+    },
+    "LearnedHandsCrimeLegalBenchClassification": {
+      "baseline": 0.4555472750953069,
+      "mpnet": 0.44215884376641323
+    },
+    "LearnedHandsDivorceLegalBenchClassification": {
+      "baseline": 0.38983203214233003,
+      "mpnet": 0.3897573506133178
+    },
+    "LearnedHandsEmploymentLegalBenchClassification": {
+      "baseline": 0.1542883287608212,
+      "mpnet": 0.14898407543858685
+    },
+    "LearnedHandsEstatesLegalBenchClassification": {
+      "baseline": 0.24028837598998234,
+      "mpnet": 0.22841925506017266
+    },
+    "LearnedHandsFamilyLegalBenchClassification": {
+      "baseline": 0.2333053541684829,
+      "mpnet": 0.225142880323047
+    },
+    "LearnedHandsHealthLegalBenchClassification": {
+      "baseline": 0.42553315876446923,
+      "mpnet": 0.4280318940995513
+    },
+    "LearnedHandsHousingLegalBenchClassification": {
+      "baseline": 0.2217719319765789,
+      "mpnet": 0.21700924535773072
+    },
+    "LearnedHandsTrafficLegalBenchClassification": {
+      "baseline": 0.10949908775983126,
+      "mpnet": 0.1100773714592787
+    },
+    "MAUDLegalBenchClassification.v2": {
+      "baseline": 1.094759345283027,
+      "mpnet": 1.0948883356560146
+    },
+    "NYSJudicialEthicsLegalBenchClassification": {
+      "baseline": 1.0627240556780817,
+      "mpnet": 1.0609110287100294
+    },
+    "NewsClassification.v2": {
+      "baseline": 0.4558299963102953,
+      "mpnet": 0.45582907559297564
+    },
+    "OPP115DataSecurityLegalBenchClassification.v2": {
+      "baseline": 0.2936082936323076,
+      "mpnet": 0.2778437404170982
+    },
+    "OPP115FirstPartyCollectionUseLegalBenchClassification": {
+      "baseline": 0.4469612605405492,
+      "mpnet": 0.45046354899437574
+    },
+    "OPP115InternationalAndSpecificAudiencesLegalBenchClassification": {
+      "baseline": 0.2290088406359323,
+      "mpnet": 0.22890462685734206
+    },
+    "OPP115PolicyChangeLegalBenchClassification": {
+      "baseline": 0.22705331871486023,
+      "mpnet": 0.22513460249051057
+    },
+    "OPP115ThirdPartySharingCollectionLegalBenchClassification": {
+      "baseline": 0.3794928059285484,
+      "mpnet": 0.3510330112357949
+    },
+    "OralArgumentQuestionPurposeLegalBenchClassification.v2": {
+      "baseline": 2.105192565892658,
+      "mpnet": 2.09370990364858
+    },
+    "PatentClassification.v2": {
+      "baseline": 1.520331812289779,
+      "mpnet": 1.4790411452601315
+    },
+    "PoemSentimentClassification.v2": {
+      "baseline": 0.6984606494605736,
+      "mpnet": 0.6984606043279062
+    },
+    "SCDBPAccountabilityLegalBenchClassification": {
+      "baseline": 0.5205443894567792,
+      "mpnet": 0.5226966877900898
+    },
+    "SCDBPCertificationLegalBenchClassification": {
+      "baseline": 0.7367521019366415,
+      "mpnet": 0.7369744652739296
+    },
+    "SCDBPTrainingLegalBenchClassification": {
+      "baseline": 0.6696993338950659,
+      "mpnet": 0.6696883549766502
+    },
+    "SCDDTrainingLegalBenchClassification": {
+      "baseline": 0.5542956373155716,
+      "mpnet": 0.554289925772145
+    },
+    "SDSEyeProtectionClassification.v2": {
+      "baseline": 0.04773965771151904,
+      "mpnet": 0.04774208002130973
+    },
+    "SDSGlovesClassification.v2": {
+      "baseline": 0.0863591603569845,
+      "mpnet": 0.08607916173525189
+    },
+    "TextualismToolDictionariesLegalBenchClassification": {
+      "baseline": 0.2763940497329819,
+      "mpnet": 0.2814530437250734
+    },
+    "TextualismToolPlainLegalBenchClassification": {
+      "baseline": 0.6643205656324614,
+      "mpnet": 0.664841943162769
+    },
+    "ToxicChatClassification.v2": {
+      "baseline": 0.19986688009284764,
+      "mpnet": 0.1964963193363273
+    },
+    "ToxicConversationsClassification.v2": {
+      "baseline": 0.3374258251291878,
+      "mpnet": 0.33739133316958225
+    },
+    "TweetSentimentExtractionClassification.v2": {
+      "baseline": 0.988040070211358,
+      "mpnet": 0.988040070211325
+    },
+    "TweetTopicSingleClassification.v2": {
+      "baseline": 0.501140742727625,
+      "mpnet": 0.5335451217956931
+    },
+    "UCCVCommonLawLegalBenchClassification": {
+      "baseline": 0.7263773937694922,
+      "mpnet": 0.6679755550944964
+    },
+    "WikipediaBioMetChemClassification.v2": {
+      "baseline": 0.004592866692781762,
+      "mpnet": 0.004782649581326629
+    },
+    "WikipediaBiolumNeurochemClassification": {
+      "baseline": 0.03840450734835673,
+      "mpnet": 0.03842955586247823
+    },
+    "WikipediaChemEngSpecialtiesClassification": {
+      "baseline": 0.3673845270638439,
+      "mpnet": 0.40552627986858686
+    },
+    "WikipediaChemFieldsClassification.v2": {
+      "baseline": 1.0709997134259974,
+      "mpnet": 1.0110286901695187
+    },
+    "WikipediaChemistryTopicsClassification": {
+      "baseline": 0.15106952323922934,
+      "mpnet": 0.15095474995750724
+    },
+    "WikipediaCompChemSpectroscopyClassification.v2": {
+      "baseline": 0.26990626338895657,
+      "mpnet": 0.22196681620758682
+    },
+    "WikipediaCryobiologySeparationClassification": {
+      "baseline": 0.07061010005404895,
+      "mpnet": 0.05658127200443813
+    },
+    "WikipediaCrystallographyAnalyticalClassification.v2": {
+      "baseline": 0.027772002301303483,
+      "mpnet": 0.027769369603934373
+    },
+    "WikipediaGreenhouseEnantiopureClassification": {
+      "baseline": 0.01566120440619931,
+      "mpnet": 0.015587673303677487
+    },
+    "WikipediaIsotopesFissionClassification": {
+      "baseline": 0.10189127535945444,
+      "mpnet": 0.09496265262098692
+    },
+    "WikipediaLuminescenceClassification": {
+      "baseline": 0.06676190613087848,
+      "mpnet": 0.06052400968785691
+    },
+    "WikipediaOrganicInorganicClassification": {
+      "baseline": 0.08588814619577877,
+      "mpnet": 0.0845772759783821
+    },
+    "WikipediaSaltsSemiconductorsClassification": {
+      "baseline": 0.10135924454270408,
+      "mpnet": 0.08682863806210567
+    },
+    "WikipediaSolidStateColloidalClassification": {
+      "baseline": 0.1370714729152999,
+      "mpnet": 0.12145232429844503
+    },
+    "WikipediaTheoreticalAppliedClassification.v2": {
+      "baseline": 0.5882900857661719,
+      "mpnet": 0.559790972267863
+    },
+    "YahooAnswersTopicsClassification.v2": {
+      "baseline": 1.6513245815533328,
+      "mpnet": 1.6136922067375477
+    },
+    "YelpReviewFullClassification.v2": {
+      "baseline": 1.210940372895582,
+      "mpnet": 1.210940372895582
+    }
+  },
+  "nl_bge:0": {
+    "NL_AmazonCounterfactualClassification": {
+      "baseline": 0.24842758870631215,
+      "mpnet": 0.2484275485463785
+    },
+    "NL_AmazonReviewsClassification": {
+      "baseline": 1.2084185627158452,
+      "mpnet": 1.2084185627142485
+    },
+    "NL_Banking77Classification.v2": {
+      "baseline": 0.5192476504150265,
+      "mpnet": 0.5182419376286665
+    },
+    "NL_CustomerReviews": {
+      "baseline": 0.2943738085514782,
+      "mpnet": 0.2943707847065876
+    },
+    "NL_EnronSpam": {
+      "baseline": 0.06184417654944515,
+      "mpnet": 0.061739789140778475
+    },
+    "NL_EthosHate": {
+      "baseline": 0.6031736305117147,
+      "mpnet": 0.6301544381041613
+    },
+    "NL_HUMEMultilingualSentimentClassification": {
+      "baseline": 0.323714101362098,
+      "mpnet": 0.30082374889023006
+    },
+    "NL_MTOPDomainClassification": {
+      "baseline": 0.08721305193849237,
+      "mpnet": 0.06731741958934184
+    },
+    "NL_MasakhaNEWSClassification": {
+      "baseline": 0.4662951495409284,
+      "mpnet": 0.46629513209315493
+    },
+    "NL_MassiveIntentClassification": {
+      "baseline": 0.7520519335879368,
+      "mpnet": 0.7358734714063947
+    },
+    "NL_MultiHateClassification": {
+      "baseline": 0.09838301201540146,
+      "mpnet": 0.08148789537117807
+    },
+    "NL_Newsgroups20": {
+      "baseline": 1.2201000195877763,
+      "mpnet": 1.1832636777989847
+    },
+    "NL_NusaX-senti": {
+      "baseline": 0.36037319403074064,
+      "mpnet": 0.3603731940539571
+    },
+    "NL_RuSciBenchCoreRiscClassification": {
+      "baseline": 0.823210169370348,
+      "mpnet": 0.8232101691237922
+    },
+    "NL_RuSciBenchGRNTIClassification.v2": {
+      "baseline": 1.4598691833640804,
+      "mpnet": 1.438482657193159
+    },
+    "NL_RuSciBenchPubTypeClassification": {
+      "baseline": 1.7229287139208518,
+      "mpnet": 1.7229287139199612
+    },
+    "NL_SIB200Classification.v3": {
+      "baseline": 0.9113372169335624,
+      "mpnet": 0.9233974316905256
+    },
+    "NL_SMSSpam": {
+      "baseline": 0.043249452451835105,
+      "mpnet": 0.0412227619289006
+    },
+    "NL_ScandiSentClassification": {
+      "baseline": 0.0659742056726808,
+      "mpnet": 0.0659808223503274
+    },
+    "NL_SciRepEvalBiomimicryClassification": {
+      "baseline": 0.269987829059344,
+      "mpnet": 0.26627872764651545
+    },
+    "NL_SciRepEvalDRSMClassification": {
+      "baseline": 0.4982501861060794,
+      "mpnet": 0.49759782664070856
+    },
+    "NL_SciRepEvalMeSHDescriptorsClassification": {
+      "baseline": 0.94567027103304,
+      "mpnet": 0.9437194847835453
+    },
+    "NL_TRECQuestionType": {
+      "baseline": 0.48641309806485566,
+      "mpnet": 0.45881244330385473
+    },
+    "NL_TweetSentimentClassification": {
+      "baseline": 1.0045565928528148,
+      "mpnet": 1.004418900612205
+    }
+  },
+  "small_legal:0": {
+    "Small_JCrewBlockerLegalBenchClassification.v2": {
+      "baseline": 0.7109746127887916,
+      "mpnet": 0.6975475083337724,
+      "triple": 0.704727374960156
+    },
+    "Small_LegalReasoningCausalityLegalBenchClassification.v2": {
+      "baseline": 0.5036279856694091,
+      "mpnet": 0.5032830592544122,
+      "triple": 0.5023442178633859
+    },
+    "Small_PersonalJurisdictionLegalBenchClassification": {
+      "baseline": 1.0334813105381702,
+      "mpnet": 1.0320734715859194,
+      "triple": 1.0333959110437465
+    },
+    "Small_TelemarketingSalesRuleLegalBenchClassification": {
+      "baseline": 0.9815233906725236,
+      "mpnet": 0.9813456779512268,
+      "triple": 0.9814900246492816
+    }
+  },
+  "new:0": {
+    "CUADAffiliateLicenseLicenseeLegalBenchClassification": {
+      "baseline": 0.3727374205517641,
+      "mpnet": 0.3662048637242681
+    },
+    "CUADInsuranceLegalBenchClassification": {
+      "baseline": 0.043316175554066895,
+      "mpnet": 0.046447279346555584
+    },
+    "CUADNoSolicitOfEmployeesLegalBenchClassification": {
+      "baseline": 0.08654625363715428,
+      "mpnet": 0.07582069548179075
+    },
+    "CUADNonDisparagementLegalBenchClassification": {
+      "baseline": 0.2294465736589642,
+      "mpnet": 0.21014695678323936
+    },
+    "CUADNonTransferableLicenseLegalBenchClassification": {
+      "baseline": 0.28949953614020585,
+      "mpnet": 0.2789754679710333
+    },
+    "CUADPostTerminationServicesLegalBenchClassification": {
+      "baseline": 0.30336298866800543,
+      "mpnet": 0.3000440649565426
+    },
+    "CUADUncappedLiabilityLegalBenchClassification": {
+      "baseline": 0.12342967482450871,
+      "mpnet": 0.11903578506073674
+    },
+    "CUADVolumeRestrictionLegalBenchClassification": {
+      "baseline": 0.23148191075221555,
+      "mpnet": 0.24697465798518273
+    },
+    "ContractNLIExplicitIdentificationLegalBenchClassification": {
+      "baseline": 0.41250166127506427,
+      "mpnet": 0.41305854800777986
+    },
+    "ContractNLISharingWithEmployeesLegalBenchClassification": {
+      "baseline": 0.15710980270307132,
+      "mpnet": 0.15731768831559717
+    },
+    "CorporateLobbyingLegalBenchClassification": {
+      "baseline": 0.5330199254596514,
+      "mpnet": 0.5305127922258693
+    },
+    "DefinitionClassificationLegalBenchClassification": {
+      "baseline": 0.11408637203382888,
+      "mpnet": 0.1113358977370114
+    },
+    "Diversity2LegalBenchClassification": {
+      "baseline": 0.05106341261054669,
+      "mpnet": 0.05106341261054669
+    },
+    "InternationalCitizenshipQuestionsLegalBenchClassification": {
+      "baseline": 0.727082027851103,
+      "mpnet": 0.72723055617491
+    },
+    "LearnedHandsBusinessLegalBenchClassification": {
+      "baseline": 0.1274286013930247,
+      "mpnet": 0.11642518600182825
+    },
+    "LearnedHandsDomesticViolenceLegalBenchClassification": {
+      "baseline": 0.3453851415592069,
+      "mpnet": 0.34684775445017385
+    },
+    "LearnedHandsImmigrationLegalBenchClassification": {
+      "baseline": 0.13225116538456394,
+      "mpnet": 0.12797773401744822
+    },
+    "LearnedHandsTortsLegalBenchClassification": {
+      "baseline": 0.5709927015879088,
+      "mpnet": 0.5709725717978296
+    },
+    "OPP115DoNotTrackLegalBenchClassification.v2": {
+      "baseline": 0.15412420319745931,
+      "mpnet": 0.15173635418349948
+    },
+    "OPP115UserAccessEditAndDeletionLegalBenchClassification": {
+      "baseline": 0.5793368657386992,
+      "mpnet": 0.5717197749518019
+    },
+    "OPP115UserChoiceControlLegalBenchClassification.v2": {
+      "baseline": 0.3738378333530207,
+      "mpnet": 0.3981302549247374
+    },
+    "OverrulingLegalBenchClassification.v2": {
+      "baseline": 0.17779550489426812,
+      "mpnet": 0.19987925594913417
+    },
+    "PROALegalBenchClassification": {
+      "baseline": 0.3673048354883517,
+      "mpnet": 0.3664500831738684
+    },
+    "SCDBPAuditsLegalBenchClassification": {
+      "baseline": 0.5682430827870445,
+      "mpnet": 0.5682496747618321
+    },
+    "SCDBPVerificationLegalBenchClassification": {
+      "baseline": 0.9496562989835361,
+      "mpnet": 0.948380676926815
+    },
+    "SCDDAccountabilityLegalBenchClassification": {
+      "baseline": 0.26967111010044276,
+      "mpnet": 0.26798507989915776
+    },
+    "SCDDAuditsLegalBenchClassification": {
+      "baseline": 0.3227929324119639,
+      "mpnet": 0.32195115621411957
+    },
+    "SCDDCertificationLegalBenchClassification": {
+      "baseline": 0.38299405901435646,
+      "mpnet": 0.3823644106374312
+    },
+    "SCDDVerificationLegalBenchClassification": {
+      "baseline": 0.661824466916565,
+      "mpnet": 0.6663173599082777
+    },
+    "UnfairTOSLegalBenchClassification": {
+      "baseline": 0.2349668321442006,
+      "mpnet": 0.23801894879483462
+    }
+  }
+}

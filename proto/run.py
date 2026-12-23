@@ -26,7 +26,7 @@ def main():
     ap.add_argument("--problem-seed", type=int, default=0)
     ap.add_argument("--max-keys", type=int, default=64)
     ap.add_argument("--methods", nargs="+", default=None,
-                    help="subset of: hard-kmeans mlp soft contrast shared local")
+                    help="subset of: hard-kmeans mlp knn gbm soft contrast shared local")
     args = ap.parse_args()
 
     prob = data.make_problem(seed=args.problem_seed)
@@ -42,7 +42,7 @@ def main():
           f"prior entropy = {-(prob.priors * np.log2(prob.priors)).sum():.4f}\n")
 
     groups = {
-        "hard-kmeans": ["hard-kmeans"], "mlp": ["mlp"],
+        "hard-kmeans": ["hard-kmeans"], "mlp": ["mlp"], "knn": ["knn"], "gbm": ["gbm"],
         "soft": ["kv-soft", "kv-soft-hard"],
         "contrast": ["kv-contrast", "kv-contrast-hard"],
         "shared": ["kv-shared", "kv-shared-hard"],
@@ -68,7 +68,9 @@ def main():
         K = n_keys_for(n, args.max_keys)
         for s in range(args.seeds):
             t0 = time.time()
-            rng = np.random.default_rng(1000 * n + s)
+            # 1_000_000 offset keeps training seeds clear of the test seed (10_000)
+            # for every size, including n=10, seed 0, which used to collide with it.
+            rng = np.random.default_rng(1_000_000 + 1000 * n + s)
             xtr, ytr = prob.sample(rng, n)
             mu, sd = xtr.mean(0), xtr.std(0) + 1e-9
             ztr, zte = (xtr - mu) / sd, (xte - mu) / sd
@@ -79,6 +81,12 @@ def main():
             if "mlp" in chosen:
                 results["mlp"][n].append(
                     models.mlp_bits(ztr, ytr, zte, yte, C, seed=s).mean())
+            if "knn" in chosen:
+                results["knn"][n].append(
+                    models.knn_bits(ztr, ytr, zte, yte, C).mean())
+            if "gbm" in chosen:
+                results["gbm"][n].append(
+                    models.gbm_bits(ztr, ytr, zte, yte, C, seed=s).mean())
             if "soft" in chosen:
                 run_kv("soft", ztr, ytr, zte, n, K, s, contrast=False)
             for g, kw in (("contrast", {}), ("shared", dict(blur_values="shared")),

@@ -57,11 +57,40 @@ SUM_RATIO = 100.0                             # pull towards Σc = 1 relative to
 LN2 = float(np.log(2.0))
 
 
+def loo_prior(ys, smooth=0.5, multilabel=False):
+    """Per-row prior excluding that row: (S − y_n + smooth) / (n − 1 + smooth·K).
+
+    For multilabel outcomes each intent is a separate yes/no question, so the
+    denominator is n − 1 + 2·smooth. With n = 1 this is the smoothed uniform.
+    """
+    n, K = ys.shape
+    denom = (n - 1) + (2.0 * smooth if multilabel else smooth * K)
+    return (ys.sum(0, keepdim=True) - ys + smooth) / max(float(denom), 1e-12)
+
+
 @torch.no_grad()
 def readings(xq, xs, ys, taus, a, multilabel, self_loo=False):
-    """(nq, K, L) log-space readings of the stored samples (xs, ys) at each τ."""
-    prior = (ys.sum(0) + 0.5) / (len(ys) + (1.0 if multilabel else 0.5 * ys.shape[1]))
-    d = (2.0 - 2.0 * xq @ xs.T).clamp_min(0.0)
+    """(nq, K, L) log-space readings of the stored samples (xs, ys) at each τ.
+
+    Distances are squared Euclidean distances; for unit-norm rows this is
+    exactly ``2 - 2 * cos``, so normalised embeddings are unaffected.
+    """
+    if xq.ndim != 2 or xs.ndim != 2 or xq.shape[1] != xs.shape[1]:
+        raise ValueError(f"readings: feature mismatch {xq.shape} vs {xs.shape}")
+    if len(xs) == 0 or ys.shape[0] != len(xs):
+        raise ValueError(f"readings: {len(xs)} stored rows but ys has shape {ys.shape}")
+    taus = torch.as_tensor(taus, dtype=xq.dtype, device=xq.device)
+    if taus.ndim != 1 or len(taus) == 0 or not torch.isfinite(taus).all() or (taus <= 0).any():
+        raise ValueError(f"readings: taus must be positive and finite, got {taus}")
+    if not (a >= 0):
+        raise ValueError(f"readings: backoff a must be >= 0, got {a}")
+    if self_loo and len(xq) != len(xs):
+        raise ValueError(f"readings: self_loo needs one query per stored row, got {len(xq)} vs {len(xs)}")
+    # With self_loo the backoff prior must also exclude the query's own label,
+    # or it leaks at cold temperatures where the kernel weights are near zero.
+    prior = loo_prior(ys, multilabel=multilabel) if self_loo else \
+        (ys.sum(0) + 0.5) / (len(ys) + (1.0 if multilabel else 0.5 * ys.shape[1]))
+    d = ((xq * xq).sum(1, keepdim=True) + (xs * xs).sum(1) - 2.0 * xq @ xs.T).clamp_min(0.0)
     out = []
     for t in taus:
         w = torch.exp(-d / t)
@@ -100,7 +129,10 @@ class SSLR(torch.nn.Module):
             self.c = torch.nn.Parameter(torch.full((G, L) if self.shared else (G, K, L), 1.0 / L)) \
                 if L else None
             self.fixed = False
-        self.const = None
+        # Classes never (or always) seen in a multilabel fit: held at their
+        # smoothed frequency. Buffers so they follow .to()/device moves.
+        self.register_buffer("const", torch.zeros(K, dtype=torch.bool), persistent=False)
+        self.register_buffer("const_logit", torch.zeros(K), persistent=False)
 
     def forward(self, x, F):
         z = self.b[:, None, :].expand(-1, len(x), -1)
@@ -111,7 +143,7 @@ class SSLR(torch.nn.Module):
                 z = z + torch.einsum("nkl,gl->gnk", F, self.c)
             else:                              # batched over classes: (k,n,l) @ (k,l,g)
                 z = z + torch.bmm(F.permute(1, 0, 2), self.c.permute(1, 2, 0)).permute(2, 1, 0)
-        if self.const is not None:             # intent never (or always) seen: smoothed frequency
+        if bool(self.const.any()):            # intent never (or always) seen: smoothed frequency
             z = torch.where(self.const, self.const_logit, z)
         return z
 
@@ -127,7 +159,7 @@ class SSLR(torch.nn.Module):
     def level_penalty(self, target):
         """Per model: R·Σ_k(Σ_j c_kj − 1)² + Σ_k(Σ_j |c_kj| − T)², or + ‖c‖² where T = 0."""
         if self.c is None or self.fixed:
-            return 0.0
+            return torch.zeros(self.b.shape[0], dtype=self.b.dtype, device=self.b.device)
         c = self.c if not self.shared else self.c[:, None, :]
         pen = SUM_RATIO * ((c.sum(-1) - 1.0) ** 2).sum(1)
         size = torch.sqrt(c * c + 1e-6).sum(-1)
@@ -182,9 +214,10 @@ def _fit_sub(x, y, F, grid, multilabel, K, history_size=50, max_iter=1500, init=
         pi = (pos + 0.5) / (len(y) + 1.0)
         m.const_logit = torch.log(pi) - torch.log1p(-pi)
     n = len(x)
-    lam = torch.tensor([1.0 / (2.0 * C * n) for C, _, _ in grid])
-    lam_u = torch.tensor([1.0 / (2.0 * (Cu or C) * n) for C, Cu, _ in grid])
-    target = torch.tensor([T for _, _, T in grid])
+    dev, dt = x.device, x.dtype
+    lam = torch.tensor([1.0 / (2.0 * C * n) for C, _, _ in grid], dtype=dt, device=dev)
+    lam_u = torch.tensor([1.0 / (2.0 * (Cu or C) * n) for C, Cu, _ in grid], dtype=dt, device=dev)
+    target = torch.tensor([T for _, _, T in grid], dtype=dt, device=dev)
     opt = torch.optim.LBFGS(m.parameters(), lr=1.0, max_iter=max_iter, tolerance_grad=1e-9,
                             tolerance_change=1e-13, history_size=history_size,
                             line_search_fn="strong_wolfe")
@@ -394,7 +427,10 @@ def main():
     ap.add_argument("--merge", nargs="+", default=None, help="print the table of these dumps")
     args = ap.parse_args()
     if args.merge:
-        ds = [json.load(open(f)) for f in args.merge]
+        ds = []
+        for f in args.merge:
+            with open(f) as fh:
+                ds.append(json.load(fh))
         res = {}
         for d in sorted(ds, key=lambda d: d["runs"][0]):
             for k, v in d["res"].items():
@@ -403,6 +439,9 @@ def main():
         return
     torch.set_num_threads(args.threads)
     dev = args.device
+    if dev.startswith("cuda") and not torch.cuda.is_available():
+        print(f"warning: device {dev!r} requested but CUDA is unavailable; using CPU", flush=True)
+        dev = "cpu"
     torch.set_default_device(dev)              # embeddings are cached: no model load needed
     torch.set_default_dtype(torch.float64)
     what = (f"NLU++ {args.name} {args.regime}" if args.data == "nlupp" else
@@ -451,11 +490,11 @@ def main():
                                  ts[g][1], f"C={grid[g][0]:.3g} s={s:.3g}"))
                 size = m.mean_abs().tolist() if len(js) > 1 else [0.0] * len(grid)
                 for (C, Cu, T), (vb, _), (tb, acc), sz in zip(grid, vs, ts, size):
-                        tag = f"C={C:g}" + (f" Cc={Cu:g}" if Cu else "") + (f" T={T:g}" if T else "") + \
-                              (f" Σ|c|={sz:.2f}" if len(js) > 1 else "") + \
-                              (f" a={a:g}" if js else "") + \
-                              (f" τ={LADDER[js[0]]:.3g}" if len(js) in (1, 2) else "")
-                        cand.setdefault(name, []).append((vb, tb, acc, tag))
+                    tag = f"C={C:g}" + (f" Cc={Cu:g}" if Cu else "") + (f" T={T:g}" if T else "") + \
+                          (f" Σ|c|={sz:.2f}" if len(js) > 1 else "") + \
+                          (f" a={a:g}" if js else "") + \
+                          (f" τ={LADDER[js[0]]:.3g}" if len(js) in (1, 2) else "")
+                    cand.setdefault(name, []).append((vb, tb, acc, tag))
             if args.extra:                     # p = (1 − α) p_LR + α p_read(τ), α and τ on validation
                 with torch.no_grad():
                     for j in (6, 8, 10, 12):
@@ -478,13 +517,16 @@ def main():
         print(f"  run {r}: {len(xs)} stored + {len(xv)} validation, {len(xt)} test, "
               f"{time.time() - t0:.0f}s", flush=True)
         if args.dump:
-            json.dump({"what": what, "unit": args.data, "runs": runs_done + [r], "res": res},
-                      open(args.dump, "w"), ensure_ascii=False)
+            with open(args.dump, "w") as fh:
+                json.dump({"what": what, "unit": args.data, "runs": runs_done + [r], "res": res},
+                          fh, ensure_ascii=False)
         runs_done.append(r)
     table(what, args.data, res)
 
 
 def table(what, data, res):
+    if "logistic regression" not in res or not res["logistic regression"]:
+        raise ValueError("table: no 'logistic regression' runs to compare against")
     ref = np.array([t[0] for t in res["logistic regression"]])
     n = len(ref)
     unit = "bits/utterance" if data == "nlupp" else "bits/label"

@@ -312,7 +312,7 @@ def _scale_dep_whitened_pair(x_tr, y_tr, Y_tr, x_ev, K, kind, eps_peak=0.3, a=0.
 
         w_tr = torch.exp(-Ds / tau_eff)
         w_tr.fill_diagonal_(0.0)
-        p_tr = (w_tr @ Y_tr + a * prior) / (w_tr.sum(1, keepdim=True) + a)
+        p_tr = (w_tr @ Y_tr + a * sslr.loo_prior(Y_tr)) / (w_tr.sum(1, keepdim=True) + a)
         ftr_list.append(torch.log(p_tr.clamp_min(1e-12)))
 
         w_ev = torch.exp(-dist(we, ws) / tau_eff)

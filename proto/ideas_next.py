@@ -479,7 +479,8 @@ def _scale_dep_readings(t, X_fit, mu, denom, eps_peak, a=0.003):
             w = torch.exp(-D / tau_eff)
             if loo:
                 w.fill_diagonal_(0.0)
-            p = (w @ t.Ys + a * prior) / (w.sum(1, keepdim=True) + a)
+            pr = sslr.loo_prior(t.Ys) if loo else prior
+            p = (w @ t.Ys + a * pr) / (w.sum(1, keepdim=True) + a)
             out.append(torch.log(p.clamp_min(1e-12)))
 
     return torch.stack(fs_list, 2), torch.stack(fv_list, 2), torch.stack(ft_list, 2)

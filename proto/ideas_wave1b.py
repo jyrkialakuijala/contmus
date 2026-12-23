@@ -47,7 +47,8 @@ def _aniso_readings(t, Ds, Dv, Dt, a, mode, alpha=1.0):
             w = torch.exp(-D / tau_f) * col_scale[None, :]
             if loo:
                 w.fill_diagonal_(0.0)
-            p = (w @ t.Ys + a * prior) / (w.sum(1, keepdim=True) + a)
+            pr = sslr.loo_prior(t.Ys) if loo else prior
+            p = (w @ t.Ys + a * pr) / (w.sum(1, keepdim=True) + a)
             out.append(torch.log(p.clamp_min(1e-12)))
     return torch.stack(fs, 2), torch.stack(fv, 2), torch.stack(ft, 2)
 
@@ -118,7 +119,8 @@ def _neff_readings(t, Ds, Dv, Dt, a0):
         th = math.log(neff)
         for D, loo, out in ((Ds, True, fs), (Dv, False, fv), (Dt, False, ft)):
             w = _entropy_weights(D, th, loo=loo)
-            p = (neff * (w @ t.Ys) + a0 * prior) / (neff + a0)
+            pr = sslr.loo_prior(t.Ys) if loo else prior
+            p = (neff * (w @ t.Ys) + a0 * pr) / (neff + a0)
             out.append(torch.log(p.clamp_min(1e-12)))
     return torch.stack(fs, 2), torch.stack(fv, 2), torch.stack(ft, 2)
 

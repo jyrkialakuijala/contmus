@@ -33,11 +33,12 @@ def kernel_readings(t, wfun, a, taus=LADDER, Ys=None, D3=None):
 
     def R(D, loo):
         out = []
+        pr = sslr.loo_prior(Ys) if loo else prior
         for tau in taus:
             w = wfun(D, tau)
             if loo:
                 w = w - torch.diag(torch.diag(w))
-            out.append(torch.log(((w @ Ys + a * prior) / (w.sum(1, keepdim=True) + a)).clamp_min(1e-12)))
+            out.append(torch.log(((w @ Ys + a * pr) / (w.sum(1, keepdim=True) + a)).clamp_min(1e-12)))
         return torch.stack(out, 2)
     return R(D3[0], True), R(D3[1], False), R(D3[2], False)
 

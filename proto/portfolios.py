@@ -44,22 +44,43 @@ PORTFOLIOS = {
 }
 
 
+def extended(base, *extra):
+    names = (*PORTFOLIOS[base], *extra)
+    return dict.fromkeys(names, 1 / len(names))
+
+
+for base in ("619", "619c"):
+    PORTFOLIOS[base + "+e5"] = extended(base, "j_e5")
+    PORTFOLIOS[base + "+e5+mpnet"] = extended(base, "j_e5", "j_mpnet")
+
+
 def load(enc, split):
     out = {}
     for f in sorted((DUMPS / enc).glob(f"*_s{split}.npz")):
         if not f.name.endswith(".tmp.npz"):
             with np.load(f) as d:
                 a = {k: d[k] for k in d.files}
-            g = HERE / "results" / "families_joint" / enc / f.name
-            if g.exists():                              # --set joint, the same rows
+            for group in ("families_joint", "families_enc2", "families_mpnet"):
+                g = HERE / "results" / group / enc / f.name
+                if not g.exists():
+                    continue
                 with np.load(g) as d:
-                    assert (d["y_test"] == a["y_test"]).all(), g
-                    a |= {k: d[k] for k in d.files if k.startswith(("ll_", "P_", "sec_"))}
+                    for key in ("K", "N", "y_test"):
+                        if not np.array_equal(d[key], a[key]):
+                            raise ValueError(f"Inconsistent {key} in {g}")
+                    extra = {k: d[k] for k in d.files if k.startswith(("ll_", "P_", "sec_"))}
+                    dup = sorted(k for k in extra if k in a)
+                    if dup:
+                        raise ValueError(f"Duplicate {dup} in {g} and an earlier dump")
+                    a.update(extra)
             out[f.name[:-len(f"_s{split}.npz")]] = a
     return out
 
 
 def logsumexp(v):
+    v = np.asarray(v, dtype=float)
+    if v.size == 0:
+        raise ValueError("logsumexp: empty input")
     m = v.max()
     return m + math.log(np.exp(v - m).sum())
 
@@ -68,6 +89,11 @@ def score(d, pri):
     """(test bits, accuracy, {family: weight}) of one portfolio on one task."""
     if int(d["K"]) < 2:
         return 0.0, 1.0, {}
+    missing = [n for n in pri if f"ll_{n}" not in d or f"P_{n}" not in d]
+    if missing:
+        raise ValueError(f"score: task is missing families {missing}")
+    if any(not (p > 0) for p in pri.values()):
+        raise ValueError(f"score: portfolio priors must be positive, got {pri}")
     lp = np.array([logsumexp(d[f"ll_{n}"]) - math.log(len(d[f"ll_{n}"])) + math.log(p) for n, p in pri.items()])
     w = np.exp(lp - logsumexp(lp))
     P = sum(wi * d[f"P_{n}"].astype(float) for wi, n in zip(w, pri))
@@ -82,9 +108,9 @@ def paired(a, b, verbose=True):
     d = np.array([a[t] - b[t] for t in ts])
     fam = collections.defaultdict(list)
     for t, x in zip(ts, d):
-        fam[family(t)].append(x)
+        fam[t if t.startswith("NL_") else family(t)].append(x)
     n, m, G = len(d), d.mean(), len(fam)
-    se = math.sqrt(G / max(G - 1, 1) * sum((sum(v) - len(v) * m) ** 2 for v in fam.values())) / n
+    se = float("nan") if G < 2 else math.sqrt(G / (G - 1) * sum((sum(v) - len(v) * m) ** 2 for v in fam.values())) / n
     wins, nz = int((d < -1e-6).sum()), int((np.abs(d) > 1e-6).sum())
     s = (f"{m:+.4f} ± {se:.4f}  macro {np.mean([np.mean(v) for v in fam.values()]):+.4f}  "
          f"better {wins}/{nz}  p={sign_p(wins, nz):.2g}")
@@ -98,7 +124,7 @@ def paired(a, b, verbose=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pools", nargs="*")
-    ap.add_argument("--pairs", default="615:7210,6153:615,616:615,617:615,617:616,617:6153,6154:6153,618:617,619:618,619:617,624:619,619c:619,joint:617,lexlr:7210")
+    ap.add_argument("--pairs", default="615:7210,6153:615,616:615,617:615,617:616,617:6153,6154:6153,618:617,619:618,619:617,624:619,619c:619,joint:617,lexlr:7210,619c+e5+mpnet:619c+e5,619+e5+mpnet:619+e5")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--save", action="store_true", help="write results/families/portfolios_<enc>_s<split>.json")
     args = ap.parse_args()

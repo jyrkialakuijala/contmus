@@ -31,6 +31,9 @@ precond_fit.py. Features [embedding; β·TF-IDF], readings dense + char bank, un
   jw          + the word 1–2-gram bank
   rc          `ricci` (embedding only), converged
 
+--set mpnet writes j_mpnet alone to results/families_mpnet, to supplement existing
+enc2 dumps that were fitted before MPNet embeddings became available.
+
 --set enc2 writes results/families_enc2: a second encoder e ∈ {mpnet, e5, gte, legalbert}
 (cached embeddings of the same rows), converged fits:
   o_<e>       jc with e in place of the pool's own encoder (is e simply the better encoder?)
@@ -186,7 +189,7 @@ def joint_set(w):
 ENC2 = ("mpnet", "e5", "gte", "legalbert")
 
 
-def enc2_set(w, t):
+def enc2_set(w, t, encoders=ENC2):
     """{family: …} and fit_predict of --set enc2 for task t."""
     import torch
     import precond_fit
@@ -195,11 +198,12 @@ def enc2_set(w, t):
 
     own, _, task = t.name.rpartition("/")
     held_out = own.startswith("nl_")
-    encs = [e for e in ENC2 if (HERE / "cache" / "mteb" / (f"nl_{e}" if held_out else e) / f"{task}.npz").exists()]
+    encs = [e for e in encoders if (HERE / "cache" / "mteb" / (f"nl_{e}" if held_out else e) / f"{task}.npz").exists()]
     X = {}
     for e in encs:                                     # (stored + validation, test) rows, as t.xs, t.xv, t.xt
         u = type(t)((f"nl_{e}/" if held_out else f"{e}/") + task, t.split)
-        assert len(u.xs) == len(t.xs) and (u.yt == t.yt).all() and (u.ys == t.ys).all()
+        if not all(torch.equal(getattr(u, key), getattr(t, key)) for key in ("ys", "yv", "yt")):
+            raise ValueError(f"Label mismatch between {t.name} and {u.name}")
         X[e] = tuple(torch.nn.functional.normalize(v, dim=1) for v in (torch.cat([u.xs, u.xv]), u.xt))
 
     def second(s, e):
@@ -384,10 +388,13 @@ def run(job):
         w = register()
         t = ideas.Task(task if enc == "bge" else f"{enc}/{task}", split)
         fams, fit_predict = (joint_set(w) if kind == "joint" else enc2_set(w, t) if kind == "enc2"
+                             else enc2_set(w, t, ("mpnet",)) if kind == "mpnet"
                              else win_set(w, t) if kind == "win"
                              else units_set(w, t) if kind == "units"
                              else asks_set(w, t) if kind == "asks"
                              else converged_set(w) if kind == "converged" else (w.FAMILIES, w._fit_predict))
+        if kind == "mpnet":
+            fams = {"j_mpnet": fams["j_mpnet"]}
         only = os.environ.get("FAMILY_ONLY")           # --only, inherited by the worker processes
         if only:
             fams = {n: fams[n] for n in only.split(",")}
@@ -434,7 +441,7 @@ def main():
     ap.add_argument("pools", nargs="+", help="encoder:split, e.g. bge:1 minilm:0")
     ap.add_argument("--jobs", type=int, default=24)
     ap.add_argument("--tasks", default="")
-    ap.add_argument("--set", default="base", choices=["base", "joint", "enc2", "win", "units", "asks"])
+    ap.add_argument("--set", default="base", choices=["base", "joint", "enc2", "mpnet", "win", "units", "asks"])
     ap.add_argument("--converged", action="store_true")
     ap.add_argument("--only", help="comma-separated families to fit, for a confirmation run on a new split")
     args = ap.parse_args()
@@ -449,9 +456,19 @@ def main():
         own = HERE / "cache" / "mteb" / e / "tasks.txt"
         return own.read_text().split() if own.exists() else dev
 
+    def already_fitted(e, n, sp):
+        filename = f"{n}_s{sp}.npz"
+        if (out_dir(args.set) / e / filename).exists():
+            return True
+        existing = out_dir("enc2") / e / filename
+        if args.set == "mpnet" and existing.exists():
+            with np.load(existing) as z:
+                return "j_mpnet" in z["names"]
+        return False
+
     jobs = [(e, n, int(sp), args.set) for e, sp in (p.split(":") for p in args.pools) for n in names(e)
             if args.tasks in n and (args.set not in ("units", "asks") or (HERE / "cache" / "mteb" / f"{e}_{args.set}" / f"{n}.npz").exists())
-            and not (out_dir(args.set) / e / f"{n}_s{sp}.npz").exists()]
+            and not already_fitted(e, n, sp)]
     total, done, fail, t0 = len(jobs), 0, 0, time.time()
     print(f"{total} jobs, {args.jobs} processes", flush=True)
     # One fresh process per task keeps the memory of one task from adding to the next.
@@ -472,6 +489,9 @@ def main():
                 eta = f"{el / done * (total - done) / 3600:.2f} h" if done else "?"
                 print(f"[{time.strftime('%F %T')}] {done}/{total} failed {fail} elapsed {el / 3600:.2f} h "
                       f"left {eta}", flush=True)
+
+    if fail:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

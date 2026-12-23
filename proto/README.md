@@ -57,18 +57,50 @@ Run: `python3 run.py` (≈ 4–5 min on 8 cores) or
 
 ## Known issues
 
-- `fit_kv(..., local=True)` keeps per-key temperatures and mix attached to the
-  old key index when keys are re-placed (`reset_local=False` by default). The
-  recorded per-key results were produced that way.
 - Except in `varscale.py`, there is no validation set: temperature grids report the best setting on the
   test set, and prior width, penalty strength and step counts were chosen
   after looking at test results.
-- The class prior used for backoff includes the query's own label during
-  leave-one-out training (negligible above ~100 samples, not below).
-- The training set for n=10, seed 0 uses the same random seed (10000) as the
-  test set. The samples differ, but the seeds should be separated.
-- The neural-net baseline is small and lightly tuned; there is no
-  gradient-boosting or nearest-neighbour baseline.
+- The neural-net baseline is small and lightly tuned. (`knn` and `gbm`
+  baselines were added to `run.py` on 2026-12-21; the GBM is untuned and
+  loses to the prior on the synthetic problem, so treat it as a floor, not
+  a tuned competitor.)
+- Fixed on 2026-12-21 (recorded results predate the fixes): the LOO backoff
+  prior now excludes the query's own label in `sslr.readings`,
+  `ideas.readings_d`, `ideas_s5.kernel_readings`, the Wave 1B helpers,
+  `sslr_tau.TauSSLR.read` and `models.KVContext`, and in the same-pattern
+  experiment helpers `ideas_s4.readings_w`, `ideas_s4` box ladder and
+  example-weights, `ideas_s6` neighbour bands and signed kernel,
+  `ideas_s7` per-class/asymmetric/no-hot-backoff readings, `ideas_x`
+  class-name readings, `ideas_next` scale-dependent whitening and
+  `ideas_wave2` scale-dependent readings (`audit_loo.py`, now also covering
+  `readings_w`, is all OK again); `fit_kv` resets per-key local parameters when keys are re-placed
+  (`reset_local=True` by default; pass `False` to reproduce the old runs);
+  and the `run.py` training seeds no longer collide with the test seed at
+  n=10 (they now start at 1_000_000).
+- Banked from the 2026-12-21 core review (deferred, not forgotten): the one-off
+  experiment scripts (`ideas_*.py`, `xp_*.py`, bench runners) still catch broad
+  `except Exception` so a resumable batch keeps going and logs the traceback.
+  Narrowing those catches is deferred until a script is next rerun, because
+  changing its failure behaviour invalidates comparability with its recorded
+  `results/` run; revisit then, one script at a time.
+- Banked: a few prior-plus-kernel sites were left as designed, not leaked:
+  the out-of-fold label-propagation columns (their masses already exclude
+  the held-out fold), the confusion-matrix backoff (its backoff is a fitted
+  per-query distribution, not the label prior), the `custom_backoff`
+  variants (the backoff form is the idea under test), and the augmented
+  banks in `ideas_x2` (group-masked; a per-copy LOO prior is not defined).
+  Revisit only with a helper-specific invariance test like `audit_loo.py`.
+- Banked: `sslr.readings` now uses squared Euclidean distance, which is
+  identical to the old `2 − 2·cos` on the unit-norm embeddings every current
+  caller passes, so no recorded result changes. Re-check this equivalence
+  before feeding any non-normalised bank (e.g. sparse or unnormalised
+  encoder output) through `readings`.
+- Banked: several review findings were refuted as live bugs and kept only as
+  hygiene — unclosed `open()` handles (CPython refcounting closed them),
+  `axes or Axes(x)` (a valid `Axes` is always truthy), the private
+  `opt._params` access (works on the pinned torch), and empty-component
+  sampling in `data.Problem.sample`. The clearer forms stay in the code;
+  do not re-report these as defects without a failing reproduction.
 
 ## GPU
 

@@ -10,6 +10,8 @@ search, 29 encoders and non-text domains, multilingual experiments, and
 language-model experiments. Negative results are reported alongside positive
 ones.*
 
+> **Follow-up, 2026-12-21.** The [encoder experiments](mteb_report.md#encoder-alignment-and-classification) and [MPNet comparison](mpnet_extension.md) extend the December 15 draft. The original experiments below retain their original baselines.
+
 ## Abstract
 
 A soft key–value context model predicts by attention over a set of keys, each

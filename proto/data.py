@@ -43,12 +43,15 @@ class Component:
         return self.mean + (z * self.scales) @ self.rot.T
 
     def logpdf(self, x):
-        if self.family == "gauss":
-            cov = (self.rot * self.scales**2) @ self.rot.T
-            return stats.multivariate_normal(self.mean, cov).logpdf(x)
-        if self.family == "student":
-            shape = (self.rot * self.scales**2) @ self.rot.T
-            return stats.multivariate_t(self.mean, shape, df=3).logpdf(x)
+        x = np.atleast_2d(x)
+        if self.family in ("gauss", "student"):
+            dist = getattr(self, "_dist", None)
+            if dist is None:
+                cov = (self.rot * self.scales**2) @ self.rot.T
+                dist = (stats.multivariate_normal(self.mean, cov) if self.family == "gauss"
+                        else stats.multivariate_t(self.mean, cov, df=3))
+                object.__setattr__(self, "_dist", dist)
+            return dist.logpdf(x)
         z = ((x - self.mean) @ self.rot) / self.scales
         return np.sum(-np.log(2 * self.scales) - np.abs(z), axis=1)
 
@@ -69,6 +72,10 @@ class Problem:
         return self.d_info + self.d_noise
 
     def sample(self, rng, n):
+        if n < 0:
+            raise ValueError(f"Problem.sample: need n >= 0, got {n}")
+        if not (0.0 <= self.label_noise <= 1.0):
+            raise ValueError(f"Problem.sample: label_noise must be in [0, 1], got {self.label_noise}")
         y_true = rng.choice(self.n_classes, size=n, p=self.priors)
         x = np.empty((n, self.d_info))
         for c in range(self.n_classes):
@@ -79,7 +86,8 @@ class Problem:
             comp = rng.choice(len(ws), size=len(idx), p=ws)
             for j, (_, cmp) in enumerate(self.mixtures[c]):
                 sel = idx[comp == j]
-                x[sel] = cmp.sample(rng, len(sel))
+                if len(sel):
+                    x[sel] = cmp.sample(rng, len(sel))
         noise = rng.normal(scale=self.noise_scale, size=(n, self.d_noise))
         y = y_true.copy()
         flip = rng.random(n) < self.label_noise

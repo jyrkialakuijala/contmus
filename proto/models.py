@@ -32,6 +32,11 @@ LOG2 = np.log(2.0)
 
 
 def _kmeans_keys(x, k, seed):
+    if len(x) == 0:
+        raise ValueError("_kmeans_keys: no points to cluster")
+    k = int(min(k, len(x)))
+    if k < 1:
+        raise ValueError(f"_kmeans_keys: need at least 1 key, got {k}")
     return KMeans(n_clusters=k, n_init=3, random_state=seed).fit(x).cluster_centers_
 
 
@@ -104,7 +109,11 @@ class KVContext(torch.nn.Module):
             wself = r * w_c                                            # (N,K)
             den = Nk[None] - wself + a
             A = w_q / den
-            p = A @ num - y1h * (A * wself).sum(1, keepdim=True)
+            # The backoff prior must exclude the point's own label too (the
+            # counts already do); prior here uses the Laplace smoothing of fit_kv.
+            loo_p = (y1h.sum(0, keepdim=True) - y1h + 1.0) / max(len(y1h) - 1 + y1h.shape[1], 1)
+            p = A @ counts + a * A.sum(1, keepdim=True) * loo_p \
+                - y1h * (A * wself).sum(1, keepdim=True)
             p = p.clamp_min(1e-12)
             ev = (w_q * (Nk[None] - wself)).sum(1)
         else:
@@ -114,7 +123,7 @@ class KVContext(torch.nn.Module):
 
     def penalty(self, sigma=1.0):
         if not self.local:
-            return torch.tensor(0.0)
+            return torch.zeros((), dtype=self.prior.dtype, device=self.prior.device)
         return ((self.d_low**2).sum() + (self.d_high**2).sum()
                 + (self.d_mix**2).sum()) / (2 * sigma**2)
 
@@ -163,7 +172,7 @@ class KVContext(torch.nn.Module):
 
 def fit_kv(xtr, ytr, n_classes, n_keys, contrast, seed=0, steps=200, lr=0.05,
            rounds=3, learn_keys=False, blur_values="own", local=False,
-           max_fit=20000, reset_local=False, final_steps=None, temp_lr_scale=1.0,
+           max_fit=20000, reset_local=True, final_steps=None, temp_lr_scale=1.0,
            mix_space="log", use_evidence=True):
     """Fit structure by gradient on leave-one-out bits.
 
@@ -176,7 +185,15 @@ def fit_kv(xtr, ytr, n_classes, n_keys, contrast, seed=0, steps=200, lr=0.05,
 
     For n > max_fit, each gradient step uses a fresh random subset of max_fit
     points, coded leave-one-out against that subset's counts scaled up to n.
+
+    With local=True, per-key parameters belong to a key position, so they are
+    reset whenever keys are re-placed (reset_local=True, the default); pass
+    reset_local=False only to reproduce the pre-2026-12 recorded runs.
     """
+    if rounds < 1 or steps < 0:
+        raise ValueError(f"fit_kv: need rounds >= 1 and steps >= 0, got rounds={rounds} steps={steps}")
+    if n_keys < 1:
+        raise ValueError(f"fit_kv: need n_keys >= 1, got {n_keys}")
     torch.manual_seed(seed)
     prior = (np.bincount(ytr, minlength=n_classes) + 1.0) / (len(ytr) + n_classes)
     model = KVContext(_kmeans_keys(xtr, n_keys, seed), n_classes, prior, contrast,
@@ -212,7 +229,12 @@ def fit_kv(xtr, ytr, n_classes, n_keys, contrast, seed=0, steps=200, lr=0.05,
             loss = -(torch.log((p * Ys).sum(1))).mean()
             (loss + model.penalty(model.sigma) / len(ytr)).backward()
             opt.step()
-    model.train_bits = loss.item() / LOG2
+    # Full leave-one-out bits on all training rows (the last minibatch loss
+    # would depend on the subset and the step count).
+    with torch.no_grad():
+        model.count_scale = 1.0
+        p_full = model(X, X, Y, loo=True)
+        model.train_bits = float(-(torch.log((p_full * Y).sum(1))).mean().item() / LOG2)
     model.X, model.Y = X, Y
     return model
 
@@ -236,20 +258,64 @@ def prior_bits(ytr, yte, n_classes):
 
 def hard_kmeans_bits(xtr, ytr, xte, yte, n_classes, n_keys, seed=0):
     """Classical hard context model: k-means cells + Dirichlet counts, no metric learning."""
-    km = KMeans(n_clusters=n_keys, n_init=3, random_state=seed).fit(xtr)
+    if len(xtr) == 0:
+        raise ValueError("hard_kmeans_bits: no training rows")
+    km = KMeans(n_clusters=int(min(n_keys, len(xtr))), n_init=3, random_state=seed).fit(xtr)
     prior = (np.bincount(ytr, minlength=n_classes) + 1.0) / (len(ytr) + n_classes)
-    counts = np.zeros((n_keys, n_classes))
+    counts = np.zeros((km.n_clusters, n_classes))
     np.add.at(counts, (km.labels_, ytr), 1)
     P = (counts + prior) / (counts.sum(1, keepdims=True) + 1.0)
     return -np.log2(P[km.predict(xte), yte])
 
 
+def _proba_bits(clf, xtr, ytr, xte, yte, n_classes):
+    """Bits/label of a sklearn classifier's probabilities, aligned to all classes."""
+    clf.fit(xtr, ytr)
+    P = np.zeros((len(xte), n_classes))
+    P[:, clf.classes_] = clf.predict_proba(xte)
+    P = np.clip(P, 1e-12, None)
+    P /= P.sum(1, keepdims=True)
+    return -np.log2(P[np.arange(len(yte)), yte])
+
+
+def knn_bits(xtr, ytr, xte, yte, n_classes, k=5):
+    """k-nearest-neighbour baseline (uniform votes, Euclidean on the given features).
+
+    Vote fractions are smoothed towards the class prior with one pseudo-count,
+    as in the other baselines, so a class absent from the neighbourhood does
+    not cost the full −log2(1e-12) clip.
+    """
+    from sklearn.neighbors import KNeighborsClassifier
+    if len(xtr) == 0:
+        raise ValueError("knn_bits: no training rows")
+    kk = int(min(k, len(xtr)))
+    clf = KNeighborsClassifier(n_neighbors=kk).fit(xtr, ytr)
+    P = np.zeros((len(xte), n_classes))
+    P[:, clf.classes_] = clf.predict_proba(xte)
+    prior = (np.bincount(ytr, minlength=n_classes) + 1.0) / (len(ytr) + n_classes)
+    P = (P * kk + prior) / (kk + 1.0)
+    return -np.log2(P[np.arange(len(yte)), yte])
+
+
+def gbm_bits(xtr, ytr, xte, yte, n_classes, seed=0):
+    """Gradient-boosting baseline (sklearn HistGradientBoosting, default depth)."""
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    if len(xtr) == 0:
+        raise ValueError("gbm_bits: no training rows")
+    clf = HistGradientBoostingClassifier(random_state=seed)
+    return _proba_bits(clf, xtr, ytr, xte, yte, n_classes)
+
+
 def mlp_bits(xtr, ytr, xte, yte, n_classes, seed=0, hidden=64, epochs=400):
     """Small neural baseline with early stopping on a 20% validation split."""
+    if epochs < 1 or hidden < 1:
+        raise ValueError(f"mlp_bits: need epochs >= 1 and hidden >= 1, got epochs={epochs} hidden={hidden}")
+    if len(ytr) < 5:
+        raise ValueError(f"mlp_bits: need at least 5 training rows, got {len(ytr)}")
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     perm = rng.permutation(len(ytr))
-    nv = max(len(ytr) // 5, 10)
+    nv = min(max(len(ytr) // 5, 1), len(ytr) - 1)
     va, tr = perm[:nv], perm[nv:]
     net = torch.nn.Sequential(
         torch.nn.Linear(xtr.shape[1], hidden), torch.nn.ReLU(),
@@ -274,6 +340,8 @@ def mlp_bits(xtr, ytr, xte, yte, n_classes, seed=0, hidden=64, epochs=400):
             patience += 1
             if patience > 30:
                 break
+    if best_state is None:                     # no epoch improved on inf (NaN validation loss)
+        raise RuntimeError("mlp_bits: training produced no finite validation loss")
     net.load_state_dict(best_state)
     with torch.no_grad():
         logp = torch.log_softmax(net(torch.tensor(xte)), 1)

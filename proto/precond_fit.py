@@ -21,14 +21,18 @@ class Axes:
 
     def __init__(self, x):
         n, d = x.shape
+        if n == 0 or d == 0:
+            raise ValueError(f"Axes: need a non-empty matrix, got shape {tuple(x.shape)}")
         if d > n:
             s, U = torch.linalg.eigh(x @ x.T)
-            keep = s > 1e-10 * s[-1]
+            keep = s > 1e-10 * s[-1] if s[-1] > 0 else s > 0
             self.s, self.V = s[keep], x.T @ (U[:, keep] / s[keep].sqrt())
         else:
             s, V = torch.linalg.eigh(x.T @ x)
-            keep = s > 1e-10 * s[-1]
+            keep = s > 1e-10 * s[-1] if s[-1] > 0 else s > 0
             self.s, self.V = s[keep], V[:, keep]
+        if len(self.s) == 0:
+            raise ValueError("Axes: training matrix is all zeros, so it has no principal axes")
 
     def __call__(self, x):
         return x @ self.V
@@ -52,7 +56,7 @@ def smoothness(L, blocks, dt, dev):
 
 def fit(x, y, F, grid, K, blocks, tol=1e-6, rounds=8, steps=150, axes=None):
     n, L, dt, dev = len(x), F.shape[2], x.dtype, x.device
-    axes = axes or Axes(x)
+    axes = axes if axes is not None else Axes(x)
     z, s, r = axes(x), axes.s, len(axes.s)
     Q, D2 = _helmert_Q(L, dt, dev), smoothness(L, blocks, dt, dev)
     M, T = F @ Q, D2 @ Q                              # readings and smoothness on the hyperplane
@@ -100,7 +104,7 @@ def fit(x, y, F, grid, K, blocks, tol=1e-6, rounds=8, steps=150, axes=None):
                 v.backward()
                 return v
             opt.step(closure)
-            used += opt.state[opt._params[0]]["n_iter"]
+            used += opt.state[opt.param_groups[0]["params"][0]].get("n_iter", 0)
             closure()
             with torch.no_grad():
                 W[ix], b[ix] = p[0] * dW, p[1] * db

@@ -14,7 +14,10 @@ from portfolios import PORTFOLIOS, score
 
 
 def family(t):
-    """Task family; every non-legal held-out task is its own."""
+    """Task family; every non-legal held-out task is its own, a fresh task belongs to its source."""
+    if t.startswith("FR_"):
+        from prep_fresh import SOURCES
+        return SOURCES[t[3:]][0]
     return t if t.startswith("NL_") else task_family(t)
 
 

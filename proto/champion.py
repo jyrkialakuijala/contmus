@@ -3,7 +3,8 @@ leave-one-out backoff prior.  One task per process, on the GPU or one CPU core.
 
     ../.venv/bin/python champion.py fit loo:new:0:Diversity2LegalBenchClassification   # prior:pool:split:task
     ../.venv/bin/python champion.py items new:0 nl_bge:0                               # pool:split:task, one per line
-    ../.venv/bin/python champion.py report new:0 nl_bge:0
+    ../.venv/bin/python champion.py report new:0 nl_bge:0                              # the two priors
+    ../.venv/bin/python champion.py compare fresh:0                                    # the portfolios, prior loo
 
 prior = loo       the backoff prior of a training reading leaves the row's own label out (sslr.loo_prior)
         constant  one prior for all rows, as in every result recorded before 2026-12-23
@@ -199,9 +200,40 @@ def report(pools):
                 line(f"    champion, {name}", paired(R, "loo champion", "constant champion", keep))
 
 
+def compare(pools):
+    """The portfolios against each other and against plain LR, all with the leave-one-out prior."""
+    from added_family import family, line, paired
+    from portfolios import score
+    mixes = {"LR": ("LR",), "619": SMALL[:5], "619+e5": SMALL, "champion": FAMS}
+    for pool, split in (p.split(":") for p in pools):
+        R = {}
+        for n in pool_tasks(pool):
+            f = OUT / "loo" / pool / f"{n}_s{split}.npz"
+            if f.exists():
+                with np.load(f) as z:
+                    d = {k: z[k] for k in z.files}
+                S = {m: score(d, uniform(v)) for m, v in mixes.items()}
+                R[n] = {"K": int(d["K"]), "N": int(d["N"]), **{m: v[0] for m, v in S.items()},
+                        **{f"accuracy {m}": v[1] for m, v in S.items()}}
+        print(f"\n== {pool}:{split}: {len(R)} of {len(pool_tasks(pool))} tasks")
+        if not R:
+            continue
+        print("  " + "  ".join(f"{m} {np.mean([r[m] for r in R.values()]):.4f} "
+                               f"({100 * np.mean([r['accuracy ' + m] for r in R.values()]):.2f} %)" for m in mixes))
+        for a, b in (("619", "LR"), ("619+e5", "619"), ("champion", "619+e5"), ("champion", "LR")):
+            line(f"  {a} − {b}", paired(R, a, b))
+            by = {}
+            for n, r in R.items():
+                by.setdefault(family(n), []).append(r[a] - r[b])
+            print(f"    mean over {len(by)} families {np.mean([np.mean(v) for v in by.values()]):+.4f}, "
+                  f"better {sum(np.mean(v) < 0 for v in by.values())}")
+        for n, r in R.items():
+            print(f"    {n:32s} K={r['K']:3d} N={r['N']:4d}  " + "  ".join(f"{r[m]:.4f}" for m in mixes))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["fit", "items", "report"])
+    ap.add_argument("cmd", choices=["fit", "items", "report", "compare"])
     ap.add_argument("what", nargs="+", help="fit: one item; items, report: pool:split ...")
     ap.add_argument("--device", default="auto")
     a = ap.parse_args()
@@ -212,8 +244,10 @@ def main():
         for pool, split in (p.split(":") for p in a.what):
             for n in pool_tasks(pool):
                 print(f"{pool}:{split}:{n}")
-    else:
+    elif a.cmd == "report":
         report(a.what)
+    else:
+        compare(a.what)
 
 
 if __name__ == "__main__":

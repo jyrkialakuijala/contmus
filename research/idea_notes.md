@@ -1294,3 +1294,18 @@ by more than 0.002 bits in the mean without Diversity.
   gains only −0.001, so the gain is not a function of K alone. NusaX-senti loses most (+0.006).
 - `tot` gains most of the single families (−0.0128, 20/24), then `jc` (−0.0073, 19/24).
 - Not refitted: the development splits, multilingual tasks and every single-idea result.
+
+## Fresh English pool (2026-12-28; plan written before any score)
+
+**Question.** Development, legal and non-legal held-out tasks were all looked at while the champion was put together. Does
+`619 + e5 + j_me5l_m3_tap` still beat `619 + e5` on tasks nobody has scored?
+
+**Pool.** The 33 public datasets of `SOURCES` in `proto/prep_fresh.py`, fixed before any score. Sampling and filters are those
+of `prep_nonlegal.py`; what each dataset became, or why it was dropped, is in `proto/results/fresh_pool.json`. No task is
+removed for its result.
+
+**Test.** `champion.py fit loo:fresh:0:<task>` once per task, model unchanged, then `champion.py compare fresh:0`.
+- Primary: champion − (619 + e5), mean bits. Confirmed if the mean is below −0.002 and the two-sided sign test p < 0.05.
+- Secondary, reported whatever they show: 619 − LR, (619 + e5) − 619, champion − LR, and accuracy.
+- The four sources with several tasks (tweet_eval: 7, lex_glue: 2, climatebert: 4, zeroshot: 2) are not independent; besides the
+  per-task test, the mean over sources is given.

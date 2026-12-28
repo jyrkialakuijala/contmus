@@ -32,6 +32,13 @@ No encoder fine-tuning. About **0.05 ms per query** on CPU (<1% of encoding cost
 
 These scores were fitted before the leave-one-out prior fix. Refitted on 2026-12-28, 619 + e5 scores 0.5994 on the 24 non-legal held-out tasks (0.6031 before) and 0.3298 on the 30 legal ones (0.3297 before); see [research/idea_notes.md](research/idea_notes.md).
 
+**If you can afford two 560M-parameter encoders** (multilingual-e5-large and BGE-M3), add the fused family `j_me5l_m3_tap`. On 29 fresh public English tasks, with the test and pass mark fixed before any score, it beat 619 + e5 on 27 of them:
+
+| 29 fresh tasks | Logistic regression | 619 | 619 + e5 | 619 + e5 + `j_me5l_m3_tap` |
+|---|---:|---:|---:|---:|
+| Mean bits per test row | 0.8141 | 0.7267 | 0.7109 | **0.6639** |
+| Mean accuracy | 79.57% | 81.94% | 82.31% | **83.55%** |
+
 Values are mean bits per test row, with equal weight per task. Lower is better. MPNet helps on the non-legal pool. On legal tasks its small reduction in loss comes with a drop in mean accuracy from 91.36% to 91.14%. See the [model comparison](research/mpnet_extension.md) and [research handover](Handover.md).
 
 The separate `rot-e5-bge` experiment asks whether one encoder can retrieve the same text embedded by the other. Its [retrieval results and implications for classification](research/mteb_report.md#encoder-alignment-and-classification) explain why the current classifier still uses both embeddings directly.

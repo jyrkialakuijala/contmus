@@ -1,4 +1,4 @@
-# Handover (2026-12-22)
+# Handover (2026-12-28)
 
 State of the search for better text classification on frozen embeddings. The metric is bits per test
 row (mean −log₂ p of the right class), lower is better. The full chronological record, with every
@@ -28,6 +28,11 @@ for the MPNet extension). Nothing is running in the background.
 With the leave-one-out prior (now the code's behaviour) the champion scores **0.5700** on held-out non-legal
 (−0.0050 ± 0.0025, 17/24, p = 0.064; all of it on tasks with more than two classes) and **0.3170** on held-out legal
 (−0.0005 ± 0.0008, no change). Details: `research/idea_notes.md`, "Leave-one-out prior in the champion".
+
+**Fresh English pool (2026-12-28): the champion is confirmed.** On 29 public tasks never scored before (`fresh:0`, plan and
+pass mark fixed beforehand, leave-one-out prior) mean bits are LR 0.8141, 619 0.7267, 619 + e5 0.7109, champion **0.6639**;
+champion − (619 + e5) is **−0.0470 ± 0.0093** (27/29, p = 1.6·10⁻⁶; −0.0415 over 22 sources), accuracy 82.31 → 83.55 %.
+Details: `research/idea_notes.md`, "Fresh English pool". The pool is now used up as an unseen test.
 
 ## Universal finding: the 2/3-depth Layer-16 law (zero extra forward pass)
 On deep (24-layer) retrieval-trained encoders (`intfloat/multilingual-e5-large`, `BAAI/bge-m3`), the final 8 layers
@@ -82,7 +87,7 @@ weight `β = 0.5`) alongside the final layer costs **zero extra forward passes**
 1. **Refit the development splits (`bge:0`, `bge:1`) with the leave-one-out prior** using `proto/champion.py`: done only
    for the two held-out pools so far, so the development rows of the table above are not comparable with 0.5700 / 0.3170.
 2. **Full `619` multilingual evaluation:** run `j_me5l_m3_tap` (including **both** `me5l_L16` and `bgem3_L16` taps, which gave −0.0319 on non-English!) inside the full 5-fold `619` reading-bank portfolio on the 43 multilingual tasks (`ml_bgem3` / `ml_me5l`).
-3. **Fresh English held-out pool:** construct a brand-new unseen English pool (outside development, `new`, `nl_bge`, and `small_legal`) to confirm `619 + e5 + j_me5l_m3_tap` (and `mpnet`) on virgin English tasks.
+3. **MPNet on the fresh English pool:** the champion is confirmed there (`fresh:0`); `619 + e5 + mpnet` has not been fitted on it. `proto/prep_fresh.py` rebuilds the pool.
 4. **Generalize 2/3-depth tapping to other 24-layer encoders** (e.g. `bge-large-en-v1.5`, `e5-large-v2`, `gte-large` if fetched).
 
 ## Where things are (`proto/`)

@@ -1,0 +1,671 @@
+{
+"fresh:0": {
+"FR_Acceptability": {
+"K": 2,
+"N": 1000,
+"source": "nyu-mll/glue",
+"bits": {
+"LR": 0.83765,
+"619": 0.83634,
+"619+e5": 0.83634,
+"champion": 0.81603,
+"jc": 0.84437,
+"rc": 0.83744,
+"lexlr": 0.84035,
+"tot": 0.83646,
+"j_e5": 0.84467,
+"j_me5l_m3_tap": 0.8161
+},
+"accuracy": {
+"LR": 0.732,
+"619": 0.732,
+"619+e5": 0.732,
+"champion": 0.723
+}
+},
+"FR_BBCNews": {
+"K": 5,
+"N": 1000,
+"source": "SetFit/bbc-news",
+"bits": {
+"LR": 0.08649,
+"619": 0.06183,
+"619+e5": 0.05897,
+"champion": 0.05261,
+"jc": 0.06183,
+"rc": 0.08698,
+"lexlr": 0.08665,
+"tot": 0.09792,
+"j_e5": 0.05893,
+"j_me5l_m3_tap": 0.05261
+},
+"accuracy": {
+"LR": 0.981,
+"619": 0.981,
+"619+e5": 0.983,
+"champion": 0.986
+}
+},
+"FR_Clickbait": {
+"K": 2,
+"N": 1000,
+"source": "marksverdhei/clickbait_title_classification",
+"bits": {
+"LR": 0.1561,
+"619": 0.14317,
+"619+e5": 0.129,
+"champion": 0.08669,
+"jc": 0.14317,
+"rc": 0.14319,
+"lexlr": 0.24206,
+"tot": 0.16462,
+"j_e5": 0.129,
+"j_me5l_m3_tap": 0.08669
+},
+"accuracy": {
+"LR": 0.972,
+"619": 0.969,
+"619+e5": 0.97,
+"champion": 0.979
+}
+},
+"FR_ClimateDetection": {
+"K": 2,
+"N": 850,
+"source": "climatebert/climate_detection",
+"bits": {
+"LR": 0.23257,
+"619": 0.23283,
+"619+e5": 0.21554,
+"champion": 0.21165,
+"jc": 0.23299,
+"rc": 0.25283,
+"lexlr": 0.35822,
+"tot": 0.29769,
+"j_e5": 0.21554,
+"j_me5l_m3_tap": 0.19773
+},
+"accuracy": {
+"LR": 0.93882,
+"619": 0.94235,
+"619+e5": 0.94706,
+"champion": 0.94706
+}
+},
+"FR_ClincIntent": {
+"K": 129,
+"N": 919,
+"source": "clinc/clinc_oos",
+"bits": {
+"LR": 0.51391,
+"619": 0.41822,
+"619+e5": 0.41739,
+"champion": 0.35475,
+"jc": 0.41822,
+"rc": 0.47181,
+"lexlr": 1.52011,
+"tot": 0.61028,
+"j_e5": 0.40413,
+"j_me5l_m3_tap": 0.35475
+},
+"accuracy": {
+"LR": 0.90909,
+"619": 0.92333,
+"619+e5": 0.92223,
+"champion": 0.931
+}
+},
+"FR_ContractProvision": {
+"K": 70,
+"N": 910,
+"source": "coastalcph/lex_glue",
+"bits": {
+"LR": 1.35873,
+"619": 1.21469,
+"619+e5": 1.22166,
+"champion": 1.21998,
+"jc": 1.21469,
+"rc": 1.34956,
+"lexlr": 1.32645,
+"tot": 1.34499,
+"j_e5": 1.2246,
+"j_me5l_m3_tap": 1.23142
+},
+"accuracy": {
+"LR": 0.76966,
+"619": 0.81395,
+"619+e5": 0.81174,
+"champion": 0.81285
+}
+},
+"FR_CustomerSupport": {
+"K": 27,
+"N": 1000,
+"source": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+"bits": {
+"LR": 0.05562,
+"619": 0.05379,
+"619+e5": 0.04891,
+"champion": 0.02602,
+"jc": 0.05793,
+"rc": 0.06254,
+"lexlr": 0.09569,
+"tot": 0.07617,
+"j_e5": 0.04648,
+"j_me5l_m3_tap": 0.02602
+},
+"accuracy": {
+"LR": 0.988,
+"619": 0.988,
+"619+e5": 0.99,
+"champion": 0.996
+}
+},
+"FR_EnvironmentalClaims": {
+"K": 2,
+"N": 1000,
+"source": "climatebert/environmental_claims",
+"bits": {
+"LR": 0.34155,
+"619": 0.32637,
+"619+e5": 0.30796,
+"champion": 0.27867,
+"jc": 0.32679,
+"rc": 0.33102,
+"lexlr": 0.47919,
+"tot": 0.37708,
+"j_e5": 0.30554,
+"j_me5l_m3_tap": 0.27867
+},
+"accuracy": {
+"LR": 0.902,
+"619": 0.902,
+"619+e5": 0.908,
+"champion": 0.925
+}
+},
+"FR_FakeNews": {
+"K": 2,
+"N": 1000,
+"source": "GonzaloA/fake_news",
+"bits": {
+"LR": 0.17889,
+"619": 0.15036,
+"619+e5": 0.13732,
+"champion": 0.09645,
+"jc": 0.1415,
+"rc": 0.16131,
+"lexlr": 0.16771,
+"tot": 0.18091,
+"j_e5": 0.13734,
+"j_me5l_m3_tap": 0.09645
+},
+"accuracy": {
+"LR": 0.95,
+"619": 0.961,
+"619+e5": 0.969,
+"champion": 0.977
+}
+},
+"FR_FinanceTweetSentiment": {
+"K": 3,
+"N": 1000,
+"source": "zeroshot/twitter-financial-news-sentiment",
+"bits": {
+"LR": 0.77559,
+"619": 0.7082,
+"619+e5": 0.66801,
+"champion": 0.56061,
+"jc": 0.7082,
+"rc": 0.73624,
+"lexlr": 0.95608,
+"tot": 0.80806,
+"j_e5": 0.66801,
+"j_me5l_m3_tap": 0.56061
+},
+"accuracy": {
+"LR": 0.78,
+"619": 0.816,
+"619+e5": 0.826,
+"champion": 0.847
+}
+},
+"FR_FinanceTweetTopic": {
+"K": 19,
+"N": 996,
+"source": "zeroshot/twitter-financial-news-topic",
+"bits": {
+"LR": 1.22231,
+"619": 1.07788,
+"619+e5": 1.01253,
+"champion": 0.94788,
+"jc": 1.07788,
+"rc": 1.13941,
+"lexlr": 1.69198,
+"tot": 1.34087,
+"j_e5": 1.01253,
+"j_me5l_m3_tap": 0.94788
+},
+"accuracy": {
+"LR": 0.74925,
+"619": 0.77131,
+"619+e5": 0.78435,
+"champion": 0.79338
+}
+},
+"FR_HateSpeechOffensive": {
+"K": 3,
+"N": 1000,
+"source": "SetFit/hate_speech_offensive",
+"bits": {
+"LR": 0.50898,
+"619": 0.51395,
+"619+e5": 0.50445,
+"champion": 0.49264,
+"jc": 0.51395,
+"rc": 0.50371,
+"lexlr": 0.64712,
+"tot": 0.61349,
+"j_e5": 0.50445,
+"j_me5l_m3_tap": 0.49308
+},
+"accuracy": {
+"LR": 0.867,
+"619": 0.869,
+"619+e5": 0.875,
+"champion": 0.875
+}
+},
+"FR_InsincereQuestions": {
+"K": 2,
+"N": 1000,
+"source": "SetFit/insincere-questions",
+"bits": {
+"LR": 0.24233,
+"619": 0.22342,
+"619+e5": 0.21393,
+"champion": 0.21372,
+"jc": 0.22419,
+"rc": 0.22097,
+"lexlr": 0.3333,
+"tot": 0.23902,
+"j_e5": 0.21326,
+"j_me5l_m3_tap": 0.21375
+},
+"accuracy": {
+"LR": 0.938,
+"619": 0.938,
+"619+e5": 0.941,
+"champion": 0.942
+}
+},
+"FR_Jailbreak": {
+"K": 2,
+"N": 634,
+"source": "jackhhao/jailbreak-classification",
+"bits": {
+"LR": 0.17502,
+"619": 0.13883,
+"619+e5": 0.10145,
+"champion": 0.08978,
+"jc": 0.14003,
+"rc": 0.16558,
+"lexlr": 0.16006,
+"tot": 0.20714,
+"j_e5": 0.10144,
+"j_me5l_m3_tap": 0.08979
+},
+"accuracy": {
+"LR": 0.95433,
+"619": 0.97165,
+"619+e5": 0.97165,
+"champion": 0.9811
+}
+},
+"FR_MedicalAbstracts": {
+"K": 5,
+"N": 1000,
+"source": "TimSchopf/medical_abstracts",
+"bits": {
+"LR": 1.21934,
+"619": 1.16343,
+"619+e5": 1.16577,
+"champion": 1.18555,
+"jc": 1.16343,
+"rc": 1.16037,
+"lexlr": 1.3736,
+"tot": 1.21062,
+"j_e5": 1.16577,
+"j_me5l_m3_tap": 1.18559
+},
+"accuracy": {
+"LR": 0.67,
+"619": 0.678,
+"619+e5": 0.672,
+"champion": 0.661
+}
+},
+"FR_NewsCategory": {
+"K": 38,
+"N": 983,
+"source": "heegyu/news-category-dataset",
+"bits": {
+"LR": 2.46309,
+"619": 2.19618,
+"619+e5": 2.15491,
+"champion": 2.10847,
+"jc": 2.19661,
+"rc": 2.19931,
+"lexlr": 3.79604,
+"tot": 2.37133,
+"j_e5": 2.15491,
+"j_me5l_m3_tap": 2.10847
+},
+"accuracy": {
+"LR": 0.53204,
+"619": 0.56968,
+"619+e5": 0.56663,
+"champion": 0.58393
+}
+},
+"FR_OneStopEnglish": {
+"K": 3,
+"N": 282,
+"source": "SetFit/onestop_english",
+"bits": {
+"LR": 0.83801,
+"619": 0.32212,
+"619+e5": 0.28835,
+"champion": 0.11162,
+"jc": 0.32212,
+"rc": 0.53153,
+"lexlr": 0.59811,
+"tot": 0.43419,
+"j_e5": 0.28833,
+"j_me5l_m3_tap": 0.11162
+},
+"accuracy": {
+"LR": 0.75972,
+"619": 0.93993,
+"619+e5": 0.93993,
+"champion": 0.98587
+}
+},
+"FR_PromptInjection": {
+"K": 2,
+"N": 331,
+"source": "deepset/prompt-injections",
+"bits": {
+"LR": 0.30667,
+"619": 0.1981,
+"619+e5": 0.1997,
+"champion": 0.13246,
+"jc": 0.19809,
+"rc": 0.28344,
+"lexlr": 0.31786,
+"tot": 0.3206,
+"j_e5": 0.19991,
+"j_me5l_m3_tap": 0.13246
+},
+"accuracy": {
+"LR": 0.93051,
+"619": 0.9426,
+"619+e5": 0.94562,
+"champion": 0.96677
+}
+},
+"FR_PubMedSentenceRole": {
+"K": 5,
+"N": 1000,
+"source": "armanc/pubmed-rct20k",
+"bits": {
+"LR": 1.15495,
+"619": 0.99362,
+"619+e5": 0.95556,
+"champion": 0.83541,
+"jc": 0.99362,
+"rc": 1.13299,
+"lexlr": 1.08991,
+"tot": 1.22708,
+"j_e5": 0.95556,
+"j_me5l_m3_tap": 0.83541
+},
+"accuracy": {
+"LR": 0.711,
+"619": 0.763,
+"619+e5": 0.774,
+"champion": 0.812
+}
+},
+"FR_StanceAbortion": {
+"K": 3,
+"N": 466,
+"source": "cardiffnlp/tweet_eval",
+"bits": {
+"LR": 0.95589,
+"619": 0.85429,
+"619+e5": 0.83778,
+"champion": 0.81826,
+"jc": 0.85429,
+"rc": 0.91036,
+"lexlr": 1.03873,
+"tot": 0.98814,
+"j_e5": 0.83712,
+"j_me5l_m3_tap": 0.81836
+},
+"accuracy": {
+"LR": 0.6867,
+"619": 0.72961,
+"619+e5": 0.73391,
+"champion": 0.75536
+}
+},
+"FR_StanceClimate": {
+"K": 3,
+"N": 281,
+"source": "cardiffnlp/tweet_eval",
+"bits": {
+"LR": 0.62371,
+"619": 0.61957,
+"619+e5": 0.6263,
+"champion": 0.5599,
+"jc": 0.63842,
+"rc": 0.6206,
+"lexlr": 0.93392,
+"tot": 0.653,
+"j_e5": 0.62632,
+"j_me5l_m3_tap": 0.55982
+},
+"accuracy": {
+"LR": 0.84043,
+"619": 0.84397,
+"619+e5": 0.84043,
+"champion": 0.85106
+}
+},
+"FR_StanceFeminist": {
+"K": 3,
+"N": 473,
+"source": "cardiffnlp/tweet_eval",
+"bits": {
+"LR": 1.12398,
+"619": 1.11535,
+"619+e5": 1.09417,
+"champion": 1.03769,
+"jc": 1.12234,
+"rc": 1.11692,
+"lexlr": 1.27314,
+"tot": 1.18701,
+"j_e5": 1.09513,
+"j_me5l_m3_tap": 1.03769
+},
+"accuracy": {
+"LR": 0.63502,
+"619": 0.64557,
+"619+e5": 0.63291,
+"champion": 0.64768
+}
+},
+"FR_StudentQuestions": {
+"K": 4,
+"N": 1000,
+"source": "SetFit/student-question-categories",
+"bits": {
+"LR": 0.3773,
+"619": 0.31917,
+"619+e5": 0.31469,
+"champion": 0.31466,
+"jc": 0.31917,
+"rc": 0.35084,
+"lexlr": 0.5686,
+"tot": 0.33975,
+"j_e5": 0.31469,
+"j_me5l_m3_tap": 0.31759
+},
+"accuracy": {
+"LR": 0.92,
+"619": 0.929,
+"619+e5": 0.932,
+"champion": 0.932
+}
+},
+"FR_SupremeCourtIssue": {
+"K": 12,
+"N": 997,
+"source": "coastalcph/lex_glue",
+"bits": {
+"LR": 1.68735,
+"619": 1.15602,
+"619+e5": 1.15392,
+"champion": 1.09873,
+"jc": 1.16674,
+"rc": 1.50432,
+"lexlr": 1.25396,
+"tot": 1.54783,
+"j_e5": 1.16092,
+"j_me5l_m3_tap": 1.10216
+},
+"accuracy": {
+"LR": 0.60621,
+"619": 0.73246,
+"619+e5": 0.73347,
+"champion": 0.75251
+}
+},
+"FR_SymptomDiagnosis": {
+"K": 22,
+"N": 530,
+"source": "gretelai/symptom_to_diagnosis",
+"bits": {
+"LR": 0.21023,
+"619": 0.17819,
+"619+e5": 0.16794,
+"champion": 0.16817,
+"jc": 0.17071,
+"rc": 0.21497,
+"lexlr": 0.34538,
+"tot": 0.18384,
+"j_e5": 0.17267,
+"j_me5l_m3_tap": 0.17527
+},
+"accuracy": {
+"LR": 0.94906,
+"619": 0.95283,
+"619+e5": 0.95283,
+"champion": 0.95472
+}
+},
+"FR_TweetEmoji": {
+"K": 20,
+"N": 1000,
+"source": "cardiffnlp/tweet_eval",
+"bits": {
+"LR": 3.62205,
+"619": 3.55111,
+"619+e5": 3.5333,
+"champion": 3.28804,
+"jc": 3.55111,
+"rc": 3.59357,
+"lexlr": 3.77293,
+"tot": 3.61747,
+"j_e5": 3.529,
+"j_me5l_m3_tap": 3.28804
+},
+"accuracy": {
+"LR": 0.251,
+"619": 0.279,
+"619+e5": 0.282,
+"champion": 0.332
+}
+},
+"FR_TweetHate": {
+"K": 2,
+"N": 1000,
+"source": "cardiffnlp/tweet_eval",
+"bits": {
+"LR": 0.74552,
+"619": 0.73604,
+"619+e5": 0.71906,
+"champion": 0.68419,
+"jc": 0.73604,
+"rc": 0.73175,
+"lexlr": 0.81273,
+"tot": 0.78003,
+"j_e5": 0.71907,
+"j_me5l_m3_tap": 0.68419
+},
+"accuracy": {
+"LR": 0.736,
+"619": 0.738,
+"619+e5": 0.759,
+"champion": 0.784
+}
+},
+"FR_TweetIrony": {
+"K": 2,
+"N": 1000,
+"source": "cardiffnlp/tweet_eval",
+"bits": {
+"LR": 0.85257,
+"619": 0.83109,
+"619+e5": 0.81602,
+"champion": 0.77512,
+"jc": 0.83235,
+"rc": 0.83803,
+"lexlr": 0.91624,
+"tot": 0.85949,
+"j_e5": 0.81601,
+"j_me5l_m3_tap": 0.77512
+},
+"accuracy": {
+"LR": 0.674,
+"619": 0.698,
+"619+e5": 0.709,
+"champion": 0.728
+}
+},
+"FR_TweetOffensive": {
+"K": 2,
+"N": 1000,
+"source": "cardiffnlp/tweet_eval",
+"bits": {
+"LR": 0.74334,
+"619": 0.74014,
+"619+e5": 0.71606,
+"champion": 0.68777,
+"jc": 0.73701,
+"rc": 0.73722,
+"lexlr": 0.84542,
+"tot": 0.76344,
+"j_e5": 0.71606,
+"j_me5l_m3_tap": 0.68777
+},
+"accuracy": {
+"LR": 0.743,
+"619": 0.741,
+"619+e5": 0.764,
+"champion": 0.768
+}
+}
+}
+}

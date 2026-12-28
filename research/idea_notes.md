@@ -1309,3 +1309,24 @@ removed for its result.
 - Secondary, reported whatever they show: 619 − LR, (619 + e5) − 619, champion − LR, and accuracy.
 - The four sources with several tasks (tweet_eval: 7, lex_glue: 2, climatebert: 4, zeroshot: 2) are not independent; besides the
   per-task test, the mean over sources is given.
+
+**Result (29 of 29 tasks fitted once, none failed, all converged): confirmed.** Four of the 33 datasets had been dropped by
+the duplicate filter before any fit. Mean bits (accuracy): LR 0.8141 (79.57 %), 619 0.7267 (81.94 %), 619 + e5 0.7109
+(82.31 %), champion **0.6639 (83.55 %)**. Per-task scores: `proto/results/champion_fresh.json`.
+
+| Difference | Mean bits | Better | Sign test p | Mean over 22 sources (better) |
+|---|---:|---:|---:|---:|
+| **champion − (619 + e5)**, primary | **−0.0470 ± 0.0093** | **27/29** | **1.6·10⁻⁶** | −0.0415 (20) |
+| 619 − LR | −0.0874 ± 0.0287 | 27/29 | 1.6·10⁻⁶ | −0.0913 (20) |
+| (619 + e5) − 619 | −0.0158 ± 0.0031 | 24/29 | 0.00018 | −0.0168 (19) |
+| champion − LR | −0.1502 ± 0.0310 | 29/29 | 3.7·10⁻⁹ | −0.1497 (22) |
+
+- Not carried by a few tasks: the median gain is −0.035, and without the three largest (TweetEmoji −0.245, OneStopEnglish
+  −0.177, PubMedSentenceRole −0.120) the mean is still −0.032.
+- Two classes −0.0291 (11/11), more than two −0.0580 (16/18).
+- The champion loses to 619 + e5 on MedicalAbstracts (+0.020) and SymptomDiagnosis (+0.0002). On MedicalAbstracts and
+  ContractProvision the plain 619 is the best of the four.
+- The gain is larger than on the pools used for development (−0.029 non-legal, −0.013 legal). These pools hold different
+  kinds of tasks, so the size is not comparable, only the direction.
+- Limit: the tasks were new to us, but they are public datasets, and the encoders may have seen their texts in pretraining.
+- This pool is now scored, so it no longer counts as unseen for later choices.

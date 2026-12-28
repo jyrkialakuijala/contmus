@@ -24,6 +24,11 @@ for the MPNet extension). Nothing is running in the background.
 | Held-out non-legal (`nl_bge:0`, 24) | 0.6799 | 0.6378 | 0.6225 | 0.6031 | 0.5976 | 0.5870 | **0.5750** (−0.0281 vs `619+e5`, 22/24 vs `+both`, p = 3.6·10⁻⁵) |
 | Held-out legal (`new:0`, 30) | — | 0.3751 | 0.3444 | 0.3298 | — | 0.3215 | **0.3176** (−0.0122 vs `619+e5`, 21/29 noDiv vs `+both`, p = 0.024) |
 
+**Update 2026-12-28:** the table was fitted with one constant backoff prior, which lets the fit recover training labels.
+With the leave-one-out prior (now the code's behaviour) the champion scores **0.5700** on held-out non-legal
+(−0.0050 ± 0.0025, 17/24, p = 0.064; all of it on tasks with more than two classes) and **0.3170** on held-out legal
+(−0.0005 ± 0.0008, no change). Details: `research/idea_notes.md`, "Leave-one-out prior in the champion".
+
 ## Universal finding: the 2/3-depth Layer-16 law (zero extra forward pass)
 On deep (24-layer) retrieval-trained encoders (`intfloat/multilingual-e5-large`, `BAAI/bge-m3`), the final 8 layers
 specialize aggressively for cross-lingual/retrieval alignment and discard pre-contrastive syntax, style, sentiment,
@@ -74,7 +79,8 @@ weight `β = 0.5`) alongside the final layer costs **zero extra forward passes**
 ```
 
 ## Next steps
-1. **Commit & clean up working tree:** see "Git / workspace state" below (both our Experiments A–I and parallel core/MPNet edits are currently uncommitted on top of `92dd3f55`).
+1. **Refit the development splits (`bge:0`, `bge:1`) with the leave-one-out prior** using `proto/champion.py`: done only
+   for the two held-out pools so far, so the development rows of the table above are not comparable with 0.5700 / 0.3170.
 2. **Full `619` multilingual evaluation:** run `j_me5l_m3_tap` (including **both** `me5l_L16` and `bgem3_L16` taps, which gave −0.0319 on non-English!) inside the full 5-fold `619` reading-bank portfolio on the 43 multilingual tasks (`ml_bgem3` / `ml_me5l`).
 3. **Fresh English held-out pool:** construct a brand-new unseen English pool (outside development, `new`, `nl_bge`, and `small_legal`) to confirm `619 + e5 + j_me5l_m3_tap` (and `mpnet`) on virgin English tasks.
 4. **Generalize 2/3-depth tapping to other 24-layer encoders** (e.g. `bge-large-en-v1.5`, `e5-large-v2`, `gte-large` if fetched).
@@ -83,6 +89,7 @@ weight `β = 0.5`) alongside the final layer costs **zero extra forward passes**
 | File | Purpose |
 |---|---|
 | `family_dump.py`, `portfolios.py`, `added_family.py`, `precond_fit.py` | Core family fits, scoring, and converging solver (`added_family.py` supports `enc:split`) |
+| `champion.py`, `test_champion.py` | The recommended 7-family model in one program (one task per process), A/B of its backoff prior |
 | `big_enc_bench.py`, `big_enc_family.py` | Screening & full families for `me5l`, `bgem3_2048`, `bgem3_512`, `labse` |
 | `internal_tap_bench.py`, `midlayer_screen.py`, `fusion_tap_family.py` | Zero-extra-pass middle-layer taps (`me5l_L16`, `bge_L8`, `e5_L8`) and joint fusion (`j_me5l_m3_tap`) |
 | `bgem3_sparse_bench.py`, `bgem3_sparse_family.py`, `bgem3_m3all_bench.py` | BGE-M3 sparse lexical (`sparse_linear.pt`, `splex`), L12/L16/max, and ColBERT MaxSim (410) |
@@ -92,9 +99,8 @@ weight `β = 0.5`) alongside the final layer costs **zero extra forward passes**
 | `mpnet_extension.py`, `prep_small_legal.py`, `test_core_regressions.py`, `test_mpnet_extension.py` | Parallel MPNet extension and regression test suite |
 
 ## Git / workspace state
-- **HEAD (`origin/main`):** `92dd3f55` (*Confirm 619+e5 on legal held-out; screen 702, 705-709, 712-713, 715, 719*).
-- **Uncommitted — Experiments A–I & confirmations:** `Handover.md`, `research/idea_notes.md`, `proto/{meta_pool,nli_proto_bench,matched_cc_bench,big_enc_bench,big_enc_family,internal_tap_bench,midlayer_screen,fusion_tap_family,bgem3_sparse_bench,bgem3_sparse_family,bgem3_m3all_bench,ml_generalization_test}.py`, and `proto/results/{nli_proto_bench,big_enc_bench,internal_tap_bench,midlayer_screen,bgem3_sparse_bench,bgem3_m3all_bench,ml_generalization_test}.json` + `proto/results/matched_cc_lr/`.
-- **Uncommitted — parallel core / MPNet work (left untouched):** `README.md`, `proto/{data,family_dump,models,portfolios,precond_fit,sslr,mpnet_extension,prep_small_legal,test_core_regressions,test_mpnet_extension}.py`, `proto/results/mpnet_extension.json`, `research/{mpnet_extension,mteb_report,paper}.md`.
+Everything up to 2026-12-23 is committed on `main` (Experiments A–I in `74efbda20`, MPNet in `694baebf6`, the core
+fixes in `6b1cc6646` and `278395c88`).
 
 ## Pitfalls
 - **Only on this machine:** `proto/cache/` (texts, embeddings, `bgem3_sparse`, `me5l_L16`, `bge_sents`) and the `.npz` dumps in `proto/results/families*/` are not in git.

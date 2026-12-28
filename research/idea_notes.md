@@ -1253,3 +1253,44 @@ Selection (BGE split 0 + MiniLM split 0, mean bits; Δ paired vs 619 = 0.4510):
 - **Result, 713 (`codelen_bench.py`, 100 tasks, BGE split 0, 0 failures): rejected.**
   - Standalone: `codelen` 0.6607 vs `codelen_o0` 1.0869 (−0.4262 ± 0.0816, better 97/100, `p = 6.2·10⁻²⁸`); vs `lexlr` 0.5286 (+0.1321 ± 0.0201, better 13/100).
   - In `619c + j_e5`: `619c + j_e5 + codelen − (619c + j_e5)` = **+0.0003 ± 0.0006** (better 8/100, without Diversity +0.0003 ± 0.0006, 8/95), worse than `codelen_o0` (+0.0004 ± 0.0007). A pure generative character compressor works well standalone (and needs no encoder), but adds nothing to `619c + j_e5`.
+
+## Leave-one-out prior in the champion (2026-12-28; plan written before any real-task score)
+
+**Problem.** A training reading leaves the row itself out of the kernel sums. Until 2026-12-23 its backoff prior was
+one constant for all rows. Hot levels then lack the row's own label while cold levels, where the kernel mass is
+near zero, do not, so a contrast cold − hot recovers the training label. With the leave-one-out prior every level lacks
+it equally and, since Σc = 1, no contrast can cancel or amplify it.
+
+**Labels independent of x** (n = 400, 64-d, 3 seeds, C = 0.03, C_c = 0.03 / 0.1 / 1; bits, floor = log2 K):
+
+| K | floor | prior | train | test | coldest c |
+|---:|---:|---|---|---|---|
+| 2 | 1.000 | constant | 0.983 / 0.980 / 0.965 | 1.001 / 1.000 / 1.000 | 0.08 / 0.12 / 0.36 |
+| 2 | 1.000 | leave-one-out | 0.986 / 0.985 / 0.981 | 1.001 / 1.001 / 1.000 | 0.07 / 0.09 / 0.20 |
+| 10 | 3.322 | constant | 3.237 / 3.194 / 3.036 | 3.351 / 3.363 / 3.431 | 0.18 / 0.30 / 0.90 |
+| 10 | 3.322 | leave-one-out | 3.295 / 3.290 / 3.284 | 3.350 / 3.351 / 3.356 | 0.11 / 0.15 / 0.22 |
+| 40 | 5.322 | constant | 4.895 / 4.566 / 3.571 | 5.487 / 5.586 / 6.113 | 0.30 / 0.51 / 1.99 |
+| 40 | 5.322 | leave-one-out | 5.318 / 5.314 / 5.308 | 5.429 / 5.432 / 5.437 | 0.13 / 0.15 / 0.26 |
+
+The Ricci diffusion columns keep a constant prior; adding them changes the noise test by at most 0.003 bits, so they stay.
+
+**Plan.** `champion.py`: 619 + e5 + j_me5l_m3_tap, all reading families converged, both priors with the same solver, on
+the 24 non-legal and 30 legal held-out tasks. **Prediction:** gain grows with K, and is near zero at K = 2. These pools were
+used before to choose families, so this tests the prior only. **Rule:** the leave-one-out prior stays unless it is worse
+by more than 0.002 bits in the mean without Diversity.
+
+**Result** (`proto/results/champion_prior.json`; constant → leave-one-out, bits):
+
+| Pool | 619 | 619+e5 | champion | champion, difference | better | sign test |
+|---|---|---|---|---:|---:|---:|
+| non-legal (24) | 0.6225 → 0.6159 | 0.6031 → 0.5994 | 0.5750 → 0.5700 | −0.0050 ± 0.0025 | 17/24 | p = 0.064 |
+| – K = 2 (10) | | | | −0.0003 ± 0.0001 | 6/10 | p = 0.75 |
+| – K > 2 (14) | | | | −0.0084 ± 0.0041 | 11/14 | p = 0.057 |
+| legal (30) | 0.3445 → 0.3444 | 0.3297 → 0.3298 | 0.3175 → 0.3170 | −0.0005 ± 0.0008 | 14/30 | p = 0.86 |
+
+- The constant arm gives the recorded champion again (0.5750 and 0.3176), so the difference is the prior alone.
+- The leave-one-out prior stays, by the rule. The prediction held for K = 2 (no change); for K > 2 the gain is mostly three
+  tasks: GRNTI (K = 28, −0.046), Newsgroups20 (K = 20, −0.036), MassiveIntent (K = 52, −0.026). Banking77 (K = 75)
+  gains only −0.001, so the gain is not a function of K alone. NusaX-senti loses most (+0.006).
+- `tot` gains most of the single families (−0.0128, 20/24), then `jc` (−0.0073, 19/24).
+- Not refitted: the development splits, multilingual tasks and every single-idea result.

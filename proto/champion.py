@@ -106,6 +106,8 @@ def fit(item, device):
     torch.set_num_threads(1)
     torch.set_default_dtype(torch.float64)
     torch.set_default_device(device)
+    if device == "cuda":                                                  # leave most of the card to others
+        torch.cuda.set_per_process_memory_fraction(min(1.0, 14e9 / torch.cuda.get_device_properties(0).total_memory))
     import family_dump as fd
     import ideas
     import sslr

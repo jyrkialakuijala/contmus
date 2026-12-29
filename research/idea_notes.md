@@ -1366,3 +1366,37 @@ error is clustered by dataset and the mean over datasets is given too; if that m
 **Secondary**, reported whatever they show: champion `en` − (619 + e5) `en` (expected to be large, as the small encoders know
 only English), champion `m3` − champion `en`, champion `m3` − 619 `m3`, 619 `m3` − LR `m3`, accuracy, each language, and English.
 **Prediction:** primary −0.05 to −0.10; champion `m3` better than `en`, by about 0.01 to 0.03.
+
+**Result (2026-12-30; 86 of 86 fits, none failed; `proto/results/champion_multilingual.json`): confirmed.** Mean bits
+(accuracy) on the 37 tasks not in English:
+
+| Own encoder | LR | 619 | 619 + e5 | champion |
+|---|---:|---:|---:|---:|
+| `en` (BGE-base-en) | 2.1082 (54.64 %) | 1.6437 (65.96 %) | 1.6318 (66.11 %) | **0.8985 (79.94 %)** |
+| `m3` (BGE-M3) | 1.0164 (77.44 %) | 0.9310 (79.01 %) | 0.9306 (78.99 %) | **0.8967 (79.96 %)** |
+
+| Difference, not English | Mean bits | Better | Sign test p | Mean over 15 datasets (better) |
+|---|---:|---:|---:|---:|
+| **champion `en` − 619 `m3`**, primary | **−0.0324 ± 0.0077** | **32/37** | **7.4·10⁻⁶** | −0.0234 (12) |
+| champion `en` − (619 + e5) `en` | −0.7333 ± 0.1368 | 37/37 | 1.5·10⁻¹¹ | −0.5603 (15) |
+| champion `m3` − champion `en` | −0.0019 ± 0.0033 | 19/37 | 1 | −0.0039 (7) |
+| champion `m3` − 619 `m3` | −0.0343 ± 0.0094 | 32/37 | 4.2·10⁻⁷ | −0.0273 (13) |
+| 619 `m3` − LR `m3` | −0.0855 ± 0.0171 | 34/37 | 1.9·10⁻⁸ | −0.0675 (12) |
+
+- The gain is smaller than predicted (−0.05 to −0.10), and the predicted advantage of BGE-M3 as own encoder did not appear.
+  On the 6 English tasks `m3` is even worse than `en` (+0.0203 ± 0.0159, 2/6). The champion stays as it is.
+- By language, champion `en` − 619 `m3`: Finnish −0.038, Arabic −0.045, Russian −0.045, German −0.043, Japanese −0.042,
+  Chinese −0.019, **Swahili −0.0004 (1/3): no gain there**.
+- Losses: MTOPIntent de (K = 71, +0.048), IFlyTek zh (K = 92, +0.041), Waimai zh, SIB200 sw, MassiveScenario sw.
+- Some fits with 71 to 92 classes stopped short of the gradient tolerance 10⁻⁴ (MTOPIntent, IFlyTek; most below 4·10⁻⁴,
+  the worst 2.1·10⁻³). Without these tasks the primary difference is −0.0368 ± 0.0071 (32/35), so they do not carry it.
+- Without the English encoders' families nothing is lost: the evidence puts all weight on `j_me5l_m3_tap` on all 37 tasks.
+
+**The fused family alone (looked at afterwards, no plan; hypothesis only).** `j_me5l_m3_tap` alone − champion, bits:
+
+| Multilingual (43) | Fresh (29) | Non-legal (24) | Legal (30) | Dev 0 (100) | Dev 1 (100) |
+|---:|---:|---:|---:|---:|---:|
+| +0.0014 ± 0.0028 | +0.0004 ± 0.0007 | +0.0016 ± 0.0017 | −0.0012 ± 0.0022 | −0.0025 ± 0.0020 | +0.0015 ± 0.0016 |
+
+One family instead of seven changes no pool by more than 0.0025 bits, with either sign. On dev 1 the champion wins more tasks
+(p = 0.028). The single family needs no e5-small and is much simpler to package.

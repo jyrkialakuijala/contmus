@@ -39,6 +39,8 @@ These scores were fitted before the leave-one-out prior fix. Refitted on 2026-12
 | Mean bits per test row | 0.8141 | 0.7267 | 0.7109 | **0.6639** |
 | Mean accuracy | 79.57% | 81.94% | 82.31% | **83.55%** |
 
+The same model, unchanged, also works in other languages: on 37 tasks in 7 languages it scores 0.8985 bits, against 0.9310 for 619 on BGE-M3 alone. It showed no gain in Swahili. Avoid 619 + e5 outside English (1.6318 bits), because its encoders only know English.
+
 Values are mean bits per test row, with equal weight per task. Lower is better. MPNet helps on the non-legal pool. On legal tasks its small reduction in loss comes with a drop in mean accuracy from 91.36% to 91.14%. See the [model comparison](research/mpnet_extension.md) and [research handover](Handover.md).
 
 The separate `rot-e5-bge` experiment asks whether one encoder can retrieve the same text embedded by the other. Its [retrieval results and implications for classification](research/mteb_report.md#encoder-alignment-and-classification) explain why the current classifier still uses both embeddings directly.

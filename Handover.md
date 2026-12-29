@@ -1,4 +1,4 @@
-# Handover (2026-12-29)
+# Handover (2026-12-30)
 
 State of the search for better text classification on frozen embeddings. The metric is bits per test
 row (mean −log₂ p of the right class), lower is better. The full chronological record, with every
@@ -35,6 +35,14 @@ With the leave-one-out prior (now the code's behaviour) the champion scores **0.
 pass mark fixed beforehand, leave-one-out prior) mean bits are LR 0.8141, 619 0.7267, 619 + e5 0.7109, champion **0.6639**;
 champion − (619 + e5) is **−0.0470 ± 0.0093** (27/29, p = 1.6·10⁻⁶; −0.0415 over 22 sources), accuracy 82.31 → 83.55 %.
 Details: `research/idea_notes.md`, "Fresh English pool". The pool is now used up as an unseen test.
+
+**Outside English (2026-12-30): the unchanged champion works.** On 37 tasks in 7 other languages it scores **0.8985** bits, against
+0.9310 for 619 on BGE-M3: −0.0324 ± 0.0077 (32/37, p = 7.4·10⁻⁶; plan and pass mark fixed beforehand). No gain in Swahili.
+BGE-M3 as own encoder is no better (0.8967). Do not use 619 + e5 there (1.6318). Details: `research/idea_notes.md`, "Champion
+outside English".
+
+**Simplification to consider:** `j_me5l_m3_tap` alone is within 0.0025 bits of the 7-family champion on all six pools (−0.0025 to
++0.0016). Seen afterwards, not planned.
 
 ## Universal finding: the 2/3-depth Layer-16 law (zero extra forward pass)
 On deep (24-layer) retrieval-trained encoders (`intfloat/multilingual-e5-large`, `BAAI/bge-m3`), the final 8 layers
@@ -86,7 +94,8 @@ weight `β = 0.5`) alongside the final layer costs **zero extra forward passes**
 ```
 
 ## Next steps
-1. **Full `619` multilingual evaluation:** run `j_me5l_m3_tap` (including **both** `me5l_L16` and `bgem3_L16` taps, which gave −0.0319 on non-English!) inside the full 5-fold `619` reading-bank portfolio on the 43 multilingual tasks (`ml_bgem3` / `ml_me5l`).
+1. **A classifier for new texts:** `champion.py` scores only benchmark tasks from cached embeddings. Package `j_me5l_m3_tap` (alone, see above) with `fit(texts, labels)` and `predict_proba(texts)`, and check it against the recorded predictions.
+   Untested in the full model: the `bgem3_L16` tap, which helped linear models outside English.
 2. **MPNet on the fresh English pool:** the champion is confirmed there (`fresh:0`); `619 + e5 + mpnet` has not been fitted on it. `proto/prep_fresh.py` rebuilds the pool.
 3. **Generalize 2/3-depth tapping to other 24-layer encoders** (e.g. `bge-large-en-v1.5`, `e5-large-v2`, `gte-large` if fetched).
 

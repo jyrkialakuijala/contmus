@@ -5,6 +5,7 @@ leave-one-out backoff prior.  One task per process, on the GPU or one CPU core.
     ../.venv/bin/python champion.py items new:0 nl_bge:0                               # pool:split:task, one per line
     ../.venv/bin/python champion.py report new:0 nl_bge:0                              # the two priors
     ../.venv/bin/python champion.py compare fresh:0                                    # the portfolios, prior loo
+    ../.venv/bin/python champion.py multilingual                                       # 43 tasks, 8 languages
 
 prior = loo       the backoff prior of a training reading leaves the row's own label out (sslr.loo_prior)
         constant  one prior for all rows, as in every result recorded before 2026-12-23
@@ -231,10 +232,61 @@ def compare(pools):
             print(f"    {n:32s} K={r['K']:3d} N={r['N']:4d}  " + "  ".join(f"{r[m]:.4f}" for m in mixes))
 
 
+def multilingual():
+    """The champion as it is (own encoder: English BGE) and with BGE-M3 as own encoder, against the
+    models with BGE-M3 alone.  Plan: research/idea_notes.md, "Champion outside English"."""
+    from added_family import family, line, paired
+    from portfolios import score
+    mixes = {"LR": ("LR",), "619": SMALL[:5], "619+e5": SMALL, "champion": FAMS}
+    pools = {"en": "ml_bgeen", "m3": "ml_bgem3"}
+    R, names = {}, pool_tasks("ml_bgeen")
+    for n in names:
+        files = {q: OUT / "loo" / p / f"{n}_s0.npz" for q, p in pools.items()}
+        if not all(f.exists() for f in files.values()):
+            continue
+        r = R[n] = {}
+        for q, f in files.items():
+            with np.load(f) as z:
+                d = {k: z[k] for k in z.files}
+            if q == "m3" and not np.array_equal(d["y_test"], y):
+                raise ValueError(f"Different rows in {f}")
+            y = d["y_test"]
+            r |= {"K": int(d["K"]), "N": int(d["N"])}
+            for m, v in mixes.items():
+                r[f"{m} {q}"], r[f"accuracy {m} {q}"] = score(d, uniform(v))[:2]
+    print(f"{len(R)} of {len(names)} tasks")
+    pairs = (("champion en", "619 m3"), ("champion en", "619+e5 en"), ("champion m3", "champion en"),
+             ("champion m3", "619 m3"), ("619 m3", "LR m3"), ("champion en", "LR en"))
+    for title, keep in (("not English", lambda t: t[-2:] != "en"), ("English", lambda t: t[-2:] == "en")):
+        T = [t for t in R if keep(t)]
+        if not T:
+            continue
+        print(f"\n== {title}: {len(T)} tasks")
+        for q in pools:
+            print(f"  own encoder {pools[q][3:]:6s}" + "  ".join(
+                f"{m} {np.mean([R[t][f'{m} {q}'] for t in T]):.4f} "
+                f"({100 * np.mean([R[t][f'accuracy {m} {q}'] for t in T]):.2f} %)" for m in mixes))
+        for a, b in pairs:
+            line(f"  {a} − {b}", paired(R, a, b, keep))
+            by = {}
+            for t in T:
+                by.setdefault(family(t), []).append(R[t][a] - R[t][b])
+            print(f"    mean over {len(by)} datasets {np.mean([np.mean(v) for v in by.values()]):+.4f}, "
+                  f"better {sum(np.mean(v) < 0 for v in by.values())}")
+    print("\n  language   LR m3   619 m3   champion en   champion m3")
+    for g in sorted({t[-2:] for t in R}):
+        T = [t for t in R if t[-2:] == g]
+        print(f"  {g} ({len(T)})  " + "  ".join(f"{np.mean([R[t][k] for t in T]):.4f}"
+                                              for k in ("LR m3", "619 m3", "champion en", "champion m3")))
+    for t, r in R.items():
+        print(f"    {t:40s} K={r['K']:3d} N={r['N']:4d}  " + "  ".join(
+            f"{r[k]:.4f}" for k in ("LR m3", "619 m3", "champion en", "champion m3")))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["fit", "items", "report", "compare"])
-    ap.add_argument("what", nargs="+", help="fit: one item; items, report: pool:split ...")
+    ap.add_argument("cmd", choices=["fit", "items", "report", "compare", "multilingual"])
+    ap.add_argument("what", nargs="*", help="fit: one item; items, report: pool:split ...")
     ap.add_argument("--device", default="auto")
     a = ap.parse_args()
     if a.cmd == "fit":
@@ -246,8 +298,10 @@ def main():
                 print(f"{pool}:{split}:{n}")
     elif a.cmd == "report":
         report(a.what)
-    else:
+    elif a.cmd == "compare":
         compare(a.what)
+    else:
+        multilingual()
 
 
 if __name__ == "__main__":

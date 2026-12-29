@@ -1345,3 +1345,24 @@ the duplicate filter before any fit. Mean bits (accuracy): LR 0.8141 (79.57 %), 
   kinds of tasks, so the size is not comparable, only the direction.
 - Limit: the tasks were new to us, but they are public datasets, and the encoders may have seen their texts in pretraining.
 - This pool is now scored, so it no longer counts as unseen for later choices.
+
+## Champion outside English (2026-12-29; plan written before any score)
+
+**Question.** Does `619 + e5 + j_me5l_m3_tap`, chosen on English tasks alone, work as it is in other languages? Only linear
+models on its parts were tested there so far.
+
+**Tasks.** The 43 `ML*` tasks of `prep_multiling.py` (7 other languages: 37 tasks; English: 6), split 0. They were used for
+earlier ideas and for the layer-16 test, so they are not unseen, but no 619-type portfolio was ever fitted on them.
+
+**Arms** (`champion.py`, leave-one-out prior, one fit per task and arm, nothing tuned):
+- `en`: the champion unchanged, own encoder BGE-base-en, second encoder e5-small (both English).
+- `m3`: the same program with BGE-M3 (`ml_bgem3`) as own encoder. Its `619` is the baseline: the simpler model that a user with
+  one multilingual encoder would take. Its champion shows whether the English own encoder should be replaced.
+
+**Primary test**, on the 37 tasks not in English: champion `en` − 619 `m3`. Confirmed if the mean is below −0.002 bits and the
+two-sided sign test p < 0.05. The same sentences occur in several languages, so tasks are not independent: the standard
+error is clustered by dataset and the mean over datasets is given too; if that mean is not negative, it is not confirmed.
+
+**Secondary**, reported whatever they show: champion `en` − (619 + e5) `en` (expected to be large, as the small encoders know
+only English), champion `m3` − champion `en`, champion `m3` − 619 `m3`, 619 `m3` − LR `m3`, accuracy, each language, and English.
+**Prediction:** primary −0.05 to −0.10; champion `m3` better than `en`, by about 0.01 to 0.03.

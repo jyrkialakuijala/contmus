@@ -3,6 +3,7 @@ non-legal held-out, small_legal), for one test of the frozen recommended model.
 
     ../.venv/bin/python prep_fresh.py texts      # download, filter, split → cache/mteb_texts/FR_<task>.json
     ../.venv/bin/python prep_fresh.py embed      # BGE, e5, me5l, bge-m3 and the me5l layer-16 tap, on the GPU
+    ../.venv/bin/python prep_fresh.py embed ml_bgeen   # the same encoders for the 43 multilingual tasks
 
 Sampling and filters are those of prep_nonlegal.py: rng 7, at most 2000 rows, halves for training and
 test, classes with fewer than 10 sampled rows dropped, a task dropped if it has fewer than 100 rows or more
@@ -104,13 +105,15 @@ def make_texts():
     print(len(done), "tasks", flush=True)
 
 
-def embed():
+def embed(pool):
     import torch
     from sentence_transformers import SentenceTransformer
     from big_enc_family import embed_pools
     from midlayer_screen import cache_taps
-    tasks = (POOL / "tasks.txt").read_text().split()
-    for k, out, prefix in (("bge", POOL, ""), ("e5", DIR / "e5", "query: ")):
+    tasks = sorted(set((DIR / pool / "tasks.txt").read_text().split()))
+    for k, out, prefix in (("bge", DIR / pool, ""), ("e5", DIR / "e5", "query: ")):
+        if all((out / f"{n}.npz").exists() for n in tasks):
+            continue
         m = SentenceTransformer(ENC[k], device="cuda")
         if k == "bge":
             m.max_seq_length = 512
@@ -119,17 +122,22 @@ def embed():
                 d = json.loads((TEXTS / f"{n}.json").read_text())
                 x = m.encode([prefix + s for s in d["tr"] + d["te"]], batch_size=16, normalize_embeddings=True,
                              show_progress_bar=False).astype(np.float64)
-                h, tmp = len(d["tr"]), out / f"{n}.tmp.npz"
-                np.savez_compressed(tmp, xtr=x[:h], ytr=np.array(d["ytr"]), xte=x[h:], yte=np.array(d["yte"]))
+                h, tmp, ref = len(d["tr"]), out / f"{n}.tmp.npz", d
+                if k != "bge":
+                    with np.load(DIR / pool / f"{n}.npz") as z:
+                        ref = {q: z[q] for q in ("ytr", "yte")}
+                np.savez_compressed(tmp, xtr=x[:h], ytr=np.array(ref["ytr"]), xte=x[h:], yte=np.array(ref["yte"]))
                 os.replace(tmp, out / f"{n}.npz")
             print(f"{k} {i + 1}/{len(tasks)} {n}", flush=True)
         del m
         torch.cuda.empty_cache()
-    embed_pools(["fresh"])
-    cache_taps("intfloat/multilingual-e5-large", "query: ", 16, "me5l_L16", "me5l_max", ["fresh"])
+    embed_pools([pool])
+    cache_taps("intfloat/multilingual-e5-large", "query: ", 16, "me5l_L16", "me5l_max", [pool])
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=["texts", "embed"])
-    make_texts() if ap.parse_args().what == "texts" else embed()
+    ap.add_argument("pool", nargs="?", default="fresh", help="embed: the pool under cache/mteb/")
+    a = ap.parse_args()
+    make_texts() if a.what == "texts" else embed(a.pool)

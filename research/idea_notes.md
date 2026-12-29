@@ -1293,7 +1293,22 @@ by more than 0.002 bits in the mean without Diversity.
   tasks: GRNTI (K = 28, −0.046), Newsgroups20 (K = 20, −0.036), MassiveIntent (K = 52, −0.026). Banking77 (K = 75)
   gains only −0.001, so the gain is not a function of K alone. NusaX-senti loses most (+0.006).
 - `tot` gains most of the single families (−0.0128, 20/24), then `jc` (−0.0073, 19/24).
-- Not refitted: the development splits, multilingual tasks and every single-idea result.
+- Not refitted: multilingual tasks and every single-idea result. The development splits followed on 2026-12-29:
+
+**Development splits** (`proto/results/champion_dev.json`; 200 fits, none failed; means over 100 tasks, one of split 0 has a
+single class and scores 0):
+
+| Split | 619 | 619+e5 | champion | champion, difference | better | sign test | without Diversity |
+|---|---|---|---|---:|---:|---:|---:|
+| 0 | 0.4308 → 0.4299 | 0.4112 → 0.4104 | 0.3965 → 0.3956 | −0.0010 ± 0.0004 | 55/99 | p = 0.31 | −0.0010 ± 0.0004 (52/94) |
+| 1 | 0.4307 → 0.4310 | 0.4087 → 0.4082 | 0.3953 → 0.3947 | −0.0006 ± 0.0006 | 56/100 | p = 0.27 | −0.0006 ± 0.0006 (52/95) |
+
+- Practically no change, and the leave-one-out prior still stays by the rule. The larger gain for K > 2 seen on the non-legal
+  tasks does not repeat: −0.0015 ± 0.0009 (11/22) and +0.0011 ± 0.0014 (11/22).
+- The order of the models is unchanged. Champion − (619 + e5) without Diversity: −0.0149 ± 0.0045 (79/94) and −0.0130 ± 0.0040
+  (75/95). These splits were used to choose the model, so this is no confirmation.
+- `rc` stopped short of the gradient tolerance (at most 4.7·10⁻⁴ against 10⁻⁴) on MAUD (K = 9) in both splits. It gets no
+  weight there: the champion's score is the same without `rc`.
 
 ## Fresh English pool (2026-12-28; plan written before any score)
 

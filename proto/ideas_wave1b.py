@@ -19,7 +19,7 @@ import numpy as np
 import torch
 
 import sslr
-from ideas import BACKOFF, GRID16, LADDER, dist, fit_score, idea, ref_cands, with_penalty
+from ideas import GRID16, LADDER, dist, fit_score, idea, ref_cands, with_penalty
 from ideas_s4 import d1_median, peak_index
 from ideas_x import bank, unit
 

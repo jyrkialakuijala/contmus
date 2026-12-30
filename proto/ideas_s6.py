@@ -2,15 +2,14 @@
 weights, memory deduplication, rank bands, adapters and diffusion distances, kernel
 shapes with negative lobes, backoff schemes, warm starts, data augmentation."""
 import glob
-import json
 import pathlib
 
 import numpy as np
 import torch
 
 import sslr
-from ideas import (BACKOFF, GRID16, LADDER, dist, fit_score, fit_score_x, gated, idea, knn_dist,
-                   lr_probs, ref_cands, reference, cached_choice, transformed, with_penalty)
+from ideas import (BACKOFF, GRID16, LADDER, dist, fit_score, fit_score_x, gated, idea,
+                   lr_probs, ref_cands, transformed, with_penalty)
 from ideas_s4 import ParamC, d1_median, fit_model, grid_model, peak_index, score_model
 from ideas_s5 import NL, cache, chosen_model, kernel_readings, plain, prior_of
 from mteb_extra_summary import family
@@ -572,7 +571,7 @@ def mixup(t):
     for a in BACKOFF:
         Fs, Fv, Ft = t.F(a)
         Fm = torch.cat([Fs, lam[:, :, None] * Fs[I] + (1 - lam[:, :, None]) * Fs[J]])
-        G, N = len(GRID16), len(xm)
+        G = len(GRID16)
         m = sslr.SSLR(G, t.xs.shape[1], t.K, len(LADDER), coef="shared")
         lamC = torch.tensor([1.0 / (2.0 * C * n) for C, _, _ in GRID16])
         lamU = torch.tensor([1.0 / (2.0 * Cu * n) for _, Cu, _ in GRID16])

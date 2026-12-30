@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 import sslr
-from ideas import (BACKOFF, GRID16, LADDER, dist, fit_score, fit_score_x, idea, knn_dist,
+from ideas import (BACKOFF, GRID16, LADDER, dist, fit_score, idea,
                    readings_d, with_penalty)
 
 ROOT = pathlib.Path(__file__).parent

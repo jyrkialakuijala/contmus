@@ -14,7 +14,6 @@ import argparse
 import json
 import pathlib
 
-import numpy as np
 import torch
 
 import xp_knnlm as K

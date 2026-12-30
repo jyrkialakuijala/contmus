@@ -40,7 +40,7 @@ def cache_sparse(pools):
     torch.cuda.set_per_process_memory_fraction(14e9 / torch.cuda.get_device_properties(0).total_memory)
     needed = []
     for pool in pools:
-        out_dir = DIR / (f"nl_bgem3_sparse" if pool.startswith("nl_") else "bgem3_sparse")
+        out_dir = DIR / ("nl_bgem3_sparse" if pool.startswith("nl_") else "bgem3_sparse")
         out_dir.mkdir(parents=True, exist_ok=True)
         for n in pool_tasks(pool):
             if not (out_dir / f"{n}.npz").exists():

@@ -498,7 +498,6 @@ def c_bands():
         c = d["c_all"][int(d["chosen"][0])]
         w.append(B.std(0).mean())
         rel.append(B.std(0).sum() / (np.abs(c).sum() + 1e-9))
-        sign_ok = (np.sign(B) == np.sign(c)[None]).mean()
     if not w:
         return {}, ["(no dumps yet)"]
     md = [f"Eight 80 % subsamples of the stored set, refitted at the chosen setting: mean per-level SD of c "
@@ -830,7 +829,6 @@ def sensitivity():
         if d is None:
             continue
         tb, tags = d["sens_t"], d["sens_tag"]
-        base = idea_bits(0, enc).get(t)
         for b, tag in zip(tb, tags):
             key = " ".join(w for w in str(tag).split() if w.startswith(("a=", "shift=")))
             rows[key].append(b)
@@ -959,7 +957,6 @@ def tau_runs():
 def features_lowc():
     rows = []
     for enc, t in runs(("bge",)):
-        d = npz(0, enc, t)
         r, l, *_ = chosen0(enc, t)
         z = np.load(HERE / "cache" / "mteb" / f"{t}.npz")
         x, y = z["xtr"], z["ytr"]
@@ -1164,11 +1161,6 @@ def throughput():
 
 @analysis(291, "Compression framing")
 def compression():
-    D = deltas()
-    rows = []
-    for enc, t, f, d, n, r, l in D:
-        dd = npz(0, enc, t)
-        ys = None
     md = ["Bits per label of three codes for the test labels, mean over runs: the class prior from the "
           "stored set (no text), LR given the text, and the reference given the text; the readings act as "
           "a text-conditional compressor on top of LR."]

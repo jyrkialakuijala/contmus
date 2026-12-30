@@ -236,7 +236,7 @@ def report(res):
         ("pair_both_tap_sp", "pair_base"),
     ):
         pline(f"  {a} − {b} (all)", paired_ml(res, a, b))
-        pline(f"    non-English only", paired_ml(res, a, b, non_en))
+        pline("    non-English only", paired_ml(res, a, b, non_en))
 
     print("\n--- Per-language breakdown (pair_tap_sp − pair_base, me5l_tap − me5l, m3_sparse − tfidf) ---")
     for lg in sorted({r["lang"] for r in res.values()}):

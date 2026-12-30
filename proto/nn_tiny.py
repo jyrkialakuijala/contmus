@@ -1,6 +1,7 @@
 """Neural-net baselines with 2 to 100 training samples (same training sets as tiny.py)."""
 import numpy as np, torch
-import data, models
+import data
+import models  # noqa: F401  (sets float64)
 torch.set_num_threads(2)
 LOG2 = np.log(2.0)
 sizes = [2, 5, 10, 20, 50, 100]

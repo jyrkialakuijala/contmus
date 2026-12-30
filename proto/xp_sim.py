@@ -141,7 +141,7 @@ def continual(t, a, setting):
     addition and with refitting on H1 ∪ H2."""
     g = torch.Generator().manual_seed(0)
     p = torch.randperm(len(t.ys), generator=g)
-    h1, h2 = p[: len(p) // 2], p[len(p) // 2:]
+    h1 = p[: len(p) // 2]
     x1, y1 = t.xs[h1], t.ys[h1]
     m1 = fit(x1, y1, t.K, a, setting)
     b_no = NL(predict(m1, t.xt, x1, y1, t.K, a).gather(1, t.yt[:, None]))

@@ -11,13 +11,11 @@ Fairness upgrades (2026-12-16):
 - Paired exact full-grid BMA baselines (`3211`, `3250`, `3270`, `3320`, `3380`, `3400`)
   for apples-to-apples comparison against `720` (SSLR+LR BMA) and `721` (LR-BMA).
 """
-import math
-
 import numpy as np
 import torch
 
 import sslr
-from ideas import BACKOFF, GRID16, LADDER, dist, fit_score, idea, lr_probs
+from ideas import BACKOFF, LADDER, dist, idea, lr_probs
 from ideas_s4 import d1_median, peak_index
 from ideas_s5 import prior_of
 

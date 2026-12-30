@@ -5,9 +5,9 @@ import numpy as np
 import torch
 
 import sslr
-from ideas import (BACKOFF, GRID16, LADDER, dist, fit_score, fit_score_x, gated, idea, knn_dist,
-                   lr_probs, readings_d, ref_cands, reference, cached_choice, with_penalty)
-from ideas_s4 import ParamC, d1_median, fit_model, grid_model, peak_index, score_model, sum_only
+from ideas import (BACKOFF, GRID16, LADDER, dist, fit_score, fit_score_x, gated, idea,
+                   lr_probs, ref_cands, reference, with_penalty)
+from ideas_s4 import d1_median, fit_model, grid_model, peak_index
 from ideas_s5 import NL, cache, chosen_model, kernel_readings, plain, prior_of
 from ideas_s6 import W, custom_backoff, enc_task, other_choices
 
@@ -142,7 +142,6 @@ def two_stage(t):
 
     def closure():
         opt.zero_grad()
-        cc = c[None, None, :]
         pen = sslr.SUM_RATIO * (c.sum() - 1) ** 2 + (torch.sqrt(c * c + 1e-6).sum() - T) ** 2
         loss = torch.nn.functional.cross_entropy(z(t.xv, Fv), t.yv) + lam * (pen + ((b - bf) ** 2).sum())
         loss.backward()
@@ -249,7 +248,6 @@ def binary_one_logit(t):
 def shared_readings_heads(t):
     """Multi-task heads stand-in: c shared with the family (fixed to the family's mean c from
     the stored c vectors, other tasks only), only W and b fitted per task."""
-    from ideas_s4 import cvecs
     from mteb_extra_summary import family
     import json
     import pathlib

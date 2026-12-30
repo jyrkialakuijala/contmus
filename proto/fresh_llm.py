@@ -22,7 +22,7 @@ import torch
 import xp_llm
 from ideas import Task
 from ideas_x import split_index, texts
-from prep_fresh import POOL, SOURCES, TEXTS
+from prep_fresh import SOURCES, TEXTS
 
 HERE = xp_llm.HERE
 OUT = HERE / "results" / "fresh_llm"
@@ -133,7 +133,7 @@ def replay():
 def report():
     import champion as c
     log2 = lambda P: np.log2(np.clip(P, 1e-12, 1))
-    rng, rows, out = np.random.default_rng(3), [], {}
+    rng, out = np.random.default_rng(3), {}
     bits = lambda L, y: float(-(L - np.log2(np.exp2(L).sum(1, keepdims=True)))[np.arange(len(y)), y].mean())
     for n in TASKS:
         a = sorted((json.loads(l) for l in (OUT / f"{n}.jsonl").read_text().splitlines()), key=lambda r: r["row"])

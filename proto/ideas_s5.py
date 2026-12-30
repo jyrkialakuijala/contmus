@@ -7,11 +7,10 @@ import numpy as np
 import torch
 
 import sslr
-from ideas import (BACKOFF, GRID16, LADDER, dist, fit_score, fit_score_x, gated, idea, knn_dist,
-                   lr_probs, readings_d, ref_cands, reference, cached_choice, transformed,
+from ideas import (BACKOFF, GRID16, LADDER, dist, fit_score, fit_score_x, gated, idea,
+                   lr_probs, ref_cands, reference, cached_choice, transformed,
                    with_penalty)
-from ideas_s4 import (ParamC, cvecs, d1_median, fit_model, grid_model, peak_index, score_model,
-                      sum_only)
+from ideas_s4 import ParamC, cvecs, fit_model, grid_model, peak_index, score_model
 
 HERE = pathlib.Path(__file__).parent
 NL = lambda p: -np.log2(np.clip(p, 1e-12, 1))

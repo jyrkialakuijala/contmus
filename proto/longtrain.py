@@ -2,7 +2,7 @@
 
     python3 longtrain.py 300 0 1 2
 """
-import sys, time
+import sys
 import numpy as np, torch
 import data, pointwise as pw
 torch.set_num_threads(2)

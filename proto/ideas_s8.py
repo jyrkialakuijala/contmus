@@ -7,8 +7,8 @@ import numpy as np
 import torch
 
 import sslr
-from ideas import BACKOFF, GRID16, LADDER, dist, fit_score, idea, lr_probs, ref_cands
-from ideas_s4 import grid_model, score_model
+from ideas import BACKOFF, LADDER, dist, idea, ref_cands
+from ideas_s4 import grid_model
 from ideas_s5 import chosen_model, kernel_readings, plain, prior_of
 from ideas_s6 import W, enc_task
 

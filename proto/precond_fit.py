@@ -8,8 +8,6 @@ about h·s/n + 1/(Cn), and the eigenvalues s of xᵀx span many decades. Here
   2. every axis is scaled by the inverse root of that curvature, θ by a Cholesky factor of its own;
   3. h, the mean p(1 − p), is re-estimated and the fit restarted from where it stands, until the
      gradient norm in the scaled coordinates is below `tol` for every setting."""
-import math
-
 import torch
 
 import sslr

@@ -9,7 +9,7 @@ import torch
 
 import sslr
 from ideas import (BACKOFF, GRID16, LADDER, dist, fit_score, gated, idea, knn_dist, lr_probs,
-                   readings_d, ref_cands, reference, cached_choice, transformed, with_penalty)
+                   ref_cands, reference, cached_choice, transformed, with_penalty)
 
 HERE = pathlib.Path(__file__).parent
 
@@ -440,7 +440,6 @@ def example_weights(t):
     Ds = dist(t.xs, t.xs)
     k = torch.exp(-Ds / LADDER[j])
     k.fill_diagonal_(0.0)
-    prior = (t.Ys.sum(0) + 0.5) / (len(t.Ys) + 0.5 * t.K)
     u = torch.zeros(len(t.xs), requires_grad=True)
     opt = torch.optim.LBFGS([u], lr=1.0, max_iter=300, line_search_fn="strong_wolfe")
 

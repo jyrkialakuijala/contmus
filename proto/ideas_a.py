@@ -144,8 +144,7 @@ def analysis_dump(t):
 
 # ---------------------------------------------------------------- ablations (310, 311) and grids
 
-from ideas import with_penalty                                       # noqa: E402
-from ideas_s4 import ParamC, grid_model                             # noqa: E402
+from ideas_s4 import ParamC                                         # noqa: E402
 
 
 def make_nonneg(t):
@@ -232,7 +231,6 @@ def loo_prior(t):
     from ideas import BACKOFF as B0, reference
     n, K = t.Ys.shape
     cnt = t.Ys.sum(0)
-    prior = (cnt + 0.5) / (n + 0.5 * K)
     prior_loo = (cnt[None] - t.Ys + 0.5) / (n - 1 + 0.5 * K)          # (n, K)
     D = dist(t.xs, t.xs)
 

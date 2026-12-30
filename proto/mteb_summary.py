@@ -43,7 +43,7 @@ def main():
               f"mean {dd.mean():+.5f} ± {dd.std() / np.sqrt(n):.5f}, median {np.median(dd):+.5f}, "
               f"better on {(dd < 0).sum()}, worse on {(dd > 0).sum()} of {n}")
 
-    print(f"\nper task, test bits/label (LR, then difference to LR)\n")
+    print("\nper task, test bits/label (LR, then difference to LR)\n")
     short = {m: m.replace("LR + ", "").replace("logistic regression", "LR")[:16] for m in models}
     print(f"{'task':<52}" + "".join(f"{short[m]:>17}" for m in models))
     for t in rows:

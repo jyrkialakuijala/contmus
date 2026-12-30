@@ -44,7 +44,7 @@ def removed():
       seen.add(n); q=set(a[np.random.default_rng(31_000).permutation(len(a))[len(a)//4:]]); w=set(a)  # the split of ideas_x.texts and sslr
       d1=np.mean([v not in q for v in b]); d2=np.mean([v not in w for v in b])
       if d1>0: tot.append((d1,d2,len(b),len(set(np.r_[a,b])),f[len(C):]))
-    print(len(seen),"tasks,",len(tot),"with removed rows"); 
+    print(len(seen),"tasks,",len(tot),"with removed rows")
     for t in sorted(tot,reverse=True)[:14]: print("%.3f %.3f n=%d K=%d %s"%t)
     print("tasks losing 5 or more rows:",sum(t[0]*t[2]>=4.5 for t in tot))
 
@@ -58,7 +58,7 @@ def near():
     for f in sorted(glob.glob(C+"mteb_texts/**/*.json",recursive=True)):
       t=json.load(open(f))
       if not isinstance(t,dict) or "tr" not in t: continue
-      ix=collections.defaultdict(set); 
+      ix=collections.defaultdict(set)
       for i,s in enumerate(t["tr"]):
         for g in sh(s[:20000]): ix[g].add(i)
       h=[]
@@ -150,7 +150,7 @@ def blend():
         if not q.exists(): continue
         z=np.load(q); a=np.load(f); m=len(a["P"])
         if "P_lexlr" not in z or a["P"].shape[1]!=int(z["K"]): continue
-        y=z["y_test"][:m].astype(int); P=a["P"]; 
+        y=z["y_test"][:m].astype(int); P=a["P"]
         ch=np.log(np.clip(z["P_j_me5l_m3_tap"][:m],1e-12,1)); lm=np.log(np.clip(P,1e-4,1)); lm=ls(lm/float(a["T"]))
         pred=ch.argmax(1); sh=lm.copy()
         for k in set(pred): i=np.where(pred==k)[0]; sh[i]=lm[rng.permutation(i)]
@@ -163,7 +163,6 @@ def blend():
           for i in range(len(E)): b=A[g!=g[i]].mean(0).argmin(); x.append(A[i,b]-A[i,0]); wb.append(WS[b])
           x=np.array(x); print(ex,nm,len(x),"%-17s base %.4f change %+.4f +- %.4f better %d worse %d weight %.2f"%(o,A[:,0].mean(),x.mean(),x.std(ddof=1)/len(x)**.5,(x<0).sum(),(x>0).sum(),np.median(wb)))
     print("== 336 by family: change at the weight learnt on the other families, and the accuracy of the language model")
-    from math import comb
     E=D; A=np.array([d[1][0] for d in E]); g=np.array([fam(d[0]) for d in E])
     x=np.array([A[i,A[g!=g[i]].mean(0).argmin()]-A[i,0] for i in range(len(E))])
     F=[x[g==k].mean() for k in sorted(set(g))]

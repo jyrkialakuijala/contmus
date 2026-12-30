@@ -25,7 +25,7 @@ import numpy as np
 import torch
 
 import data
-import models  # sets float64
+import models  # noqa: F401  (sets float64)
 
 LOG2 = np.log(2.0)
 

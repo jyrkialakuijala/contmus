@@ -101,7 +101,7 @@ def main():
             print(f"  {k:<28}{len(ts):>6}{v.mean():>+9.4f}{(v < 0).sum():>8}/{len(v):<5}  "
                   + " ".join(f"{x:+.3f}" for x in per))
 
-    print(f"\nper task, split-averaged Δ to LR (bits/label)\n")
+    print("\nper task, split-averaged Δ to LR (bits/label)\n")
     short = {m: m.replace("LR + ", "").replace("logistic regression", "LR")[:14] for m in models}
     print(f"{'task':<52}{'LR':>8}" + "".join(f"{short[m]:>15}" for m in models[1:]))
     order = np.argsort(tB[M16] - tB[LR])

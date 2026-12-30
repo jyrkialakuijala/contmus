@@ -16,7 +16,7 @@ import torch
 
 import sslr
 from ideas import BACKOFF, GRID16, LADDER, dist, fit_score, idea, reference, with_penalty, Task
-from ideas_x import base_name, bank, other_encoder, rel_ladder, split_index, texts, unit, with_bank
+from ideas_x import base_name, other_encoder, rel_ladder, split_index, unit, with_bank
 from ideas_x2 import maxsim_d, rows3, tok_cache
 
 ROOT = pathlib.Path(__file__).parent

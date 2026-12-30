@@ -8,7 +8,7 @@ import torch
 
 import sslr
 from ideas import BACKOFF, GRID16, LADDER, dist, fit_score, idea, ref_cands
-from ideas_x import base_name, bank, rel_ladder, split_index, unit, with_bank
+from ideas_x import base_name, bank, split_index, unit, with_bank
 
 HERE = pathlib.Path(__file__).parent
 TOK = HERE / "cache" / "mteb_tok"

@@ -1,12 +1,10 @@
 """The remaining E ideas: 66, 134, 266, 278, 294."""
-import json
 import pathlib
 
 import numpy as np
 import torch
 
-import sslr
-from ideas import BACKOFF, GRID16, LADDER, dist, fit_score, idea, ref_cands, reference
+from ideas import BACKOFF, GRID16, fit_score, idea, ref_cands, reference
 
 HERE = pathlib.Path(__file__).parent
 

@@ -29,7 +29,6 @@ def pool_tasks(enc):
 
 
 def _center_unit_fold(tr_raw, ev_raw):
-    import torch
     mu = tr_raw.mean(0, keepdim=True)
     tc, ec = tr_raw - mu, ev_raw - mu
     tn = tc / tc.norm(dim=1, keepdim=True).clamp(min=1e-12)

@@ -65,7 +65,7 @@ def fit_calibrate_predict(L_tr, L_ev, lens_tr, lens_ev, y_tr, K):
     Returns log_probs (G, n_ev, K)."""
     from scipy.optimize import minimize
 
-    n_tr, n_ev = len(y_tr), L_ev.shape[1]
+    n_tr = len(y_tr)
     l_tr = np.maximum(lens_tr, 1).astype(np.float64)
     l_ev = np.maximum(lens_ev, 1).astype(np.float64)
     out = []

@@ -19,7 +19,7 @@ import pathlib
 import time
 from collections import defaultdict
 
-from ideas_summary import cluster_stats, family
+from ideas_summary import cluster_stats
 
 HERE = pathlib.Path(__file__).parent
 CACHE = HERE / "cache" / "mteb"
@@ -37,7 +37,6 @@ def _eval_zero_and_bma(t):
     """Run idea 0 once and derive 3210 (LR), 721 (LR-BMA), 0 (SSLR ref), 720 (SSLR+LR BMA)
     from the exact same fitted models — zero redundant fitting."""
     import numpy as np
-    import torch
     import sslr
     from ideas import BACKOFF, GRID16, fit_score, p_true
 

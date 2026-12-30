@@ -239,7 +239,7 @@ def reproduce(t):
     m = sslr.fit(t.xs, t.ys, None, [(C, None, 0.0) for C in sslr.CS_FINE], False, t.K)
     CACHE["lr_v"], CACHE["lr_t"] = p_true(m, t.xv, None, t.yv), p_true(m, t.xt, None, t.yt)
     CACHE["lr_C"] = torch.tensor(sslr.CS_FINE)
-    cand, pv, pt, tags = [], [], [], []
+    cand, pv, pt = [], [], []
     for a in BACKOFF:
         Fs, Fv, Ft = t.F(a)
         c, m = fit_score(t, Fs, Fv, Ft, GRID16, f" a={a:g}", coef="shared")

@@ -116,8 +116,8 @@ def nmf_report(C, label):
         print(f"    k = {k}: {1 - ((C - Rc) ** 2).sum() / (C ** 2).sum():.3f}")
     m = NMF(4, init="nndsvda", max_iter=2000, random_state=0)
     W = m.fit_transform(X)
-    print(f"  the 4 atoms (c⁺ − c⁻ per level, scaled to max |·| = 1; usage = share of tasks "
-          f"with weight > 10 % of their max)")
+    print("  the 4 atoms (c⁺ − c⁻ per level, scaled to max |·| = 1; usage = share of tasks "
+          "with weight > 10 % of their max)")
     for i, a in sorted(enumerate(m.components_), key=lambda ia: (ia[1][:16] * np.arange(16)).sum()
                        / max(ia[1][:16].sum(), 1e-9)):
         v = a[:16] - a[16:]
@@ -143,7 +143,7 @@ def main():
               f"{(sd < 0.1).sum()}; the size term is not convex)")
         print("  peak level:   " + " ".join(f"{j}:{n}" for j, n in sorted(Counter(s['peak'] for s in sh).items())))
         print(f"  peak τ:       median {sslr.LADDER[int(np.median([s['peak'] for s in sh]))]:.3g}")
-        print(f"  positive levels (> 0.02): " + " ".join(f"{j}:{n}" for j, n in
+        print("  positive levels (> 0.02): " + " ".join(f"{j}:{n}" for j, n in
                                                       sorted(Counter(s['npos'] for s in sh).items())))
         print(f"  positive mass median {np.median([s['pos'] for s in sh]):.2f}, negative mass median "
               f"{np.median([s['neg'] for s in sh]):.2f}; negative mass > 0.05 on "

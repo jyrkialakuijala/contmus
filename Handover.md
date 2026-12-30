@@ -80,7 +80,7 @@ weight `β = 0.5`) alongside the final layer costs **zero extra forward passes**
 ### Core principles established
 - **Three real levers:** (1) distinct/stronger encoders (`e5`, `mpnet`, `me5l`, `bgem3_2048`), (2) longer context (>512 tokens via `bgem3_2048`, especially on legal tasks), and (3) **2/3-depth intermediate-layer tapping** on deep (24-layer) retrieval encoders (`me5l_L16`, `bgem3_L16`) at zero extra forward-pass cost.
 - **Screen directly next to the real baseline:** single-encoder tweaks and text perturbations (`shuf`, `anon`, `word_heat`, `sw`, `sent_m2`, `colbert`) routinely gain 0.005–0.015 bits on plain BGE LR and vanish once `[BGE; e5; TF-IDF]` and nonlinear kernel readings (`dense`, `char`, `ricci`, `tot`) are in the model.
-- **Diversity** (5 dev tasks, 1 legal held-out task) gains 0.1–0.5 bits from sentence-level or multi-encoder models and dominates means; always report every mean with and without it.
+- **Diversity** (5 dev tasks, 1 legal held-out task) gains 0.1–0.5 bits from sentence-level or multi-encoder models and dominates means; always report every mean with and without it. Its texts state their own answer: the label is 1 exactly when neither verdict sentence contains "not" (1836 of 1836 rows, `proto/candidate_checks.py`), so it is not a test of rules.
 
 ## Quick reproduction commands (from `proto/`)
 ```sh
@@ -125,3 +125,4 @@ fixes in `6b1cc6646` and `278395c88`).
 - **One instance per pool:** the dump scripts are resumable via atomic rename, with no file locks.
 - **arXiv** (1.3·10⁶ sentences) is left out of the sentence-level tests.
 - Standard errors are clustered by task family (or base task name on multilingual). Split 1 re-divides the rows of the same tasks; it is not new data.
+- **What to try next:** `experiment-candidates-55.md` lists 181 candidate experiments and the results of quick checks on stored data. Two matter here: the stored answers of the local language model improve the fused family by 0.0131 ± 0.0028 bits on development tasks, and 23 of the 30 legal held-out tasks share 60 to 100 % of their texts with development tasks.

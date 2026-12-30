@@ -30,7 +30,9 @@ LET = string.ascii_uppercase
 def ask(prompt, k):
     body = {"messages": [{"role": "user", "content": prompt}], "max_tokens": 1, "temperature": 0,
             "logprobs": True, "top_logprobs": 20, "chat_template_kwargs": {"enable_thinking": False}}
-    req = urllib.request.Request(URL, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    key = os.environ.get("LLM_API_KEY")                                    # the batchli gate wants one; never stored here
+    req = urllib.request.Request(URL, data=json.dumps(body).encode(), headers={
+        "Content-Type": "application/json", **({"Authorization": f"Bearer {key}"} if key else {})})
     r = json.load(urllib.request.urlopen(req, timeout=300))
     top = r["choices"][0]["logprobs"]["content"][0]["top_logprobs"]
     p = np.full(k, 1e-4)

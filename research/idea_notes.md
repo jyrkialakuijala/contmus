@@ -1400,3 +1400,14 @@ only English), champion `m3` − champion `en`, champion `m3` − 619 `m3`, 619 
 
 One family instead of seven changes no pool by more than 0.0025 bits, with either sign. On dev 1 the champion wins more tasks
 (p = 0.028). The single family needs no e5-small and is much simpler to package.
+
+## Plan: the local language model beside the champion on the fresh English tasks (2026-12-30, before any answer)
+
+- **Question:** do the answers of the local language model (Qwen4 35B, the prompt of run 336 with 8 retrieved examples) improve the champion on tasks for which it was never asked?
+- **Seen on development tasks** (99 tasks, first 150 test rows): champion × answers^0.10 gains 0.0141 ± 0.0030 bits (73/99) without calibration; calibrated per task it gains 0.0132 ± 0.0031 (78/99). So the 50 calibration questions per task are dropped.
+- **Test:** 25 of the 29 fresh tasks, the first 150 test rows of split 0, 3750 questions. ClincIntent, NewsCategory, CustomerSupport and ContractProvision are left out, because they have more than 26 classes and the answer is one letter. Descriptions and class names are fixed in `proto/fresh_llm.py`.
+- **Primary comparison:** champion × answers^0.10 (answers floored at 1e-4) against the champion. The weight is not refitted.
+- **Passes** if the mean change is −0.005 bits or better and the two-sided sign test over tasks gives p < 0.05. **Dropped** if the mean change is above −0.002. Anything between is undecided.
+- **Controls, same weight:** the answers shuffled among rows with the same predicted class; the words-only family `lexlr`. Secondary: the same blend on `j_me5l_m3_tap` alone. Standard errors are clustered by source.
+- **Limits:** the fresh pool has been scored before by the champion, but not with language-model answers. The language model may have read these public datasets, so a pass still needs texts newer than the model.
+- No score is printed before all answers are there.

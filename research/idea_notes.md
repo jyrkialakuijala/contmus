@@ -1411,3 +1411,14 @@ One family instead of seven changes no pool by more than 0.0025 bits, with eithe
 - **Controls, same weight:** the answers shuffled among rows with the same predicted class; the words-only family `lexlr`. Secondary: the same blend on `j_me5l_m3_tap` alone. Standard errors are clustered by source.
 - **Limits:** the fresh pool has been scored before by the champion, but not with language-model answers. The language model may have read these public datasets, so a pass still needs texts newer than the model.
 - No score is printed before all answers are there.
+
+### Result (2026-12-31): passed
+
+- 3750 answers, none missing. Same model as run 336 in practice: ten replayed questions gave the same top answers with slightly different probabilities.
+- **Champion × answers^0.10 against the champion: −0.0261 ± 0.0107 bits** (0.5890 → 0.5630), better on 18/25 tasks, sign test p = 0.043. The size is far beyond the mark, the sign test only just.
+- **Controls:** shuffled answers +0.0238 ± 0.0043, words-only model +0.0021 ± 0.0016. On `j_me5l_m3_tap` alone −0.0260 ± 0.0107 (18/25).
+- Accuracy 84.6 % → 85.6 %; the language model alone 74.4 %.
+- **Where:** stance (−0.07 to −0.13), acceptability (−0.118), finance sentiment (−0.056), sentence roles (−0.047). **It hurts** where the champion is nearly certain (prompt injection, jailbreak, fake news, clickbait: +0.007 to +0.012) and on MedicalAbstracts (+0.022) and TweetEmoji (+0.011).
+- **Seen afterwards, not planned:** without the 7 tweet_eval tasks the change is −0.0135 (12/18); averaged by source −0.0159 ± 0.0077 (13/19). Tasks where the champion loses over 0.3 bits gain 0.0456 (12/14), the others 0.0012 (6/11). In StudentQuestions 21 % of the answers held no option letter and count as no opinion.
+- **Limits:** 150 rows per task; tasks with more than 26 classes untested; the language model may have read these public datasets.
+- `proto/results/fresh_llm.json`, answers in `proto/results/fresh_llm/`.

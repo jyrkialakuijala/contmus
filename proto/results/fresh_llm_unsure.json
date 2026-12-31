@@ -1,0 +1,202 @@
+{
+ "BBCNews": {
+  "rows": 850,
+  "source": "SetFit/bbc-news",
+  "champion": 0.05533944441902974,
+  "always": 0.05385906821753767,
+  "unsure": 0.05403328629196736,
+  "asked": 0.03529411764705882
+ },
+ "StudentQuestions": {
+  "rows": 850,
+  "source": "SetFit/student-question-categories",
+  "champion": 0.32899971165925485,
+  "always": 0.32410439209523356,
+  "unsure": 0.3244183409089982,
+  "asked": 0.23411764705882354
+ },
+ "HateSpeechOffensive": {
+  "rows": 850,
+  "source": "SetFit/hate_speech_offensive",
+  "champion": 0.4957227956541867,
+  "always": 0.4785134339176215,
+  "unsure": 0.47362202984548907,
+  "asked": 0.3235294117647059
+ },
+ "InsincereQuestions": {
+  "rows": 850,
+  "source": "SetFit/insincere-questions",
+  "champion": 0.2096058098963384,
+  "always": 0.18752742804932088,
+  "unsure": 0.19955183304269908,
+  "asked": 0.11529411764705882
+ },
+ "OneStopEnglish": {
+  "rows": 133,
+  "source": "SetFit/onestop_english",
+  "champion": 0.12431320452007158,
+  "always": 0.09908912168589837,
+  "unsure": 0.10590510212748451,
+  "asked": 0.12781954887218044
+ },
+ "TweetIrony": {
+  "rows": 850,
+  "source": "cardiffnlp/tweet_eval",
+  "champion": 0.781198895370663,
+  "always": 0.7481054140090196,
+  "unsure": 0.7512291088803753,
+  "asked": 0.9329411764705883
+ },
+ "TweetOffensive": {
+  "rows": 850,
+  "source": "cardiffnlp/tweet_eval",
+  "champion": 0.6916621468973465,
+  "always": 0.6839866406019527,
+  "unsure": 0.6875899140427509,
+  "asked": 0.8011764705882353
+ },
+ "TweetHate": {
+  "rows": 850,
+  "source": "cardiffnlp/tweet_eval",
+  "champion": 0.6965214266053315,
+  "always": 0.6828331709359167,
+  "unsure": 0.6818367896229474,
+  "asked": 0.6623529411764706
+ },
+ "TweetEmoji": {
+  "rows": 850,
+  "source": "cardiffnlp/tweet_eval",
+  "champion": 3.3066532253015457,
+  "always": 3.286213491036461,
+  "unsure": 3.286566759728841,
+  "asked": 0.9882352941176471
+ },
+ "StanceAbortion": {
+  "rows": 316,
+  "source": "cardiffnlp/tweet_eval",
+  "champion": 0.8300488443703186,
+  "always": 0.7216656706771751,
+  "unsure": 0.7173054143422253,
+  "asked": 0.7563291139240507
+ },
+ "StanceClimate": {
+  "rows": 132,
+  "source": "cardiffnlp/tweet_eval",
+  "champion": 0.5548705650325342,
+  "always": 0.5036771797405303,
+  "unsure": 0.5118434560269126,
+  "asked": 0.5378787878787878
+ },
+ "StanceFeminist": {
+  "rows": 324,
+  "source": "cardiffnlp/tweet_eval",
+  "champion": 0.9745703596761819,
+  "always": 0.8515896200434924,
+  "unsure": 0.8462587476854053,
+  "asked": 0.8518518518518519
+ },
+ "Acceptability": {
+  "rows": 850,
+  "source": "nyu-mll/glue",
+  "champion": 0.8206919257693044,
+  "always": 0.691173182203763,
+  "unsure": 0.6915492056826811,
+  "asked": 0.9905882352941177
+ },
+ "FinanceTweetSentiment": {
+  "rows": 850,
+  "source": "zeroshot/twitter-financial-news-sentiment",
+  "champion": 0.5701182371021857,
+  "always": 0.5222315441814684,
+  "unsure": 0.531022065200514,
+  "asked": 0.4894117647058824
+ },
+ "FinanceTweetTopic": {
+  "rows": 847,
+  "source": "zeroshot/twitter-financial-news-topic",
+  "champion": 0.9639649883128623,
+  "always": 0.8608261468518728,
+  "unsure": 0.8724804546541395,
+  "asked": 0.4946871310507674
+ },
+ "PubMedSentenceRole": {
+  "rows": 850,
+  "source": "armanc/pubmed-rct20k",
+  "champion": 0.8446022971545771,
+  "always": 0.7867546635153757,
+  "unsure": 0.776055615006468,
+  "asked": 0.611764705882353
+ },
+ "MedicalAbstracts": {
+  "rows": 850,
+  "source": "TimSchopf/medical_abstracts",
+  "champion": 1.2124227126231686,
+  "always": 1.2176847828333692,
+  "unsure": 1.207569901287636,
+  "asked": 0.808235294117647
+ },
+ "SymptomDiagnosis": {
+  "rows": 380,
+  "source": "gretelai/symptom_to_diagnosis",
+  "champion": 0.1579297211495552,
+  "always": 0.14361326228319302,
+  "unsure": 0.14151340866294115,
+  "asked": 0.13157894736842105
+ },
+ "ClimateDetection": {
+  "rows": 700,
+  "source": "climatebert/climate_detection",
+  "champion": 0.23325942641358746,
+  "always": 0.22024445158145958,
+  "unsure": 0.22172984552866173,
+  "asked": 0.11142857142857143
+ },
+ "EnvironmentalClaims": {
+  "rows": 850,
+  "source": "climatebert/environmental_claims",
+  "champion": 0.2786328049462452,
+  "always": 0.2583492947397359,
+  "unsure": 0.26048410216449086,
+  "asked": 0.2988235294117647
+ },
+ "Clickbait": {
+  "rows": 850,
+  "source": "marksverdhei/clickbait_title_classification",
+  "champion": 0.086244515471302,
+  "always": 0.07382641194504246,
+  "unsure": 0.07833203411507153,
+  "asked": 0.04352941176470588
+ },
+ "FakeNews": {
+  "rows": 850,
+  "source": "GonzaloA/fake_news",
+  "champion": 0.09890677023523957,
+  "always": 0.09872808958362071,
+  "unsure": 0.09496353609180726,
+  "asked": 0.07647058823529412
+ },
+ "Jailbreak": {
+  "rows": 485,
+  "source": "jackhhao/jailbreak-classification",
+  "champion": 0.10067793636699178,
+  "always": 0.0957005427574197,
+  "unsure": 0.09979855953787348,
+  "asked": 0.03917525773195876
+ },
+ "PromptInjection": {
+  "rows": 181,
+  "source": "deepset/prompt-injections",
+  "champion": 0.16220124245062315,
+  "always": 0.1714279942314607,
+  "unsure": 0.16385353102534075,
+  "asked": 0.016574585635359115
+ },
+ "SupremeCourtIssue": {
+  "rows": 848,
+  "source": "coastalcph/lex_glue",
+  "champion": 1.1107533708233988,
+  "always": 1.1141296534331224,
+  "unsure": 1.1111043269458365,
+  "asked": 0.6639150943396226
+ }
+}

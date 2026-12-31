@@ -1430,6 +1430,18 @@ One family instead of seven changes no pool by more than 0.0025 bits, with eithe
 - **Passes** if the rule beats the champion by at least 0.005 bits with a two-sided sign test p < 0.05, is at most 0.002 bits worse than always asking, and asks for at most half of the texts (mean over tasks).
 - It also repeats the first test on new rows. The rows are new, but the tasks are not: this says nothing new about other tasks, nor about texts the language model may have read.
 
+### Result (2026-12-31): passed
+
+- 17096 answers on rows not asked before, none missing.
+- **Ask only when unsure, against the champion: −0.0320 ± 0.0080 bits** (0.6276 → 0.5956), better on 23/25 tasks, sign test p = 1.9e-05.
+- **Against always asking:** +0.0006 ± 0.0011 bits, with 45 % of the questions (mean over tasks; 47 % of all rows).
+- **Always asking, repeated on new rows:** −0.0326 ± 0.0082, 22/25, p = 0.00016. The first test, on 150 rows per task, gave −0.0261 ± 0.0107 and 18/25.
+- The small losses of the first test on fake news, clickbait, jailbreak, emoji and symptoms are gains here. PromptInjection (+0.0017) and SupremeCourtIssue (+0.0004) are the only tasks where the rule loses.
+- The share asked runs from 2 % (PromptInjection) to 99 % (Acceptability, TweetEmoji).
+- Without the 7 tweet_eval tasks (not planned): −0.0248, 16/18.
+- **Limits:** the same 25 tasks as before; more than 26 classes untested; the language model may have read these datasets.
+- `proto/results/fresh_llm_unsure.json`.
+
 ## Plan: is the champion's lead the method or the encoders? (2026-12-31, before any score)
 
 - **Question:** the headline compares the champion on three encoders with logistic regression on BGE alone. How much is left when plain logistic regression gets the same inputs?

@@ -15,6 +15,7 @@ import time
 import urllib.error
 
 os.environ["LLM_URL"] = os.environ.get("LLM_URL", "http://127.0.0.1:9931/v1/chat/completions")
+os.environ.setdefault("LLM_MODEL", "unsloth/Qwen4-35B-A3B-GGUF:IQ4_XS")
 
 import numpy as np
 import torch

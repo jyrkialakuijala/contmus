@@ -30,6 +30,8 @@ LET = string.ascii_uppercase
 def ask(prompt, k):
     body = {"messages": [{"role": "user", "content": prompt}], "max_tokens": 1, "temperature": 0,
             "logprobs": True, "top_logprobs": 20, "chat_template_kwargs": {"enable_thinking": False}}
+    if os.environ.get("LLM_MODEL"):                                       # a server with several models wants its name
+        body["model"] = os.environ["LLM_MODEL"]
     key = os.environ.get("LLM_API_KEY")                                    # the batchli gate wants one; never stored here
     req = urllib.request.Request(URL, data=json.dumps(body).encode(), headers={
         "Content-Type": "application/json", **({"Authorization": f"Bearer {key}"} if key else {})})

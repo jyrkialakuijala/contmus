@@ -1475,3 +1475,19 @@ One family instead of seven changes no pool by more than 0.0025 bits, with eithe
 - **Step 1, labels without information** (n = 400, 64 dimensions, K = 2, 10, 40): the test loss at K = 40 must fall from about 5.43 towards the floor of 5.322, and the training loss must not fall below its present value by more than 0.01 bits, which would mean that the readings give the label away. Otherwise stop.
 - **Step 2, three tasks:** `j_me5l_m3_tap` on MTOPIntent English and German and IFlyTek, against the stored fits. Stop if none gains 0.02 bits.
 - **Step 3, only then:** all tasks with 20 or more classes and ten with two. Passes with a gain of at least 0.01 bits over the many-class tasks, two thirds of them better, and a change within 0.002 bits on two classes. Dropped if the gain is under 0.003.
+
+### Step 1 (2026-12-31): the gate failed as written, and the gate was wrong
+
+| K | arm | train | test | class frequencies alone: train / test | own class, training − test reading (nats) |
+|---:|---|---:|---:|---|---:|
+| 2 | now | 0.981 | 1.002 | 0.999 / 1.000 | −0.002 |
+| 2 | equal votes | 0.978 | 1.002 | | 0.000 |
+| 10 | now | 3.302 | 3.334 | 3.310 / 3.334 | −0.023 |
+| 10 | equal votes | 3.270 | 3.335 | | 0.000 |
+| 40 | now | 5.358 | 5.381 | 5.261 / 5.374 | −0.098 |
+| 40 | equal votes | 5.217 | 5.381 | | 0.000 |
+
+(C_c = 0.1.) At K = 40 the test loss did not fall, and the training loss fell by 0.14 bits, so by the plan above this stops here.
+- **Why the gate was wrong:** estimating 40 class frequencies from 400 rows already costs 5.374 bits on new rows, so the present 5.381 could fall by 0.007 at most. (The 5.43 in the plan came from an older test with other penalties.) And the present training loss lies *above* that of class frequencies alone, because the own class looks too weak; any correction must lower it.
+- **What the test does show:** the mismatch exists, grows with K, and the change removes it. The test loss is not worse, so there is no sign that the readings give the label away. The training loss is 0.044 bits below class frequencies alone, against 0.040 at K = 10.
+- **Changed plan, before any real-task score:** step 2 goes ahead with its stop rule unchanged (at least one of the three tasks gains 0.02 bits). Since this overrules a failed gate, a pass there counts only with step 3.

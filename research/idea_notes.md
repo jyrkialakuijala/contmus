@@ -1429,3 +1429,12 @@ One family instead of seven changes no pool by more than 0.0025 bits, with eithe
 - **Test:** all test rows from 150 on of the same 25 fresh tasks, none asked before. Every row is asked, so that the rule can be compared with always asking.
 - **Passes** if the rule beats the champion by at least 0.005 bits with a two-sided sign test p < 0.05, is at most 0.002 bits worse than always asking, and asks for at most half of the texts (mean over tasks).
 - It also repeats the first test on new rows. The rows are new, but the tasks are not: this says nothing new about other tasks, nor about texts the language model may have read.
+
+## Plan: is the champion's lead the method or the encoders? (2026-12-31, before any score)
+
+- **Question:** the headline compares the champion on three encoders with logistic regression on BGE alone. How much is left when plain logistic regression gets the same inputs?
+- **Arms** (`proto/linear_twin.py`): `lin_all`, logistic regression on exactly the inputs of `j_me5l_m3_tap` (BGE, multilingual-e5-large, BGE-M3, half-weight layer 16, TF-IDF) without neighbour readings; `lin_bge`, the same on BGE and TF-IDF. Same folds, evidence weights over 21 penalties and solver as the champion, with readings set to zero.
+- **Solver checked** on StanceClimate: at every penalty that carries weight, the evidence of plain LR agrees with the stored fit to 0.006 nats and the test probabilities to 0.00003. It differs by 1.1 nats only at C = 3162, which has no weight and where the older solver had not converged.
+- **Pools:** 29 fresh, 24 non-legal and 30 legal held-out tasks, split 0.
+- **The readings stand** if `j_me5l_m3_tap` beats `lin_all` by more than 0.005 bits over the three pools, with a clustered 95 % interval that excludes 0 and the same sign in each pool. **They are not needed** if the gain is under 0.002 bits. Anything between is undecided.
+- **Secondary:** `lin_all` as an extra family beside `j_me5l_m3_tap` and beside the champion; the difference by number of classes and without Diversity.

@@ -1450,3 +1450,20 @@ One family instead of seven changes no pool by more than 0.0025 bits, with eithe
 - **Pools:** 29 fresh, 24 non-legal and 30 legal held-out tasks, split 0.
 - **The readings stand** if `j_me5l_m3_tap` beats `lin_all` by more than 0.005 bits over the three pools, with a clustered 95 % interval that excludes 0 and the same sign in each pool. **They are not needed** if the gain is under 0.002 bits. Anything between is undecided.
 - **Secondary:** `lin_all` as an extra family beside `j_me5l_m3_tap` and beside the champion; the difference by number of classes and without Diversity.
+
+### Result (2026-12-31): the readings stand, but most of the lead is the encoders
+
+- 83 fits, none failed. One `lin_bge` fit (InternationalCitizenshipQuestions) stopped just above the tolerance (gradient 1.1e-4).
+- **`j_me5l_m3_tap` against `lin_all`: −0.0202 ± 0.0055 bits**, 95 % interval −0.0310 to −0.0093, 59/83, p = 0.00015. Same sign in every pool: fresh −0.0301 ± 0.0120 (21/29), non-legal −0.0289 ± 0.0087 (19/24), legal −0.0036 ± 0.0027 (19/30, not significant alone).
+
+| Mean bits | LR on BGE | + TF-IDF (`lin_bge`) | + readings (`jc`) | `lin_all` | fused | champion |
+|---|---:|---:|---:|---:|---:|---:|
+| fresh | 0.8141 | 0.7712 | 0.7279 | 0.6944 | 0.6643 | 0.6639 |
+| non-legal | 0.6799 | 0.6525 | 0.6157 | 0.6005 | 0.5716 | 0.5700 |
+| legal | 0.3859 | 0.3549 | 0.3490 | 0.3194 | 0.3158 | 0.3170 |
+
+- **The headline lead of 0.150 bits on fresh tasks:** 0.120 (80 %) comes from inputs that plain logistic regression can use too, 0.030 (20 %) from the readings and the family average.
+- **By number of classes:** two classes −0.0042 (30/50), 3 to 20 classes −0.0267 (21/24), more than 20 classes −0.0916 (8/9).
+- **Seen afterwards:** the median task gains 0.0055; without the largest gain (NewsCategory, −0.316) the mean is −0.0166, without the five largest −0.0102. ContractProvision (70 classes) loses 0.0249.
+- **`lin_all` as an extra family** gains 0.0014 ± 0.0004 beside the fused family and beside the champion: under the 0.002 that counts.
+- **For documents:** compare the champion with `lin_all` as well as with LR on BGE.

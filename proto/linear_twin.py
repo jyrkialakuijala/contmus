@@ -77,13 +77,22 @@ def fit(item, arms=ARMS):
 
     res = dict(K=t.K, N=N, y_test=t.yt.numpy())
     if t.K >= 2:
-        ll = dict.fromkeys(arms, 0.0)
-        for held in w._stratified_folds(ya.numpy(), n_folds=5, seed=13):
+        ll, part, kept = dict.fromkeys(arms, 0.0), path.with_suffix(".part.npz"), {}         # kept if the run is paused
+        if part.exists() and arms == ARMS:
+            with np.load(part) as z:
+                kept = {k: z[k] for k in z.files}
+        for f, held in enumerate(w._stratified_folds(ya.numpy(), n_folds=5, seed=13)):
             keep = np.setdiff1d(np.arange(N), held, assume_unique=True)
             s = w.Split(xa[keep], ya[keep], t.K, [ta[i] for i in keep], xa[held], [ta[i] for i in held])
             s.rows, s.rows_e = keep, held
             for a in arms:
-                ll[a] = ll[a] + predict(a, s, grid)[:, torch.arange(len(held)), ya[held]].sum(1)
+                if f"{a}_{f}" not in kept:
+                    kept[f"{a}_{f}"] = predict(a, s, grid)[:, torch.arange(len(held)), ya[held]].sum(1).numpy()
+                    if arms == ARMS:
+                        part.parent.mkdir(parents=True, exist_ok=True)
+                        np.savez(part.with_suffix(".tmp.npz"), **kept)
+                        os.replace(part.with_suffix(".tmp.npz"), part)
+                ll[a] = ll[a] + torch.as_tensor(kept[f"{a}_{f}"])
         s = w.Split(xa, ya, t.K, ta, t.xt, list(tt))
         s.rows, s.rows_e = np.arange(N), None
         for a in arms:
@@ -98,6 +107,7 @@ def fit(item, arms=ARMS):
     tmp = path.with_suffix(".tmp.npz")
     np.savez_compressed(tmp, **res)
     os.replace(tmp, path)
+    path.with_suffix(".part.npz").unlink(missing_ok=True)
     print(f"stored {path.name}: N={N} K={t.K} seconds={time.time() - t0:.1f}")             # no score before the report
 
 

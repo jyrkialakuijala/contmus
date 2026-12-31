@@ -1467,3 +1467,11 @@ One family instead of seven changes no pool by more than 0.0025 bits, with eithe
 - **Seen afterwards:** the median task gains 0.0055; without the largest gain (NewsCategory, −0.316) the mean is −0.0166, without the five largest −0.0102. ContractProvision (70 classes) loses 0.0249.
 - **`lin_all` as an extra family** gains 0.0014 ± 0.0004 beside the fused family and beside the champion: under the 0.002 that counts.
 - **For documents:** compare the champion with `lin_all` as well as with LR on BGE.
+
+## Plan: every class one vote short (2026-12-31, before any score)
+
+- **Mismatch:** a training reading leaves the row itself out, so its own class has n − 1 votes while every other class k has all n_k. A test row sees all votes. In classes with few rows the right class therefore looks too weak in training. 17 of 55 experts named it (experiment 97 of `experiment-candidates-55.md`).
+- **Change** (`proto/equal_votes.py`): every class is read with (n_k − 1)/n_k of its votes, for training and test rows alike, and the backoff prior uses counts reduced by one in every class. A class with one row then gets no votes at all.
+- **Step 1, labels without information** (n = 400, 64 dimensions, K = 2, 10, 40): the test loss at K = 40 must fall from about 5.43 towards the floor of 5.322, and the training loss must not fall below its present value by more than 0.01 bits, which would mean that the readings give the label away. Otherwise stop.
+- **Step 2, three tasks:** `j_me5l_m3_tap` on MTOPIntent English and German and IFlyTek, against the stored fits. Stop if none gains 0.02 bits.
+- **Step 3, only then:** all tasks with 20 or more classes and ten with two. Passes with a gain of at least 0.01 bits over the many-class tasks, two thirds of them better, and a change within 0.002 bits on two classes. Dropped if the gain is under 0.003.

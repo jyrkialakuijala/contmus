@@ -1422,3 +1422,10 @@ One family instead of seven changes no pool by more than 0.0025 bits, with eithe
 - **Seen afterwards, not planned:** without the 7 tweet_eval tasks the change is −0.0135 (12/18); averaged by source −0.0159 ± 0.0077 (13/19). Tasks where the champion loses over 0.3 bits gain 0.0456 (12/14), the others 0.0012 (6/11). In StudentQuestions 21 % of the answers held no option letter and count as no opinion.
 - **Limits:** 150 rows per task; tasks with more than 26 classes untested; the language model may have read these public datasets.
 - `proto/results/fresh_llm.json`, answers in `proto/results/fresh_llm/`.
+
+## Plan: ask the language model only when the champion is unsure (2026-12-31, before any further answer)
+
+- **Rule, chosen on the 99 development tasks:** ask only if the champion's top probability is below 0.90. There it asks for 30 % of the texts and keeps 97 % of the gain (−0.0136 against −0.0141 bits). Weight 0.10 as before.
+- **Test:** all test rows from 150 on of the same 25 fresh tasks, none asked before. Every row is asked, so that the rule can be compared with always asking.
+- **Passes** if the rule beats the champion by at least 0.005 bits with a two-sided sign test p < 0.05, is at most 0.002 bits worse than always asking, and asks for at most half of the texts (mean over tasks).
+- It also repeats the first test on new rows. The rows are new, but the tasks are not: this says nothing new about other tasks, nor about texts the language model may have read.

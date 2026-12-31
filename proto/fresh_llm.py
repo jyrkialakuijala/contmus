@@ -3,6 +3,8 @@
     ../.venv/bin/python fresh_llm.py replay    # ten stored answers of run 336 again: is it still the same model?
     ../.venv/bin/python fresh_llm.py ask       # 150 test rows of each task; resumes; prints no scores
     ../.venv/bin/python fresh_llm.py report    # the planned comparison, once all answers are there
+    ../.venv/bin/python fresh_llm.py ask-rest  # all further test rows; resumes; prints no scores
+    ../.venv/bin/python fresh_llm.py unsure    # on those rows: ask only when the champion is unsure
 
 The prompt is that of run 336 (xp_llm.py): description, class names, the 8 nearest stored examples with their labels,
 the text. The questions go through the batchli gate, which shares the model with everybody else, one question at a time. LLM_API_KEY holds the key of the gate.
@@ -27,7 +29,7 @@ from prep_fresh import SOURCES, TEXTS
 
 HERE = xp_llm.HERE
 OUT = HERE / "results" / "fresh_llm"
-N, WEIGHT, FLOOR = 150, 0.10, 1e-4
+N, WEIGHT, FLOOR, UNSURE = 150, 0.10, 1e-4, 0.90
 STANCE = {"0": "none (neither in favour nor against)", "1": "against", "2": "in favour"}
 # class names from the datasets' own label lists or cards, checked against training texts
 TASKS = {
@@ -80,7 +82,7 @@ def load(name):
         shots = "\n\n".join(f"Text: {xp_llm.clip(ts[j], 600)}\nAnswer: {xp_llm.LET[int(t.ys[j])]}" for j in near)
         return (f"Task: {desc}\n\nOptions:\n{opts}\n\nLabelled examples:\n\n{shots}\n\n"
                 f"Text: {xp_llm.clip(tt[i])}\nAnswer with the letter of the correct option only.")
-    return t, prompt, min(N, len(tt))
+    return t, prompt, len(tt)
 
 
 def question(prompt, k):
@@ -95,13 +97,13 @@ def question(prompt, k):
             time.sleep(wait)
 
 
-def ask():
+def ask(first=0, last_row=N):
     OUT.mkdir(parents=True, exist_ok=True)
     work, done = {n: load(n) for n in TASKS}, {}
     for n in work:
         p = OUT / f"{n}.jsonl"
         done[n] = {json.loads(l)["row"] for l in p.read_text().splitlines()} if p.exists() else set()
-    todo = [(i, n) for i in range(N) for n in work if i < work[n][2] and i not in done[n]]           # all tasks in step
+    todo = [(i, n) for i in range(first, last_row) for n in work if i < work[n][2] and i not in done[n]]           # all tasks in step
     t0 = last = time.time()
     print(f"{len(work)} tasks, {len(todo)} questions to ask", flush=True)
     for q, (i, n) in enumerate(todo, 1):
@@ -138,6 +140,7 @@ def report():
     bits = lambda L, y: float(-(L - np.log2(np.exp2(L).sum(1, keepdims=True)))[np.arange(len(y)), y].mean())
     for n in TASKS:
         a = sorted((json.loads(l) for l in (OUT / f"{n}.jsonl").read_text().splitlines()), key=lambda r: r["row"])
+        a = [r for r in a if r["row"] < N]
         z = np.load(c.OUT / "loo" / "fresh" / f"FR_{n}_s0.npz")
         m = min(N, len(z["y_test"]))
         if [r["row"] for r in a] != list(range(m)):
@@ -167,6 +170,40 @@ def report():
     (HERE / "results" / "fresh_llm.json").write_text(json.dumps(out, indent=1) + "\n")
 
 
+def unsure():
+    """Rows from N on: the blend for every row, or only where the champion's top probability is below UNSURE."""
+    import champion as c
+    out = {}
+    for n in TASKS:
+        a = {r["row"]: r["p"] for r in map(json.loads, (OUT / f"{n}.jsonl").read_text().splitlines())}
+        z = np.load(c.OUT / "loo" / "fresh" / f"FR_{n}_s0.npz")
+        y = z["y_test"].astype(int)[N:]
+        missing = [i for i in range(N, N + len(y)) if i not in a]
+        if missing:
+            raise SystemExit(f"{n}: {len(missing)} of {len(y)} answers missing")
+        Q = np.log2(np.maximum(np.array([a[i] for i in range(N, N + len(y))]), FLOOR))
+        e = np.array([np.logaddexp.reduce(z[f"ll_{f}"]) - math.log(len(z[f"ll_{f}"])) for f in c.FAMS])
+        w = np.exp(e - e.max()) / np.exp(e - e.max()).sum()
+        P = np.clip(sum(v * z[f"P_{f}"][N:] for v, f in zip(w, c.FAMS)), 1e-12, 1)
+        L = np.log2(P / P.sum(1, keepdims=True))
+        B = L + WEIGHT * Q
+        B -= np.log2(np.exp2(B).sum(1, keepdims=True))
+        r, asked = np.arange(len(y)), np.exp2(L).max(1) < UNSURE
+        out[n] = dict(rows=len(y), source=SOURCES[n][0], champion=float(-L[r, y].mean()), always=float(-B[r, y].mean()),
+                      unsure=float(-np.where(asked[:, None], B, L)[r, y].mean()), asked=float(asked.mean()))
+        o = out[n]
+        print(f"{n:22s} rows {len(y):4d} champion {o['champion']:.4f} always {o['always'] - o['champion']:+.4f} "
+              f"unsure {o['unsure'] - o['champion']:+.4f} asked {o['asked']:.2f}")
+    for a, b in (("unsure", "champion"), ("always", "champion"), ("unsure", "always")):
+        x, g = np.array([o[a] - o[b] for o in out.values()]), np.array([o["source"] for o in out.values()])
+        se = math.sqrt(sum((x[g == s] - x.mean()).sum() ** 2 for s in set(g))) / len(x)
+        up, n = int((x < 0).sum()), int((x != 0).sum())
+        p = min(1.0, 2 * sum(math.comb(n, k) for k in range(max(up, n - up), n + 1)) / 2 ** n) if n else 1.0
+        print(f"{a} − {b}: {x.mean():+.4f} ± {se:.4f} (by source), better on {up}/{n}, sign test p = {p:.2g}")
+    print(f"questions asked: {np.mean([o['asked'] for o in out.values()]):.2f} of the texts, mean over tasks")
+    (HERE / "results" / "fresh_llm_unsure.json").write_text(json.dumps(out, indent=1) + "\n")
+
+
 if __name__ == "__main__":
     torch.set_default_dtype(torch.float64)
-    {"ask": ask, "replay": replay, "report": report}[sys.argv[1]]()
+    {"ask": ask, "ask-rest": lambda: ask(N, 10 ** 6), "replay": replay, "report": report, "unsure": unsure}[sys.argv[1]]()

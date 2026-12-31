@@ -16,3 +16,4 @@ proto/results/**/*.log
 proto/results/families/**/*.npz
 proto/results/families_*/**/*.npz
 proto/results/linear_twin/
+proto/results/equal_votes/

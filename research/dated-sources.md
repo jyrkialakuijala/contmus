@@ -42,7 +42,7 @@ The labels come from authors, editors or officials. Whatever states the label is
 - With 15 tasks the test may end undecided: at the earlier spread of 0.044 bits per task the standard error is about 0.011.
 - A PubMed record or a paper can be new while its text was public earlier, for example as a preprint. Such records are filtered by their first public date where one is given.
 - Some new texts are themselves written with language models.
-- Texts stay on this computer and are not committed; user names are removed. Terms of use still have to be read for each service, above all GitHub, PubMed abstracts and Stack Exchange.
+- Texts stay on this computer and are not committed; user names are removed. Terms read so far (2026-12-31): arXiv titles and abstracts are free to use (CC0), and Stack Exchange texts are CC BY-SA 4.0. bioRxiv offers its articles for text mining. GitHub allows research use of public, non-personal information only if resulting publications are open access. The page of the National Library of Medicine leaves the copyright of PubMed abstracts to the user. The other services still have to be read.
 
 ## Looked at and left out
 

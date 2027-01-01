@@ -1512,3 +1512,12 @@ One family instead of seven changes no pool by more than 0.0025 bits, with eithe
 - **Passes:** mean over the 11 sources at least 0.01 bits better, at least 8 of 11 better, and the mean change on two classes within 0.002. **Dropped** if the gain is under 0.003. In between: undecided.
 - These pools were used before to choose families, so adoption also needs a split not used so far.
 - Items: `ml_bgeen:0:MLMTOPIntent_en:now`, `fresh:0:FR_ClincIntent`, `fresh:0:FR_ContractProvision`, `fresh:0:FR_CustomerSupport`, `fresh:0:FR_NewsCategory`, `fresh:0:FR_SymptomDiagnosis`, `fresh:0:FR_TweetEmoji`, `fresh:0:FR_Acceptability`, `fresh:0:FR_Clickbait`, `fresh:0:FR_ClimateDetection`, `fresh:0:FR_EnvironmentalClaims`, `fresh:0:FR_FakeNews`, `nl_bge:0:NL_Banking77Classification.v2`, `nl_bge:0:NL_MassiveIntentClassification`, `nl_bge:0:NL_Newsgroups20`, `nl_bge:0:NL_RuSciBenchGRNTIClassification.v2`, `nl_bge:0:NL_SciRepEvalMeSHDescriptorsClassification`, `nl_bge:0:NL_AmazonCounterfactualClassification`, `nl_bge:0:NL_CustomerReviews`, `nl_bge:0:NL_EnronSpam`, `nl_bge:0:NL_EthosHate`, `nl_bge:0:NL_HUMEMultilingualSentimentClassification`, `ml_bgeen:0:MLMassiveIntent_fi`, `ml_bgeen:0:MLMassiveIntent_zh`.
+
+### Step 3 result (2027-01-01): dropped
+
+- **Control passed:** MTOPIntent English with the present readings gives the stored fit (largest difference of a probability 3.6e-4, bits 0.6680 both). The gains of step 2 come from the readings, not from the program.
+- **Many classes (11 sources):** +0.0041 ± 0.0041 bits (worse), better on 5/11, p = 1, median +0.0002. Needed: −0.01 and 8/11. Without ClincIntent (+0.0450) the mean is about zero.
+- **Two classes (10 tasks):** +0.00002 bits, within the limit.
+- **Where it acts:** only ClincIntent (129 classes) and the three tasks of step 2 change by more than 0.002 bits, and these are the tasks with many one-row classes. Three gain, ClincIntent loses, and its loss is on test rows of one-row classes: with equal votes such a class has no votes at all, so its single example is thrown away by the readings.
+- **So:** the mismatch matters only for classes with one training row, and removing their votes is the wrong cure as a general rule. The champion stays as it is.
+- **Possible next test (not run, needs its own plan and tasks not used here):** keep the votes at test time, but leave the rows of one-row classes out of the fit of the reading coefficients, so that no false boost is learned.

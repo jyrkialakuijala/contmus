@@ -6,6 +6,7 @@ alike; the row's own class already is one short. The backoff prior uses counts r
 
     ../.venv/bin/python equal_votes.py random                       # labels without information: no arm may gain
     ../.venv/bin/python equal_votes.py fit ml_bgeen:0:MLIFlyTek_zh  # j_me5l_m3_tap with these readings; resumes per fold
+    ../.venv/bin/python equal_votes.py fit ml_bgeen:0:MLMTOPIntent_en:now   # control: must equal the stored fit
     ../.venv/bin/python equal_votes.py report ml_bgeen:0:MLIFlyTek_zh …   # against the stored fits
 
 Results: results/equal_votes/<pool>/<task>_s<split>.npz. Plan: research/idea_notes.md."""
@@ -73,8 +74,10 @@ def random():
 
 
 def fit(item):
-    pool, split, task = item.split(":")
-    path = OUT / pool / f"{task}_s{split}.npz"
+    pool, split, task, *arm = item.split(":")                                # "…:now" = control with the present readings
+    if arm not in ([], ["now"]):
+        raise ValueError(f"Unknown arm in {item}")
+    path = (OUT / "now" if arm else OUT) / pool / f"{task}_s{split}.npz"
     if path.exists():
         return print(f"exists: {path}")
     torch.set_num_threads(1)
@@ -82,7 +85,8 @@ def fit(item):
     import ideas
     import sslr
     from ideas_x import texts
-    ideas.readings_d, sslr.readings = equal_readings, equal_from_x           # read by champion.fusion and family_dump
+    if not arm:
+        ideas.readings_d, sslr.readings = equal_readings, equal_from_x       # read by champion.fusion and family_dump
     t0, split, part = time.time(), int(split), path.with_suffix(".part.npz")
     w = fd.register()
     t = ideas.Task(task if pool == "bge" else f"{pool}/{task}", split)

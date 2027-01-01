@@ -1491,3 +1491,24 @@ One family instead of seven changes no pool by more than 0.0025 bits, with eithe
 - **Why the gate was wrong:** estimating 40 class frequencies from 400 rows already costs 5.374 bits on new rows, so the present 5.381 could fall by 0.007 at most. (The 5.43 in the plan came from an older test with other penalties.) And the present training loss lies *above* that of class frequencies alone, because the own class looks too weak; any correction must lower it.
 - **What the test does show:** the mismatch exists, grows with K, and the change removes it. The test loss is not worse, so there is no sign that the readings give the label away. The training loss is 0.044 bits below class frequencies alone, against 0.040 at K = 10.
 - **Changed plan, before any real-task score:** step 2 goes ahead with its stop rule unchanged (at least one of the three tasks gains 0.02 bits). Since this overrules a failed gate, a pass there counts only with step 3.
+
+### Step 2 (2027-01-01): passed on all three tasks
+
+| Task (`ml_bgeen`, split 0) | K | now | equal votes | change | accuracy |
+|---|---:|---:|---:|---:|---|
+| MTOPIntent English | 76 | 0.6680 | 0.5060 | −0.1620 ± 0.0348 | 89.1 → 90.9 % |
+| MTOPIntent German | 71 | 0.7118 | 0.6352 | −0.0766 ± 0.0244 | 87.3 → 88.4 % |
+| IFlyTek Chinese | 92 | 2.4562 | 2.4308 | −0.0254 ± 0.0344 | 56.9 → 57.6 % |
+
+- ± over test rows. The five-fold evidence on the training rows agrees: 1.088 → 1.054, 1.170 → 0.961, 3.172 → 2.595 bits.
+- MTOPIntent English now beats logistic regression on BGE (0.5602), to which the fused family lost before.
+- Most of the gain comes from test rows of classes with six or more training rows, not from the one-row classes: the false boost learned from rare classes hurt the others.
+
+### Step 3: tasks and count, fixed before any of these scores
+
+- **Control:** MTOPIntent English with the present readings through `equal_votes.py` must equal the stored fit (largest difference of a probability below 1e-3). Otherwise step 2 does not count.
+- **Many classes (13 tasks, none from step 2):** all tasks with K ≥ 20 of `fresh` and `nl_bge`, and MassiveIntent in Finnish and Chinese. MassiveIntent (three languages) counts as one source: 11 sources.
+- **Two classes (10 tasks):** the first five by name of `fresh` and of `nl_bge`.
+- **Passes:** mean over the 11 sources at least 0.01 bits better, at least 8 of 11 better, and the mean change on two classes within 0.002. **Dropped** if the gain is under 0.003. In between: undecided.
+- These pools were used before to choose families, so adoption also needs a split not used so far.
+- Items: `ml_bgeen:0:MLMTOPIntent_en:now`, `fresh:0:FR_ClincIntent`, `fresh:0:FR_ContractProvision`, `fresh:0:FR_CustomerSupport`, `fresh:0:FR_NewsCategory`, `fresh:0:FR_SymptomDiagnosis`, `fresh:0:FR_TweetEmoji`, `fresh:0:FR_Acceptability`, `fresh:0:FR_Clickbait`, `fresh:0:FR_ClimateDetection`, `fresh:0:FR_EnvironmentalClaims`, `fresh:0:FR_FakeNews`, `nl_bge:0:NL_Banking77Classification.v2`, `nl_bge:0:NL_MassiveIntentClassification`, `nl_bge:0:NL_Newsgroups20`, `nl_bge:0:NL_RuSciBenchGRNTIClassification.v2`, `nl_bge:0:NL_SciRepEvalMeSHDescriptorsClassification`, `nl_bge:0:NL_AmazonCounterfactualClassification`, `nl_bge:0:NL_CustomerReviews`, `nl_bge:0:NL_EnronSpam`, `nl_bge:0:NL_EthosHate`, `nl_bge:0:NL_HUMEMultilingualSentimentClassification`, `ml_bgeen:0:MLMassiveIntent_fi`, `ml_bgeen:0:MLMassiveIntent_zh`.
